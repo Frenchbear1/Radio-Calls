@@ -1,0 +1,6196 @@
+{
+ "updated": "2026-12-26",
+ "phrases": [
+  {
+   "id": "roger",
+   "phrase": "Roger",
+   "saidBy": "both",
+   "group": "basics",
+   "meaning": "I received all of your last transmission. Nothing more.",
+   "when": "Acknowledging information that needs no readback and no action.",
+   "example": {
+    "by": "pilot",
+    "text": "Roger, Skyhawk 738VT"
+   },
+   "mistake": "Using it to answer a yes or no question, or in place of a runway or hold short readback.",
+   "standard": true,
+   "seeAlso": [
+    "wilco",
+    "affirmative",
+    "read-back"
+   ],
+   "ref": {
+    "src": "PCG",
+    "para": "R",
+    "title": "Pilot/Controller Glossary",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-r.html"
+   }
+  },
+  {
+   "id": "wilco",
+   "phrase": "Wilco",
+   "saidBy": "pilot",
+   "group": "basics",
+   "meaning": "I received it, I understand it and I will do it.",
+   "when": "An instruction you will follow that contains no numbers or runway to read back.",
+   "example": {
+    "by": "pilot",
+    "text": "Wilco, Skyhawk 738VT"
+   },
+   "mistake": "Saying \"roger, wilco\". Wilco already includes roger.",
+   "standard": true,
+   "seeAlso": [
+    "roger"
+   ],
+   "ref": {
+    "src": "PCG",
+    "para": "W",
+    "title": "Pilot/Controller Glossary",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-w.html"
+   }
+  },
+  {
+   "id": "affirmative",
+   "phrase": "Affirmative",
+   "saidBy": "both",
+   "group": "basics",
+   "meaning": "Yes.",
+   "when": "Answering a direct question.",
+   "example": {
+    "by": "pilot",
+    "text": "Affirmative, Skyhawk 738VT"
+   },
+   "mistake": "Saying \"roger\" when the controller asked a yes or no question.",
+   "standard": true,
+   "seeAlso": [
+    "negative",
+    "roger"
+   ],
+   "ref": {
+    "src": "PCG",
+    "para": "A",
+    "title": "Pilot/Controller Glossary",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-a.html"
+   }
+  },
+  {
+   "id": "negative",
+   "phrase": "Negative",
+   "saidBy": "both",
+   "group": "basics",
+   "meaning": "No, permission not granted, or that is not correct.",
+   "when": "Answering no, or correcting something.",
+   "example": {
+    "by": "pilot",
+    "text": "Negative, Skyhawk 738VT is holding short of runway 23"
+   },
+   "mistake": "Saying \"no\" or \"nope\", which is easily clipped.",
+   "standard": true,
+   "seeAlso": [
+    "affirmative",
+    "unable"
+   ],
+   "ref": {
+    "src": "PCG",
+    "para": "N",
+    "title": "Pilot/Controller Glossary",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-n.html"
+   }
+  },
+  {
+   "id": "unable",
+   "phrase": "Unable",
+   "saidBy": "both",
+   "group": "basics",
+   "meaning": "I cannot comply with that instruction, request or clearance.",
+   "when": "The moment you know you can't do it safely or legally. Add what you can do.",
+   "example": {
+    "by": "pilot",
+    "text": "Unable, Skyhawk 738VT, we can accept heading 270"
+   },
+   "mistake": "Accepting first and hoping it works out.",
+   "standard": true,
+   "seeAlso": [
+    "say-intentions",
+    "negative"
+   ],
+   "ref": {
+    "src": "PCG",
+    "para": "U",
+    "title": "Pilot/Controller Glossary",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-u.html"
+   }
+  },
+  {
+   "id": "stand-by",
+   "phrase": "Stand by",
+   "saidBy": "both",
+   "group": "basics",
+   "meaning": "Wait a few seconds, I'm busy. It neither approves nor denies anything.",
+   "when": "Either side needs a moment.",
+   "example": {
+    "by": "atc",
+    "text": "Skyhawk 738VT, stand by"
+   },
+   "mistake": "Treating it as approval of your request, or calling again straight away.",
+   "standard": true,
+   "seeAlso": [
+    "unable"
+   ],
+   "ref": {
+    "src": "PCG",
+    "para": "S",
+    "title": "Pilot/Controller Glossary",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-s.html"
+   }
+  },
+  {
+   "id": "say-again",
+   "phrase": "Say again",
+   "saidBy": "both",
+   "group": "basics",
+   "meaning": "Repeat the last transmission, or the part I name.",
+   "when": "You missed something.",
+   "example": {
+    "by": "pilot",
+    "text": "Say again the altitude, Skyhawk 738VT"
+   },
+   "mistake": "Guessing at the readback and hoping the controller catches it.",
+   "standard": true,
+   "seeAlso": [
+    "i-say-again",
+    "read-back"
+   ],
+   "ref": {
+    "src": "PCG",
+    "para": "S",
+    "title": "Pilot/Controller Glossary",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-s.html"
+   }
+  },
+  {
+   "id": "i-say-again",
+   "phrase": "I say again",
+   "saidBy": "both",
+   "group": "basics",
+   "meaning": "I am about to repeat the message.",
+   "when": "Repeating something for clarity.",
+   "example": {
+    "by": "pilot",
+    "text": "Skyhawk 738VT, I say again, unable runway 18"
+   },
+   "mistake": "Repeating without the flag, so it sounds like a new message.",
+   "standard": true,
+   "seeAlso": [
+    "say-again"
+   ],
+   "ref": {
+    "src": "PCG",
+    "para": "I",
+    "title": "Pilot/Controller Glossary",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-i.html"
+   }
+  },
+  {
+   "id": "read-back",
+   "phrase": "Read back",
+   "saidBy": "both",
+   "group": "basics",
+   "meaning": "Repeat my message to me.",
+   "when": "Checking a clearance was heard correctly.",
+   "example": {
+    "by": "atc",
+    "text": "Skyhawk 738VT, read back hold instructions"
+   },
+   "mistake": "Answering \"roger\".",
+   "standard": true,
+   "seeAlso": [
+    "roger"
+   ],
+   "ref": {
+    "src": "PCG",
+    "para": "R",
+    "title": "Pilot/Controller Glossary",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-r.html"
+   }
+  },
+  {
+   "id": "acknowledge",
+   "phrase": "Acknowledge",
+   "saidBy": "atc",
+   "group": "basics",
+   "meaning": "Tell me you received and understood that.",
+   "when": "ATC hasn't heard an answer.",
+   "example": {
+    "by": "atc",
+    "text": "Skyhawk 738VT, acknowledge"
+   },
+   "mistake": "Clicking the mic instead of answering with your callsign.",
+   "standard": true,
+   "seeAlso": [
+    "roger"
+   ],
+   "ref": {
+    "src": "PCG",
+    "para": "A",
+    "title": "Pilot/Controller Glossary",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-a.html"
+   }
+  },
+  {
+   "id": "that-is-correct",
+   "phrase": "That is correct",
+   "saidBy": "both",
+   "group": "basics",
+   "meaning": "Your understanding is right.",
+   "when": "Confirming what the other side just said.",
+   "example": {
+    "by": "pilot",
+    "text": "That is correct, Skyhawk 738VT"
+   },
+   "mistake": "Saying \"roger\", which confirms nothing.",
+   "standard": true,
+   "seeAlso": [
+    "affirmative"
+   ],
+   "ref": {
+    "src": "PCG",
+    "para": "T",
+    "title": "Pilot/Controller Glossary",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-t.html"
+   }
+  },
+  {
+   "id": "verify",
+   "phrase": "Verify",
+   "saidBy": "both",
+   "group": "basics",
+   "meaning": "Confirm this information.",
+   "when": "Something doesn't match, or you want to be sure.",
+   "example": {
+    "by": "pilot",
+    "text": "Center, Citation 5TX, verify assigned altitude"
+   },
+   "mistake": "Guessing instead of asking.",
+   "standard": true,
+   "seeAlso": [
+    "say-again"
+   ],
+   "ref": {
+    "src": "PCG",
+    "para": "V",
+    "title": "Pilot/Controller Glossary",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-v.html"
+   }
+  },
+  {
+   "id": "verify-clearance-for",
+   "phrase": "Verify clearance for",
+   "saidBy": "pilot",
+   "group": "basics",
+   "meaning": "Asks whether that clearance was really for you, followed by your full callsign.",
+   "when": "A clearance might have been for a similar callsign.",
+   "example": {
+    "by": "pilot",
+    "text": "Verify clearance for Skyhawk 738VT"
+   },
+   "mistake": "Taking it because it sounded close enough.",
+   "standard": true,
+   "seeAlso": [
+    "verify"
+   ],
+   "ref": {
+    "src": "AIM",
+    "para": "4-2-4",
+    "title": "Aircraft Call Signs",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+   }
+  },
+  {
+   "id": "how-do-you-hear-me",
+   "phrase": "How do you hear me?",
+   "saidBy": "both",
+   "group": "basics",
+   "meaning": "Asks how well the transmission is coming through.",
+   "when": "A radio check, on a frequency that isn't busy.",
+   "example": {
+    "by": "pilot",
+    "text": "Naples Ground, Skyhawk 738VT, how do you hear me?"
+   },
+   "mistake": "Radio checks on a busy tower or approach frequency, or on 121.5.",
+   "standard": true,
+   "ref": {
+    "src": "PCG",
+    "para": "H",
+    "title": "Pilot/Controller Glossary",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-h.html"
+   }
+  },
+  {
+   "id": "over",
+   "phrase": "Over",
+   "saidBy": "both",
+   "group": "basics",
+   "meaning": "I have finished talking and expect an answer.",
+   "when": "Poor reception or relays. Leave it off when the reply is obvious.",
+   "example": {
+    "by": "pilot",
+    "text": "Miami Radio, Skyhawk 738VT, over"
+   },
+   "mistake": "Ending with \"over and out\", which contradicts itself.",
+   "standard": true,
+   "seeAlso": [
+    "out"
+   ],
+   "ref": {
+    "src": "PCG",
+    "para": "O",
+    "title": "Pilot/Controller Glossary",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-o.html"
+   }
+  },
+  {
+   "id": "out",
+   "phrase": "Out",
+   "saidBy": "both",
+   "group": "basics",
+   "meaning": "The conversation is finished and no reply is expected.",
+   "when": "Rare in normal VHF work.",
+   "example": {
+    "by": "pilot",
+    "text": "Skyhawk 738VT, out"
+   },
+   "mistake": "Using it with \"over\".",
+   "standard": true,
+   "seeAlso": [
+    "over"
+   ],
+   "ref": {
+    "src": "PCG",
+    "para": "O",
+    "title": "Pilot/Controller Glossary",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-o.html"
+   }
+  },
+  {
+   "id": "go-ahead",
+   "phrase": "Go ahead",
+   "saidBy": "both",
+   "group": "basics",
+   "meaning": "Proceed with your message. It means nothing else.",
+   "when": "Someone asked for your attention and you are ready to listen.",
+   "example": {
+    "by": "atc",
+    "text": "Skyhawk 738VT, go ahead"
+   },
+   "mistake": "Reading it as permission to taxi, cross or move.",
+   "standard": true,
+   "seeAlso": [
+    "stand-by"
+   ],
+   "ref": {
+    "src": "PCG",
+    "para": "G",
+    "title": "Pilot/Controller Glossary",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-g.html"
+   }
+  },
+  {
+   "id": "speak-slower",
+   "phrase": "Speak slower",
+   "saidBy": "both",
+   "group": "basics",
+   "meaning": "Slow your speech down.",
+   "when": "You can't copy at that rate.",
+   "example": {
+    "by": "pilot",
+    "text": "Say again, speak slower, Skyhawk 738VT"
+   },
+   "mistake": "Struggling through a fast clearance instead of asking.",
+   "standard": true,
+   "seeAlso": [
+    "say-again"
+   ],
+   "ref": {
+    "src": "PCG",
+    "para": "S",
+    "title": "Pilot/Controller Glossary",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-s.html"
+   }
+  },
+  {
+   "id": "words-twice",
+   "phrase": "Words twice",
+   "saidBy": "both",
+   "group": "basics",
+   "meaning": "Say each phrase twice because reception is poor, or notice that I will.",
+   "when": "Weak or broken communications.",
+   "example": {
+    "by": "pilot",
+    "text": "Skyhawk 738VT, words twice"
+   },
+   "mistake": "Repeating the whole message rather than each phrase.",
+   "standard": true,
+   "seeAlso": [
+    "say-again"
+   ],
+   "ref": {
+    "src": "PCG",
+    "para": "W",
+    "title": "Pilot/Controller Glossary",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-w.html"
+   }
+  },
+  {
+   "id": "transmitting-in-the-blind",
+   "phrase": "Transmitting in the blind",
+   "saidBy": "pilot",
+   "group": "basics",
+   "meaning": "I'm calling without two-way contact, in case you can hear me.",
+   "when": "You suspect your receiver has failed or nobody answers.",
+   "example": {
+    "by": "pilot",
+    "text": "Naples Tower, Skyhawk 738VT, transmitting in the blind, 5 miles north, 1,500, inbound to land"
+   },
+   "mistake": "Going silent because no one replied.",
+   "standard": true,
+   "ref": {
+    "src": "PCG",
+    "para": "T",
+    "title": "Pilot/Controller Glossary",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-t.html"
+   }
+  },
+  {
+   "id": "contact",
+   "phrase": "Contact",
+   "saidBy": "atc",
+   "group": "basics",
+   "meaning": "Call that facility on that frequency.",
+   "when": "A handoff to another controller.",
+   "example": {
+    "by": "atc",
+    "text": "Skyhawk 738VT, contact Miami Center 132.35"
+   },
+   "mistake": "Changing without acknowledging, so ATC can't tell whether you heard.",
+   "standard": true,
+   "seeAlso": [
+    "monitor"
+   ],
+   "ref": {
+    "src": "PCG",
+    "para": "C",
+    "title": "Pilot/Controller Glossary",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-c.html"
+   }
+  },
+  {
+   "id": "monitor",
+   "phrase": "Monitor",
+   "saidBy": "atc",
+   "group": "basics",
+   "meaning": "Listen on that frequency and wait to be called. Don't check in.",
+   "when": "Ground sends you to tower, or a busy approach handoff.",
+   "example": {
+    "by": "atc",
+    "text": "Skyhawk 738VT, monitor tower 128.5"
+   },
+   "mistake": "Checking in anyway.",
+   "standard": true,
+   "seeAlso": [
+    "contact"
+   ],
+   "ref": {
+    "src": "PCG",
+    "para": "M",
+    "title": "Pilot/Controller Glossary",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-m.html"
+   }
+  },
+  {
+   "id": "change-to-my-frequency",
+   "phrase": "Change to my frequency",
+   "saidBy": "atc",
+   "group": "basics",
+   "meaning": "Same controller, different frequency.",
+   "when": "A controller working several frequencies.",
+   "example": {
+    "by": "atc",
+    "text": "Skyhawk 738VT, change to my frequency 124.7"
+   },
+   "mistake": "Giving a full check-in as if to a new controller. A short one is enough.",
+   "standard": true,
+   "seeAlso": [
+    "contact"
+   ],
+   "ref": {
+    "src": "AIM",
+    "para": "4-2-3",
+    "title": "Contact Procedures",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+   }
+  },
+  {
+   "id": "student-pilot",
+   "phrase": "Student pilot",
+   "saidBy": "pilot",
+   "group": "basics",
+   "meaning": "Tells ATC you are learning, so they can slow down and help.",
+   "when": "The first call to each new facility.",
+   "example": {
+    "by": "pilot",
+    "text": "Naples Ground, Skyhawk 738VT, student pilot, at the west ramp, ready to taxi with information B"
+   },
+   "mistake": "Leaving it off out of pride at a busy airport.",
+   "standard": true,
+   "ref": {
+    "src": "AIM",
+    "para": "4-2-4",
+    "title": "Aircraft Call Signs",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+   }
+  },
+  {
+   "id": "with-you",
+   "phrase": "With you",
+   "saidBy": "pilot",
+   "group": "basics",
+   "meaning": "Heard as \"I'm on your frequency\". It adds nothing.",
+   "when": "Leave it out. Give callsign and altitude.",
+   "example": {
+    "by": "pilot",
+    "text": "Miami Center, Citation 5TX, level FL230"
+   },
+   "mistake": "Saying it instead of the altitude ATC needs to verify.",
+   "standard": false,
+   "seeAlso": [
+    "contact"
+   ],
+   "ref": {
+    "src": "AIM",
+    "para": "5-3-1",
+    "title": "ARTCC Communications",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_3.html"
+   }
+  },
+  {
+   "id": "information-letter",
+   "phrase": "Information (letter)",
+   "saidBy": "pilot",
+   "group": "basics",
+   "meaning": "I have the current ATIS with this letter.",
+   "when": "The first call to ground, tower or approach.",
+   "example": {
+    "by": "pilot",
+    "text": "Fort Myers Approach, Skyhawk 738VT, 10 miles south, 2,500, information B, landing Naples"
+   },
+   "mistake": "Forgetting the letter, so ATC has to ask or read it out.",
+   "standard": true,
+   "seeAlso": [
+    "have-numbers"
+   ],
+   "ref": {
+    "src": "AIM",
+    "para": "4-1-13",
+    "title": "Automatic Terminal Information Service (ATIS)",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_1.html"
+   }
+  },
+  {
+   "id": "have-numbers",
+   "phrase": "Have numbers",
+   "saidBy": "pilot",
+   "group": "basics",
+   "meaning": "I have wind, runway and altimeter only.",
+   "when": "You didn't get the ATIS but heard the basics.",
+   "example": {
+    "by": "pilot",
+    "text": "Naples Tower, Skyhawk 738VT, 8 miles east, landing, have numbers"
+   },
+   "mistake": "Using it to mean you have the ATIS. It doesn't mean that.",
+   "standard": true,
+   "seeAlso": [
+    "information-letter"
+   ],
+   "ref": {
+    "src": "PCG",
+    "para": "H",
+    "title": "Pilot/Controller Glossary",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-h.html"
+   }
+  },
+  {
+   "id": "heavy",
+   "phrase": "Heavy",
+   "saidBy": "both",
+   "group": "basics",
+   "meaning": "The aircraft can weigh 300,000 pounds or more at takeoff.",
+   "when": "Part of the callsign for those aircraft.",
+   "example": {
+    "by": "atc",
+    "text": "Delta 85 heavy, contact Atlanta Center 134.55"
+   },
+   "mistake": "Dropping it from the callsign, which hides a wake warning from everyone else.",
+   "standard": true,
+   "seeAlso": [
+    "super",
+    "caution-wake-turbulence"
+   ],
+   "ref": {
+    "src": "PCG",
+    "para": "A",
+    "title": "Pilot/Controller Glossary",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-a.html"
+   }
+  },
+  {
+   "id": "super",
+   "phrase": "Super",
+   "saidBy": "both",
+   "group": "basics",
+   "meaning": "The largest wake class, the Airbus A380-800.",
+   "when": "Part of the callsign for that type.",
+   "example": {
+    "by": "atc",
+    "text": "Skyhawk 738VT, traffic is an Airbus A380 super"
+   },
+   "mistake": "Assuming heavy spacing is enough behind it.",
+   "standard": true,
+   "seeAlso": [
+    "heavy"
+   ],
+   "ref": {
+    "src": "PCG",
+    "para": "A",
+    "title": "Pilot/Controller Glossary",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-a.html"
+   }
+  },
+  {
+   "id": "medevac",
+   "phrase": "Medevac",
+   "saidBy": "pilot",
+   "group": "basics",
+   "meaning": "An urgent medical flight asking for priority.",
+   "when": "Say it with your callsign. Filing it alone doesn't get priority.",
+   "example": {
+    "by": "pilot",
+    "text": "Miami Center, Medevac 21K, 7,000"
+   },
+   "mistake": "Relying on the flight plan entry and never saying the word.",
+   "standard": true,
+   "ref": {
+    "src": "AIM",
+    "para": "4-2-4",
+    "title": "Aircraft Call Signs",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+   }
+  },
+  {
+   "id": "roger-that",
+   "phrase": "Roger that",
+   "saidBy": "pilot",
+   "group": "basics",
+   "meaning": "Slang for roger.",
+   "when": "Leave it out. Say \"roger\" and your callsign.",
+   "example": {
+    "by": "pilot",
+    "text": "Roger, Skyhawk 738VT"
+   },
+   "mistake": "Padding, and usually sent without a callsign.",
+   "standard": false,
+   "seeAlso": [
+    "roger"
+   ],
+   "ref": {
+    "src": "AIM",
+    "para": "4-2-1",
+    "title": "General",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+   }
+  },
+  {
+   "id": "tally-ho",
+   "phrase": "Tally ho",
+   "saidBy": "pilot",
+   "group": "basics",
+   "meaning": "Military and slang wording for \"I see the traffic\".",
+   "when": "Leave it out. Say \"traffic in sight\".",
+   "example": {
+    "by": "pilot",
+    "text": "Traffic in sight, Skyhawk 738VT"
+   },
+   "mistake": "It isn't in the glossary, so a controller may ask you to repeat it.",
+   "standard": false,
+   "seeAlso": [
+    "traffic-in-sight",
+    "no-joy"
+   ],
+   "ref": {
+    "src": "PCG",
+    "para": "T",
+    "title": "Pilot/Controller Glossary",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-t.html"
+   }
+  },
+  {
+   "id": "no-joy",
+   "phrase": "No joy",
+   "saidBy": "pilot",
+   "group": "basics",
+   "meaning": "Military and slang wording for \"I don't see the traffic\".",
+   "when": "Leave it out. Say \"negative contact\".",
+   "example": {
+    "by": "pilot",
+    "text": "Negative contact, Skyhawk 738VT"
+   },
+   "mistake": "Civil controllers and pilots may not know it.",
+   "standard": false,
+   "seeAlso": [
+    "negative-contact",
+    "tally-ho"
+   ],
+   "ref": {
+    "src": "PCG",
+    "para": "N",
+    "title": "Pilot/Controller Glossary",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-n.html"
+   }
+  },
+  {
+   "id": "say-intentions",
+   "phrase": "Say intentions",
+   "saidBy": "atc",
+   "group": "basics",
+   "meaning": "Everyday wording for \"advise intentions\": tell me what you plan to do.",
+   "when": "After a missed approach, a weather problem or an odd request.",
+   "example": {
+    "by": "atc",
+    "text": "Skyhawk 738VT, say intentions"
+   },
+   "mistake": "Answering \"roger\". ATC needs a plan: where, how and when.",
+   "standard": true,
+   "seeAlso": [
+    "advise-intentions"
+   ],
+   "ref": {
+    "src": "PCG",
+    "para": "A",
+    "title": "Pilot/Controller Glossary",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-a.html"
+   }
+  },
+  {
+   "id": "advise-intentions",
+   "phrase": "Advise intentions",
+   "saidBy": "atc",
+   "group": "basics",
+   "meaning": "Tell me what you plan to do.",
+   "when": "ATC needs a decision from you.",
+   "example": {
+    "by": "atc",
+    "text": "Citation 5TX, missed approach observed, advise intentions"
+   },
+   "mistake": "Describing the problem but not the plan.",
+   "standard": true,
+   "seeAlso": [
+    "say-intentions"
+   ],
+   "ref": {
+    "src": "PCG",
+    "para": "A",
+    "title": "Pilot/Controller Glossary",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-a.html"
+   }
+  },
+  {
+   "id": "atc-clears",
+   "phrase": "ATC clears",
+   "saidBy": "both",
+   "group": "basics",
+   "meaning": "This clearance comes from ATC but someone else is relaying it.",
+   "when": "Flight Service or another party passes your IFR clearance.",
+   "example": {
+    "by": "atc",
+    "text": "ATC clears Skyhawk 738VT to Tampa International Airport as filed, maintain 3,000"
+   },
+   "mistake": "Thinking the relay station issued the clearance.",
+   "standard": true,
+   "seeAlso": [
+    "atc-advises",
+    "atc-requests"
+   ],
+   "ref": {
+    "src": "PCG",
+    "para": "A",
+    "title": "Pilot/Controller Glossary",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-a.html"
+   }
+  },
+  {
+   "id": "atc-advises",
+   "phrase": "ATC advises",
+   "saidBy": "both",
+   "group": "basics",
+   "meaning": "Information from ATC passed on by someone else.",
+   "when": "A relay through a non-controller.",
+   "example": {
+    "by": "atc",
+    "text": "ATC advises Skyhawk 738VT, expect 20 minutes delay"
+   },
+   "mistake": "Reading it as a clearance.",
+   "standard": true,
+   "seeAlso": [
+    "atc-clears"
+   ],
+   "ref": {
+    "src": "PCG",
+    "para": "A",
+    "title": "Pilot/Controller Glossary",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-a.html"
+   }
+  },
+  {
+   "id": "atc-requests",
+   "phrase": "ATC requests",
+   "saidBy": "both",
+   "group": "basics",
+   "meaning": "A request from ATC passed on by someone else.",
+   "when": "A relay through a non-controller.",
+   "example": {
+    "by": "atc",
+    "text": "ATC requests Skyhawk 738VT say altitude"
+   },
+   "mistake": "Not answering because it didn't come from a controller.",
+   "standard": true,
+   "seeAlso": [
+    "atc-clears"
+   ],
+   "ref": {
+    "src": "PCG",
+    "para": "A",
+    "title": "Pilot/Controller Glossary",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-a.html"
+   }
+  },
+  {
+   "id": "taxi-to-runway",
+   "phrase": "Taxi to runway",
+   "saidBy": "atc",
+   "group": "ground",
+   "meaning": "Taxi on the route given. It does not clear you to cross any runway.",
+   "when": "After you call ground ready to taxi.",
+   "example": {
+    "by": "atc",
+    "text": "Skyhawk 738VT, runway 23, taxi via A, hold short of runway 14"
+   },
+   "mistake": "Crossing a runway on the way because it was \"in the clearance\".",
+   "standard": true,
+   "seeAlso": [
+    "hold-short-of",
+    "cross-runway"
+   ],
+   "ref": {
+    "src": "7110.65",
+    "para": "3-7-2",
+    "title": "Taxi and Ground Movement Operations",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap3_section_7.html"
+   }
+  },
+  {
+   "id": "hold-short-of",
+   "phrase": "Hold short of",
+   "saidBy": "atc",
+   "group": "ground",
+   "meaning": "Stop before that runway or point and stay there.",
+   "when": "Any time ATC needs you clear of a runway, taxiway or critical area.",
+   "example": {
+    "by": "atc",
+    "text": "Skyhawk 738VT, hold short of runway 14"
+   },
+   "mistake": "Answering \"roger\". Read it back with the runway and your callsign.",
+   "standard": true,
+   "seeAlso": [
+    "cross-runway",
+    "read-back-hold-instructions"
+   ],
+   "ref": {
+    "src": "AIM",
+    "para": "4-3-18",
+    "title": "Taxiing",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_3.html"
+   }
+  },
+  {
+   "id": "read-back-hold-instructions",
+   "phrase": "Read back hold instructions",
+   "saidBy": "atc",
+   "group": "ground",
+   "meaning": "You didn't read back the hold short. Do it now.",
+   "when": "Your readback left out the hold short.",
+   "example": {
+    "by": "atc",
+    "text": "Skyhawk 738VT, read back hold instructions"
+   },
+   "mistake": "Repeating only the taxi route.",
+   "standard": true,
+   "seeAlso": [
+    "hold-short-of"
+   ],
+   "ref": {
+    "src": "7110.65",
+    "para": "3-7-2",
+    "title": "Taxi and Ground Movement Operations",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap3_section_7.html"
+   }
+  },
+  {
+   "id": "cross-runway",
+   "phrase": "Cross runway",
+   "saidBy": "atc",
+   "group": "ground",
+   "meaning": "You may cross that one runway at that point.",
+   "when": "Every crossing needs its own clearance.",
+   "example": {
+    "by": "atc",
+    "text": "Skyhawk 738VT, cross runway 14 at A"
+   },
+   "mistake": "Taking one crossing clearance as good for the next runway too.",
+   "standard": true,
+   "seeAlso": [
+    "hold-short-of"
+   ],
+   "ref": {
+    "src": "7110.65",
+    "para": "3-7-2",
+    "title": "Taxi and Ground Movement Operations",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap3_section_7.html"
+   }
+  },
+  {
+   "id": "progressive-taxi",
+   "phrase": "Progressive taxi",
+   "saidBy": "pilot",
+   "group": "ground",
+   "meaning": "Give me the route in steps as I go.",
+   "when": "You are unfamiliar with the airport, or lost.",
+   "example": {
+    "by": "pilot",
+    "text": "Naples Ground, Skyhawk 738VT, unfamiliar, request progressive taxi"
+   },
+   "mistake": "Not asking, then guessing at a complex intersection.",
+   "standard": true,
+   "ref": {
+    "src": "PCG",
+    "para": "P",
+    "title": "Pilot/Controller Glossary",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-p.html"
+   }
+  },
+  {
+   "id": "back-taxi",
+   "phrase": "Back-taxi",
+   "saidBy": "both",
+   "group": "ground",
+   "meaning": "Taxi on the runway against the direction of traffic.",
+   "when": "Reaching the full length with no parallel taxiway.",
+   "example": {
+    "by": "pilot",
+    "text": "Everglades traffic, Skyhawk 738VT, back-taxi runway 15, Everglades"
+   },
+   "mistake": "Rolling onto the runway before you are cleared, or before you have checked for traffic.",
+   "standard": true,
+   "ref": {
+    "src": "PCG",
+    "para": "B",
+    "title": "Pilot/Controller Glossary",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-b.html"
+   }
+  },
+  {
+   "id": "follow",
+   "phrase": "Follow",
+   "saidBy": "atc",
+   "group": "ground",
+   "meaning": "Go behind that aircraft, on the ground or in the pattern.",
+   "when": "Sequencing.",
+   "example": {
+    "by": "atc",
+    "text": "Skyhawk 738VT, follow the Cessna ahead and to your left"
+   },
+   "mistake": "Following it across a runway. You still need your own crossing clearance.",
+   "standard": true,
+   "seeAlso": [
+    "number-in-sequence"
+   ],
+   "ref": {
+    "src": "7110.65",
+    "para": "3-7-2",
+    "title": "Taxi and Ground Movement Operations",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap3_section_7.html"
+   }
+  },
+  {
+   "id": "taxi-without-delay",
+   "phrase": "Taxi without delay",
+   "saidBy": "atc",
+   "group": "ground",
+   "meaning": "Keep moving promptly.",
+   "when": "Traffic is close behind or landing.",
+   "example": {
+    "by": "atc",
+    "text": "Skyhawk 738VT, cross runway 14 at A without delay"
+   },
+   "mistake": "Stopping to run a checklist partway across.",
+   "standard": true,
+   "seeAlso": [
+    "expedite"
+   ],
+   "ref": {
+    "src": "7110.65",
+    "para": "3-7-2",
+    "title": "Taxi and Ground Movement Operations",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap3_section_7.html"
+   }
+  },
+  {
+   "id": "hold-position",
+   "phrase": "Hold position",
+   "saidBy": "atc",
+   "group": "ground",
+   "meaning": "Stay exactly where you are.",
+   "when": "A conflict on the surface.",
+   "example": {
+    "by": "atc",
+    "text": "Skyhawk 738VT, hold position"
+   },
+   "mistake": "Rolling on to the next intersection \"to get clear\".",
+   "standard": true,
+   "seeAlso": [
+    "hold-short-of"
+   ],
+   "ref": {
+    "src": "7110.65",
+    "para": "3-7-2",
+    "title": "Taxi and Ground Movement Operations",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap3_section_7.html"
+   }
+  },
+  {
+   "id": "clear-of-the-runway",
+   "phrase": "Clear of the runway",
+   "saidBy": "pilot",
+   "group": "ground",
+   "meaning": "Every part of the aircraft is past the hold line and you may keep moving.",
+   "when": "After landing, or after crossing.",
+   "example": {
+    "by": "pilot",
+    "text": "Naples traffic, Skyhawk 738VT, clear of runway 23, Naples"
+   },
+   "mistake": "Saying it with the tail still over the hold line.",
+   "standard": true,
+   "ref": {
+    "src": "PCG",
+    "para": "C",
+    "title": "Pilot/Controller Glossary",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-c.html"
+   }
+  },
+  {
+   "id": "ready-to-taxi",
+   "phrase": "Ready to taxi",
+   "saidBy": "pilot",
+   "group": "ground",
+   "meaning": "You are at a stated place and ready to move.",
+   "when": "The first call to ground, with position, intention and ATIS letter.",
+   "example": {
+    "by": "pilot",
+    "text": "Naples Ground, Skyhawk 738VT, west ramp, ready to taxi, VFR to the south, information B"
+   },
+   "mistake": "Leaving out where you are on the airport.",
+   "standard": true,
+   "seeAlso": [
+    "information-letter"
+   ],
+   "ref": {
+    "src": "AIM",
+    "para": "4-3-18",
+    "title": "Taxiing",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_3.html"
+   }
+  },
+  {
+   "id": "unfamiliar",
+   "phrase": "Unfamiliar",
+   "saidBy": "pilot",
+   "group": "ground",
+   "meaning": "Tells ATC you don't know the airport.",
+   "when": "The first call at a new airport.",
+   "example": {
+    "by": "pilot",
+    "text": "Naples Ground, Skyhawk 738VT, unfamiliar, request progressive taxi"
+   },
+   "mistake": "Waiting until you are already lost.",
+   "standard": true,
+   "seeAlso": [
+    "progressive-taxi"
+   ],
+   "ref": {
+    "src": "AIM",
+    "para": "4-3-18",
+    "title": "Taxiing",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_3.html"
+   }
+  },
+  {
+   "id": "ready-to-copy",
+   "phrase": "Ready to copy",
+   "saidBy": "pilot",
+   "group": "ground",
+   "meaning": "You have pen and paper and want the clearance now.",
+   "when": "Clearance delivery is about to read an IFR clearance.",
+   "example": {
+    "by": "pilot",
+    "text": "Citation 5TX, ready to copy"
+   },
+   "mistake": "Saying it before you are ready to write.",
+   "standard": true,
+   "seeAlso": [
+    "request-clearance"
+   ],
+   "ref": {
+    "src": "AIM",
+    "para": "5-2-1",
+    "title": "Pre-taxi Clearance Procedures",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_2.html"
+   }
+  },
+  {
+   "id": "hold-for-wake-turbulence",
+   "phrase": "Hold for wake turbulence",
+   "saidBy": "atc",
+   "group": "ground",
+   "meaning": "Wait for the required wake interval before takeoff.",
+   "when": "Departing behind a larger aircraft, often from an intersection.",
+   "example": {
+    "by": "atc",
+    "text": "Skyhawk 738VT, hold for wake turbulence"
+   },
+   "mistake": "Pressing for a waiver you can't have. Some intervals can't be waived.",
+   "standard": true,
+   "seeAlso": [
+    "caution-wake-turbulence"
+   ],
+   "ref": {
+    "src": "7110.65",
+    "para": "3-9-7",
+    "title": "Wake Turbulence Separation for Intersection Departures",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap3_section_9.html"
+   }
+  },
+  {
+   "id": "hold-short-of-ils-critical-area",
+   "phrase": "Hold short of ILS critical area",
+   "saidBy": "atc",
+   "group": "ground",
+   "meaning": "Stay out of the area that protects the ILS signal.",
+   "when": "Low weather with aircraft on the approach.",
+   "example": {
+    "by": "atc",
+    "text": "Citation 5TX, hold short of runway 5 ILS critical area"
+   },
+   "mistake": "Rolling up to the runway hold line out of habit.",
+   "standard": true,
+   "seeAlso": [
+    "hold-short-of"
+   ],
+   "ref": {
+    "src": "7110.65",
+    "para": "3-7-5",
+    "title": "Precision Approach Critical Area",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap3_section_7.html"
+   }
+  },
+  {
+   "id": "expect-minutes-delay",
+   "phrase": "Expect (number) minutes delay",
+   "saidBy": "atc",
+   "group": "ground",
+   "meaning": "Plan on waiting about that long.",
+   "when": "Departure or clearance delays.",
+   "example": {
+    "by": "atc",
+    "text": "Skyhawk 738VT, expect 10 minutes delay"
+   },
+   "mistake": "Treating it as an exact release time.",
+   "standard": true,
+   "seeAlso": [
+    "hold-for-release"
+   ],
+   "ref": {
+    "src": "AIM",
+    "para": "5-2-7",
+    "title": "Departure Restrictions, Clearance Void Times, Hold for Release, and Release Times",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_2.html"
+   }
+  },
+  {
+   "id": "intersection-departure",
+   "phrase": "Intersection departure",
+   "saidBy": "pilot",
+   "group": "ground",
+   "meaning": "I will take off from an intersection, not full length.",
+   "when": "Requesting it, and in the takeoff readback.",
+   "example": {
+    "by": "pilot",
+    "text": "Naples Tower, Skyhawk 738VT, runway 23 at B, ready, intersection departure"
+   },
+   "mistake": "Calling ready without saying which intersection you are at.",
+   "standard": true,
+   "seeAlso": [
+    "cleared-for-takeoff"
+   ],
+   "ref": {
+    "src": "AIM",
+    "para": "4-3-10",
+    "title": "Intersection Takeoffs",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_3.html"
+   }
+  },
+  {
+   "id": "possible-pilot-deviation",
+   "phrase": "Possible pilot deviation",
+   "saidBy": "atc",
+   "group": "ground",
+   "meaning": "You may have broken a rule. Copy the phone number.",
+   "when": "After an apparent error.",
+   "example": {
+    "by": "atc",
+    "text": "Skyhawk 738VT, possible pilot deviation, advise you contact Naples Tower at the number provided"
+   },
+   "mistake": "Arguing on frequency. Fly the aircraft, copy the number and call later.",
+   "standard": true,
+   "ref": {
+    "src": "7110.65",
+    "para": "2-1-27",
+    "title": "Possible Pilot Deviation Notification",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap2_section_1.html"
+   }
+  },
+  {
+   "id": "active-runway",
+   "phrase": "Active runway",
+   "saidBy": "pilot",
+   "group": "ground",
+   "meaning": "Heard as \"taking the active\". It doesn't say which runway.",
+   "when": "Leave it out. Give the number.",
+   "example": {
+    "by": "pilot",
+    "text": "Everglades traffic, Skyhawk 738VT, departing runway 15, Everglades"
+   },
+   "mistake": "Nobody knows which runway you mean, especially where runways cross.",
+   "standard": false,
+   "seeAlso": [
+    "departing-runway"
+   ],
+   "ref": {
+    "src": "AIM",
+    "para": "4-1-9",
+    "title": "Traffic Advisory Practices at Airports Without Operating Control Towers",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_1.html"
+   }
+  },
+  {
+   "id": "position-and-hold",
+   "phrase": "Position and hold",
+   "saidBy": "both",
+   "group": "ground",
+   "meaning": "The old US wording for line up and wait.",
+   "when": "No longer used. Say \"line up and wait\".",
+   "example": {
+    "by": "pilot",
+    "text": "Runway 23, line up and wait, Skyhawk 738VT"
+   },
+   "mistake": "Mixing it up with \"hold position\", which means stop where you are.",
+   "standard": false,
+   "seeAlso": [
+    "line-up-and-wait"
+   ],
+   "ref": {
+    "src": "PCG",
+    "para": "L",
+    "title": "Pilot/Controller Glossary",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-l.html"
+   }
+  },
+  {
+   "id": "line-up-and-wait",
+   "phrase": "Line up and wait",
+   "saidBy": "atc",
+   "group": "takeoff-landing",
+   "meaning": "Taxi onto the runway and stop. This is not a takeoff clearance.",
+   "when": "Traffic or wake is delaying your takeoff.",
+   "example": {
+    "by": "atc",
+    "text": "Skyhawk 738VT, runway 23, line up and wait"
+   },
+   "mistake": "Taking off, or sitting there for minutes without asking.",
+   "standard": true,
+   "seeAlso": [
+    "cleared-for-takeoff",
+    "position-and-hold"
+   ],
+   "ref": {
+    "src": "AIM",
+    "para": "5-2-5",
+    "title": "Line Up and Wait (LUAW)",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_2.html"
+   }
+  },
+  {
+   "id": "cleared-for-takeoff",
+   "phrase": "Cleared for takeoff",
+   "saidBy": "atc",
+   "group": "takeoff-landing",
+   "meaning": "You may take off from the runway named.",
+   "when": "The tower issues it. Read back the runway and callsign.",
+   "example": {
+    "by": "atc",
+    "text": "Skyhawk 738VT, runway 23, cleared for takeoff"
+   },
+   "mistake": "Reading back \"cleared for takeoff\" without the runway.",
+   "standard": true,
+   "seeAlso": [
+    "line-up-and-wait"
+   ],
+   "ref": {
+    "src": "7110.65",
+    "para": "3-9-10",
+    "title": "Takeoff Clearance",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap3_section_9.html"
+   }
+  },
+  {
+   "id": "cleared-for-immediate-takeoff",
+   "phrase": "Cleared for immediate takeoff",
+   "saidBy": "atc",
+   "group": "takeoff-landing",
+   "meaning": "Taxi on and go at once in one motion, or say unable.",
+   "when": "Traffic is close.",
+   "example": {
+    "by": "atc",
+    "text": "Skyhawk 738VT, runway 23, cleared for immediate takeoff"
+   },
+   "mistake": "Accepting it, then stopping on the runway for checks.",
+   "standard": true,
+   "seeAlso": [
+    "immediately"
+   ],
+   "ref": {
+    "src": "AIM",
+    "para": "4-4-13",
+    "title": "Runway Separation",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+   }
+  },
+  {
+   "id": "cancel-takeoff-clearance",
+   "phrase": "Cancel takeoff clearance",
+   "saidBy": "atc",
+   "group": "takeoff-landing",
+   "meaning": "Your takeoff clearance is withdrawn.",
+   "when": "Something changed before you rolled.",
+   "example": {
+    "by": "atc",
+    "text": "Skyhawk 738VT, cancel takeoff clearance, vehicle on runway"
+   },
+   "mistake": "Continuing because you had already read back the clearance.",
+   "standard": true,
+   "seeAlso": [
+    "cleared-for-takeoff"
+   ],
+   "ref": {
+    "src": "7110.65",
+    "para": "3-9-11",
+    "title": "Cancellation of Takeoff Clearance",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap3_section_9.html"
+   }
+  },
+  {
+   "id": "ready-for-departure",
+   "phrase": "Ready for departure",
+   "saidBy": "pilot",
+   "group": "takeoff-landing",
+   "meaning": "You are at the runway, checks done.",
+   "when": "Calling tower holding short.",
+   "example": {
+    "by": "pilot",
+    "text": "Naples Tower, Skyhawk 738VT, holding short runway 23, ready for departure"
+   },
+   "mistake": "Saying \"ready for takeoff\". Keep that word for the clearance itself.",
+   "standard": true,
+   "seeAlso": [
+    "cleared-for-takeoff"
+   ],
+   "ref": {
+    "src": "AIM",
+    "para": "4-3-14",
+    "title": "Communications",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_3.html"
+   }
+  },
+  {
+   "id": "cleared-to-land",
+   "phrase": "Cleared to land",
+   "saidBy": "atc",
+   "group": "takeoff-landing",
+   "meaning": "You may land on the runway named.",
+   "when": "From the tower only. Read back the runway.",
+   "example": {
+    "by": "atc",
+    "text": "Skyhawk 738VT, runway 23, cleared to land"
+   },
+   "mistake": "Doing a touch-and-go. This clearance is for a landing only.",
+   "standard": true,
+   "seeAlso": [
+    "cleared-for-the-option"
+   ],
+   "ref": {
+    "src": "PCG",
+    "para": "C",
+    "title": "Pilot/Controller Glossary",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-c.html"
+   }
+  },
+  {
+   "id": "cleared-for-the-option",
+   "phrase": "Cleared for the option",
+   "saidBy": "atc",
+   "group": "takeoff-landing",
+   "meaning": "You choose: touch-and-go, low approach, missed approach, stop-and-go or full stop.",
+   "when": "Training, on request.",
+   "example": {
+    "by": "atc",
+    "text": "Skyhawk 738VT, runway 23, cleared for the option"
+   },
+   "mistake": "Stopping on the runway for a while without telling the tower.",
+   "standard": true,
+   "seeAlso": [
+    "cleared-to-land",
+    "touch-and-go"
+   ],
+   "ref": {
+    "src": "PCG",
+    "para": "C",
+    "title": "Pilot/Controller Glossary",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-c.html"
+   }
+  },
+  {
+   "id": "cleared-touch-and-go",
+   "phrase": "Cleared touch-and-go",
+   "saidBy": "atc",
+   "group": "takeoff-landing",
+   "meaning": "You may land and take off again without stopping.",
+   "when": "Pattern work.",
+   "example": {
+    "by": "atc",
+    "text": "Skyhawk 738VT, runway 23, cleared touch-and-go"
+   },
+   "mistake": "Coming to a full stop. That is a stop-and-go.",
+   "standard": true,
+   "seeAlso": [
+    "stop-and-go"
+   ],
+   "ref": {
+    "src": "7110.65",
+    "para": "3-8-2",
+    "title": "Touch-and-Go or Stop-and-Go or Low Approach",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap3_section_8.html"
+   }
+  },
+  {
+   "id": "touch-and-go",
+   "phrase": "Touch-and-go",
+   "saidBy": "pilot",
+   "group": "takeoff-landing",
+   "meaning": "Land and take off without stopping or leaving the runway.",
+   "when": "Stating your intention.",
+   "example": {
+    "by": "pilot",
+    "text": "Naples traffic, Skyhawk 738VT, left base, runway 23, touch-and-go, Naples"
+   },
+   "mistake": "Not saying it, so the aircraft behind expects you to exit.",
+   "standard": true,
+   "seeAlso": [
+    "stop-and-go"
+   ],
+   "ref": {
+    "src": "PCG",
+    "para": "T",
+    "title": "Pilot/Controller Glossary",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-t.html"
+   }
+  },
+  {
+   "id": "stop-and-go",
+   "phrase": "Stop-and-go",
+   "saidBy": "pilot",
+   "group": "takeoff-landing",
+   "meaning": "Land, stop on the runway, then take off from there.",
+   "when": "Night currency or short-field practice.",
+   "example": {
+    "by": "pilot",
+    "text": "Naples Tower, Skyhawk 738VT, request stop-and-go"
+   },
+   "mistake": "Doing one on a touch-and-go clearance.",
+   "standard": true,
+   "seeAlso": [
+    "touch-and-go"
+   ],
+   "ref": {
+    "src": "PCG",
+    "para": "S",
+    "title": "Pilot/Controller Glossary",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-s.html"
+   }
+  },
+  {
+   "id": "low-approach",
+   "phrase": "Low approach",
+   "saidBy": "pilot",
+   "group": "takeoff-landing",
+   "meaning": "Fly down the runway without touching it.",
+   "when": "Training or an approach check.",
+   "example": {
+    "by": "pilot",
+    "text": "Naples Tower, Skyhawk 738VT, request low approach"
+   },
+   "mistake": "Turning or climbing out before checking for traffic.",
+   "standard": true,
+   "seeAlso": [
+    "go-around"
+   ],
+   "ref": {
+    "src": "AIM",
+    "para": "4-3-12",
+    "title": "Low Approach",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_3.html"
+   }
+  },
+  {
+   "id": "cleared-low-approach-at-or-above",
+   "phrase": "Cleared low approach at or above",
+   "saidBy": "atc",
+   "group": "takeoff-landing",
+   "meaning": "Fly the low approach but stay at or above that altitude.",
+   "when": "People, vehicles or aircraft are on the runway.",
+   "example": {
+    "by": "atc",
+    "text": "Skyhawk 738VT, cleared low approach at or above 500, traffic, a vehicle on the runway"
+   },
+   "mistake": "Descending to a normal flare height.",
+   "standard": true,
+   "seeAlso": [
+    "low-approach"
+   ],
+   "ref": {
+    "src": "7110.65",
+    "para": "3-10-10",
+    "title": "Altitude Restricted Low Approach",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap3_section_10.html"
+   }
+  },
+  {
+   "id": "go-around",
+   "phrase": "Go around",
+   "saidBy": "both",
+   "group": "takeoff-landing",
+   "meaning": "Abandon the landing and climb.",
+   "when": "ATC says it, or you decide it. Fly first, then talk.",
+   "example": {
+    "by": "pilot",
+    "text": "Skyhawk 738VT, going around"
+   },
+   "mistake": "Talking before power, pitch and flaps.",
+   "standard": true,
+   "seeAlso": [
+    "missed-approach"
+   ],
+   "ref": {
+    "src": "PCG",
+    "para": "G",
+    "title": "Pilot/Controller Glossary",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-g.html"
+   }
+  },
+  {
+   "id": "not-in-sight-cleared-to-land",
+   "phrase": "Not in sight, cleared to land",
+   "saidBy": "atc",
+   "group": "takeoff-landing",
+   "meaning": "You are cleared, but the tower can't see you.",
+   "when": "Low visibility or night.",
+   "example": {
+    "by": "atc",
+    "text": "Skyhawk 738VT, not in sight, runway 23, cleared to land"
+   },
+   "mistake": "Assuming the tower will catch a wrong runway.",
+   "standard": true,
+   "seeAlso": [
+    "cleared-to-land"
+   ],
+   "ref": {
+    "src": "7110.65",
+    "para": "3-10-7",
+    "title": "Landing Clearance Without Observation",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap3_section_10.html"
+   }
+  },
+  {
+   "id": "continue",
+   "phrase": "Continue",
+   "saidBy": "atc",
+   "group": "takeoff-landing",
+   "meaning": "Keep coming. You are not cleared to land.",
+   "when": "The runway isn't free yet.",
+   "example": {
+    "by": "atc",
+    "text": "Skyhawk 738VT, continue, traffic holding in position"
+   },
+   "mistake": "Landing on it.",
+   "standard": true,
+   "seeAlso": [
+    "cleared-to-land"
+   ],
+   "ref": {
+    "src": "7110.65",
+    "para": "3-10-1",
+    "title": "Landing Information",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap3_section_10.html"
+   }
+  },
+  {
+   "id": "hold-short-on-landing-lahso",
+   "phrase": "Hold short on landing (LAHSO)",
+   "saidBy": "atc",
+   "group": "takeoff-landing",
+   "meaning": "Land and stop before the crossing runway or point named.",
+   "when": "Only if you can meet the available landing distance.",
+   "example": {
+    "by": "atc",
+    "text": "Skyhawk 738VT, runway 23, cleared to land, hold short of runway 14 for crossing traffic"
+   },
+   "mistake": "Accepting without knowing the available landing distance. Say unable if in doubt.",
+   "standard": true,
+   "seeAlso": [
+    "unable"
+   ],
+   "ref": {
+    "src": "AIM",
+    "para": "4-3-11",
+    "title": "Pilot Responsibilities When Conducting Land and Hold Short Operations (LAHSO)",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_3.html"
+   }
+  },
+  {
+   "id": "change-to-runway",
+   "phrase": "Change to runway",
+   "saidBy": "atc",
+   "group": "takeoff-landing",
+   "meaning": "Your runway assignment has changed.",
+   "when": "Traffic or wind.",
+   "example": {
+    "by": "atc",
+    "text": "Skyhawk 738VT, change to runway 5, runway 5, cleared to land"
+   },
+   "mistake": "Reading back only \"cleared to land\".",
+   "standard": true,
+   "seeAlso": [
+    "cleared-to-land"
+   ],
+   "ref": {
+    "src": "7110.65",
+    "para": "3-10-5",
+    "title": "Landing Clearance",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap3_section_10.html"
+   }
+  },
+  {
+   "id": "turn-left-at",
+   "phrase": "Turn left at",
+   "saidBy": "atc",
+   "group": "takeoff-landing",
+   "meaning": "Exit there after landing.",
+   "when": "Rollout.",
+   "example": {
+    "by": "atc",
+    "text": "Skyhawk 738VT, turn left at B, contact ground 121.9"
+   },
+   "mistake": "Braking hard to make it. Say unable and take the next one.",
+   "standard": true,
+   "seeAlso": [
+    "clear-of-the-runway"
+   ],
+   "ref": {
+    "src": "7110.65",
+    "para": "3-10-9",
+    "title": "Runway Exiting",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap3_section_10.html"
+   }
+  },
+  {
+   "id": "make-short-approach",
+   "phrase": "Make short approach",
+   "saidBy": "atc",
+   "group": "takeoff-landing",
+   "meaning": "Turn in early for a short final.",
+   "when": "Fitting you ahead of traffic.",
+   "example": {
+    "by": "atc",
+    "text": "Skyhawk 738VT, make short approach, runway 23, cleared to land"
+   },
+   "mistake": "Diving at the runway. Say unable if you can't stay stable.",
+   "standard": true,
+   "seeAlso": [
+    "extend-downwind"
+   ],
+   "ref": {
+    "src": "PCG",
+    "para": "M",
+    "title": "Pilot/Controller Glossary",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-m.html"
+   }
+  },
+  {
+   "id": "extend-downwind",
+   "phrase": "Extend downwind",
+   "saidBy": "atc",
+   "group": "takeoff-landing",
+   "meaning": "Keep flying downwind until told or able to turn.",
+   "when": "Spacing.",
+   "example": {
+    "by": "atc",
+    "text": "Skyhawk 738VT, extend downwind, follow a Citation on 3 mile final"
+   },
+   "mistake": "Turning base at the usual spot.",
+   "standard": true,
+   "seeAlso": [
+    "number-in-sequence"
+   ],
+   "ref": {
+    "src": "7110.65",
+    "para": "3-8-1",
+    "title": "Sequence/Spacing Application",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap3_section_8.html"
+   }
+  },
+  {
+   "id": "ill-call-your-base",
+   "phrase": "I'll call your base",
+   "saidBy": "atc",
+   "group": "takeoff-landing",
+   "meaning": "Tower will tell you when to turn base.",
+   "when": "Spacing behind traffic. Heard on the air, but not in the FAA sequencing phraseology.",
+   "example": {
+    "by": "atc",
+    "text": "Skyhawk 738VT, extend downwind, I'll call your base"
+   },
+   "mistake": "Turning base when it looks right.",
+   "standard": false,
+   "seeAlso": [
+    "extend-downwind"
+   ],
+   "ref": {
+    "src": "7110.65",
+    "para": "3-8-1",
+    "title": "Sequence/Spacing Application",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap3_section_8.html"
+   }
+  },
+  {
+   "id": "number-in-sequence",
+   "phrase": "Number in sequence",
+   "saidBy": "atc",
+   "group": "takeoff-landing",
+   "meaning": "Your place in the landing order.",
+   "when": "Pattern sequencing.",
+   "example": {
+    "by": "atc",
+    "text": "Skyhawk 738VT, number 2, follow a Cherokee on left base"
+   },
+   "mistake": "Accepting it without finding the traffic. Say if you don't see it.",
+   "standard": true,
+   "seeAlso": [
+    "follow"
+   ],
+   "ref": {
+    "src": "7110.65",
+    "para": "3-8-1",
+    "title": "Sequence/Spacing Application",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap3_section_8.html"
+   }
+  },
+  {
+   "id": "runway-shortened",
+   "phrase": "Runway shortened",
+   "saidBy": "atc",
+   "group": "takeoff-landing",
+   "meaning": "Part of the runway is unusable. Less length than published.",
+   "when": "Construction or a closure.",
+   "example": {
+    "by": "atc",
+    "text": "Skyhawk 738VT, runway 23 shortened, cleared to land"
+   },
+   "mistake": "Using the published length for your landing numbers.",
+   "standard": true,
+   "ref": {
+    "src": "7110.65",
+    "para": "3-10-5",
+    "title": "Landing Clearance",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap3_section_10.html"
+   }
+  },
+  {
+   "id": "caution-wake-turbulence",
+   "phrase": "Caution wake turbulence",
+   "saidBy": "atc",
+   "group": "takeoff-landing",
+   "meaning": "Expect wake from the aircraft described. Spacing is now up to you.",
+   "when": "Behind larger traffic.",
+   "example": {
+    "by": "atc",
+    "text": "Skyhawk 738VT, caution wake turbulence, Boeing 757 on 2 mile final"
+   },
+   "mistake": "Hearing it as information only and flying the same path.",
+   "standard": true,
+   "seeAlso": [
+    "heavy",
+    "hold-for-wake-turbulence"
+   ],
+   "ref": {
+    "src": "7110.65",
+    "para": "2-1-20",
+    "title": "Wake Turbulence Cautionary Advisories",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap2_section_1.html"
+   }
+  },
+  {
+   "id": "braking-action",
+   "phrase": "Braking action",
+   "saidBy": "both",
+   "group": "takeoff-landing",
+   "meaning": "How well the brakes work: good, good to medium, medium, medium to poor, poor or nil.",
+   "when": "Reporting after landing on a wet or icy runway.",
+   "example": {
+    "by": "pilot",
+    "text": "Naples Tower, Citation 5TX, braking action medium"
+   },
+   "mistake": "Using \"fair\", which is no longer one of the terms.",
+   "standard": true,
+   "ref": {
+    "src": "AIM",
+    "para": "4-3-8",
+    "title": "Braking Action Reports and Advisories",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_3.html"
+   }
+  },
+  {
+   "id": "closed-traffic",
+   "phrase": "Closed traffic",
+   "saidBy": "pilot",
+   "group": "pattern-ctaf",
+   "meaning": "Repeated takeoffs and landings staying in the pattern.",
+   "when": "Asking to stay in the pattern.",
+   "example": {
+    "by": "pilot",
+    "text": "Naples Tower, Skyhawk 738VT, holding short runway 23, request closed traffic"
+   },
+   "mistake": "Departing the pattern after asking for it without telling the tower.",
+   "standard": true,
+   "seeAlso": [
+    "closed-traffic-approved"
+   ],
+   "ref": {
+    "src": "PCG",
+    "para": "C",
+    "title": "Pilot/Controller Glossary",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-c.html"
+   }
+  },
+  {
+   "id": "closed-traffic-approved",
+   "phrase": "Closed traffic approved",
+   "saidBy": "atc",
+   "group": "pattern-ctaf",
+   "meaning": "You may stay in the pattern, on the side given.",
+   "when": "After you ask.",
+   "example": {
+    "by": "atc",
+    "text": "Skyhawk 738VT, left closed traffic approved"
+   },
+   "mistake": "Treating it as a takeoff or landing clearance.",
+   "standard": true,
+   "seeAlso": [
+    "closed-traffic"
+   ],
+   "ref": {
+    "src": "7110.65",
+    "para": "3-10-11",
+    "title": "Closed Traffic",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap3_section_10.html"
+   }
+  },
+  {
+   "id": "enter-left-downwind",
+   "phrase": "Enter left downwind",
+   "saidBy": "atc",
+   "group": "pattern-ctaf",
+   "meaning": "Join the pattern on that leg.",
+   "when": "Arrival instructions.",
+   "example": {
+    "by": "atc",
+    "text": "Skyhawk 738VT, enter left downwind runway 23, report midfield"
+   },
+   "mistake": "Flying a different entry because it is shorter.",
+   "standard": true,
+   "seeAlso": [
+    "report"
+   ],
+   "ref": {
+    "src": "7110.65",
+    "para": "3-10-1",
+    "title": "Landing Information",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap3_section_10.html"
+   }
+  },
+  {
+   "id": "make-straight-in",
+   "phrase": "Make straight-in",
+   "saidBy": "atc",
+   "group": "pattern-ctaf",
+   "meaning": "Fly directly to final without the other pattern legs.",
+   "when": "Arrival instructions.",
+   "example": {
+    "by": "atc",
+    "text": "Skyhawk 738VT, make straight-in runway 23"
+   },
+   "mistake": "Hearing it as a landing clearance.",
+   "standard": true,
+   "seeAlso": [
+    "cleared-to-land"
+   ],
+   "ref": {
+    "src": "7110.65",
+    "para": "3-10-1",
+    "title": "Landing Information",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap3_section_10.html"
+   }
+  },
+  {
+   "id": "make-right-traffic",
+   "phrase": "Make right traffic",
+   "saidBy": "atc",
+   "group": "pattern-ctaf",
+   "meaning": "All pattern turns are to the right.",
+   "when": "Arrival or closed traffic.",
+   "example": {
+    "by": "atc",
+    "text": "Skyhawk 738VT, make right traffic runway 5"
+   },
+   "mistake": "Turning left out of habit.",
+   "standard": true,
+   "ref": {
+    "src": "7110.65",
+    "para": "3-10-1",
+    "title": "Landing Information",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap3_section_10.html"
+   }
+  },
+  {
+   "id": "report",
+   "phrase": "Report",
+   "saidBy": "atc",
+   "group": "pattern-ctaf",
+   "meaning": "Tell me when you reach that point.",
+   "when": "Position reports.",
+   "example": {
+    "by": "atc",
+    "text": "Skyhawk 738VT, report 3 miles north"
+   },
+   "mistake": "Forgetting to report. Repeat the point back so it sticks.",
+   "standard": true,
+   "ref": {
+    "src": "PCG",
+    "para": "R",
+    "title": "Pilot/Controller Glossary",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-r.html"
+   }
+  },
+  {
+   "id": "midfield-downwind",
+   "phrase": "Midfield downwind",
+   "saidBy": "pilot",
+   "group": "pattern-ctaf",
+   "meaning": "Abeam the middle of the runway on downwind.",
+   "when": "A position report to tower or on CTAF.",
+   "example": {
+    "by": "pilot",
+    "text": "Naples Tower, Skyhawk 738VT, midfield left downwind runway 23"
+   },
+   "mistake": "Leaving out left or right.",
+   "standard": true,
+   "seeAlso": [
+    "report"
+   ],
+   "ref": {
+    "src": "AIM",
+    "para": "4-3-2",
+    "title": "Airports with an Operating Control Tower",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_3.html"
+   }
+  },
+  {
+   "id": "airport-traffic",
+   "phrase": "(Airport) traffic",
+   "saidBy": "pilot",
+   "group": "pattern-ctaf",
+   "meaning": "Addresses everyone near that airport. Say the name first and last.",
+   "when": "Every self-announce call at an airport without a tower.",
+   "example": {
+    "by": "pilot",
+    "text": "Everglades traffic, Skyhawk 738VT, 10 miles north, 2,500, inbound runway 15, Everglades"
+   },
+   "mistake": "Leaving the name off the end. Many airports share a frequency.",
+   "standard": true,
+   "ref": {
+    "src": "AIM",
+    "para": "4-1-9",
+    "title": "Traffic Advisory Practices at Airports Without Operating Control Towers",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_1.html"
+   }
+  },
+  {
+   "id": "any-traffic-in-the-area-please-advise",
+   "phrase": "Any traffic in the area, please advise",
+   "saidBy": "pilot",
+   "group": "pattern-ctaf",
+   "meaning": "Asks everyone to report. It is not a recognized phrase.",
+   "when": "Never. Give your position and listen.",
+   "example": {
+    "by": "pilot",
+    "text": "Everglades traffic, Skyhawk 738VT, 10 miles north, 2,500, inbound runway 15, Everglades"
+   },
+   "mistake": "It ties up the frequency when everyone answers at once.",
+   "standard": false,
+   "seeAlso": [
+    "airport-traffic"
+   ],
+   "ref": {
+    "src": "AIM",
+    "para": "4-1-9",
+    "title": "Traffic Advisory Practices at Airports Without Operating Control Towers",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_1.html"
+   }
+  },
+  {
+   "id": "entering-downwind",
+   "phrase": "Entering downwind",
+   "saidBy": "pilot",
+   "group": "pattern-ctaf",
+   "meaning": "You are joining the downwind leg.",
+   "when": "A CTAF call, with side and runway.",
+   "example": {
+    "by": "pilot",
+    "text": "Everglades traffic, Skyhawk 738VT, entering left downwind runway 15, Everglades"
+   },
+   "mistake": "Leaving out the side.",
+   "standard": true,
+   "seeAlso": [
+    "turning-base",
+    "final-ctaf"
+   ],
+   "ref": {
+    "src": "AIM",
+    "para": "4-1-9",
+    "title": "Traffic Advisory Practices at Airports Without Operating Control Towers",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_1.html"
+   }
+  },
+  {
+   "id": "turning-base",
+   "phrase": "Turning base",
+   "saidBy": "pilot",
+   "group": "pattern-ctaf",
+   "meaning": "You are starting the base leg.",
+   "when": "A CTAF call. A banked aircraft is easier to see.",
+   "example": {
+    "by": "pilot",
+    "text": "Everglades traffic, Skyhawk 738VT, turning left base runway 15, Everglades"
+   },
+   "mistake": "Calling after the turn, when you are harder to spot.",
+   "standard": true,
+   "seeAlso": [
+    "entering-downwind"
+   ],
+   "ref": {
+    "src": "AIM",
+    "para": "4-1-9",
+    "title": "Traffic Advisory Practices at Airports Without Operating Control Towers",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_1.html"
+   }
+  },
+  {
+   "id": "final-ctaf",
+   "phrase": "Final (CTAF)",
+   "saidBy": "pilot",
+   "group": "pattern-ctaf",
+   "meaning": "Lined up to land.",
+   "when": "A CTAF call, with distance if you are further out.",
+   "example": {
+    "by": "pilot",
+    "text": "Everglades traffic, Skyhawk 738VT, final runway 15, full stop, Everglades"
+   },
+   "mistake": "Saying \"final\" from 5 miles out without the distance.",
+   "standard": true,
+   "seeAlso": [
+    "straight-in-ctaf"
+   ],
+   "ref": {
+    "src": "AIM",
+    "para": "4-1-9",
+    "title": "Traffic Advisory Practices at Airports Without Operating Control Towers",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_1.html"
+   }
+  },
+  {
+   "id": "straight-in-ctaf",
+   "phrase": "Straight-in (CTAF)",
+   "saidBy": "pilot",
+   "group": "pattern-ctaf",
+   "meaning": "Joining final without a pattern. Discouraged for VFR.",
+   "when": "Self-announce about 8 to 10 miles out and fit in with others.",
+   "example": {
+    "by": "pilot",
+    "text": "Everglades traffic, Skyhawk 738VT, 8 miles north, straight-in runway 15, Everglades"
+   },
+   "mistake": "Expecting priority over aircraft already in the pattern.",
+   "standard": true,
+   "seeAlso": [
+    "final-ctaf"
+   ],
+   "ref": {
+    "src": "AIM",
+    "para": "4-1-9",
+    "title": "Traffic Advisory Practices at Airports Without Operating Control Towers",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_1.html"
+   }
+  },
+  {
+   "id": "departing-runway",
+   "phrase": "Departing runway",
+   "saidBy": "pilot",
+   "group": "pattern-ctaf",
+   "meaning": "You are taking off from that runway, with your direction.",
+   "when": "CTAF, before you enter the runway.",
+   "example": {
+    "by": "pilot",
+    "text": "Everglades traffic, Skyhawk 738VT, departing runway 15, southbound, Everglades"
+   },
+   "mistake": "Calling once you are already rolling.",
+   "standard": true,
+   "ref": {
+    "src": "AIM",
+    "para": "4-1-9",
+    "title": "Traffic Advisory Practices at Airports Without Operating Control Towers",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_1.html"
+   }
+  },
+  {
+   "id": "number-3-for-landing-ctaf",
+   "phrase": "Number 3 for landing (CTAF)",
+   "saidBy": "pilot",
+   "group": "pattern-ctaf",
+   "meaning": "Claims a place in line where nobody assigns one.",
+   "when": "Never at an airport without a tower.",
+   "example": {
+    "by": "pilot",
+    "text": "Everglades traffic, Skyhawk 738VT, left downwind runway 15, following a Cherokee on base, Everglades"
+   },
+   "mistake": "Sequencing is ATC's job. Say who you are following instead.",
+   "standard": false,
+   "seeAlso": [
+    "airport-traffic"
+   ],
+   "ref": {
+    "src": "AC90-66",
+    "para": "10.1",
+    "title": "Recommended Communication Practices",
+    "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_90-66C.pdf"
+   }
+  },
+  {
+   "id": "full-stop",
+   "phrase": "Full stop",
+   "saidBy": "pilot",
+   "group": "pattern-ctaf",
+   "meaning": "You will land and exit.",
+   "when": "A CTAF or tower call when others are doing touch-and-goes.",
+   "example": {
+    "by": "pilot",
+    "text": "Everglades traffic, Skyhawk 738VT, left base runway 15, full stop, Everglades"
+   },
+   "mistake": "Leaving it out, so the next aircraft misjudges its spacing.",
+   "standard": true,
+   "seeAlso": [
+    "touch-and-go"
+   ],
+   "ref": {
+    "src": "AIM",
+    "para": "4-1-9",
+    "title": "Traffic Advisory Practices at Airports Without Operating Control Towers",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_1.html"
+   }
+  },
+  {
+   "id": "airport-advisory-unicom",
+   "phrase": "Airport advisory (UNICOM)",
+   "saidBy": "pilot",
+   "group": "pattern-ctaf",
+   "meaning": "Asks UNICOM for wind and runway information. It is not ATC.",
+   "when": "About 10 miles out.",
+   "example": {
+    "by": "pilot",
+    "text": "Everglades UNICOM, Skyhawk 738VT, 10 miles north, request wind and runway information"
+   },
+   "mistake": "Treating the answer as a clearance.",
+   "standard": true,
+   "ref": {
+    "src": "AIM",
+    "para": "4-1-9",
+    "title": "Traffic Advisory Practices at Airports Without Operating Control Towers",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_1.html"
+   }
+  },
+  {
+   "id": "maintain",
+   "phrase": "Maintain",
+   "saidBy": "atc",
+   "group": "altitude-speed",
+   "meaning": "Stay at that altitude, or keep doing what is stated.",
+   "when": "Any altitude assignment.",
+   "example": {
+    "by": "atc",
+    "text": "Skyhawk 738VT, maintain 3,000"
+   },
+   "mistake": "Reading back the number without \"maintain\" or your callsign.",
+   "standard": true,
+   "seeAlso": [
+    "climb-and-maintain"
+   ],
+   "ref": {
+    "src": "PCG",
+    "para": "M",
+    "title": "Pilot/Controller Glossary",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-m.html"
+   }
+  },
+  {
+   "id": "climb-and-maintain",
+   "phrase": "Climb and maintain",
+   "saidBy": "atc",
+   "group": "altitude-speed",
+   "meaning": "Climb to that altitude and stay there.",
+   "when": "A new altitude.",
+   "example": {
+    "by": "atc",
+    "text": "Citation 5TX, climb and maintain 12,000"
+   },
+   "mistake": "Saying \"climbing to 12,000\". \"To\" can sound like \"two\".",
+   "standard": true,
+   "seeAlso": [
+    "leaving"
+   ],
+   "ref": {
+    "src": "7110.65",
+    "para": "4-5-7",
+    "title": "Altitude Information",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap4_section_5.html"
+   }
+  },
+  {
+   "id": "descend-and-maintain",
+   "phrase": "Descend and maintain",
+   "saidBy": "atc",
+   "group": "altitude-speed",
+   "meaning": "Descend to that altitude and stay there.",
+   "when": "A new altitude.",
+   "example": {
+    "by": "atc",
+    "text": "Citation 5TX, descend and maintain 5,000"
+   },
+   "mistake": "Reading back only \"down to 5\".",
+   "standard": true,
+   "seeAlso": [
+    "leaving"
+   ],
+   "ref": {
+    "src": "7110.65",
+    "para": "4-5-7",
+    "title": "Altitude Information",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap4_section_5.html"
+   }
+  },
+  {
+   "id": "leaving",
+   "phrase": "Leaving",
+   "saidBy": "pilot",
+   "group": "altitude-speed",
+   "meaning": "You are moving off an assigned altitude.",
+   "when": "Report this every time, without being asked.",
+   "example": {
+    "by": "pilot",
+    "text": "Miami Center, Citation 5TX, leaving 9,000 for 12,000"
+   },
+   "mistake": "Not making the call. It is required at all times.",
+   "standard": true,
+   "seeAlso": [
+    "climb-and-maintain"
+   ],
+   "ref": {
+    "src": "AIM",
+    "para": "5-3-3",
+    "title": "Additional Reports",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_3.html"
+   }
+  },
+  {
+   "id": "at-pilots-discretion",
+   "phrase": "At pilot's discretion",
+   "saidBy": "atc",
+   "group": "altitude-speed",
+   "meaning": "Start when you like, at any rate. You may level off, but don't go back to an altitude you have left.",
+   "when": "Descents where timing doesn't matter to ATC.",
+   "example": {
+    "by": "atc",
+    "text": "Citation 5TX, descend at pilot's discretion, maintain 5,000"
+   },
+   "mistake": "Climbing back to an altitude you have already left.",
+   "standard": true,
+   "ref": {
+    "src": "AIM",
+    "para": "4-4-10",
+    "title": "Adherence to Clearance",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+   }
+  },
+  {
+   "id": "cross-at",
+   "phrase": "Cross at",
+   "saidBy": "atc",
+   "group": "altitude-speed",
+   "meaning": "Be at that altitude at that fix.",
+   "when": "Crossing restrictions.",
+   "example": {
+    "by": "atc",
+    "text": "Citation 5TX, cross CSHEL at 11,000"
+   },
+   "mistake": "Accepting it without checking the descent rate you need.",
+   "standard": true,
+   "seeAlso": [
+    "at-or-above"
+   ],
+   "ref": {
+    "src": "PCG",
+    "para": "C",
+    "title": "Pilot/Controller Glossary",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-c.html"
+   }
+  },
+  {
+   "id": "at-or-above",
+   "phrase": "At or above",
+   "saidBy": "atc",
+   "group": "altitude-speed",
+   "meaning": "That altitude is the lowest you may be.",
+   "when": "Crossing restrictions and approach clearances.",
+   "example": {
+    "by": "atc",
+    "text": "Citation 5TX, cross CSHEL at or above 3,000, cleared ILS runway 5 approach"
+   },
+   "mistake": "Reading back the number without \"at or above\".",
+   "standard": true,
+   "seeAlso": [
+    "at-or-below"
+   ],
+   "ref": {
+    "src": "7110.65",
+    "para": "4-8-1",
+    "title": "Approach Clearance",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap4_section_8.html"
+   }
+  },
+  {
+   "id": "at-or-below",
+   "phrase": "At or below",
+   "saidBy": "atc",
+   "group": "altitude-speed",
+   "meaning": "That altitude is the highest you may be.",
+   "when": "Class B transitions, special VFR and crossings.",
+   "example": {
+    "by": "atc",
+    "text": "Skyhawk 738VT, maintain VFR at or below 2,500"
+   },
+   "mistake": "Drifting above it in the climb.",
+   "standard": true,
+   "seeAlso": [
+    "at-or-above"
+   ],
+   "ref": {
+    "src": "7110.65",
+    "para": "4-5-7",
+    "title": "Altitude Information",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap4_section_5.html"
+   }
+  },
+  {
+   "id": "climb-via-sid",
+   "phrase": "Climb via SID",
+   "saidBy": "atc",
+   "group": "altitude-speed",
+   "meaning": "Fly the departure's path and meet all its published altitudes and speeds up to the top altitude.",
+   "when": "SIDs with a top altitude.",
+   "example": {
+    "by": "atc",
+    "text": "Citation 5TX, climb via SID"
+   },
+   "mistake": "Climbing straight to the top altitude and ignoring the crossings.",
+   "standard": true,
+   "seeAlso": [
+    "descend-via",
+    "climb-via-sid-except-maintain"
+   ],
+   "ref": {
+    "src": "PCG",
+    "para": "C",
+    "title": "Pilot/Controller Glossary",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-c.html"
+   }
+  },
+  {
+   "id": "climb-via-sid-except-maintain",
+   "phrase": "Climb via SID except maintain",
+   "saidBy": "atc",
+   "group": "altitude-speed",
+   "meaning": "Same, but stop at the altitude given.",
+   "when": "A lower interim altitude.",
+   "example": {
+    "by": "atc",
+    "text": "Citation 5TX, climb via SID except maintain 5,000"
+   },
+   "mistake": "Not telling departure about the \"except\" altitude on first contact.",
+   "standard": true,
+   "seeAlso": [
+    "climb-via-sid"
+   ],
+   "ref": {
+    "src": "7110.65",
+    "para": "4-3-2",
+    "title": "Departure Clearances",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap4_section_3.html"
+   }
+  },
+  {
+   "id": "climbing-via",
+   "phrase": "Climbing via",
+   "saidBy": "pilot",
+   "group": "altitude-speed",
+   "meaning": "Tells departure what altitude you are leaving and which SID you are flying.",
+   "when": "The first call after takeoff on a climb via clearance.",
+   "example": {
+    "by": "pilot",
+    "text": "Miami Departure, Citation 5TX, leaving 1,200, climbing via the Laura Two departure"
+   },
+   "mistake": "Giving only the altitude.",
+   "standard": true,
+   "seeAlso": [
+    "climb-via-sid"
+   ],
+   "ref": {
+    "src": "AIM",
+    "para": "5-2-9",
+    "title": "Instrument Departure Procedures (DP): ODP, SID, and DVA",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_2.html"
+   }
+  },
+  {
+   "id": "descend-via",
+   "phrase": "Descend via",
+   "saidBy": "atc",
+   "group": "altitude-speed",
+   "meaning": "Descend at your discretion to meet the arrival's published restrictions, on its path.",
+   "when": "STARs with vertical guidance.",
+   "example": {
+    "by": "atc",
+    "text": "Citation 5TX, descend via the Eagul Five arrival"
+   },
+   "mistake": "Starting down because you were cleared for the arrival. You need the word \"descend\".",
+   "standard": true,
+   "seeAlso": [
+    "descending-via"
+   ],
+   "ref": {
+    "src": "PCG",
+    "para": "D",
+    "title": "Pilot/Controller Glossary",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-d.html"
+   }
+  },
+  {
+   "id": "descending-via",
+   "phrase": "Descending via",
+   "saidBy": "pilot",
+   "group": "altitude-speed",
+   "meaning": "Tells the next controller what you are leaving and which arrival you are flying.",
+   "when": "Every new frequency during a descend via.",
+   "example": {
+    "by": "pilot",
+    "text": "Phoenix Approach, Citation 5TX, leaving FL190, descending via the Eagul Five arrival"
+   },
+   "mistake": "Leaving out the runway transition or an unpublished restriction.",
+   "standard": true,
+   "seeAlso": [
+    "descend-via"
+   ],
+   "ref": {
+    "src": "AIM",
+    "para": "5-4-1",
+    "title": "Standard Terminal Arrival (STAR) Procedures",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_4.html"
+   }
+  },
+  {
+   "id": "except",
+   "phrase": "Except",
+   "saidBy": "atc",
+   "group": "altitude-speed",
+   "meaning": "Everything else stands, but change this item.",
+   "when": "Changes to climb via or descend via.",
+   "example": {
+    "by": "atc",
+    "text": "Citation 5TX, descend via the Eagul Five arrival, except maintain 10,000"
+   },
+   "mistake": "Hearing the procedure name and missing the change.",
+   "standard": true,
+   "seeAlso": [
+    "descend-via"
+   ],
+   "ref": {
+    "src": "7110.65",
+    "para": "4-5-7",
+    "title": "Altitude Information",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap4_section_5.html"
+   }
+  },
+  {
+   "id": "maintain-block",
+   "phrase": "Maintain block",
+   "saidBy": "atc",
+   "group": "altitude-speed",
+   "meaning": "You may use any altitude in that range.",
+   "when": "Turbulence, training or fuel saving.",
+   "example": {
+    "by": "atc",
+    "text": "Citation 5TX, maintain block FL230 through FL250"
+   },
+   "mistake": "Reading back only one end of the block.",
+   "standard": true,
+   "ref": {
+    "src": "7110.65",
+    "para": "4-5-7",
+    "title": "Altitude Information",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap4_section_5.html"
+   }
+  },
+  {
+   "id": "cruise",
+   "phrase": "Cruise",
+   "saidBy": "atc",
+   "group": "altitude-speed",
+   "meaning": "Use any altitude from the minimum IFR altitude up to the one given, and fly the approach at the destination.",
+   "when": "Quiet airports without a tower.",
+   "example": {
+    "by": "atc",
+    "text": "Skyhawk 738VT, cleared to Everglades Airport, cruise 4,000"
+   },
+   "mistake": "Mixing it up with \"maintain\", or climbing back after reporting leaving an altitude.",
+   "standard": true,
+   "seeAlso": [
+    "maintain"
+   ],
+   "ref": {
+    "src": "PCG",
+    "para": "C",
+    "title": "Pilot/Controller Glossary",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-c.html"
+   }
+  },
+  {
+   "id": "expedite",
+   "phrase": "Expedite",
+   "saidBy": "atc",
+   "group": "altitude-speed",
+   "meaning": "Act promptly so a problem doesn't develop. In a climb or descent, use about best rate.",
+   "when": "Tight spacing.",
+   "example": {
+    "by": "atc",
+    "text": "Citation 5TX, expedite climb through 9,000"
+   },
+   "mistake": "Forgetting that a restated altitude without \"expedite\" cancels it.",
+   "standard": true,
+   "seeAlso": [
+    "immediately"
+   ],
+   "ref": {
+    "src": "PCG",
+    "para": "E",
+    "title": "Pilot/Controller Glossary",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-e.html"
+   }
+  },
+  {
+   "id": "immediately",
+   "phrase": "Immediately",
+   "saidBy": "both",
+   "group": "altitude-speed",
+   "meaning": "Act now to avoid an imminent situation.",
+   "when": "Traffic, terrain or a runway conflict.",
+   "example": {
+    "by": "atc",
+    "text": "Skyhawk 738VT, turn left heading 270 immediately"
+   },
+   "mistake": "Reading back first and turning second.",
+   "standard": true,
+   "seeAlso": [
+    "expedite"
+   ],
+   "ref": {
+    "src": "PCG",
+    "para": "I",
+    "title": "Pilot/Controller Glossary",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-i.html"
+   }
+  },
+  {
+   "id": "when-able",
+   "phrase": "When able",
+   "saidBy": "atc",
+   "group": "altitude-speed",
+   "meaning": "Do it at your first chance once the condition allows.",
+   "when": "Weather deviations and direct routings.",
+   "example": {
+    "by": "atc",
+    "text": "Citation 5TX, deviation right of course approved, when able, proceed direct CSHEL"
+   },
+   "mistake": "Treating it as optional and never doing it.",
+   "standard": true,
+   "ref": {
+    "src": "PCG",
+    "para": "W",
+    "title": "Pilot/Controller Glossary",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-w.html"
+   }
+  },
+  {
+   "id": "expect-higher-in",
+   "phrase": "Expect higher in",
+   "saidBy": "atc",
+   "group": "altitude-speed",
+   "meaning": "Planning information about your next climb. Not a clearance.",
+   "when": "Interim altitudes.",
+   "example": {
+    "by": "atc",
+    "text": "Citation 5TX, expect higher in 10 miles"
+   },
+   "mistake": "Climbing when the 10 miles are up.",
+   "standard": true,
+   "seeAlso": [
+    "expect-altitude-at"
+   ],
+   "ref": {
+    "src": "7110.65",
+    "para": "4-5-8",
+    "title": "Anticipated Altitude Changes",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap4_section_5.html"
+   }
+  },
+  {
+   "id": "expect-altitude-at",
+   "phrase": "Expect (altitude) at",
+   "saidBy": "atc",
+   "group": "altitude-speed",
+   "meaning": "The altitude to plan on, and to use if the radios fail.",
+   "when": "IFR departure clearances.",
+   "example": {
+    "by": "atc",
+    "text": "Citation 5TX, maintain 3,000, expect FL230 10 minutes after departure"
+   },
+   "mistake": "Not writing down the time. It matters in lost comm.",
+   "standard": true,
+   "ref": {
+    "src": "PCG",
+    "para": "E",
+    "title": "Pilot/Controller Glossary",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-e.html"
+   }
+  },
+  {
+   "id": "say-altitude",
+   "phrase": "Say altitude",
+   "saidBy": "atc",
+   "group": "altitude-speed",
+   "meaning": "Tell me your altitude now.",
+   "when": "Checking your Mode C.",
+   "example": {
+    "by": "atc",
+    "text": "Skyhawk 738VT, say altitude"
+   },
+   "mistake": "Giving your assigned altitude instead of what the altimeter shows.",
+   "standard": true,
+   "seeAlso": [
+    "verify-assigned-altitude"
+   ],
+   "ref": {
+    "src": "PCG",
+    "para": "S",
+    "title": "Pilot/Controller Glossary",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-s.html"
+   }
+  },
+  {
+   "id": "verify-assigned-altitude",
+   "phrase": "Verify assigned altitude",
+   "saidBy": "both",
+   "group": "altitude-speed",
+   "meaning": "Confirm the altitude you were cleared to.",
+   "when": "Someone has a doubt.",
+   "example": {
+    "by": "atc",
+    "text": "Citation 5TX, verify assigned altitude 9,000"
+   },
+   "mistake": "Answering with your present altitude.",
+   "standard": true,
+   "seeAlso": [
+    "say-altitude"
+   ],
+   "ref": {
+    "src": "7110.65",
+    "para": "4-5-9",
+    "title": "Altitude Confirmation- Nonradar",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap4_section_5.html"
+   }
+  },
+  {
+   "id": "altitude-restrictions-are-canceled",
+   "phrase": "Altitude restrictions are canceled",
+   "saidBy": "atc",
+   "group": "altitude-speed",
+   "meaning": "Earlier altitude restrictions no longer apply.",
+   "when": "During a climb or descent.",
+   "example": {
+    "by": "atc",
+    "text": "Citation 5TX, climb and maintain FL230, altitude restrictions are canceled"
+   },
+   "mistake": "Assuming speeds are canceled too.",
+   "standard": true,
+   "ref": {
+    "src": "PCG",
+    "para": "A",
+    "title": "Pilot/Controller Glossary",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-a.html"
+   }
+  },
+  {
+   "id": "unable-to-climb-at-500-feet-per-minute",
+   "phrase": "Unable to climb at 500 feet per minute",
+   "saidBy": "pilot",
+   "group": "altitude-speed",
+   "meaning": "You can't climb or descend at 500 feet per minute.",
+   "when": "Report it without being asked.",
+   "example": {
+    "by": "pilot",
+    "text": "Miami Center, Skyhawk 738VT, unable to climb at 500 feet per minute"
+   },
+   "mistake": "Letting the rate decay without a word.",
+   "standard": true,
+   "seeAlso": [
+    "unable"
+   ],
+   "ref": {
+    "src": "AIM",
+    "para": "5-3-3",
+    "title": "Additional Reports",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_3.html"
+   }
+  },
+  {
+   "id": "say-airspeed",
+   "phrase": "Say airspeed",
+   "saidBy": "atc",
+   "group": "altitude-speed",
+   "meaning": "Tell me your indicated airspeed.",
+   "when": "Spacing.",
+   "example": {
+    "by": "atc",
+    "text": "Citation 5TX, say airspeed"
+   },
+   "mistake": "Giving groundspeed.",
+   "standard": true,
+   "ref": {
+    "src": "7110.65",
+    "para": "5-7-2",
+    "title": "Methods",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap5_section_7.html"
+   }
+  },
+  {
+   "id": "maintain-speed-or-greater",
+   "phrase": "Maintain (speed) or greater",
+   "saidBy": "atc",
+   "group": "altitude-speed",
+   "meaning": "Don't fly slower than that.",
+   "when": "Spacing on arrival.",
+   "example": {
+    "by": "atc",
+    "text": "Citation 5TX, maintain 170 knots or greater"
+   },
+   "mistake": "Slowing early to configure without saying anything.",
+   "standard": true,
+   "seeAlso": [
+    "unable"
+   ],
+   "ref": {
+    "src": "7110.65",
+    "para": "5-7-2",
+    "title": "Methods",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap5_section_7.html"
+   }
+  },
+  {
+   "id": "reduce-speed",
+   "phrase": "Reduce speed",
+   "saidBy": "atc",
+   "group": "altitude-speed",
+   "meaning": "Slow to the speed given.",
+   "when": "Sequencing. Stay within 10 knots.",
+   "example": {
+    "by": "atc",
+    "text": "Citation 5TX, reduce speed to 210 knots"
+   },
+   "mistake": "Slowing and descending in the wrong order when both are given.",
+   "standard": true,
+   "seeAlso": [
+    "resume-normal-speed"
+   ],
+   "ref": {
+    "src": "7110.65",
+    "para": "5-7-2",
+    "title": "Methods",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap5_section_7.html"
+   }
+  },
+  {
+   "id": "increase-speed",
+   "phrase": "Increase speed",
+   "saidBy": "atc",
+   "group": "altitude-speed",
+   "meaning": "Speed up to the speed given.",
+   "when": "Sequencing.",
+   "example": {
+    "by": "atc",
+    "text": "Citation 5TX, increase speed to 250 knots"
+   },
+   "mistake": "Accepting a speed that breaks an aircraft limit. Say unable.",
+   "standard": true,
+   "seeAlso": [
+    "unable"
+   ],
+   "ref": {
+    "src": "7110.65",
+    "para": "5-7-2",
+    "title": "Methods",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap5_section_7.html"
+   }
+  },
+  {
+   "id": "do-not-exceed",
+   "phrase": "Do not exceed",
+   "saidBy": "atc",
+   "group": "altitude-speed",
+   "meaning": "That speed is your upper limit.",
+   "when": "Sequencing.",
+   "example": {
+    "by": "atc",
+    "text": "Citation 5TX, do not exceed 210 knots"
+   },
+   "mistake": "Treating it as a target to reach.",
+   "standard": true,
+   "ref": {
+    "src": "7110.65",
+    "para": "5-7-2",
+    "title": "Methods",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap5_section_7.html"
+   }
+  },
+  {
+   "id": "resume-normal-speed",
+   "phrase": "Resume normal speed",
+   "saidBy": "atc",
+   "group": "altitude-speed",
+   "meaning": "ATC's speed adjustment is over. Published limits still apply.",
+   "when": "End of a speed assignment.",
+   "example": {
+    "by": "atc",
+    "text": "Citation 5TX, resume normal speed"
+   },
+   "mistake": "Ignoring speeds published further along the procedure.",
+   "standard": true,
+   "seeAlso": [
+    "resume-published-speed",
+    "delete-speed-restrictions"
+   ],
+   "ref": {
+    "src": "PCG",
+    "para": "R",
+    "title": "Pilot/Controller Glossary",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-r.html"
+   }
+  },
+  {
+   "id": "resume-published-speed",
+   "phrase": "Resume published speed",
+   "saidBy": "atc",
+   "group": "altitude-speed",
+   "meaning": "Go back to the speeds printed on the procedure.",
+   "when": "On a SID or STAR.",
+   "example": {
+    "by": "atc",
+    "text": "Citation 5TX, resume published speed"
+   },
+   "mistake": "Going back to your own preferred speed.",
+   "standard": true,
+   "seeAlso": [
+    "resume-normal-speed"
+   ],
+   "ref": {
+    "src": "PCG",
+    "para": "R",
+    "title": "Pilot/Controller Glossary",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-r.html"
+   }
+  },
+  {
+   "id": "delete-speed-restrictions",
+   "phrase": "Delete speed restrictions",
+   "saidBy": "atc",
+   "group": "altitude-speed",
+   "meaning": "ATC and published procedure speeds no longer apply.",
+   "when": "On a SID or STAR.",
+   "example": {
+    "by": "atc",
+    "text": "Citation 5TX, delete speed restrictions"
+   },
+   "mistake": "Forgetting 14 CFR 91.117 still limits you to 250 knots below 10,000.",
+   "standard": true,
+   "seeAlso": [
+    "resume-normal-speed"
+   ],
+   "ref": {
+    "src": "AIM",
+    "para": "4-4-12",
+    "title": "Speed Adjustments",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+   }
+  },
+  {
+   "id": "comply-with-speed-restrictions",
+   "phrase": "Comply with speed restrictions",
+   "saidBy": "atc",
+   "group": "altitude-speed",
+   "meaning": "Meet the published speeds as you rejoin the procedure.",
+   "when": "Rejoining a SID or STAR.",
+   "example": {
+    "by": "atc",
+    "text": "Citation 5TX, resume the arrival, comply with speed restrictions"
+   },
+   "mistake": "Picking up the route but not the speeds.",
+   "standard": true,
+   "seeAlso": [
+    "comply-with-restrictions"
+   ],
+   "ref": {
+    "src": "AIM",
+    "para": "4-4-12",
+    "title": "Speed Adjustments",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+   }
+  },
+  {
+   "id": "comply-with-restrictions",
+   "phrase": "Comply with restrictions",
+   "saidBy": "atc",
+   "group": "altitude-speed",
+   "meaning": "Rejoin the procedure and meet all its published altitudes and speeds.",
+   "when": "After vectors off a SID or STAR.",
+   "example": {
+    "by": "atc",
+    "text": "Citation 5TX, resume the arrival, comply with restrictions"
+   },
+   "mistake": "Meeting only the altitudes.",
+   "standard": true,
+   "ref": {
+    "src": "PCG",
+    "para": "C",
+    "title": "Pilot/Controller Glossary",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-c.html"
+   }
+  },
+  {
+   "id": "fly-heading",
+   "phrase": "Fly heading",
+   "saidBy": "atc",
+   "group": "heading-route",
+   "meaning": "Turn to that heading the shorter way and hold it.",
+   "when": "Vectors.",
+   "example": {
+    "by": "atc",
+    "text": "Skyhawk 738VT, fly heading 270"
+   },
+   "mistake": "Applying a wind correction. Fly the heading given.",
+   "standard": true,
+   "seeAlso": [
+    "turn-left-heading"
+   ],
+   "ref": {
+    "src": "PCG",
+    "para": "F",
+    "title": "Pilot/Controller Glossary",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-f.html"
+   }
+  },
+  {
+   "id": "turn-left-heading",
+   "phrase": "Turn left heading",
+   "saidBy": "atc",
+   "group": "heading-route",
+   "meaning": "Turn that way to that heading.",
+   "when": "Vectors.",
+   "example": {
+    "by": "atc",
+    "text": "Skyhawk 738VT, turn left heading 180"
+   },
+   "mistake": "Turning the short way when ATC named the long way.",
+   "standard": true,
+   "seeAlso": [
+    "fly-heading"
+   ],
+   "ref": {
+    "src": "7110.65",
+    "para": "5-6-2",
+    "title": "Methods",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap5_section_6.html"
+   }
+  },
+  {
+   "id": "fly-runway-heading",
+   "phrase": "Fly runway heading",
+   "saidBy": "atc",
+   "group": "heading-route",
+   "meaning": "Hold the magnetic heading of the runway centerline.",
+   "when": "Departure.",
+   "example": {
+    "by": "atc",
+    "text": "Citation 5TX, fly runway heading, runway 23, cleared for takeoff"
+   },
+   "mistake": "Correcting for wind to track the centerline.",
+   "standard": true,
+   "ref": {
+    "src": "7110.65",
+    "para": "5-8-2",
+    "title": "Initial Heading",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap5_section_8.html"
+   }
+  },
+  {
+   "id": "fly-present-heading",
+   "phrase": "Fly present heading",
+   "saidBy": "atc",
+   "group": "heading-route",
+   "meaning": "Hold the heading you are on.",
+   "when": "Vectors.",
+   "example": {
+    "by": "atc",
+    "text": "Citation 5TX, fly present heading"
+   },
+   "mistake": "Not telling ATC which heading that is when asked.",
+   "standard": true,
+   "seeAlso": [
+    "say-heading"
+   ],
+   "ref": {
+    "src": "7110.65",
+    "para": "5-6-2",
+    "title": "Methods",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap5_section_6.html"
+   }
+  },
+  {
+   "id": "say-heading",
+   "phrase": "Say heading",
+   "saidBy": "atc",
+   "group": "heading-route",
+   "meaning": "Tell me your heading now.",
+   "when": "Before a vector.",
+   "example": {
+    "by": "atc",
+    "text": "Citation 5TX, say heading"
+   },
+   "mistake": "Giving your track or course.",
+   "standard": true,
+   "ref": {
+    "src": "PCG",
+    "para": "S",
+    "title": "Pilot/Controller Glossary",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-s.html"
+   }
+  },
+  {
+   "id": "resume-own-navigation",
+   "phrase": "Resume own navigation",
+   "saidBy": "atc",
+   "group": "heading-route",
+   "meaning": "The vectors are over. Navigate yourself.",
+   "when": "After a vector or when radar contact is lost.",
+   "example": {
+    "by": "atc",
+    "text": "Skyhawk 738VT, resume own navigation"
+   },
+   "mistake": "Thinking radar service or your altitude assignment has ended too.",
+   "standard": true,
+   "seeAlso": [
+    "radar-service-terminated"
+   ],
+   "ref": {
+    "src": "PCG",
+    "para": "R",
+    "title": "Pilot/Controller Glossary",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-r.html"
+   }
+  },
+  {
+   "id": "proceed-direct",
+   "phrase": "Proceed direct",
+   "saidBy": "atc",
+   "group": "heading-route",
+   "meaning": "Fly straight to that fix.",
+   "when": "Route shortcuts.",
+   "example": {
+    "by": "atc",
+    "text": "Citation 5TX, cleared direct CSHEL"
+   },
+   "mistake": "Accepting direct to a fix you can't find or navigate to.",
+   "standard": true,
+   "seeAlso": [
+    "when-able"
+   ],
+   "ref": {
+    "src": "7110.65",
+    "para": "4-2-5",
+    "title": "Route or Altitude Amendments",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap4_section_2.html"
+   }
+  },
+  {
+   "id": "vector",
+   "phrase": "Vector",
+   "saidBy": "both",
+   "group": "heading-route",
+   "meaning": "A heading given for radar guidance.",
+   "when": "Asking for or receiving headings.",
+   "example": {
+    "by": "pilot",
+    "text": "Miami Approach, Skyhawk 738VT, request vectors for the ILS runway 5"
+   },
+   "mistake": "Assuming a vector relieves a VFR pilot of cloud clearance or terrain.",
+   "standard": true,
+   "seeAlso": [
+    "resume-own-navigation"
+   ],
+   "ref": {
+    "src": "PCG",
+    "para": "V",
+    "title": "Pilot/Controller Glossary",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-v.html"
+   }
+  },
+  {
+   "id": "expect-vectors-across-final",
+   "phrase": "Expect vectors across final",
+   "saidBy": "atc",
+   "group": "heading-route",
+   "meaning": "You will be taken through the localizer on purpose.",
+   "when": "Spacing.",
+   "example": {
+    "by": "atc",
+    "text": "Citation 5TX, expect vectors across final for spacing"
+   },
+   "mistake": "Turning inbound yourself.",
+   "standard": true,
+   "ref": {
+    "src": "7110.65",
+    "para": "5-9-3",
+    "title": "Vectors Across Final Approach Course",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap5_section_9.html"
+   }
+  },
+  {
+   "id": "suggested-heading",
+   "phrase": "Suggested heading",
+   "saidBy": "atc",
+   "group": "heading-route",
+   "meaning": "Advice to a VFR aircraft. Not an order.",
+   "when": "Help finding the airport.",
+   "example": {
+    "by": "atc",
+    "text": "Skyhawk 738VT, suggested heading 220"
+   },
+   "mistake": "Following it into cloud.",
+   "standard": true,
+   "ref": {
+    "src": "7110.65",
+    "para": "3-1-9",
+    "title": "Use of Tower Radar Displays",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap3_section_1.html"
+   }
+  },
+  {
+   "id": "deviation-approved",
+   "phrase": "Deviation approved",
+   "saidBy": "atc",
+   "group": "heading-route",
+   "meaning": "You may leave course within the limits given to avoid weather.",
+   "when": "After you ask.",
+   "example": {
+    "by": "atc",
+    "text": "Citation 5TX, deviation 20 degrees right approved, advise clear of weather"
+   },
+   "mistake": "Drifting further than approved.",
+   "standard": true,
+   "seeAlso": [
+    "request-deviation"
+   ],
+   "ref": {
+    "src": "7110.65",
+    "para": "2-6-4",
+    "title": "Issuing Weather and Chaff Areas",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap2_section_6.html"
+   }
+  },
+  {
+   "id": "request-deviation",
+   "phrase": "Request deviation",
+   "saidBy": "pilot",
+   "group": "heading-route",
+   "meaning": "You want to leave course for weather. Say direction and how far.",
+   "when": "Before you need to turn.",
+   "example": {
+    "by": "pilot",
+    "text": "Miami Center, Citation 5TX, request 20 degrees right for 30 miles, weather"
+   },
+   "mistake": "Asking late, or leaving out the side and distance.",
+   "standard": true,
+   "seeAlso": [
+    "deviation-approved"
+   ],
+   "ref": {
+    "src": "AIM",
+    "para": "7-1-12",
+    "title": "ATC Inflight Weather Avoidance Assistance",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_1.html"
+   }
+  },
+  {
+   "id": "expect-to-resume",
+   "phrase": "Expect to resume",
+   "saidBy": "atc",
+   "group": "heading-route",
+   "meaning": "Plan on rejoining the procedure at that point.",
+   "when": "After vectors or a deviation.",
+   "example": {
+    "by": "atc",
+    "text": "Citation 5TX, expect to resume the arrival at CSHEL"
+   },
+   "mistake": "Rejoining without a clearance.",
+   "standard": true,
+   "ref": {
+    "src": "7110.65",
+    "para": "5-6-2",
+    "title": "Methods",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap5_section_6.html"
+   }
+  },
+  {
+   "id": "off-course",
+   "phrase": "Off course",
+   "saidBy": "atc",
+   "group": "heading-route",
+   "meaning": "Your position doesn't match your cleared route.",
+   "when": "ATC has seen you stray.",
+   "example": {
+    "by": "atc",
+    "text": "Skyhawk 738VT, you appear off course, say heading"
+   },
+   "mistake": "Defending yourself before correcting.",
+   "standard": true,
+   "ref": {
+    "src": "PCG",
+    "para": "O",
+    "title": "Pilot/Controller Glossary",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-o.html"
+   }
+  },
+  {
+   "id": "request-clearance",
+   "phrase": "Request clearance",
+   "saidBy": "pilot",
+   "group": "clearance",
+   "meaning": "You want your IFR clearance. Say destination and ATIS letter.",
+   "when": "Before taxi, usually no more than 10 minutes before.",
+   "example": {
+    "by": "pilot",
+    "text": "Naples Clearance, Citation 5TX, IFR to Teterboro, information B, request clearance"
+   },
+   "mistake": "Calling before you are ready to write.",
+   "standard": true,
+   "seeAlso": [
+    "ready-to-copy"
+   ],
+   "ref": {
+    "src": "AIM",
+    "para": "5-2-1",
+    "title": "Pre-taxi Clearance Procedures",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_2.html"
+   }
+  },
+  {
+   "id": "cleared-to",
+   "phrase": "Cleared to",
+   "saidBy": "atc",
+   "group": "clearance",
+   "meaning": "Your clearance limit: how far you are cleared.",
+   "when": "The first item of an IFR clearance.",
+   "example": {
+    "by": "atc",
+    "text": "Citation 5TX, cleared to Teterboro Airport"
+   },
+   "mistake": "Missing a short clearance limit before your destination.",
+   "standard": true,
+   "seeAlso": [
+    "clearance-limit"
+   ],
+   "ref": {
+    "src": "7110.65",
+    "para": "4-2-1",
+    "title": "Clearance Items",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap4_section_2.html"
+   }
+  },
+  {
+   "id": "cleared-as-filed",
+   "phrase": "Cleared as filed",
+   "saidBy": "atc",
+   "group": "clearance",
+   "meaning": "Your route is the one you filed. Altitude and SID are given separately.",
+   "when": "Short IFR clearances.",
+   "example": {
+    "by": "atc",
+    "text": "Citation 5TX, cleared to Teterboro Airport as filed, maintain 3,000"
+   },
+   "mistake": "Accepting it after someone changed your flight plan.",
+   "standard": true,
+   "seeAlso": [
+    "request-full-route-clearance"
+   ],
+   "ref": {
+    "src": "PCG",
+    "para": "C",
+    "title": "Pilot/Controller Glossary",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-c.html"
+   }
+  },
+  {
+   "id": "then-as-filed",
+   "phrase": "Then as filed",
+   "saidBy": "atc",
+   "group": "clearance",
+   "meaning": "After the part just given, fly your filed route.",
+   "when": "SID and transition clearances.",
+   "example": {
+    "by": "atc",
+    "text": "Citation 5TX, cleared to Teterboro Airport, Laura Two departure, then as filed"
+   },
+   "mistake": "Skipping the new part because the end matches.",
+   "standard": true,
+   "seeAlso": [
+    "cleared-as-filed"
+   ],
+   "ref": {
+    "src": "7110.65",
+    "para": "4-3-3",
+    "title": "Abbreviated Departure Clearance",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap4_section_3.html"
+   }
+  },
+  {
+   "id": "request-full-route-clearance",
+   "phrase": "Request full route clearance",
+   "saidBy": "pilot",
+   "group": "clearance",
+   "meaning": "Read me the whole route.",
+   "when": "Any doubt about which plan ATC holds.",
+   "example": {
+    "by": "pilot",
+    "text": "Citation 5TX, request full route clearance"
+   },
+   "mistake": "Accepting \"as filed\" when the plan was amended.",
+   "standard": true,
+   "seeAlso": [
+    "cleared-as-filed"
+   ],
+   "ref": {
+    "src": "PCG",
+    "para": "R",
+    "title": "Pilot/Controller Glossary",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-r.html"
+   }
+  },
+  {
+   "id": "rest-of-route-unchanged",
+   "phrase": "Rest of route unchanged",
+   "saidBy": "atc",
+   "group": "clearance",
+   "meaning": "Only the part just read has changed.",
+   "when": "Reroutes.",
+   "example": {
+    "by": "atc",
+    "text": "Citation 5TX, cleared direct CSHEL, rest of route unchanged"
+   },
+   "mistake": "Not confirming where you rejoin the old route.",
+   "standard": true,
+   "ref": {
+    "src": "7110.65",
+    "para": "4-2-5",
+    "title": "Route or Altitude Amendments",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap4_section_2.html"
+   }
+  },
+  {
+   "id": "clearance-limit",
+   "phrase": "Clearance limit",
+   "saidBy": "both",
+   "group": "clearance",
+   "meaning": "The point you are cleared to, and no further.",
+   "when": "Holding, short clearances and lost comm.",
+   "example": {
+    "by": "atc",
+    "text": "Citation 5TX, cleared to CSHEL, hold south as published"
+   },
+   "mistake": "Flying past it without a further clearance.",
+   "standard": true,
+   "seeAlso": [
+    "expect-further-clearance"
+   ],
+   "ref": {
+    "src": "PCG",
+    "para": "C",
+    "title": "Pilot/Controller Glossary",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-c.html"
+   }
+  },
+  {
+   "id": "clearance-void-if-not-off-by",
+   "phrase": "Clearance void if not off by",
+   "saidBy": "atc",
+   "group": "clearance",
+   "meaning": "Your release ends at that time.",
+   "when": "Airports without a tower.",
+   "example": {
+    "by": "atc",
+    "text": "Skyhawk 738VT, released for departure, clearance void if not off by 1530"
+   },
+   "mistake": "Departing IFR a minute late, or not calling within 30 minutes if you didn't go.",
+   "standard": true,
+   "seeAlso": [
+    "released-for-departure"
+   ],
+   "ref": {
+    "src": "PCG",
+    "para": "C",
+    "title": "Pilot/Controller Glossary",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-c.html"
+   }
+  },
+  {
+   "id": "hold-for-release",
+   "phrase": "Hold for release",
+   "saidBy": "atc",
+   "group": "clearance",
+   "meaning": "Don't depart IFR yet.",
+   "when": "ATC is holding traffic.",
+   "example": {
+    "by": "atc",
+    "text": "Skyhawk 738VT, cleared to Tampa International Airport as filed, maintain 3,000, hold for release"
+   },
+   "mistake": "Thinking the clearance alone lets you go.",
+   "standard": true,
+   "seeAlso": [
+    "released-for-departure"
+   ],
+   "ref": {
+    "src": "PCG",
+    "para": "H",
+    "title": "Pilot/Controller Glossary",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-h.html"
+   }
+  },
+  {
+   "id": "released-for-departure",
+   "phrase": "Released for departure",
+   "saidBy": "atc",
+   "group": "clearance",
+   "meaning": "You may depart IFR, from any time stated.",
+   "when": "Airports without a tower.",
+   "example": {
+    "by": "atc",
+    "text": "Skyhawk 738VT, released for departure"
+   },
+   "mistake": "Hearing it as a takeoff clearance. You still clear the runway yourself.",
+   "standard": true,
+   "seeAlso": [
+    "clearance-void-if-not-off-by"
+   ],
+   "ref": {
+    "src": "7110.65",
+    "para": "4-3-4",
+    "title": "Departure Release, Hold for Release, Release Times, Departure Restrictions, and Clearance Void Times",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap4_section_3.html"
+   }
+  },
+  {
+   "id": "release-time",
+   "phrase": "Release time",
+   "saidBy": "atc",
+   "group": "clearance",
+   "meaning": "The earliest time you may depart.",
+   "when": "Separation from other traffic.",
+   "example": {
+    "by": "atc",
+    "text": "Skyhawk 738VT, released for departure at 1530"
+   },
+   "mistake": "Departing early.",
+   "standard": true,
+   "ref": {
+    "src": "PCG",
+    "para": "R",
+    "title": "Pilot/Controller Glossary",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-r.html"
+   }
+  },
+  {
+   "id": "expect-departure-clearance-time-edct",
+   "phrase": "Expect departure clearance time (EDCT)",
+   "saidBy": "atc",
+   "group": "clearance",
+   "meaning": "Your slot in a flow program. Go within 5 minutes either side.",
+   "when": "Ground delay programs.",
+   "example": {
+    "by": "atc",
+    "text": "Citation 5TX, expect departure clearance time 1645"
+   },
+   "mistake": "Taxiing out late and missing the window.",
+   "standard": true,
+   "ref": {
+    "src": "AIM",
+    "para": "5-2-7",
+    "title": "Departure Restrictions, Clearance Void Times, Hold for Release, and Release Times",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_2.html"
+   }
+  },
+  {
+   "id": "ground-stop",
+   "phrase": "Ground stop",
+   "saidBy": "atc",
+   "group": "clearance",
+   "meaning": "Flights that meet the criteria stay on the ground.",
+   "when": "Weather or volume at the destination.",
+   "example": {
+    "by": "atc",
+    "text": "Citation 5TX, ground stop for Teterboro, expect update at 1700"
+   },
+   "mistake": "Starting engines anyway to \"hold your place\".",
+   "standard": true,
+   "ref": {
+    "src": "PCG",
+    "para": "G",
+    "title": "Pilot/Controller Glossary",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-g.html"
+   }
+  },
+  {
+   "id": "vfr-departure-authorized",
+   "phrase": "VFR departure authorized",
+   "saidBy": "atc",
+   "group": "clearance",
+   "meaning": "You may leave VFR and pick up the IFR clearance in the air.",
+   "when": "You asked, and the weather allows it.",
+   "example": {
+    "by": "atc",
+    "text": "Skyhawk 738VT, VFR departure authorized, contact Miami Center on 132.35 for clearance"
+   },
+   "mistake": "Entering cloud before you have the clearance.",
+   "standard": true,
+   "seeAlso": [
+    "cleared-as-filed"
+   ],
+   "ref": {
+    "src": "7110.65",
+    "para": "4-3-9",
+    "title": "VFR Release of IFR Departure",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap4_section_3.html"
+   }
+  },
+  {
+   "id": "cancel-ifr",
+   "phrase": "Cancel IFR",
+   "saidBy": "pilot",
+   "group": "clearance",
+   "meaning": "You are ending your IFR flight plan.",
+   "when": "Only in VFR conditions and outside Class A.",
+   "example": {
+    "by": "pilot",
+    "text": "Miami Center, Skyhawk 738VT, cancel my IFR flight plan"
+   },
+   "mistake": "Forgetting to cancel after landing at an airport without a tower.",
+   "standard": true,
+   "ref": {
+    "src": "AIM",
+    "para": "5-1-15",
+    "title": "Canceling IFR Flight Plan",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_1.html"
+   }
+  },
+  {
+   "id": "cleared-through",
+   "phrase": "Cleared through",
+   "saidBy": "atc",
+   "group": "clearance",
+   "meaning": "You may stop at the airport named without refiling.",
+   "when": "Multi-stop trips.",
+   "example": {
+    "by": "atc",
+    "text": "Citation 5TX, cleared through Fort Myers to Teterboro"
+   },
+   "mistake": "Assuming it lets you add other stops.",
+   "standard": true,
+   "ref": {
+    "src": "PCG",
+    "para": "C",
+    "title": "Pilot/Controller Glossary",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-c.html"
+   }
+  },
+  {
+   "id": "short-range-clearance",
+   "phrase": "Short range clearance",
+   "saidBy": "atc",
+   "group": "clearance",
+   "meaning": "You are cleared only to a nearby fix while ATC works out the rest.",
+   "when": "Route coordination.",
+   "example": {
+    "by": "atc",
+    "text": "Citation 5TX, short range clearance, cleared to CSHEL"
+   },
+   "mistake": "Expecting to continue past it.",
+   "standard": true,
+   "seeAlso": [
+    "clearance-limit"
+   ],
+   "ref": {
+    "src": "PCG",
+    "para": "S",
+    "title": "Pilot/Controller Glossary",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-s.html"
+   }
+  },
+  {
+   "id": "radar-contact",
+   "phrase": "Radar contact",
+   "saidBy": "atc",
+   "group": "radar-traffic",
+   "meaning": "ATC has identified you on radar. Stop compulsory position reports.",
+   "when": "After ident or a position match.",
+   "example": {
+    "by": "atc",
+    "text": "Skyhawk 738VT, radar contact, 5 miles south of Naples"
+   },
+   "mistake": "Thinking it means separation from other VFR traffic, or a Class B clearance.",
+   "standard": true,
+   "seeAlso": [
+    "cleared-into-bravo",
+    "radar-contact-lost"
+   ],
+   "ref": {
+    "src": "PCG",
+    "para": "R",
+    "title": "Pilot/Controller Glossary",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-r.html"
+   }
+  },
+  {
+   "id": "radar-contact-lost",
+   "phrase": "Radar contact lost",
+   "saidBy": "atc",
+   "group": "radar-traffic",
+   "meaning": "ATC can no longer see you reliably. Start position reports again.",
+   "when": "Low altitude, terrain or equipment.",
+   "example": {
+    "by": "atc",
+    "text": "Skyhawk 738VT, radar contact lost, report CSHEL"
+   },
+   "mistake": "Not restarting position reports when IFR.",
+   "standard": true,
+   "ref": {
+    "src": "PCG",
+    "para": "R",
+    "title": "Pilot/Controller Glossary",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-r.html"
+   }
+  },
+  {
+   "id": "radar-service-terminated",
+   "phrase": "Radar service terminated",
+   "saidBy": "atc",
+   "group": "radar-traffic",
+   "meaning": "Radar services have ended. Look out for yourself.",
+   "when": "Leaving the area, or before landing.",
+   "example": {
+    "by": "atc",
+    "text": "Skyhawk 738VT, radar service terminated, squawk VFR, frequency change approved"
+   },
+   "mistake": "Keeping the discrete code when told to squawk VFR.",
+   "standard": true,
+   "seeAlso": [
+    "frequency-change-approved",
+    "resume-own-navigation"
+   ],
+   "ref": {
+    "src": "PCG",
+    "para": "R",
+    "title": "Pilot/Controller Glossary",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-r.html"
+   }
+  },
+  {
+   "id": "frequency-change-approved",
+   "phrase": "Frequency change approved",
+   "saidBy": "atc",
+   "group": "radar-traffic",
+   "meaning": "You may leave this frequency.",
+   "when": "The end of radar service.",
+   "example": {
+    "by": "atc",
+    "text": "Skyhawk 738VT, radar service terminated, squawk VFR, frequency change approved"
+   },
+   "mistake": "Leaving before you hear it while receiving radar service.",
+   "standard": true,
+   "seeAlso": [
+    "change-to-advisory-frequency-approved"
+   ],
+   "ref": {
+    "src": "7110.65",
+    "para": "7-6-11",
+    "title": "Termination of Service",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap7_section_6.html"
+   }
+  },
+  {
+   "id": "request-flight-following",
+   "phrase": "Request flight following",
+   "saidBy": "pilot",
+   "group": "radar-traffic",
+   "meaning": "You want VFR traffic advisories. Give position, altitude and destination.",
+   "when": "VFR cross-country.",
+   "example": {
+    "by": "pilot",
+    "text": "Miami Approach, Skyhawk 738VT, 5 miles north of Naples, 2,500, request flight following to Tampa, 4,500"
+   },
+   "mistake": "Treating it as separation, or as a Class B clearance.",
+   "standard": true,
+   "seeAlso": [
+    "radar-contact"
+   ],
+   "ref": {
+    "src": "AIM",
+    "para": "4-1-18",
+    "title": "Radar Services for VFR Aircraft",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_1.html"
+   }
+  },
+  {
+   "id": "ident",
+   "phrase": "Ident",
+   "saidBy": "atc",
+   "group": "radar-traffic",
+   "meaning": "Press the ident button once.",
+   "when": "Radar identification.",
+   "example": {
+    "by": "atc",
+    "text": "Skyhawk 738VT, ident"
+   },
+   "mistake": "Also changing the code.",
+   "standard": true,
+   "seeAlso": [
+    "squawk"
+   ],
+   "ref": {
+    "src": "PCG",
+    "para": "I",
+    "title": "Pilot/Controller Glossary",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-i.html"
+   }
+  },
+  {
+   "id": "squawk",
+   "phrase": "Squawk",
+   "saidBy": "atc",
+   "group": "radar-traffic",
+   "meaning": "Set that code, with altitude reporting on.",
+   "when": "Any code assignment.",
+   "example": {
+    "by": "atc",
+    "text": "Skyhawk 738VT, squawk 4271"
+   },
+   "mistake": "Dialing through 7500, 7600 or 7700 on the way.",
+   "standard": true,
+   "seeAlso": [
+    "ident"
+   ],
+   "ref": {
+    "src": "AIM",
+    "para": "4-1-20",
+    "title": "Transponder and ADS-B Out Operation",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_1.html"
+   }
+  },
+  {
+   "id": "squawk-and-ident",
+   "phrase": "Squawk and ident",
+   "saidBy": "atc",
+   "group": "radar-traffic",
+   "meaning": "Set the code, then press ident.",
+   "when": "Identification.",
+   "example": {
+    "by": "atc",
+    "text": "Skyhawk 738VT, squawk 4271 and ident"
+   },
+   "mistake": "Pressing ident before the new code is set.",
+   "standard": true,
+   "seeAlso": [
+    "squawk"
+   ],
+   "ref": {
+    "src": "AIM",
+    "para": "4-1-20",
+    "title": "Transponder and ADS-B Out Operation",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_1.html"
+   }
+  },
+  {
+   "id": "squawk-vfr",
+   "phrase": "Squawk VFR",
+   "saidBy": "atc",
+   "group": "radar-traffic",
+   "meaning": "Set 1200.",
+   "when": "Service has ended.",
+   "example": {
+    "by": "atc",
+    "text": "Skyhawk 738VT, squawk VFR"
+   },
+   "mistake": "Leaving the old code in.",
+   "standard": true,
+   "seeAlso": [
+    "radar-service-terminated"
+   ],
+   "ref": {
+    "src": "AIM",
+    "para": "4-1-20",
+    "title": "Transponder and ADS-B Out Operation",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_1.html"
+   }
+  },
+  {
+   "id": "squawk-standby",
+   "phrase": "Squawk standby",
+   "saidBy": "atc",
+   "group": "radar-traffic",
+   "meaning": "Put the transponder in standby.",
+   "when": "ATC equipment or display reasons.",
+   "example": {
+    "by": "atc",
+    "text": "Skyhawk 738VT, squawk standby"
+   },
+   "mistake": "Leaving it there after ATC says squawk normal.",
+   "standard": true,
+   "seeAlso": [
+    "squawk-normal"
+   ],
+   "ref": {
+    "src": "AIM",
+    "para": "4-1-20",
+    "title": "Transponder and ADS-B Out Operation",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_1.html"
+   }
+  },
+  {
+   "id": "squawk-normal",
+   "phrase": "Squawk normal",
+   "saidBy": "atc",
+   "group": "radar-traffic",
+   "meaning": "Go back to normal on the code you had.",
+   "when": "After standby.",
+   "example": {
+    "by": "atc",
+    "text": "Skyhawk 738VT, squawk normal"
+   },
+   "mistake": "Setting 1200 instead.",
+   "standard": true,
+   "seeAlso": [
+    "squawk-standby"
+   ],
+   "ref": {
+    "src": "AIM",
+    "para": "4-1-20",
+    "title": "Transponder and ADS-B Out Operation",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_1.html"
+   }
+  },
+  {
+   "id": "squawk-altitude",
+   "phrase": "Squawk altitude",
+   "saidBy": "atc",
+   "group": "radar-traffic",
+   "meaning": "Turn altitude reporting on.",
+   "when": "No Mode C is showing.",
+   "example": {
+    "by": "atc",
+    "text": "Skyhawk 738VT, squawk altitude"
+   },
+   "mistake": "Reading your altitude back and not checking the switch.",
+   "standard": true,
+   "seeAlso": [
+    "stop-altitude-squawk"
+   ],
+   "ref": {
+    "src": "AIM",
+    "para": "4-1-20",
+    "title": "Transponder and ADS-B Out Operation",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_1.html"
+   }
+  },
+  {
+   "id": "stop-altitude-squawk",
+   "phrase": "Stop altitude squawk",
+   "saidBy": "atc",
+   "group": "radar-traffic",
+   "meaning": "Turn altitude reporting off.",
+   "when": "Mode C differs from your altimeter by 300 feet or more.",
+   "example": {
+    "by": "atc",
+    "text": "Skyhawk 738VT, stop altitude squawk, altitude differs by 400 feet"
+   },
+   "mistake": "Turning the whole transponder off.",
+   "standard": true,
+   "seeAlso": [
+    "squawk-altitude"
+   ],
+   "ref": {
+    "src": "PCG",
+    "para": "S",
+    "title": "Pilot/Controller Glossary",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-s.html"
+   }
+  },
+  {
+   "id": "reset-transponder",
+   "phrase": "Reset transponder",
+   "saidBy": "atc",
+   "group": "radar-traffic",
+   "meaning": "Cycle it and set the code again.",
+   "when": "ATC doesn't see your code.",
+   "example": {
+    "by": "atc",
+    "text": "Skyhawk 738VT, reset transponder, squawk 4271"
+   },
+   "mistake": "Only saying \"it's on\".",
+   "standard": true,
+   "ref": {
+    "src": "7110.65",
+    "para": "5-2-12",
+    "title": "Failure to Display Assigned Beacon Code or Inoperative/Malfunctioning Transponder",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap5_section_2.html"
+   }
+  },
+  {
+   "id": "stop-ads-b-transmissions",
+   "phrase": "Stop ADS-B transmissions",
+   "saidBy": "atc",
+   "group": "radar-traffic",
+   "meaning": "Turn off ADS-B Out if you can.",
+   "when": "It is sending bad data.",
+   "example": {
+    "by": "atc",
+    "text": "Skyhawk 738VT, your ADS-B transmitter appears to be malfunctioning, stop ADS-B transmissions"
+   },
+   "mistake": "Turning off the transponder too, unless told.",
+   "standard": true,
+   "ref": {
+    "src": "AIM",
+    "para": "4-5-7",
+    "title": "Automatic Dependent Surveillance-Broadcast (ADS-B) Services",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_5.html"
+   }
+  },
+  {
+   "id": "traffic",
+   "phrase": "Traffic",
+   "saidBy": "atc",
+   "group": "radar-traffic",
+   "meaning": "Another aircraft, given by clock position, distance, direction, type and altitude.",
+   "when": "A traffic advisory.",
+   "example": {
+    "by": "atc",
+    "text": "Skyhawk 738VT, traffic, 2 o'clock, 3 miles, southbound, Cherokee, 2,500"
+   },
+   "mistake": "Not answering. Say in sight, or negative contact.",
+   "standard": true,
+   "seeAlso": [
+    "traffic-in-sight",
+    "negative-contact"
+   ],
+   "ref": {
+    "src": "7110.65",
+    "para": "2-1-21",
+    "title": "Traffic Advisories",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap2_section_1.html"
+   }
+  },
+  {
+   "id": "traffic-in-sight",
+   "phrase": "Traffic in sight",
+   "saidBy": "pilot",
+   "group": "radar-traffic",
+   "meaning": "You can see the traffic with your own eyes.",
+   "when": "Answering a traffic call.",
+   "example": {
+    "by": "pilot",
+    "text": "Traffic in sight, Skyhawk 738VT"
+   },
+   "mistake": "Saying it because you see it on a display.",
+   "standard": true,
+   "seeAlso": [
+    "maintain-visual-separation",
+    "looking-for-traffic"
+   ],
+   "ref": {
+    "src": "PCG",
+    "para": "T",
+    "title": "Pilot/Controller Glossary",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-t.html"
+   }
+  },
+  {
+   "id": "negative-contact",
+   "phrase": "Negative contact",
+   "saidBy": "pilot",
+   "group": "radar-traffic",
+   "meaning": "You don't see the traffic, or you couldn't reach ATC on a frequency.",
+   "when": "Answering a traffic call.",
+   "example": {
+    "by": "pilot",
+    "text": "Negative contact, Skyhawk 738VT"
+   },
+   "mistake": "Saying \"got him on the fish finder\". A display doesn't count as seeing it.",
+   "standard": true,
+   "seeAlso": [
+    "looking-for-traffic"
+   ],
+   "ref": {
+    "src": "PCG",
+    "para": "N",
+    "title": "Pilot/Controller Glossary",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-n.html"
+   }
+  },
+  {
+   "id": "looking-for-traffic",
+   "phrase": "Looking for traffic",
+   "saidBy": "pilot",
+   "group": "radar-traffic",
+   "meaning": "You heard the call and are searching.",
+   "when": "Straight after a traffic call. Follow up with in sight or negative contact.",
+   "example": {
+    "by": "pilot",
+    "text": "Looking for traffic, Skyhawk 738VT"
+   },
+   "mistake": "Never following up.",
+   "standard": true,
+   "seeAlso": [
+    "negative-contact"
+   ],
+   "ref": {
+    "src": "AIM",
+    "para": "5-5-10",
+    "title": "Traffic Advisories (Traffic Information)",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_5.html"
+   }
+  },
+  {
+   "id": "traffic-no-factor",
+   "phrase": "Traffic no factor",
+   "saidBy": "atc",
+   "group": "radar-traffic",
+   "meaning": "That traffic no longer matters to you.",
+   "when": "After an advisory.",
+   "example": {
+    "by": "atc",
+    "text": "Skyhawk 738VT, traffic no factor"
+   },
+   "mistake": "Stopping your scan. There may be others.",
+   "standard": true,
+   "seeAlso": [
+    "traffic-no-longer-observed"
+   ],
+   "ref": {
+    "src": "PCG",
+    "para": "T",
+    "title": "Pilot/Controller Glossary",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-t.html"
+   }
+  },
+  {
+   "id": "traffic-no-longer-observed",
+   "phrase": "Traffic no longer observed",
+   "saidBy": "atc",
+   "group": "radar-traffic",
+   "meaning": "ATC lost sight of it on radar. It may still be there.",
+   "when": "After an advisory.",
+   "example": {
+    "by": "atc",
+    "text": "Skyhawk 738VT, traffic no longer observed"
+   },
+   "mistake": "Hearing it as \"no factor\".",
+   "standard": true,
+   "seeAlso": [
+    "traffic-no-factor"
+   ],
+   "ref": {
+    "src": "PCG",
+    "para": "T",
+    "title": "Pilot/Controller Glossary",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-t.html"
+   }
+  },
+  {
+   "id": "maintain-visual-separation",
+   "phrase": "Maintain visual separation",
+   "saidBy": "atc",
+   "group": "radar-traffic",
+   "meaning": "Keep that aircraft in sight and stay clear of it yourself.",
+   "when": "You reported the traffic in sight.",
+   "example": {
+    "by": "atc",
+    "text": "Skyhawk 738VT, traffic in sight, maintain visual separation"
+   },
+   "mistake": "Accepting it and not telling ATC when you lose sight. Wake is yours too.",
+   "standard": true,
+   "seeAlso": [
+    "traffic-in-sight"
+   ],
+   "ref": {
+    "src": "PCG",
+    "para": "V",
+    "title": "Pilot/Controller Glossary",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-v.html"
+   }
+  },
+  {
+   "id": "will-maintain-visual-separation",
+   "phrase": "Will maintain visual separation",
+   "saidBy": "pilot",
+   "group": "radar-traffic",
+   "meaning": "You see the traffic and take responsibility for staying clear.",
+   "when": "Offering it, or answering the instruction.",
+   "example": {
+    "by": "pilot",
+    "text": "Traffic in sight, will maintain visual separation, Skyhawk 738VT"
+   },
+   "mistake": "Offering it when you aren't sure you have the right aircraft.",
+   "standard": true,
+   "seeAlso": [
+    "maintain-visual-separation"
+   ],
+   "ref": {
+    "src": "7110.65",
+    "para": "7-2-1",
+    "title": "Visual Separation",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap7_section_2.html"
+   }
+  },
+  {
+   "id": "traffic-alert",
+   "phrase": "Traffic alert",
+   "saidBy": "atc",
+   "group": "radar-traffic",
+   "meaning": "You are dangerously close to another aircraft. Act on it now.",
+   "when": "A safety alert.",
+   "example": {
+    "by": "atc",
+    "text": "Traffic alert, Skyhawk 738VT, 12 o'clock, 1 mile, advise you turn left immediately"
+   },
+   "mistake": "Looking for the traffic before turning.",
+   "standard": true,
+   "seeAlso": [
+    "low-altitude-alert"
+   ],
+   "ref": {
+    "src": "7110.65",
+    "para": "2-1-6",
+    "title": "Safety Alert",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap2_section_1.html"
+   }
+  },
+  {
+   "id": "low-altitude-alert",
+   "phrase": "Low altitude alert",
+   "saidBy": "atc",
+   "group": "radar-traffic",
+   "meaning": "You are unsafely low. Check your altitude at once.",
+   "when": "A safety alert.",
+   "example": {
+    "by": "atc",
+    "text": "Low altitude alert, Skyhawk 738VT, check your altitude immediately"
+   },
+   "mistake": "Explaining instead of climbing.",
+   "standard": true,
+   "seeAlso": [
+    "traffic-alert"
+   ],
+   "ref": {
+    "src": "7110.65",
+    "para": "2-1-6",
+    "title": "Safety Alert",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap2_section_1.html"
+   }
+  },
+  {
+   "id": "numerous-targets-vicinity",
+   "phrase": "Numerous targets vicinity",
+   "saidBy": "atc",
+   "group": "radar-traffic",
+   "meaning": "Too many targets to call one by one.",
+   "when": "Busy areas.",
+   "example": {
+    "by": "atc",
+    "text": "Skyhawk 738VT, numerous targets vicinity of Naples"
+   },
+   "mistake": "Expecting separate calls for each.",
+   "standard": true,
+   "ref": {
+    "src": "PCG",
+    "para": "N",
+    "title": "Pilot/Controller Glossary",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-n.html"
+   }
+  },
+  {
+   "id": "negative-radar-service",
+   "phrase": "Negative radar service",
+   "saidBy": "pilot",
+   "group": "radar-traffic",
+   "meaning": "You don't want radar service.",
+   "when": "VFR, declining.",
+   "example": {
+    "by": "pilot",
+    "text": "Miami Approach, Skyhawk 738VT, negative radar service"
+   },
+   "mistake": "Thinking it excuses you from Class C two-way contact.",
+   "standard": true,
+   "ref": {
+    "src": "AIM",
+    "para": "4-1-18",
+    "title": "Radar Services for VFR Aircraft",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_1.html"
+   }
+  },
+  {
+   "id": "tcas-ra",
+   "phrase": "TCAS RA",
+   "saidBy": "pilot",
+   "group": "radar-traffic",
+   "meaning": "You are following a collision avoidance command and leaving your clearance.",
+   "when": "As soon as able, after responding.",
+   "example": {
+    "by": "pilot",
+    "text": "Miami Center, Citrus 482, TCAS RA"
+   },
+   "mistake": "Following an ATC turn or climb that opposes the RA.",
+   "standard": true,
+   "seeAlso": [
+    "clear-of-conflict"
+   ],
+   "ref": {
+    "src": "7110.65",
+    "para": "2-1-28",
+    "title": "TCAS Resolution Advisories",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap2_section_1.html"
+   }
+  },
+  {
+   "id": "clear-of-conflict",
+   "phrase": "Clear of conflict",
+   "saidBy": "pilot",
+   "group": "radar-traffic",
+   "meaning": "The RA is over and you are going back to your clearance.",
+   "when": "After the RA.",
+   "example": {
+    "by": "pilot",
+    "text": "Miami Center, Citrus 482, clear of conflict, returning to 9,000"
+   },
+   "mistake": "Not telling ATC you are back. They need it to resume separation.",
+   "standard": true,
+   "seeAlso": [
+    "tcas-ra"
+   ],
+   "ref": {
+    "src": "7110.65",
+    "para": "2-1-28",
+    "title": "TCAS Resolution Advisories",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap2_section_1.html"
+   }
+  },
+  {
+   "id": "cleared-into-bravo",
+   "phrase": "Cleared into Bravo",
+   "saidBy": "atc",
+   "group": "airspace-vfr",
+   "meaning": "You may enter Class B. You need to hear a clearance.",
+   "when": "Before you cross the line.",
+   "example": {
+    "by": "atc",
+    "text": "Skyhawk 738VT, cleared to enter Bravo airspace, maintain 2,500"
+   },
+   "mistake": "Entering on \"radar contact\" or your callsign alone.",
+   "standard": true,
+   "seeAlso": [
+    "remain-outside-bravo",
+    "radar-contact"
+   ],
+   "ref": {
+    "src": "7110.65",
+    "para": "7-9-2",
+    "title": "VFR Aircraft in Class B Airspace",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap7_section_9.html"
+   }
+  },
+  {
+   "id": "remain-outside-bravo",
+   "phrase": "Remain outside Bravo",
+   "saidBy": "atc",
+   "group": "airspace-vfr",
+   "meaning": "Do not enter Class B.",
+   "when": "ATC can't fit you in yet.",
+   "example": {
+    "by": "atc",
+    "text": "Skyhawk 738VT, remain outside Bravo airspace"
+   },
+   "mistake": "Drifting in while you wait.",
+   "standard": true,
+   "seeAlso": [
+    "cleared-into-bravo"
+   ],
+   "ref": {
+    "src": "7110.65",
+    "para": "7-9-2",
+    "title": "VFR Aircraft in Class B Airspace",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap7_section_9.html"
+   }
+  },
+  {
+   "id": "leaving-bravo-airspace",
+   "phrase": "Leaving Bravo airspace",
+   "saidBy": "atc",
+   "group": "airspace-vfr",
+   "meaning": "You have left Class B.",
+   "when": "Often followed by a code change.",
+   "example": {
+    "by": "atc",
+    "text": "Skyhawk 738VT, leaving Miami Bravo airspace, resume own navigation"
+   },
+   "mistake": "Climbing at once into the shelf above.",
+   "standard": true,
+   "ref": {
+    "src": "7110.65",
+    "para": "7-9-2",
+    "title": "VFR Aircraft in Class B Airspace",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap7_section_9.html"
+   }
+  },
+  {
+   "id": "resume-appropriate-vfr-altitudes",
+   "phrase": "Resume appropriate VFR altitudes",
+   "saidBy": "atc",
+   "group": "airspace-vfr",
+   "meaning": "Your assigned altitude has ended. Pick a VFR one.",
+   "when": "Leaving Class B, C or a TRSA.",
+   "example": {
+    "by": "atc",
+    "text": "Skyhawk 738VT, resume appropriate VFR altitudes"
+   },
+   "mistake": "Staying at an altitude that is wrong for your course.",
+   "standard": true,
+   "ref": {
+    "src": "7110.65",
+    "para": "7-9-7",
+    "title": "Altitude Assignments",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap7_section_9.html"
+   }
+  },
+  {
+   "id": "remain-outside-charlie-and-stand-by",
+   "phrase": "Remain outside Charlie and stand by",
+   "saidBy": "atc",
+   "group": "airspace-vfr",
+   "meaning": "Radio contact is made, but you may not enter Class C.",
+   "when": "Controller workload.",
+   "example": {
+    "by": "atc",
+    "text": "Skyhawk 738VT, remain outside Charlie airspace and stand by"
+   },
+   "mistake": "Hearing your callsign and going in. The instruction wins.",
+   "standard": true,
+   "seeAlso": [
+    "callsign-stand-by"
+   ],
+   "ref": {
+    "src": "7110.65",
+    "para": "7-8-4",
+    "title": "Establishing Two-Way Communications",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap7_section_8.html"
+   }
+  },
+  {
+   "id": "callsign-stand-by",
+   "phrase": "(Callsign), stand by",
+   "saidBy": "atc",
+   "group": "airspace-vfr",
+   "meaning": "Two-way radio contact is established. You may enter Class C or D unless told to stay out.",
+   "when": "The first call before Class C or D.",
+   "example": {
+    "by": "atc",
+    "text": "Skyhawk 738VT, stand by"
+   },
+   "mistake": "Going in on \"aircraft calling, stand by\". Your callsign wasn't said.",
+   "standard": true,
+   "seeAlso": [
+    "aircraft-calling-stand-by"
+   ],
+   "ref": {
+    "src": "AIM",
+    "para": "3-2-4",
+    "title": "Class C Airspace",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap3_section_2.html"
+   }
+  },
+  {
+   "id": "aircraft-calling-stand-by",
+   "phrase": "Aircraft calling, stand by",
+   "saidBy": "atc",
+   "group": "airspace-vfr",
+   "meaning": "ATC heard someone but hasn't used your callsign. You may not enter.",
+   "when": "A busy frequency.",
+   "example": {
+    "by": "atc",
+    "text": "Aircraft calling Fort Myers Approach, stand by"
+   },
+   "mistake": "Treating it as two-way contact.",
+   "standard": true,
+   "seeAlso": [
+    "callsign-stand-by"
+   ],
+   "ref": {
+    "src": "AIM",
+    "para": "3-2-4",
+    "title": "Class C Airspace",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap3_section_2.html"
+   }
+  },
+  {
+   "id": "request-class-b-transition",
+   "phrase": "Request Class B transition",
+   "saidBy": "pilot",
+   "group": "airspace-vfr",
+   "meaning": "You want to cross Class B. Give position, altitude, route and direction.",
+   "when": "VFR, well before the boundary.",
+   "example": {
+    "by": "pilot",
+    "text": "Miami Approach, Skyhawk 738VT, 5 miles north of Opa-locka, 2,000, request Bravo transition southbound"
+   },
+   "mistake": "Asking at the edge with nowhere to turn.",
+   "standard": true,
+   "seeAlso": [
+    "cleared-into-bravo"
+   ],
+   "ref": {
+    "src": "AIM",
+    "para": "3-5-5",
+    "title": "Published VFR Routes",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap3_section_5.html"
+   }
+  },
+  {
+   "id": "request-special-vfr",
+   "phrase": "Request special VFR",
+   "saidBy": "pilot",
+   "group": "airspace-vfr",
+   "meaning": "You want to fly in a surface area below VFR minimums.",
+   "when": "You must ask. ATC won't offer it.",
+   "example": {
+    "by": "pilot",
+    "text": "Naples Tower, Skyhawk 738VT, 5 miles south, request special VFR, landing Naples"
+   },
+   "mistake": "Asking at night without an instrument rating and an IFR-equipped aircraft.",
+   "standard": true,
+   "seeAlso": [
+    "maintain-special-vfr-conditions"
+   ],
+   "ref": {
+    "src": "AIM",
+    "para": "4-4-6",
+    "title": "Special VFR Clearances",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+   }
+  },
+  {
+   "id": "maintain-special-vfr-conditions",
+   "phrase": "Maintain special VFR conditions",
+   "saidBy": "atc",
+   "group": "airspace-vfr",
+   "meaning": "Stay clear of cloud with at least 1 mile visibility (airplanes).",
+   "when": "A special VFR clearance.",
+   "example": {
+    "by": "atc",
+    "text": "Skyhawk 738VT, cleared to enter Naples surface area, maintain special VFR conditions at or below 1,500"
+   },
+   "mistake": "Forgetting that staying clear of cloud is your job.",
+   "standard": true,
+   "seeAlso": [
+    "request-special-vfr"
+   ],
+   "ref": {
+    "src": "7110.65",
+    "para": "7-5-1",
+    "title": "Authorization",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap7_section_5.html"
+   }
+  },
+  {
+   "id": "maintain-vfr",
+   "phrase": "Maintain VFR",
+   "saidBy": "atc",
+   "group": "airspace-vfr",
+   "meaning": "Stay in VFR weather and arrange your own cloud clearance.",
+   "when": "VFR service, or practice approaches.",
+   "example": {
+    "by": "atc",
+    "text": "Skyhawk 738VT, maintain VFR"
+   },
+   "mistake": "Accepting a vector into cloud. Say \"unable, clouds\".",
+   "standard": true,
+   "seeAlso": [
+    "unable"
+   ],
+   "ref": {
+    "src": "7110.65",
+    "para": "7-1-2",
+    "title": "VFR Conditions",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap7_section_1.html"
+   }
+  },
+  {
+   "id": "negative-trsa-service",
+   "phrase": "Negative TRSA service",
+   "saidBy": "pilot",
+   "group": "airspace-vfr",
+   "meaning": "You don't want TRSA radar service. It is voluntary.",
+   "when": "VFR in a TRSA.",
+   "example": {
+    "by": "pilot",
+    "text": "Skyhawk 738VT, negative TRSA service"
+   },
+   "mistake": "Assuming you must take part.",
+   "standard": true,
+   "ref": {
+    "src": "AIM",
+    "para": "4-1-18",
+    "title": "Radar Services for VFR Aircraft",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_1.html"
+   }
+  },
+  {
+   "id": "transitioning",
+   "phrase": "Transitioning",
+   "saidBy": "pilot",
+   "group": "airspace-vfr",
+   "meaning": "Crossing the airspace without landing.",
+   "when": "A call to a tower or approach.",
+   "example": {
+    "by": "pilot",
+    "text": "Naples Tower, Skyhawk 738VT, 6 miles south, 1,500, request transition northbound"
+   },
+   "mistake": "Not giving your altitude.",
+   "standard": true,
+   "ref": {
+    "src": "AIM",
+    "para": "3-2-5",
+    "title": "Class D Airspace",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap3_section_2.html"
+   }
+  },
+  {
+   "id": "report-the-airport-in-sight",
+   "phrase": "Report the airport in sight",
+   "saidBy": "atc",
+   "group": "airspace-vfr",
+   "meaning": "Tell me when you can see it.",
+   "when": "Before a visual approach, or VFR arrival.",
+   "example": {
+    "by": "atc",
+    "text": "Citation 5TX, report the airport in sight"
+   },
+   "mistake": "Calling it before you are sure. Check for a similar airport nearby.",
+   "standard": true,
+   "seeAlso": [
+    "cleared-visual-approach"
+   ],
+   "ref": {
+    "src": "AIM",
+    "para": "5-4-23",
+    "title": "Visual Approach",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_4.html"
+   }
+  },
+  {
+   "id": "cleared-ils-approach",
+   "phrase": "Cleared ILS approach",
+   "saidBy": "atc",
+   "group": "approach",
+   "meaning": "You may fly that procedure, including its published missed approach.",
+   "when": "Once established, or with an altitude to hold until established.",
+   "example": {
+    "by": "atc",
+    "text": "Citation 5TX, cleared ILS runway 5 approach"
+   },
+   "mistake": "Reading back \"cleared approach\" without the type and runway.",
+   "standard": true,
+   "seeAlso": [
+    "maintain-until-established"
+   ],
+   "ref": {
+    "src": "7110.65",
+    "para": "4-8-1",
+    "title": "Approach Clearance",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap4_section_8.html"
+   }
+  },
+  {
+   "id": "cleared-approach",
+   "phrase": "Cleared approach",
+   "saidBy": "atc",
+   "group": "approach",
+   "meaning": "You may fly any published approach at that airport.",
+   "when": "Mostly airports without a tower.",
+   "example": {
+    "by": "atc",
+    "text": "Skyhawk 738VT, cleared approach Everglades Airport"
+   },
+   "mistake": "Not telling ATC which one you will fly.",
+   "standard": true,
+   "ref": {
+    "src": "PCG",
+    "para": "C",
+    "title": "Pilot/Controller Glossary",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-c.html"
+   }
+  },
+  {
+   "id": "maintain-until-established",
+   "phrase": "Maintain until established",
+   "saidBy": "atc",
+   "group": "approach",
+   "meaning": "Hold that altitude until you are on a published part of the approach.",
+   "when": "Vectors to final.",
+   "example": {
+    "by": "atc",
+    "text": "Citation 5TX, 4 miles from CSHEL, turn left heading 080, maintain 2,000 until established on the localizer, cleared ILS runway 5 approach"
+   },
+   "mistake": "Leaving out the altitude in the readback, or descending early.",
+   "standard": true,
+   "seeAlso": [
+    "established"
+   ],
+   "ref": {
+    "src": "7110.65",
+    "para": "5-9-4",
+    "title": "Arrival Instructions",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap5_section_9.html"
+   }
+  },
+  {
+   "id": "established",
+   "phrase": "Established",
+   "saidBy": "pilot",
+   "group": "approach",
+   "meaning": "You are on the published course, tracking it.",
+   "when": "When ATC asks for the report.",
+   "example": {
+    "by": "pilot",
+    "text": "Miami Approach, Citation 5TX, established localizer runway 5"
+   },
+   "mistake": "Calling it with the needle only just moving.",
+   "standard": true,
+   "ref": {
+    "src": "AIM",
+    "para": "5-4-3",
+    "title": "Approach Control",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_4.html"
+   }
+  },
+  {
+   "id": "procedure-turn-inbound",
+   "phrase": "Procedure turn inbound",
+   "saidBy": "pilot",
+   "group": "approach",
+   "meaning": "You have finished the course reversal and are on the inbound course.",
+   "when": "Nonradar reports.",
+   "example": {
+    "by": "pilot",
+    "text": "Miami Center, Skyhawk 738VT, procedure turn inbound"
+   },
+   "mistake": "Calling it on the outbound leg.",
+   "standard": true,
+   "ref": {
+    "src": "PCG",
+    "para": "P",
+    "title": "Pilot/Controller Glossary",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-p.html"
+   }
+  },
+  {
+   "id": "cleared-straight-in-approach",
+   "phrase": "Cleared straight-in approach",
+   "saidBy": "atc",
+   "group": "approach",
+   "meaning": "Skip the procedure turn.",
+   "when": "When ATC wants you straight in.",
+   "example": {
+    "by": "atc",
+    "text": "Skyhawk 738VT, cleared straight-in VOR runway 5 approach"
+   },
+   "mistake": "Flying the course reversal anyway.",
+   "standard": true,
+   "ref": {
+    "src": "7110.65",
+    "para": "4-8-1",
+    "title": "Approach Clearance",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap4_section_8.html"
+   }
+  },
+  {
+   "id": "circle-to-runway",
+   "phrase": "Circle to runway",
+   "saidBy": "atc",
+   "group": "approach",
+   "meaning": "Fly this approach, then maneuver visually to land on another runway.",
+   "when": "Wind doesn't suit the approach runway.",
+   "example": {
+    "by": "atc",
+    "text": "Skyhawk 738VT, cleared ILS runway 5 approach, circle to runway 23"
+   },
+   "mistake": "Using straight-in minimums.",
+   "standard": true,
+   "seeAlso": [
+    "side-step-to-runway"
+   ],
+   "ref": {
+    "src": "PCG",
+    "para": "C",
+    "title": "Pilot/Controller Glossary",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-c.html"
+   }
+  },
+  {
+   "id": "side-step-to-runway",
+   "phrase": "Side-step to runway",
+   "saidBy": "atc",
+   "group": "approach",
+   "meaning": "Fly the approach, then move across to the parallel runway visually.",
+   "when": "Parallel runways up to 1,200 feet apart.",
+   "example": {
+    "by": "atc",
+    "text": "Citation 5TX, cleared ILS runway 7L approach, side-step to runway 7R"
+   },
+   "mistake": "Reading back only the approach runway.",
+   "standard": true,
+   "seeAlso": [
+    "circle-to-runway"
+   ],
+   "ref": {
+    "src": "7110.65",
+    "para": "4-8-7",
+    "title": "Side-Step Maneuver",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap4_section_8.html"
+   }
+  },
+  {
+   "id": "cleared-visual-approach",
+   "phrase": "Cleared visual approach",
+   "saidBy": "atc",
+   "group": "approach",
+   "meaning": "Fly visually to the airport, or behind the aircraft ahead, clear of cloud.",
+   "when": "You reported it in sight. Weather is at least 1,000 and 3.",
+   "example": {
+    "by": "atc",
+    "text": "Citation 5TX, cleared visual approach runway 5"
+   },
+   "mistake": "Expecting a published missed approach. There isn't one.",
+   "standard": true,
+   "seeAlso": [
+    "request-contact-approach"
+   ],
+   "ref": {
+    "src": "7110.65",
+    "para": "7-4-3",
+    "title": "Clearance for Visual Approach",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap7_section_4.html"
+   }
+  },
+  {
+   "id": "request-contact-approach",
+   "phrase": "Request contact approach",
+   "saidBy": "pilot",
+   "group": "approach",
+   "meaning": "You want to proceed visually to the airport with 1 mile visibility, clear of cloud.",
+   "when": "IFR only. ATC can't suggest it.",
+   "example": {
+    "by": "pilot",
+    "text": "Miami Approach, Skyhawk 738VT, request contact approach"
+   },
+   "mistake": "Mixing it up with a visual approach. Obstacles are your responsibility.",
+   "standard": true,
+   "seeAlso": [
+    "cleared-visual-approach"
+   ],
+   "ref": {
+    "src": "PCG",
+    "para": "C",
+    "title": "Pilot/Controller Glossary",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-c.html"
+   }
+  },
+  {
+   "id": "missed-approach",
+   "phrase": "Missed approach",
+   "saidBy": "pilot",
+   "group": "approach",
+   "meaning": "You couldn't land from the approach and are flying the missed.",
+   "when": "Report it at once and say what you want next.",
+   "example": {
+    "by": "pilot",
+    "text": "Naples Tower, Citation 5TX, missed approach, request vectors for another ILS"
+   },
+   "mistake": "Calling before you have the climb under way.",
+   "standard": true,
+   "seeAlso": [
+    "go-around",
+    "say-intentions"
+   ],
+   "ref": {
+    "src": "AIM",
+    "para": "5-4-21",
+    "title": "Missed Approach",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_4.html"
+   }
+  },
+  {
+   "id": "execute-missed-approach",
+   "phrase": "Execute missed approach",
+   "saidBy": "atc",
+   "group": "approach",
+   "meaning": "Break off. Continue to the missed approach point, then fly the missed procedure.",
+   "when": "The runway isn't available.",
+   "example": {
+    "by": "atc",
+    "text": "Citation 5TX, execute missed approach"
+   },
+   "mistake": "Turning early. Climb is fine, but the turn waits for the missed approach point.",
+   "standard": true,
+   "seeAlso": [
+    "missed-approach"
+   ],
+   "ref": {
+    "src": "PCG",
+    "para": "E",
+    "title": "Pilot/Controller Glossary",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-e.html"
+   }
+  },
+  {
+   "id": "change-to-advisory-frequency-approved",
+   "phrase": "Change to advisory frequency approved",
+   "saidBy": "atc",
+   "group": "approach",
+   "meaning": "You may switch to the CTAF.",
+   "when": "IFR into an airport without a tower.",
+   "example": {
+    "by": "atc",
+    "text": "Skyhawk 738VT, change to advisory frequency approved"
+   },
+   "mistake": "Staying with Center too long and not hearing local traffic.",
+   "standard": true,
+   "seeAlso": [
+    "cancel-ifr"
+   ],
+   "ref": {
+    "src": "7110.65",
+    "para": "4-8-8",
+    "title": "Communications Release",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap4_section_8.html"
+   }
+  },
+  {
+   "id": "practice-approach",
+   "phrase": "Practice approach",
+   "saidBy": "pilot",
+   "group": "approach",
+   "meaning": "A training approach, IFR or VFR.",
+   "when": "Say \"practice\" when you ask.",
+   "example": {
+    "by": "pilot",
+    "text": "Fort Myers Approach, Skyhawk 738VT, VFR, request practice ILS runway 5 at Naples, low approach"
+   },
+   "mistake": "Not saying how it will end.",
+   "standard": true,
+   "seeAlso": [
+    "no-separation-services-provided"
+   ],
+   "ref": {
+    "src": "AIM",
+    "para": "4-3-22",
+    "title": "Practice Instrument Approaches",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_3.html"
+   }
+  },
+  {
+   "id": "no-separation-services-provided",
+   "phrase": "No separation services provided",
+   "saidBy": "atc",
+   "group": "approach",
+   "meaning": "You are VFR on this practice approach and separate yourself.",
+   "when": "VFR practice approaches.",
+   "example": {
+    "by": "atc",
+    "text": "Skyhawk 738VT, maintain VFR, practice approach approved, no separation services provided"
+   },
+   "mistake": "Flying the published missed into cloud without a clearance.",
+   "standard": true,
+   "seeAlso": [
+    "practice-approach"
+   ],
+   "ref": {
+    "src": "7110.65",
+    "para": "4-8-11",
+    "title": "Practice Instrument Approaches",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap4_section_8.html"
+   }
+  },
+  {
+   "id": "cancel-approach-clearance",
+   "phrase": "Cancel approach clearance",
+   "saidBy": "atc",
+   "group": "approach",
+   "meaning": "You are no longer cleared for the approach.",
+   "when": "The sequence has changed.",
+   "example": {
+    "by": "atc",
+    "text": "Citation 5TX, cancel approach clearance, climb and maintain 3,000"
+   },
+   "mistake": "Continuing the descent while you think about it.",
+   "standard": true,
+   "ref": {
+    "src": "7110.65",
+    "para": "4-8-1",
+    "title": "Approach Clearance",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap4_section_8.html"
+   }
+  },
+  {
+   "id": "no-gyro-approach",
+   "phrase": "No-gyro approach",
+   "saidBy": "both",
+   "group": "approach",
+   "meaning": "ATC tells you when to start and stop turns because your heading indicator has failed.",
+   "when": "Gyro failure.",
+   "example": {
+    "by": "pilot",
+    "text": "Miami Approach, Skyhawk 738VT, heading indicator inoperative, request no-gyro approach"
+   },
+   "mistake": "Turning at other than standard rate, or half that on final.",
+   "standard": true,
+   "seeAlso": [
+    "turn-left-stop-turn"
+   ],
+   "ref": {
+    "src": "PCG",
+    "para": "N",
+    "title": "Pilot/Controller Glossary",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-n.html"
+   }
+  },
+  {
+   "id": "turn-left-stop-turn",
+   "phrase": "Turn left, stop turn",
+   "saidBy": "atc",
+   "group": "approach",
+   "meaning": "Start the turn now, and stop it now.",
+   "when": "No-gyro vectors.",
+   "example": {
+    "by": "atc",
+    "text": "Skyhawk 738VT, turn left"
+   },
+   "mistake": "Waiting for a heading to be given.",
+   "standard": true,
+   "seeAlso": [
+    "no-gyro-approach"
+   ],
+   "ref": {
+    "src": "7110.65",
+    "para": "5-10-3",
+    "title": "No-Gyro Approach",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap5_section_10.html"
+   }
+  },
+  {
+   "id": "do-not-acknowledge-further-transmissions",
+   "phrase": "Do not acknowledge further transmissions",
+   "saidBy": "atc",
+   "group": "approach",
+   "meaning": "Listen only from here to landing.",
+   "when": "Final on a radar approach.",
+   "example": {
+    "by": "atc",
+    "text": "Skyhawk 738VT, do not acknowledge further transmissions"
+   },
+   "mistake": "Reading back every correction.",
+   "standard": true,
+   "ref": {
+    "src": "7110.65",
+    "para": "5-10-10",
+    "title": "Transmission Acknowledgment",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap5_section_10.html"
+   }
+  },
+  {
+   "id": "hold-as-published",
+   "phrase": "Hold as published",
+   "saidBy": "atc",
+   "group": "holding",
+   "meaning": "Fly the pattern shown on your chart.",
+   "when": "The pattern is charted.",
+   "example": {
+    "by": "atc",
+    "text": "Citation 5TX, cleared to CSHEL, hold south as published, expect further clearance 1530"
+   },
+   "mistake": "Not asking for full instructions when you can't find it.",
+   "standard": true,
+   "seeAlso": [
+    "expect-further-clearance"
+   ],
+   "ref": {
+    "src": "AIM",
+    "para": "5-3-8",
+    "title": "Holding",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_3.html"
+   }
+  },
+  {
+   "id": "hold-direction-of",
+   "phrase": "Hold (direction) of",
+   "saidBy": "atc",
+   "group": "holding",
+   "meaning": "Hold on that side of the fix, on the course named.",
+   "when": "The pattern isn't charted.",
+   "example": {
+    "by": "atc",
+    "text": "Citation 5TX, hold south of CSHEL on the 180 radial, left turns, expect further clearance 1530"
+   },
+   "mistake": "Missing \"left turns\". Without it, turns are to the right.",
+   "standard": true,
+   "seeAlso": [
+    "hold-as-published"
+   ],
+   "ref": {
+    "src": "7110.65",
+    "para": "4-6-4",
+    "title": "Holding Instructions",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap4_section_6.html"
+   }
+  },
+  {
+   "id": "expect-further-clearance",
+   "phrase": "Expect further clearance",
+   "saidBy": "atc",
+   "group": "holding",
+   "meaning": "When to expect clearance past your limit. Needed if the radios fail.",
+   "when": "Every hold.",
+   "example": {
+    "by": "atc",
+    "text": "Citation 5TX, expect further clearance 1530"
+   },
+   "mistake": "Not asking for it when ATC leaves it out.",
+   "standard": true,
+   "ref": {
+    "src": "PCG",
+    "para": "E",
+    "title": "Pilot/Controller Glossary",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-e.html"
+   }
+  },
+  {
+   "id": "entering-the-hold",
+   "phrase": "Entering the hold",
+   "saidBy": "pilot",
+   "group": "holding",
+   "meaning": "You have reached the holding fix. Give time and altitude.",
+   "when": "Report without being asked.",
+   "example": {
+    "by": "pilot",
+    "text": "Miami Center, Citation 5TX, CSHEL at 1512, 9,000, entering the hold"
+   },
+   "mistake": "Leaving out the time.",
+   "standard": true,
+   "seeAlso": [
+    "leaving-the-hold"
+   ],
+   "ref": {
+    "src": "AIM",
+    "para": "5-3-3",
+    "title": "Additional Reports",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_3.html"
+   }
+  },
+  {
+   "id": "leaving-the-hold",
+   "phrase": "Leaving the hold",
+   "saidBy": "pilot",
+   "group": "holding",
+   "meaning": "You are departing the holding fix.",
+   "when": "Report without being asked.",
+   "example": {
+    "by": "pilot",
+    "text": "Miami Center, Citation 5TX, leaving CSHEL"
+   },
+   "mistake": "Skipping it because ATC just cleared you on.",
+   "standard": true,
+   "seeAlso": [
+    "entering-the-hold"
+   ],
+   "ref": {
+    "src": "AIM",
+    "para": "5-3-3",
+    "title": "Additional Reports",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_3.html"
+   }
+  },
+  {
+   "id": "delay-indefinite",
+   "phrase": "Delay indefinite",
+   "saidBy": "atc",
+   "group": "holding",
+   "meaning": "ATC doesn't yet know how long.",
+   "when": "A blocked runway or similar.",
+   "example": {
+    "by": "atc",
+    "text": "Citation 5TX, delay indefinite, disabled aircraft on the runway, expect further clearance 1545"
+   },
+   "mistake": "Not working out your divert fuel.",
+   "standard": true,
+   "seeAlso": [
+    "minimum-fuel"
+   ],
+   "ref": {
+    "src": "PCG",
+    "para": "D",
+    "title": "Pilot/Controller Glossary",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-d.html"
+   }
+  },
+  {
+   "id": "no-delay-expected",
+   "phrase": "No delay expected",
+   "saidBy": "atc",
+   "group": "holding",
+   "meaning": "You are cleared to a fix but shouldn't need to hold.",
+   "when": "Arrival flow.",
+   "example": {
+    "by": "atc",
+    "text": "Citation 5TX, cleared to CSHEL, no delay expected"
+   },
+   "mistake": "Flying past the fix without a further clearance.",
+   "standard": true,
+   "ref": {
+    "src": "7110.65",
+    "para": "4-6-1",
+    "title": "Clearance to Holding Fix",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap4_section_6.html"
+   }
+  },
+  {
+   "id": "hold-at-visual-point",
+   "phrase": "Hold at (visual point)",
+   "saidBy": "atc",
+   "group": "holding",
+   "meaning": "Circle over that place, VFR.",
+   "when": "Tower traffic.",
+   "example": {
+    "by": "atc",
+    "text": "Skyhawk 738VT, hold at the stadium until advised"
+   },
+   "mistake": "Drifting back toward the pattern.",
+   "standard": true,
+   "ref": {
+    "src": "7110.65",
+    "para": "7-1-4",
+    "title": "Visual Holding of VFR Aircraft",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap7_section_1.html"
+   }
+  },
+  {
+   "id": "pilot-report",
+   "phrase": "Pilot report",
+   "saidBy": "both",
+   "group": "weather",
+   "meaning": "A weather report from a pilot in flight.",
+   "when": "Any time conditions differ, and whenever asked.",
+   "example": {
+    "by": "pilot",
+    "text": "Miami Center, Skyhawk 738VT, pilot report when ready"
+   },
+   "mistake": "Giving the weather without place, time, altitude and type.",
+   "standard": true,
+   "ref": {
+    "src": "AIM",
+    "para": "7-1-18",
+    "title": "Pilot Weather Reports (PIREPs)",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_1.html"
+   }
+  },
+  {
+   "id": "say-flight-conditions",
+   "phrase": "Say flight conditions",
+   "saidBy": "atc",
+   "group": "weather",
+   "meaning": "Tell me what the weather is like there.",
+   "when": "ATC wants a report.",
+   "example": {
+    "by": "atc",
+    "text": "Citation 5TX, say flight conditions"
+   },
+   "mistake": "Answering \"good\". Give cloud, visibility, ride and temperature.",
+   "standard": true,
+   "seeAlso": [
+    "pilot-report"
+   ],
+   "ref": {
+    "src": "7110.65",
+    "para": "2-6-2",
+    "title": "PIREP Solicitation and Dissemination",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap2_section_6.html"
+   }
+  },
+  {
+   "id": "light-chop",
+   "phrase": "Light chop",
+   "saidBy": "pilot",
+   "group": "weather",
+   "meaning": "Slight rhythmic bumps with no real change in altitude or attitude.",
+   "when": "A ride report.",
+   "example": {
+    "by": "pilot",
+    "text": "Miami Center, Citrus 482, light chop, FL350"
+   },
+   "mistake": "Calling it turbulence. Chop has no altitude change.",
+   "standard": true,
+   "seeAlso": [
+    "moderate-turbulence"
+   ],
+   "ref": {
+    "src": "AIM",
+    "para": "7-1-21",
+    "title": "PIREPs Relating to Turbulence",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_1.html"
+   }
+  },
+  {
+   "id": "moderate-turbulence",
+   "phrase": "Moderate turbulence",
+   "saidBy": "pilot",
+   "group": "weather",
+   "meaning": "Altitude or attitude changes, but always in control.",
+   "when": "A ride report.",
+   "example": {
+    "by": "pilot",
+    "text": "Miami Center, Skyhawk 738VT, moderate turbulence, 4,500"
+   },
+   "mistake": "Reporting how it felt instead of what the aircraft did.",
+   "standard": true,
+   "seeAlso": [
+    "severe-turbulence"
+   ],
+   "ref": {
+    "src": "AIM",
+    "para": "7-1-21",
+    "title": "PIREPs Relating to Turbulence",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_1.html"
+   }
+  },
+  {
+   "id": "severe-turbulence",
+   "phrase": "Severe turbulence",
+   "saidBy": "pilot",
+   "group": "weather",
+   "meaning": "Large, abrupt changes. You may briefly lose control.",
+   "when": "An urgent report.",
+   "example": {
+    "by": "pilot",
+    "text": "Miami Center, Citation 5TX, severe turbulence, FL230, request descent"
+   },
+   "mistake": "Using it for a rough but controlled ride.",
+   "standard": true,
+   "ref": {
+    "src": "AIM",
+    "para": "7-1-21",
+    "title": "PIREPs Relating to Turbulence",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_1.html"
+   }
+  },
+  {
+   "id": "light-icing",
+   "phrase": "Light icing",
+   "saidBy": "pilot",
+   "group": "weather",
+   "meaning": "Ice needs the de-ice system now and then.",
+   "when": "An icing report.",
+   "example": {
+    "by": "pilot",
+    "text": "Miami Center, Citation 5TX, light rime icing, 8,000, temperature minus 5"
+   },
+   "mistake": "Leaving out type, altitude and temperature.",
+   "standard": true,
+   "seeAlso": [
+    "moderate-icing"
+   ],
+   "ref": {
+    "src": "AIM",
+    "para": "7-1-19",
+    "title": "PIREPs Relating to Airframe Icing",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_1.html"
+   }
+  },
+  {
+   "id": "moderate-icing",
+   "phrase": "Moderate icing",
+   "saidBy": "pilot",
+   "group": "weather",
+   "meaning": "Ice needs frequent de-icing. Leave soon.",
+   "when": "An icing report.",
+   "example": {
+    "by": "pilot",
+    "text": "Miami Center, Citation 5TX, moderate icing, 8,000, request lower"
+   },
+   "mistake": "Waiting to see if it improves.",
+   "standard": true,
+   "seeAlso": [
+    "severe-icing"
+   ],
+   "ref": {
+    "src": "AIM",
+    "para": "7-1-19",
+    "title": "PIREPs Relating to Airframe Icing",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_1.html"
+   }
+  },
+  {
+   "id": "severe-icing",
+   "phrase": "Severe icing",
+   "saidBy": "pilot",
+   "group": "weather",
+   "meaning": "Ice protection can't keep up. Get out now.",
+   "when": "An icing report and an exit.",
+   "example": {
+    "by": "pilot",
+    "text": "Miami Center, Citation 5TX, severe icing, request immediate descent"
+   },
+   "mistake": "Not saying \"immediate\", or not declaring an emergency.",
+   "standard": true,
+   "seeAlso": [
+    "declaring-an-emergency"
+   ],
+   "ref": {
+    "src": "AIM",
+    "para": "7-1-19",
+    "title": "PIREPs Relating to Airframe Icing",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_1.html"
+   }
+  },
+  {
+   "id": "loss-of-20-knots",
+   "phrase": "Loss of 20 knots",
+   "saidBy": "pilot",
+   "group": "weather",
+   "meaning": "What wind shear did to your airspeed, and at what height.",
+   "when": "A wind shear report.",
+   "example": {
+    "by": "pilot",
+    "text": "Denver Tower, Cessna 1234, encountered wind shear, loss of 20 knots at 400"
+   },
+   "mistake": "Saying \"positive\" or \"negative\" shear, which people read differently.",
+   "standard": true,
+   "ref": {
+    "src": "AIM",
+    "para": "7-1-22",
+    "title": "Wind Shear PIREPs",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_1.html"
+   }
+  },
+  {
+   "id": "low-level-wind-shear-advisories-in-effect",
+   "phrase": "Low level wind shear advisories in effect",
+   "saidBy": "atc",
+   "group": "weather",
+   "meaning": "Wind shear has been reported or detected.",
+   "when": "ATIS or tower.",
+   "example": {
+    "by": "atc",
+    "text": "Skyhawk 738VT, low level wind shear advisories in effect"
+   },
+   "mistake": "Not planning extra speed, a longer runway or a delay.",
+   "standard": true,
+   "seeAlso": [
+    "loss-of-20-knots"
+   ],
+   "ref": {
+    "src": "7110.65",
+    "para": "3-1-8",
+    "title": "Low Level Wind Shear/Microburst Advisories",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap3_section_1.html"
+   }
+  },
+  {
+   "id": "area-of-heavy-precipitation",
+   "phrase": "Area of heavy precipitation",
+   "saidBy": "atc",
+   "group": "weather",
+   "meaning": "Radar shows rain of that strength in that place.",
+   "when": "Weather advisories from ATC.",
+   "example": {
+    "by": "atc",
+    "text": "Citation 5TX, area of heavy precipitation between 11 o'clock and 1 o'clock, 20 miles"
+   },
+   "mistake": "Expecting ATC to steer you round it without asking.",
+   "standard": true,
+   "seeAlso": [
+    "request-deviation"
+   ],
+   "ref": {
+    "src": "7110.65",
+    "para": "2-6-4",
+    "title": "Issuing Weather and Chaff Areas",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap2_section_6.html"
+   }
+  },
+  {
+   "id": "altimeter",
+   "phrase": "Altimeter",
+   "saidBy": "atc",
+   "group": "weather",
+   "meaning": "The pressure setting to use.",
+   "when": "First contact and below 18,000 feet.",
+   "example": {
+    "by": "atc",
+    "text": "Skyhawk 738VT, Naples altimeter 30.02"
+   },
+   "mistake": "Reading it back without setting it.",
+   "standard": true,
+   "ref": {
+    "src": "7110.65",
+    "para": "2-7-2",
+    "title": "Altimeter Setting Issuance Below Lowest Usable FL",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap2_section_7.html"
+   }
+  },
+  {
+   "id": "mayday",
+   "phrase": "Mayday",
+   "saidBy": "pilot",
+   "group": "emergency",
+   "meaning": "Distress: grave and imminent danger, and you need help now. Say it three times.",
+   "when": "Engine failure, fire, loss of control.",
+   "example": {
+    "by": "pilot",
+    "text": "Mayday, mayday, mayday, Miami Center, Skyhawk 738VT, engine failure, landing in a field 5 miles east of Naples, 2 on board"
+   },
+   "mistake": "Waiting for certainty. You can cancel it later.",
+   "standard": true,
+   "seeAlso": [
+    "pan-pan",
+    "declaring-an-emergency"
+   ],
+   "ref": {
+    "src": "PCG",
+    "para": "M",
+    "title": "Pilot/Controller Glossary",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-m.html"
+   }
+  },
+  {
+   "id": "pan-pan",
+   "phrase": "Pan-pan",
+   "saidBy": "pilot",
+   "group": "emergency",
+   "meaning": "Urgency: a safety concern that needs help soon. Say it three times.",
+   "when": "A rough engine, being lost, a sick passenger.",
+   "example": {
+    "by": "pilot",
+    "text": "Pan-pan, pan-pan, pan-pan, Miami Center, Skyhawk 738VT, rough running engine, request vectors to Naples"
+   },
+   "mistake": "Hinting at a problem instead of naming it.",
+   "standard": true,
+   "seeAlso": [
+    "mayday"
+   ],
+   "ref": {
+    "src": "PCG",
+    "para": "P",
+    "title": "Pilot/Controller Glossary",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-p.html"
+   }
+  },
+  {
+   "id": "declaring-an-emergency",
+   "phrase": "Declaring an emergency",
+   "saidBy": "pilot",
+   "group": "emergency",
+   "meaning": "You need priority and may depart from rules to stay safe.",
+   "when": "Any distress or urgency condition.",
+   "example": {
+    "by": "pilot",
+    "text": "Miami Center, Skyhawk 738VT, declaring an emergency, low oil pressure, landing Naples"
+   },
+   "mistake": "Saying \"we have a small problem\". ATC may not act on it.",
+   "standard": true,
+   "seeAlso": [
+    "mayday",
+    "minimum-fuel"
+   ],
+   "ref": {
+    "src": "PCG",
+    "para": "E",
+    "title": "Pilot/Controller Glossary",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-e.html"
+   }
+  },
+  {
+   "id": "minimum-fuel",
+   "phrase": "Minimum fuel",
+   "saidBy": "pilot",
+   "group": "emergency",
+   "meaning": "You can accept little or no delay. It is an advisory, not an emergency, and gives no priority.",
+   "when": "You will land with little margin.",
+   "example": {
+    "by": "pilot",
+    "text": "Miami Approach, Citation 5TX, minimum fuel"
+   },
+   "mistake": "Expecting priority from it. If you need priority, declare an emergency.",
+   "standard": true,
+   "seeAlso": [
+    "emergency-fuel",
+    "fuel-remaining"
+   ],
+   "ref": {
+    "src": "PCG",
+    "para": "M",
+    "title": "Pilot/Controller Glossary",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-m.html"
+   }
+  },
+  {
+   "id": "emergency-fuel",
+   "phrase": "Emergency fuel",
+   "saidBy": "pilot",
+   "group": "emergency",
+   "meaning": "You need priority to land safely. Declare it and give fuel in minutes.",
+   "when": "Any undue delay would leave you short.",
+   "example": {
+    "by": "pilot",
+    "text": "Miami Approach, Citation 5TX, declaring an emergency, low fuel, 25 minutes remaining"
+   },
+   "mistake": "Stopping at \"minimum fuel\".",
+   "standard": true,
+   "seeAlso": [
+    "minimum-fuel"
+   ],
+   "ref": {
+    "src": "AIM",
+    "para": "5-5-15",
+    "title": "Minimum Fuel Advisory",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_5.html"
+   }
+  },
+  {
+   "id": "fuel-remaining",
+   "phrase": "Fuel remaining",
+   "saidBy": "both",
+   "group": "emergency",
+   "meaning": "How long you can fly, in minutes, counting reserves.",
+   "when": "An emergency, or when asked.",
+   "example": {
+    "by": "atc",
+    "text": "Skyhawk 738VT, say fuel remaining and people on board"
+   },
+   "mistake": "Answering in gallons or pounds.",
+   "standard": true,
+   "seeAlso": [
+    "souls-on-board"
+   ],
+   "ref": {
+    "src": "PCG",
+    "para": "F",
+    "title": "Pilot/Controller Glossary",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-f.html"
+   }
+  },
+  {
+   "id": "souls-on-board",
+   "phrase": "Souls on board",
+   "saidBy": "both",
+   "group": "emergency",
+   "meaning": "The number of people on the aircraft, crew included.",
+   "when": "An emergency. The AIM asks for number of people on board.",
+   "example": {
+    "by": "pilot",
+    "text": "Skyhawk 738VT, 2 on board, 90 minutes fuel"
+   },
+   "mistake": "Leaving out the crew.",
+   "standard": true,
+   "seeAlso": [
+    "fuel-remaining"
+   ],
+   "ref": {
+    "src": "AIM",
+    "para": "6-3-2",
+    "title": "Obtaining Emergency Assistance",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap6_section_3.html"
+   }
+  },
+  {
+   "id": "squawk-mayday",
+   "phrase": "Squawk mayday",
+   "saidBy": "atc",
+   "group": "emergency",
+   "meaning": "Set 7700.",
+   "when": "ATC doesn't have you identified.",
+   "example": {
+    "by": "atc",
+    "text": "Skyhawk 738VT, squawk mayday on 7700"
+   },
+   "mistake": "Setting 7700 unasked while ATC is already working you on an assigned code. Keep the code you have.",
+   "standard": true,
+   "seeAlso": [
+    "mayday"
+   ],
+   "ref": {
+    "src": "7110.65",
+    "para": "5-2-3",
+    "title": "Emergency Code Assignment",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap5_section_2.html"
+   }
+  },
+  {
+   "id": "verify-squawking-7500",
+   "phrase": "Verify squawking 7500",
+   "saidBy": "atc",
+   "group": "emergency",
+   "meaning": "ATC is asking whether you are being hijacked.",
+   "when": "Your code shows 7500.",
+   "example": {
+    "by": "atc",
+    "text": "Citrus 482, Miami Center, verify squawking 7500"
+   },
+   "mistake": "Answering \"affirmative\" to an accidental code.",
+   "standard": true,
+   "ref": {
+    "src": "7110.65",
+    "para": "10-2-6",
+    "title": "Hijacked Aircraft",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap10_section_2.html"
+   }
+  },
+  {
+   "id": "reply-not-received",
+   "phrase": "Reply not received",
+   "saidBy": "atc",
+   "group": "emergency",
+   "meaning": "ATC is testing whether you can hear, using ident or turns.",
+   "when": "Suspected radio failure.",
+   "example": {
+    "by": "atc",
+    "text": "Skyhawk 738VT, reply not received, if you read, ident"
+   },
+   "mistake": "Not doing the action because you can't transmit.",
+   "standard": true,
+   "ref": {
+    "src": "7110.65",
+    "para": "10-4-4",
+    "title": "Communications Failure",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap10_section_4.html"
+   }
+  },
+  {
+   "id": "lost",
+   "phrase": "Lost",
+   "saidBy": "pilot",
+   "group": "emergency",
+   "meaning": "You don't know where you are.",
+   "when": "Early. Ask for help on the frequency you have, or 121.5.",
+   "example": {
+    "by": "pilot",
+    "text": "Miami Approach, Skyhawk 738VT, lost, 2,500, request radar assistance"
+   },
+   "mistake": "Pressing on until fuel or daylight is also a problem.",
+   "standard": true,
+   "seeAlso": [
+    "pan-pan"
+   ],
+   "ref": {
+    "src": "AIM",
+    "para": "6-2-1",
+    "title": "Radar Service for VFR Aircraft in Difficulty",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap6_section_2.html"
+   }
+  },
+  {
+   "id": "unable-to-maintain-vfr",
+   "phrase": "Unable to maintain VFR",
+   "saidBy": "pilot",
+   "group": "emergency",
+   "meaning": "Weather is closing in and you may enter cloud.",
+   "when": "Before it happens.",
+   "example": {
+    "by": "pilot",
+    "text": "Miami Approach, Skyhawk 738VT, VFR, unable to maintain VFR, not instrument rated, request help"
+   },
+   "mistake": "Leaving out whether you are instrument rated.",
+   "standard": true,
+   "seeAlso": [
+    "declaring-an-emergency"
+   ],
+   "ref": {
+    "src": "7110.65",
+    "para": "10-2-7",
+    "title": "VFR Aircraft in Weather Difficulty",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap10_section_2.html"
+   }
+  },
+  {
+   "id": "command",
+   "phrase": "Command",
+   "saidBy": "both",
+   "group": "emergency",
+   "meaning": "The callsign for the fire crew's incident commander.",
+   "when": "After an emergency landing, on the discrete frequency.",
+   "example": {
+    "by": "pilot",
+    "text": "Naples Command, Citation 5TX, smoke from the left engine, are you ready for evacuation?"
+   },
+   "mistake": "Not asking the tower for that frequency.",
+   "standard": true,
+   "ref": {
+    "src": "AIM",
+    "para": "6-5-2",
+    "title": "Radio Call Signs",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap6_section_5.html"
+   }
+  },
+  {
+   "id": "fuel-dumping-in-progress",
+   "phrase": "Fuel dumping in progress",
+   "saidBy": "atc",
+   "group": "emergency",
+   "meaning": "An aircraft is releasing fuel nearby.",
+   "when": "A broadcast to everyone.",
+   "example": {
+    "by": "atc",
+    "text": "Attention all aircraft, fuel dumping in progress over CSHEL at 9,000 by Boeing 777, northbound"
+   },
+   "mistake": "Staying in the area when VFR.",
+   "standard": true,
+   "ref": {
+    "src": "7110.65",
+    "para": "9-4-5",
+    "title": "Information Dissemination",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap9_section_4.html"
+   }
+  },
+  {
+   "id": "you-have-been-intercepted-follow-me",
+   "phrase": "You have been intercepted, follow me",
+   "saidBy": "both",
+   "group": "emergency",
+   "meaning": "A military aircraft wants you to follow it.",
+   "when": "An interception. Answer on 121.5 and follow.",
+   "example": {
+    "by": "pilot",
+    "text": "Skyhawk 738VT on guard, intercepted, 5 miles west of Naples, 2,500, following"
+   },
+   "mistake": "Continuing on course while you work out why.",
+   "standard": true,
+   "ref": {
+    "src": "AIM",
+    "para": "5-6-14",
+    "title": "Interception Signals",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_6.html"
+   }
+  },
+  {
+   "id": "affirm-rvsm",
+   "phrase": "Affirm RVSM",
+   "saidBy": "pilot",
+   "group": "airline-oceanic",
+   "meaning": "The aircraft is approved for RVSM.",
+   "when": "ATC asks you to confirm.",
+   "example": {
+    "by": "pilot",
+    "text": "Affirm RVSM, Citrus 482"
+   },
+   "mistake": "Saying it when the approval isn't valid for that aircraft.",
+   "standard": true,
+   "seeAlso": [
+    "negative-rvsm"
+   ],
+   "ref": {
+    "src": "AIM",
+    "para": "4-6-8",
+    "title": "Pilot/Controller Phraseology",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_6.html"
+   }
+  },
+  {
+   "id": "negative-rvsm",
+   "phrase": "Negative RVSM",
+   "saidBy": "pilot",
+   "group": "airline-oceanic",
+   "meaning": "The aircraft isn't RVSM approved.",
+   "when": "First calls and level changes in RVSM airspace.",
+   "example": {
+    "by": "pilot",
+    "text": "Miami Center, Citation 5TX, FL270, negative RVSM"
+   },
+   "mistake": "Saying it only once. It belongs in readbacks through FL290 to FL410 too.",
+   "standard": true,
+   "seeAlso": [
+    "affirm-rvsm"
+   ],
+   "ref": {
+    "src": "AIM",
+    "para": "4-6-8",
+    "title": "Pilot/Controller Phraseology",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_6.html"
+   }
+  },
+  {
+   "id": "unable-rvsm-due-equipment",
+   "phrase": "Unable RVSM due equipment",
+   "saidBy": "pilot",
+   "group": "airline-oceanic",
+   "meaning": "An altimeter, autopilot or alerter needed for RVSM has failed.",
+   "when": "As soon as it fails.",
+   "example": {
+    "by": "pilot",
+    "text": "Miami Center, Citrus 482, unable RVSM due equipment"
+   },
+   "mistake": "Waiting for the next handoff.",
+   "standard": true,
+   "seeAlso": [
+    "ready-to-resume-rvsm"
+   ],
+   "ref": {
+    "src": "AIM",
+    "para": "4-6-8",
+    "title": "Pilot/Controller Phraseology",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_6.html"
+   }
+  },
+  {
+   "id": "unable-rvsm-due-turbulence",
+   "phrase": "Unable RVSM due turbulence",
+   "saidBy": "pilot",
+   "group": "airline-oceanic",
+   "meaning": "You can't hold the level because of the conditions.",
+   "when": "Turbulence or mountain wave.",
+   "example": {
+    "by": "pilot",
+    "text": "Denver Center, Citrus 482, unable RVSM due turbulence"
+   },
+   "mistake": "Reporting the ride but not that you can't hold altitude.",
+   "standard": true,
+   "seeAlso": [
+    "ready-to-resume-rvsm"
+   ],
+   "ref": {
+    "src": "AIM",
+    "para": "4-6-8",
+    "title": "Pilot/Controller Phraseology",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_6.html"
+   }
+  },
+  {
+   "id": "ready-to-resume-rvsm",
+   "phrase": "Ready to resume RVSM",
+   "saidBy": "pilot",
+   "group": "airline-oceanic",
+   "meaning": "The problem is fixed and you can hold level accurately again.",
+   "when": "After \"unable RVSM\".",
+   "example": {
+    "by": "pilot",
+    "text": "Denver Center, Citrus 482, ready to resume RVSM"
+   },
+   "mistake": "Forgetting to tell ATC.",
+   "standard": true,
+   "ref": {
+    "src": "AIM",
+    "para": "4-6-8",
+    "title": "Pilot/Controller Phraseology",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_6.html"
+   }
+  },
+  {
+   "id": "prm-breakout",
+   "phrase": "PRM breakout",
+   "saidBy": "atc",
+   "group": "airline-oceanic",
+   "meaning": "Turn off the approach now, by hand, because another aircraft has strayed.",
+   "when": "Close parallel approaches.",
+   "example": {
+    "by": "atc",
+    "text": "Traffic alert, Citrus 482, turn left immediately heading 270, climb and maintain 3,000"
+   },
+   "mistake": "Letting the autopilot fly it. Hand-fly the breakout.",
+   "standard": true,
+   "seeAlso": [
+    "traffic-alert"
+   ],
+   "ref": {
+    "src": "AIM",
+    "para": "5-4-16",
+    "title": "Simultaneous Close Parallel PRM Approaches and Simultaneous Offset Instrument Approaches (SOIA)",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_4.html"
+   }
+  },
+  {
+   "id": "request-for-clearance-rcl-oceanic",
+   "phrase": "Request for clearance, RCL (oceanic)",
+   "saidBy": "pilot",
+   "group": "airline-oceanic",
+   "meaning": "A message giving your entry point estimate, requested level and speed. It is not a clearance.",
+   "when": "North Atlantic, in the window stated on the track message.",
+   "example": {
+    "by": "pilot",
+    "text": "Shanwick, Speedbird 85, request for clearance, estimating entry point at 1530, Mach .82, requesting FL350"
+   },
+   "mistake": "Treating it, or the reply, as a clearance.",
+   "standard": true,
+   "ref": {
+    "src": "NAT007",
+    "para": "6.3.24-6.3.26",
+    "title": "North Atlantic Operations and Airspace Manual",
+    "url": "https://ops.group/blog/wp-content/uploads/2026/01/NAT-Doc-007-EN-Edition-V.2026-1-Amd-0.pdf"
+   }
+  },
+  {
+   "id": "selcal-check",
+   "phrase": "SELCAL check",
+   "saidBy": "pilot",
+   "group": "airline-oceanic",
+   "meaning": "Asks the radio operator to send your tone code.",
+   "when": "First contact on HF and at each oceanic boundary.",
+   "example": {
+    "by": "pilot",
+    "text": "New York Radio, Delta 85 heavy, request SELCAL check"
+   },
+   "mistake": "Skipping it because data link is working.",
+   "standard": true,
+   "ref": {
+    "src": "NAT007",
+    "para": "6.3.16",
+    "title": "North Atlantic Operations and Airspace Manual",
+    "url": "https://ops.group/blog/wp-content/uploads/2026/01/NAT-Doc-007-EN-Edition-V.2026-1-Amd-0.pdf"
+   }
+  },
+  {
+   "id": "operations-normal",
+   "phrase": "Operations normal",
+   "saidBy": "pilot",
+   "group": "airline-oceanic",
+   "meaning": "Nothing to report. All is well.",
+   "when": "Oceanic or remote flights, when arranged.",
+   "example": {
+    "by": "pilot",
+    "text": "New York Radio, Delta 85 heavy, operations normal"
+   },
+   "mistake": "Using it in place of a required position report.",
+   "standard": true,
+   "ref": {
+    "src": "NAT007",
+    "para": "5.3.9",
+    "title": "North Atlantic Operations and Airspace Manual",
+    "url": "https://ops.group/blog/wp-content/uploads/2026/01/NAT-Doc-007-EN-Edition-V.2026-1-Amd-0.pdf"
+   }
+  },
+  {
+   "id": "when-able-higher",
+   "phrase": "When able higher",
+   "saidBy": "both",
+   "group": "airline-oceanic",
+   "meaning": "When you could accept a higher level.",
+   "when": "Oceanic planning.",
+   "example": {
+    "by": "pilot",
+    "text": "New York Radio, Delta 85 heavy, when able higher, FL370 at 1640"
+   },
+   "mistake": "Thinking it asks for a climb, or that the reply clears one.",
+   "standard": true,
+   "ref": {
+    "src": "NAT007",
+    "para": "5.4",
+    "title": "North Atlantic Operations and Airspace Manual",
+    "url": "https://ops.group/blog/wp-content/uploads/2026/01/NAT-Doc-007-EN-Edition-V.2026-1-Amd-0.pdf"
+   }
+  },
+  {
+   "id": "vfr-on-top",
+   "phrase": "VFR-on-top",
+   "saidBy": "atc",
+   "group": "airline-oceanic",
+   "meaning": "You are IFR but choose a VFR altitude in VFR conditions above a layer.",
+   "when": "You ask for it.",
+   "example": {
+    "by": "atc",
+    "text": "Skyhawk 738VT, maintain VFR-on-top at or above 6,500"
+   },
+   "mistake": "Forgetting you must still follow your IFR clearance.",
+   "standard": true,
+   "ref": {
+    "src": "PCG",
+    "para": "V",
+    "title": "Pilot/Controller Glossary",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-v.html"
+   }
+  },
+  {
+   "id": "hover-taxi",
+   "phrase": "Hover-taxi",
+   "saidBy": "atc",
+   "group": "airline-oceanic",
+   "meaning": "Move in ground effect, slower than about 20 knots.",
+   "when": "Helicopters.",
+   "example": {
+    "by": "atc",
+    "text": "Helicopter 21K, hover-taxi via A to the ramp"
+   },
+   "mistake": "Going faster or higher. That is air-taxi.",
+   "standard": true,
+   "seeAlso": [
+    "air-taxi"
+   ],
+   "ref": {
+    "src": "7110.65",
+    "para": "3-11-1",
+    "title": "Taxi and Ground Movement Operation",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap3_section_11.html"
+   }
+  },
+  {
+   "id": "air-taxi",
+   "phrase": "Air-taxi",
+   "saidBy": "atc",
+   "group": "airline-oceanic",
+   "meaning": "Fly above the surface, normally below 100 feet.",
+   "when": "Helicopters going further across the airport.",
+   "example": {
+    "by": "atc",
+    "text": "Helicopter 21K, air-taxi to the ramp, avoid the parked aircraft"
+   },
+   "mistake": "Crossing a runway without clearance.",
+   "standard": true,
+   "seeAlso": [
+    "hover-taxi"
+   ],
+   "ref": {
+    "src": "7110.65",
+    "para": "3-11-1",
+    "title": "Taxi and Ground Movement Operation",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap3_section_11.html"
+   }
+  },
+  {
+   "id": "at-your-own-risk",
+   "phrase": "At your own risk",
+   "saidBy": "atc",
+   "group": "airline-oceanic",
+   "meaning": "ATC can't control that spot. The choice is yours.",
+   "when": "Landing off the movement area.",
+   "example": {
+    "by": "atc",
+    "text": "Helicopter 21K, landing at the west ramp will be at your own risk, use caution"
+   },
+   "mistake": "Hearing it as a refusal, or as a clearance.",
+   "standard": true,
+   "ref": {
+    "src": "7110.65",
+    "para": "3-11-6",
+    "title": "Helicopter/Powered-Lift Landing Clearance",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap3_section_11.html"
+   }
+  }
+ ]
+}

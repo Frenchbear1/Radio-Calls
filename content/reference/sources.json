@@ -1,0 +1,5273 @@
+{
+ "updated": "2026-12-26",
+ "sources": [
+  {
+   "key": "AIM",
+   "title": "Aeronautical Information Manual",
+   "short": "AIM",
+   "publisher": "FAA",
+   "kind": "manual",
+   "edition": "Basic, effective 24 December 2026",
+   "effective": "2026-12-24",
+   "goodFor": "How pilots are expected to talk, fly and report in US airspace. The first place to look for any pilot call.",
+   "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/",
+   "status": "opened",
+   "verified": "2026-12-26",
+   "sections": [
+    {
+     "id": "3-1",
+     "title": "General (airspace)",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap3_section_1.html",
+     "status": "opened",
+     "verified": "2026-12-26",
+     "snapshot": "2026-12-25",
+     "paragraphs": [
+      {
+       "id": "3-1-1",
+       "title": "General"
+      },
+      {
+       "id": "3-1-2",
+       "title": "General Dimensions of Airspace Segments"
+      },
+      {
+       "id": "3-1-3",
+       "title": "Hierarchy of Overlapping Airspace Designations"
+      },
+      {
+       "id": "3-1-4",
+       "title": "Basic VFR Weather Minimums"
+      },
+      {
+       "id": "3-1-5",
+       "title": "VFR Cruising Altitudes and Flight Levels"
+      }
+     ]
+    },
+    {
+     "id": "3-2",
+     "title": "Controlled Airspace",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap3_section_2.html",
+     "status": "opened",
+     "verified": "2026-12-26",
+     "snapshot": "2026-12-25",
+     "paragraphs": [
+      {
+       "id": "3-2-1",
+       "title": "General"
+      },
+      {
+       "id": "3-2-2",
+       "title": "Class A Airspace"
+      },
+      {
+       "id": "3-2-3",
+       "title": "Class B Airspace"
+      },
+      {
+       "id": "3-2-4",
+       "title": "Class C Airspace"
+      },
+      {
+       "id": "3-2-5",
+       "title": "Class D Airspace"
+      },
+      {
+       "id": "3-2-6",
+       "title": "Class E Airspace"
+      }
+     ]
+    },
+    {
+     "id": "3-3",
+     "title": "Class G Airspace",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap3_section_3.html",
+     "status": "opened",
+     "verified": "2026-12-26",
+     "snapshot": "2026-12-25",
+     "paragraphs": [
+      {
+       "id": "3-3-1",
+       "title": "General"
+      },
+      {
+       "id": "3-3-2",
+       "title": "VFR Requirements"
+      },
+      {
+       "id": "3-3-3",
+       "title": "IFR Requirements"
+      }
+     ]
+    },
+    {
+     "id": "3-4",
+     "title": "Special Use Airspace",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap3_section_4.html",
+     "status": "opened",
+     "verified": "2026-12-26",
+     "paragraphs": [
+      {
+       "id": "3-4-1",
+       "title": "General"
+      },
+      {
+       "id": "3-4-2",
+       "title": "Prohibited Areas"
+      },
+      {
+       "id": "3-4-3",
+       "title": "Restricted Areas"
+      },
+      {
+       "id": "3-4-4",
+       "title": "Warning Areas"
+      },
+      {
+       "id": "3-4-5",
+       "title": "Military Operations Areas"
+      },
+      {
+       "id": "3-4-6",
+       "title": "Alert Areas"
+      },
+      {
+       "id": "3-4-7",
+       "title": "Controlled Firing Areas"
+      },
+      {
+       "id": "3-4-8",
+       "title": "National Security Areas"
+      },
+      {
+       "id": "3-4-9",
+       "title": "Obtaining Special Use Airspace Status"
+      }
+     ]
+    },
+    {
+     "id": "3-5",
+     "title": "Other Airspace Areas",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap3_section_5.html",
+     "status": "opened",
+     "verified": "2026-12-26",
+     "snapshot": "2026-12-26",
+     "paragraphs": [
+      {
+       "id": "3-5-1",
+       "title": "Airport Advisory/Information Services"
+      },
+      {
+       "id": "3-5-2",
+       "title": "Military Training Routes"
+      },
+      {
+       "id": "3-5-3",
+       "title": "Temporary Flight Restrictions"
+      },
+      {
+       "id": "3-5-4",
+       "title": "Parachute Jump Aircraft Operations"
+      },
+      {
+       "id": "3-5-5",
+       "title": "Published VFR Routes"
+      },
+      {
+       "id": "3-5-6",
+       "title": "Terminal Radar Service Area (TRSA)"
+      },
+      {
+       "id": "3-5-7",
+       "title": "Special Air Traffic Rules (SATR) and Special Flight Rules Area (SFRA)"
+      },
+      {
+       "id": "3-5-8",
+       "title": "Washington, DC, Special Flight Rules Area (SFRA) including the Flight Restricted Zone (FRZ)"
+      },
+      {
+       "id": "3-5-9",
+       "title": "Weather Reconnaissance Area (WRA)"
+      },
+      {
+       "id": "3-5-10",
+       "title": "Other Non-Charted Airspace Areas"
+      }
+     ]
+    },
+    {
+     "id": "4-1",
+     "title": "Services Available to Pilots",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_1.html",
+     "status": "opened",
+     "verified": "2026-12-26",
+     "snapshot": "2026-12-25",
+     "paragraphs": [
+      {
+       "id": "4-1-1",
+       "title": "Air Route Traffic Control Centers"
+      },
+      {
+       "id": "4-1-2",
+       "title": "Control Towers"
+      },
+      {
+       "id": "4-1-3",
+       "title": "Flight Service Stations"
+      },
+      {
+       "id": "4-1-4",
+       "title": "Recording and Monitoring"
+      },
+      {
+       "id": "4-1-5",
+       "title": "Communications Release of IFR Aircraft Landing at an Airport Without an Operating Control Tower"
+      },
+      {
+       "id": "4-1-6",
+       "title": "Pilot Visits to Air Traffic Facilities"
+      },
+      {
+       "id": "4-1-7",
+       "title": "Operation Rain Check"
+      },
+      {
+       "id": "4-1-8",
+       "title": "Approach Control Service for VFR Arriving Aircraft"
+      },
+      {
+       "id": "4-1-9",
+       "title": "Traffic Advisory Practices at Airports Without Operating Control Towers"
+      },
+      {
+       "id": "4-1-10",
+       "title": "IFR Approaches/Ground Vehicle Operations"
+      },
+      {
+       "id": "4-1-11",
+       "title": "Designated UNICOM/MULTICOM Frequencies"
+      },
+      {
+       "id": "4-1-12",
+       "title": "Use of UNICOM for ATC Purposes"
+      },
+      {
+       "id": "4-1-13",
+       "title": "Automatic Terminal Information Service (ATIS)"
+      },
+      {
+       "id": "4-1-14",
+       "title": "Automatic Flight Information Service (AFIS) - Alaska FSSs Only"
+      },
+      {
+       "id": "4-1-15",
+       "title": "Radar Traffic Information Service"
+      },
+      {
+       "id": "4-1-16",
+       "title": "Safety Alert"
+      },
+      {
+       "id": "4-1-17",
+       "title": "Radar Assistance to VFR Aircraft"
+      },
+      {
+       "id": "4-1-18",
+       "title": "Radar Services for VFR Aircraft"
+      },
+      {
+       "id": "4-1-19",
+       "title": "Tower En Route Control (TEC)"
+      },
+      {
+       "id": "4-1-20",
+       "title": "Transponder and ADS-B Out Operation"
+      },
+      {
+       "id": "4-1-21",
+       "title": "Airport Reservation Operations and Special Traffic Management Programs"
+      },
+      {
+       "id": "4-1-22",
+       "title": "Requests for Waivers and Authorizations from Title 14, Code of Federal Regulations (14 CFR)"
+      },
+      {
+       "id": "4-1-23",
+       "title": "Weather Systems Processor"
+      }
+     ]
+    },
+    {
+     "id": "4-2",
+     "title": "Radio Communications Phraseology and Techniques",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html",
+     "status": "opened",
+     "verified": "2026-12-26",
+     "snapshot": "2026-12-25",
+     "paragraphs": [
+      {
+       "id": "4-2-1",
+       "title": "General"
+      },
+      {
+       "id": "4-2-2",
+       "title": "Radio Technique"
+      },
+      {
+       "id": "4-2-3",
+       "title": "Contact Procedures"
+      },
+      {
+       "id": "4-2-4",
+       "title": "Aircraft Call Signs"
+      },
+      {
+       "id": "4-2-5",
+       "title": "Description of Interchange or Leased Aircraft"
+      },
+      {
+       "id": "4-2-6",
+       "title": "Ground Station Call Signs"
+      },
+      {
+       "id": "4-2-7",
+       "title": "Phonetic Alphabet"
+      },
+      {
+       "id": "4-2-8",
+       "title": "Figures"
+      },
+      {
+       "id": "4-2-9",
+       "title": "Altitudes and Flight Levels"
+      },
+      {
+       "id": "4-2-10",
+       "title": "Directions"
+      },
+      {
+       "id": "4-2-11",
+       "title": "Speeds"
+      },
+      {
+       "id": "4-2-12",
+       "title": "Time"
+      },
+      {
+       "id": "4-2-13",
+       "title": "Communications with Tower when Aircraft Transmitter or Receiver or Both are Inoperative"
+      },
+      {
+       "id": "4-2-14",
+       "title": "Communications for VFR Flights"
+      }
+     ]
+    },
+    {
+     "id": "4-3",
+     "title": "Airport Operations",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_3.html",
+     "status": "opened",
+     "verified": "2026-12-26",
+     "snapshot": "2026-12-25",
+     "paragraphs": [
+      {
+       "id": "4-3-1",
+       "title": "General"
+      },
+      {
+       "id": "4-3-2",
+       "title": "Airports with an Operating Control Tower"
+      },
+      {
+       "id": "4-3-3",
+       "title": "Traffic Patterns"
+      },
+      {
+       "id": "4-3-4",
+       "title": "Visual Indicators at Airports Without an Operating Control Tower"
+      },
+      {
+       "id": "4-3-5",
+       "title": "Unexpected Maneuvers in the Airport Traffic Pattern"
+      },
+      {
+       "id": "4-3-6",
+       "title": "Use of Runways/Declared Distances"
+      },
+      {
+       "id": "4-3-7",
+       "title": "Low Level Wind Shear/Microburst Detection Systems"
+      },
+      {
+       "id": "4-3-8",
+       "title": "Braking Action Reports and Advisories"
+      },
+      {
+       "id": "4-3-9",
+       "title": "Runway Condition Reports"
+      },
+      {
+       "id": "4-3-10",
+       "title": "Intersection Takeoffs"
+      },
+      {
+       "id": "4-3-11",
+       "title": "Pilot Responsibilities When Conducting Land and Hold Short Operations (LAHSO)"
+      },
+      {
+       "id": "4-3-12",
+       "title": "Low Approach"
+      },
+      {
+       "id": "4-3-13",
+       "title": "Traffic Control Light Signals"
+      },
+      {
+       "id": "4-3-14",
+       "title": "Communications"
+      },
+      {
+       "id": "4-3-15",
+       "title": "Gate Holding Due to Departure Delays"
+      },
+      {
+       "id": "4-3-16",
+       "title": "VFR Flights in Terminal Areas"
+      },
+      {
+       "id": "4-3-17",
+       "title": "VFR Helicopter Operations at Controlled Airports"
+      },
+      {
+       "id": "4-3-18",
+       "title": "Taxiing"
+      },
+      {
+       "id": "4-3-19",
+       "title": "Taxi During Low Visibility"
+      },
+      {
+       "id": "4-3-20",
+       "title": "Standard Taxi Routes"
+      },
+      {
+       "id": "4-3-21",
+       "title": "Exiting the Runway After Landing"
+      },
+      {
+       "id": "4-3-22",
+       "title": "Practice Instrument Approaches"
+      },
+      {
+       "id": "4-3-23",
+       "title": "Option Approach"
+      },
+      {
+       "id": "4-3-24",
+       "title": "Use of Aircraft Lights"
+      },
+      {
+       "id": "4-3-25",
+       "title": "Flight Inspection/'Flight Check' Aircraft in Terminal Areas"
+      },
+      {
+       "id": "4-3-26",
+       "title": "Hand Signals"
+      },
+      {
+       "id": "4-3-27",
+       "title": "Operations at Uncontrolled Airports With ASOS/AWOS"
+      }
+     ]
+    },
+    {
+     "id": "4-4",
+     "title": "ATC Clearances and Aircraft Separation",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html",
+     "status": "opened",
+     "verified": "2026-12-26",
+     "snapshot": "2026-12-25",
+     "paragraphs": [
+      {
+       "id": "4-4-1",
+       "title": "Clearance"
+      },
+      {
+       "id": "4-4-2",
+       "title": "Clearance Prefix"
+      },
+      {
+       "id": "4-4-3",
+       "title": "Clearance Items"
+      },
+      {
+       "id": "4-4-4",
+       "title": "Amended Clearances"
+      },
+      {
+       "id": "4-4-5",
+       "title": "Coded Departure Route (CDR)"
+      },
+      {
+       "id": "4-4-6",
+       "title": "Special VFR Clearances"
+      },
+      {
+       "id": "4-4-7",
+       "title": "Pilot Responsibility upon Clearance Issuance"
+      },
+      {
+       "id": "4-4-8",
+       "title": "IFR Clearance VFR-on-top"
+      },
+      {
+       "id": "4-4-9",
+       "title": "VFR/IFR Flights"
+      },
+      {
+       "id": "4-4-10",
+       "title": "Adherence to Clearance"
+      },
+      {
+       "id": "4-4-11",
+       "title": "IFR Separation Standards"
+      },
+      {
+       "id": "4-4-12",
+       "title": "Speed Adjustments"
+      },
+      {
+       "id": "4-4-13",
+       "title": "Runway Separation"
+      },
+      {
+       "id": "4-4-14",
+       "title": "Visual Separation"
+      },
+      {
+       "id": "4-4-15",
+       "title": "Use of Visual Clearing Procedures and Scanning Techniques"
+      },
+      {
+       "id": "4-4-16",
+       "title": "Traffic Alert and Collision Avoidance System (TCAS I & II)"
+      },
+      {
+       "id": "4-4-17",
+       "title": "Traffic Information Service (TIS)"
+      }
+     ]
+    },
+    {
+     "id": "4-5",
+     "title": "Surveillance Systems",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_5.html",
+     "status": "opened",
+     "verified": "2026-12-26",
+     "snapshot": "2026-12-26",
+     "paragraphs": [
+      {
+       "id": "4-5-1",
+       "title": "Radar"
+      },
+      {
+       "id": "4-5-2",
+       "title": "Air Traffic Control Radar Beacon System (ATCRBS)"
+      },
+      {
+       "id": "4-5-3",
+       "title": "Surveillance Radar"
+      },
+      {
+       "id": "4-5-4",
+       "title": "Precision Approach Radar (PAR)"
+      },
+      {
+       "id": "4-5-5",
+       "title": "Airport Surface Detection Equipment (ASDE-X)/Airport Surface Surveillance Capability (ASSC)"
+      },
+      {
+       "id": "4-5-6",
+       "title": "Traffic Information Service (TIS)"
+      },
+      {
+       "id": "4-5-7",
+       "title": "Automatic Dependent Surveillance-Broadcast (ADS-B) Services"
+      },
+      {
+       "id": "4-5-8",
+       "title": "Traffic Information Service- Broadcast (TIS-B)"
+      },
+      {
+       "id": "4-5-9",
+       "title": "Flight Information Service- Broadcast (FIS-B)"
+      },
+      {
+       "id": "4-5-10",
+       "title": "Automatic Dependent Surveillance-Rebroadcast (ADS-R)"
+      }
+     ]
+    },
+    {
+     "id": "4-6",
+     "title": "RVSM Operational Policy/Procedures",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_6.html",
+     "status": "opened",
+     "verified": "2026-12-26",
+     "snapshot": "2026-12-24",
+     "paragraphs": [
+      {
+       "id": "4-6-1",
+       "title": "Applicability and RVSM Mandate (Date/Time and Area)"
+      },
+      {
+       "id": "4-6-2",
+       "title": "Flight Level Orientation Scheme"
+      },
+      {
+       "id": "4-6-3",
+       "title": "Aircraft and Operator Approval Policy/Procedures, RVSM Monitoring and Databases for Aircraft and Operator Approval"
+      },
+      {
+       "id": "4-6-4",
+       "title": "Flight Planning into RVSM Airspace"
+      },
+      {
+       "id": "4-6-5",
+       "title": "Pilot RVSM Operating Practices and Procedures"
+      },
+      {
+       "id": "4-6-6",
+       "title": "Guidance on Severe Turbulence and Mountain Wave Activity (MWA)"
+      },
+      {
+       "id": "4-6-7",
+       "title": "Guidance on Wake Turbulence"
+      },
+      {
+       "id": "4-6-8",
+       "title": "Pilot/Controller Phraseology"
+      },
+      {
+       "id": "4-6-9",
+       "title": "Contingency Actions: Weather Encounters and Aircraft System Failures that Occur After Entry into RVSM Airspace"
+      },
+      {
+       "id": "4-6-10",
+       "title": "Procedures for Accommodation of Non-RVSM Aircraft"
+      },
+      {
+       "id": "4-6-11",
+       "title": "Non-RVSM Aircraft Requesting Climb to and Descent from Flight Levels Above RVSM Airspace Without Intermediate Level Off"
+      }
+     ]
+    },
+    {
+     "id": "5-1",
+     "title": "Preflight",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_1.html",
+     "status": "opened",
+     "verified": "2026-12-26",
+     "snapshot": "2026-12-25",
+     "paragraphs": [
+      {
+       "id": "5-1-1",
+       "title": "Preflight Preparation"
+      },
+      {
+       "id": "5-1-2",
+       "title": "Follow IFR Procedures Even When Operating VFR"
+      },
+      {
+       "id": "5-1-3",
+       "title": "Notice to Airmen (NOTAM) Service"
+      },
+      {
+       "id": "5-1-4",
+       "title": "Operational Information System (OIS)"
+      },
+      {
+       "id": "5-1-5",
+       "title": "Flight Plan - VFR Flights"
+      },
+      {
+       "id": "5-1-6",
+       "title": "Flight Plan - IFR Flights"
+      },
+      {
+       "id": "5-1-7",
+       "title": "Flight Plans For Military/DoD Use Only"
+      },
+      {
+       "id": "5-1-8",
+       "title": "Flight Plan - Defense VFR (DVFR) Flights"
+      },
+      {
+       "id": "5-1-9",
+       "title": "Single Flights Conducted With Both VFR and IFR Flight Plans"
+      },
+      {
+       "id": "5-1-10",
+       "title": "IFR Operations to High Altitude Destinations"
+      },
+      {
+       "id": "5-1-11",
+       "title": "Flights Outside U.S. Territorial Airspace"
+      },
+      {
+       "id": "5-1-12",
+       "title": "Change in Flight Plan"
+      },
+      {
+       "id": "5-1-13",
+       "title": "Change in Proposed Departure Time"
+      },
+      {
+       "id": "5-1-14",
+       "title": "Closing VFR/DVFR Flight Plans"
+      },
+      {
+       "id": "5-1-15",
+       "title": "Canceling IFR Flight Plan"
+      },
+      {
+       "id": "5-1-16",
+       "title": "RNAV and RNP Operations"
+      },
+      {
+       "id": "5-1-17",
+       "title": "Cold Temperature Operations"
+      }
+     ]
+    },
+    {
+     "id": "5-2",
+     "title": "Departure Procedures",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_2.html",
+     "status": "opened",
+     "verified": "2026-12-26",
+     "snapshot": "2026-12-25",
+     "paragraphs": [
+      {
+       "id": "5-2-1",
+       "title": "Pre-taxi Clearance Procedures"
+      },
+      {
+       "id": "5-2-2",
+       "title": "Automated Pre-Departure Clearance Procedures"
+      },
+      {
+       "id": "5-2-3",
+       "title": "IFR Clearances Off Uncontrolled Airports"
+      },
+      {
+       "id": "5-2-4",
+       "title": "Taxi Clearance"
+      },
+      {
+       "id": "5-2-5",
+       "title": "Line Up and Wait (LUAW)"
+      },
+      {
+       "id": "5-2-6",
+       "title": "Abbreviated IFR Departure Clearance (Cleared...as Filed) Procedures"
+      },
+      {
+       "id": "5-2-7",
+       "title": "Departure Restrictions, Clearance Void Times, Hold for Release, and Release Times"
+      },
+      {
+       "id": "5-2-8",
+       "title": "Departure Control"
+      },
+      {
+       "id": "5-2-9",
+       "title": "Instrument Departure Procedures (DP): ODP, SID, and DVA"
+      }
+     ]
+    },
+    {
+     "id": "5-3",
+     "title": "En Route Procedures",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_3.html",
+     "status": "opened",
+     "verified": "2026-12-26",
+     "snapshot": "2026-12-25",
+     "paragraphs": [
+      {
+       "id": "5-3-1",
+       "title": "ARTCC Communications"
+      },
+      {
+       "id": "5-3-2",
+       "title": "Position Reporting"
+      },
+      {
+       "id": "5-3-3",
+       "title": "Additional Reports"
+      },
+      {
+       "id": "5-3-4",
+       "title": "Airways and Route Systems"
+      },
+      {
+       "id": "5-3-5",
+       "title": "Airway or Route Course Changes"
+      },
+      {
+       "id": "5-3-6",
+       "title": "Changeover Points (COPs)"
+      },
+      {
+       "id": "5-3-7",
+       "title": "Minimum Turning Altitude (MTA)"
+      },
+      {
+       "id": "5-3-8",
+       "title": "Holding"
+      }
+     ]
+    },
+    {
+     "id": "5-4",
+     "title": "Arrival Procedures",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_4.html",
+     "status": "opened",
+     "verified": "2026-12-26",
+     "snapshot": "2026-12-26",
+     "paragraphs": [
+      {
+       "id": "5-4-1",
+       "title": "Standard Terminal Arrival (STAR) Procedures"
+      },
+      {
+       "id": "5-4-2",
+       "title": "Local Flow Traffic Management Program"
+      },
+      {
+       "id": "5-4-3",
+       "title": "Approach Control"
+      },
+      {
+       "id": "5-4-4",
+       "title": "Advance Information on Instrument Approach"
+      },
+      {
+       "id": "5-4-5",
+       "title": "Instrument Approach Procedure (IAP) Charts"
+      },
+      {
+       "id": "5-4-6",
+       "title": "Approach Clearance"
+      },
+      {
+       "id": "5-4-7",
+       "title": "Instrument Approach Procedures"
+      },
+      {
+       "id": "5-4-8",
+       "title": "Special Instrument Approach Procedures"
+      },
+      {
+       "id": "5-4-9",
+       "title": "Procedure Turn and Hold in Lieu of Procedure Turn"
+      },
+      {
+       "id": "5-4-10",
+       "title": "Timed Approaches from a Holding Fix"
+      },
+      {
+       "id": "5-4-11",
+       "title": "Radar Approaches"
+      },
+      {
+       "id": "5-4-12",
+       "title": "Radar Monitoring of Instrument Approaches"
+      },
+      {
+       "id": "5-4-13",
+       "title": "Simultaneous Approaches to Parallel Runways"
+      },
+      {
+       "id": "5-4-14",
+       "title": "Simultaneous Dependent Approaches"
+      },
+      {
+       "id": "5-4-15",
+       "title": "Simultaneous Independent ILS/RNAV/GLS Approaches"
+      },
+      {
+       "id": "5-4-16",
+       "title": "Simultaneous Close Parallel PRM Approaches and Simultaneous Offset Instrument Approaches (SOIA)"
+      },
+      {
+       "id": "5-4-17",
+       "title": "Simultaneous Converging Instrument Approaches"
+      },
+      {
+       "id": "5-4-18",
+       "title": "RNP AR (Authorization Required) Instrument Procedures"
+      },
+      {
+       "id": "5-4-19",
+       "title": "Side-step Maneuver"
+      },
+      {
+       "id": "5-4-20",
+       "title": "Approach and Landing Minimums"
+      },
+      {
+       "id": "5-4-21",
+       "title": "Missed Approach"
+      },
+      {
+       "id": "5-4-22",
+       "title": "Use of Enhanced Flight Vision Systems (EFVS) on Instrument Approaches"
+      },
+      {
+       "id": "5-4-23",
+       "title": "Visual Approach"
+      },
+      {
+       "id": "5-4-24",
+       "title": "Charted Visual Flight Procedure (CVFP)"
+      },
+      {
+       "id": "5-4-25",
+       "title": "Contact Approach"
+      },
+      {
+       "id": "5-4-26",
+       "title": "Landing Priority"
+      },
+      {
+       "id": "5-4-27",
+       "title": "Overhead Approach Maneuver"
+      }
+     ]
+    },
+    {
+     "id": "5-5",
+     "title": "Pilot/Controller Roles and Responsibilities",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_5.html",
+     "status": "opened",
+     "verified": "2026-12-26",
+     "snapshot": "2026-12-25",
+     "paragraphs": [
+      {
+       "id": "5-5-1",
+       "title": "General"
+      },
+      {
+       "id": "5-5-2",
+       "title": "Air Traffic Clearance"
+      },
+      {
+       "id": "5-5-3",
+       "title": "Contact Approach"
+      },
+      {
+       "id": "5-5-4",
+       "title": "Instrument Approach"
+      },
+      {
+       "id": "5-5-5",
+       "title": "Missed Approach"
+      },
+      {
+       "id": "5-5-6",
+       "title": "Vectors"
+      },
+      {
+       "id": "5-5-7",
+       "title": "Safety Alert"
+      },
+      {
+       "id": "5-5-8",
+       "title": "See and Avoid"
+      },
+      {
+       "id": "5-5-9",
+       "title": "Speed Adjustments"
+      },
+      {
+       "id": "5-5-10",
+       "title": "Traffic Advisories (Traffic Information)"
+      },
+      {
+       "id": "5-5-11",
+       "title": "Visual Approach"
+      },
+      {
+       "id": "5-5-12",
+       "title": "Visual Separation"
+      },
+      {
+       "id": "5-5-13",
+       "title": "VFR-on-top"
+      },
+      {
+       "id": "5-5-14",
+       "title": "Instrument Departures"
+      },
+      {
+       "id": "5-5-15",
+       "title": "Minimum Fuel Advisory"
+      },
+      {
+       "id": "5-5-16",
+       "title": "RNAV and RNP Operations"
+      }
+     ]
+    },
+    {
+     "id": "5-6",
+     "title": "National Security and Interception Procedures",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_6.html",
+     "status": "opened",
+     "verified": "2026-12-26",
+     "snapshot": "2026-12-24",
+     "paragraphs": [
+      {
+       "id": "5-6-1",
+       "title": "National Security"
+      },
+      {
+       "id": "5-6-2",
+       "title": "National Security Requirements"
+      },
+      {
+       "id": "5-6-3",
+       "title": "Definitions"
+      },
+      {
+       "id": "5-6-4",
+       "title": "ADIZ Requirements"
+      },
+      {
+       "id": "5-6-5",
+       "title": "Civil Aircraft Operations To or From U.S. Territorial Airspace"
+      },
+      {
+       "id": "5-6-6",
+       "title": "Civil Aircraft Operations Within U.S. Territorial Airspace"
+      },
+      {
+       "id": "5-6-7",
+       "title": "Civil Aircraft Operations Transiting U.S. Territorial Airspace"
+      },
+      {
+       "id": "5-6-8",
+       "title": "Foreign State Aircraft Operations"
+      },
+      {
+       "id": "5-6-9",
+       "title": "FAA/TSA Airspace Waivers"
+      },
+      {
+       "id": "5-6-10",
+       "title": "TSA Aviation Security Programs"
+      },
+      {
+       "id": "5-6-11",
+       "title": "FAA Flight Routing Authorizations"
+      },
+      {
+       "id": "5-6-12",
+       "title": "Emergency Security Control of Air Traffic (ESCAT)"
+      },
+      {
+       "id": "5-6-13",
+       "title": "Interception Procedures"
+      },
+      {
+       "id": "5-6-14",
+       "title": "Interception Signals"
+      },
+      {
+       "id": "5-6-15",
+       "title": "ADIZ Boundaries and Designated Mountainous Areas"
+      },
+      {
+       "id": "5-6-16",
+       "title": "Visual Warning System (VWS)"
+      }
+     ]
+    },
+    {
+     "id": "6-1",
+     "title": "General (emergency)",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap6_section_1.html",
+     "status": "opened",
+     "verified": "2026-12-26",
+     "snapshot": "2026-12-24",
+     "paragraphs": [
+      {
+       "id": "6-1-1",
+       "title": "Pilot Responsibility and Authority"
+      },
+      {
+       "id": "6-1-2",
+       "title": "Emergency Condition- Request Assistance Immediately"
+      }
+     ]
+    },
+    {
+     "id": "6-2",
+     "title": "Emergency Services Available to Pilots",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap6_section_2.html",
+     "status": "opened",
+     "verified": "2026-12-26",
+     "snapshot": "2026-12-25",
+     "paragraphs": [
+      {
+       "id": "6-2-1",
+       "title": "Radar Service for VFR Aircraft in Difficulty"
+      },
+      {
+       "id": "6-2-2",
+       "title": "Transponder Emergency Operation"
+      },
+      {
+       "id": "6-2-3",
+       "title": "Intercept and Escort"
+      },
+      {
+       "id": "6-2-4",
+       "title": "Emergency Locator Transmitter (ELT)"
+      },
+      {
+       "id": "6-2-5",
+       "title": "FAA K-9 Explosives Detection Team Program"
+      },
+      {
+       "id": "6-2-6",
+       "title": "Search and Rescue"
+      }
+     ]
+    },
+    {
+     "id": "6-3",
+     "title": "Distress and Urgency Procedures",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap6_section_3.html",
+     "status": "opened",
+     "verified": "2026-12-26",
+     "snapshot": "2026-12-25",
+     "paragraphs": [
+      {
+       "id": "6-3-1",
+       "title": "Distress and Urgency Communications"
+      },
+      {
+       "id": "6-3-2",
+       "title": "Obtaining Emergency Assistance"
+      },
+      {
+       "id": "6-3-3",
+       "title": "Ditching Procedures"
+      },
+      {
+       "id": "6-3-4",
+       "title": "Special Emergency (Air Piracy)"
+      },
+      {
+       "id": "6-3-5",
+       "title": "Fuel Dumping"
+      }
+     ]
+    },
+    {
+     "id": "6-4",
+     "title": "Two-way Radio Communications Failure",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap6_section_4.html",
+     "status": "opened",
+     "verified": "2026-12-26",
+     "snapshot": "2026-12-26",
+     "paragraphs": [
+      {
+       "id": "6-4-1",
+       "title": "Two-way Radio Communications Failure"
+      },
+      {
+       "id": "6-4-2",
+       "title": "Transponder Operation During Two-way Communications Failure"
+      },
+      {
+       "id": "6-4-3",
+       "title": "Reestablishing Radio Contact"
+      }
+     ]
+    },
+    {
+     "id": "6-5",
+     "title": "Aircraft Rescue and Fire Fighting Communications",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap6_section_5.html",
+     "status": "opened",
+     "verified": "2026-12-26",
+     "paragraphs": [
+      {
+       "id": "6-5-1",
+       "title": "Discrete Emergency Frequency"
+      },
+      {
+       "id": "6-5-2",
+       "title": "Radio Call Signs"
+      },
+      {
+       "id": "6-5-3",
+       "title": "ARFF Emergency Hand Signals"
+      }
+     ]
+    },
+    {
+     "id": "7-1",
+     "title": "Meteorology",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_1.html",
+     "status": "opened",
+     "verified": "2026-12-26",
+     "snapshot": "2026-12-25",
+     "paragraphs": [
+      {
+       "id": "7-1-1",
+       "title": "National Weather Service Aviation Weather Service Program"
+      },
+      {
+       "id": "7-1-2",
+       "title": "FAA Weather Services"
+      },
+      {
+       "id": "7-1-3",
+       "title": "Use of Aviation Weather Products"
+      },
+      {
+       "id": "7-1-4",
+       "title": "Graphical Forecasts for Aviation (GFA)"
+      },
+      {
+       "id": "7-1-5",
+       "title": "Preflight Briefing"
+      },
+      {
+       "id": "7-1-6",
+       "title": "Inflight Aviation Weather Advisories"
+      },
+      {
+       "id": "7-1-7",
+       "title": "Categorical Ceiling and Visibility Conditions"
+      },
+      {
+       "id": "7-1-8",
+       "title": "Inflight Weather Advisory Broadcasts"
+      },
+      {
+       "id": "7-1-9",
+       "title": "Flight Information Services (FIS)"
+      },
+      {
+       "id": "7-1-10",
+       "title": "Weather Observing Programs"
+      },
+      {
+       "id": "7-1-11",
+       "title": "Weather Radar Services"
+      },
+      {
+       "id": "7-1-12",
+       "title": "ATC Inflight Weather Avoidance Assistance"
+      },
+      {
+       "id": "7-1-13",
+       "title": "Runway Visual Range (RVR)"
+      },
+      {
+       "id": "7-1-14",
+       "title": "Reporting of Cloud Heights"
+      },
+      {
+       "id": "7-1-15",
+       "title": "Reporting Prevailing Visibility"
+      },
+      {
+       "id": "7-1-16",
+       "title": "Estimating Intensity of Rain and Ice Pellets"
+      },
+      {
+       "id": "7-1-17",
+       "title": "Estimating Intensity of Snow or Drizzle (Based on Visibility)"
+      },
+      {
+       "id": "7-1-18",
+       "title": "Pilot Weather Reports (PIREPs)"
+      },
+      {
+       "id": "7-1-19",
+       "title": "PIREPs Relating to Airframe Icing"
+      },
+      {
+       "id": "7-1-20",
+       "title": "Definitions of Inflight Icing Terms"
+      },
+      {
+       "id": "7-1-21",
+       "title": "PIREPs Relating to Turbulence"
+      },
+      {
+       "id": "7-1-22",
+       "title": "Wind Shear PIREPs"
+      },
+      {
+       "id": "7-1-23",
+       "title": "Clear Air Turbulence (CAT) PIREPs"
+      },
+      {
+       "id": "7-1-24",
+       "title": "Microbursts"
+      },
+      {
+       "id": "7-1-25",
+       "title": "PIREPs Relating to Volcanic Ash Activity"
+      },
+      {
+       "id": "7-1-26",
+       "title": "Thunderstorms"
+      },
+      {
+       "id": "7-1-27",
+       "title": "Thunderstorm Flying"
+      },
+      {
+       "id": "7-1-28",
+       "title": "Key to Aerodrome Forecast (TAF) and METAR"
+      },
+      {
+       "id": "7-1-29",
+       "title": "ICAO Weather Formats"
+      }
+     ]
+    },
+    {
+     "id": "7-2",
+     "title": "Barometric Altimeter Errors and Setting Procedures",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_2.html",
+     "status": "opened",
+     "verified": "2026-12-26",
+     "snapshot": "2026-12-25",
+     "paragraphs": [
+      {
+       "id": "7-2-1",
+       "title": "General"
+      },
+      {
+       "id": "7-2-2",
+       "title": "Barometric Pressure Altimeter Errors"
+      },
+      {
+       "id": "7-2-3",
+       "title": "Altimeter Errors"
+      }
+     ]
+    },
+    {
+     "id": "7-4",
+     "title": "Wake Turbulence",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_4.html",
+     "status": "opened",
+     "verified": "2026-12-26",
+     "snapshot": "2026-12-26",
+     "paragraphs": [
+      {
+       "id": "7-4-1",
+       "title": "General"
+      },
+      {
+       "id": "7-4-2",
+       "title": "Vortex Generation"
+      },
+      {
+       "id": "7-4-3",
+       "title": "Vortex Strength"
+      },
+      {
+       "id": "7-4-4",
+       "title": "Vortex Behavior"
+      },
+      {
+       "id": "7-4-5",
+       "title": "Operations Problem Areas"
+      },
+      {
+       "id": "7-4-6",
+       "title": "Vortex Avoidance Procedures"
+      },
+      {
+       "id": "7-4-7",
+       "title": "Helicopters"
+      },
+      {
+       "id": "7-4-8",
+       "title": "Pilot Responsibility"
+      },
+      {
+       "id": "7-4-9",
+       "title": "Air Traffic Wake Turbulence Separations"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "7110.65",
+   "title": "FAA Order JO 7110.65CC, Air Traffic Control",
+   "short": "7110.65",
+   "publisher": "FAA",
+   "kind": "order",
+   "edition": "JO 7110.65CC Basic, effective 24 December 2026",
+   "effective": "2026-12-24",
+   "goodFor": "The words controllers are required to use. Explains why ATC says what it says.",
+   "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/",
+   "status": "opened",
+   "verified": "2026-12-26",
+   "sections": [
+    {
+     "id": "2-1",
+     "title": "General (control)",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap2_section_1.html",
+     "status": "opened",
+     "verified": "2026-12-26",
+     "snapshot": "2026-12-24",
+     "paragraphs": [
+      {
+       "id": "2-1-1",
+       "title": "ATC Service"
+      },
+      {
+       "id": "2-1-2",
+       "title": "Duty Priority"
+      },
+      {
+       "id": "2-1-3",
+       "title": "Procedural Preference"
+      },
+      {
+       "id": "2-1-4",
+       "title": "Operational Priority"
+      },
+      {
+       "id": "2-1-5",
+       "title": "Expeditious Compliance"
+      },
+      {
+       "id": "2-1-6",
+       "title": "Safety Alert"
+      },
+      {
+       "id": "2-1-7",
+       "title": "Inflight Equipment Malfunctions"
+      },
+      {
+       "id": "2-1-8",
+       "title": "Minimum Fuel"
+      },
+      {
+       "id": "2-1-9",
+       "title": "Reporting Essential Flight Information"
+      },
+      {
+       "id": "2-1-10",
+       "title": "NAVAID Malfunctions"
+      },
+      {
+       "id": "2-1-11",
+       "title": "Use of MARSA"
+      },
+      {
+       "id": "2-1-12",
+       "title": "Military Procedures"
+      },
+      {
+       "id": "2-1-13",
+       "title": "Formation Flights"
+      },
+      {
+       "id": "2-1-14",
+       "title": "Coordinate Use of Airspace"
+      },
+      {
+       "id": "2-1-15",
+       "title": "Control Transfer"
+      },
+      {
+       "id": "2-1-16",
+       "title": "Surface Areas"
+      },
+      {
+       "id": "2-1-17",
+       "title": "Radio Communications"
+      },
+      {
+       "id": "2-1-18",
+       "title": "Operational Requests"
+      },
+      {
+       "id": "2-1-19",
+       "title": "Wake Turbulence"
+      },
+      {
+       "id": "2-1-20",
+       "title": "Wake Turbulence Cautionary Advisories"
+      },
+      {
+       "id": "2-1-21",
+       "title": "Traffic Advisories"
+      },
+      {
+       "id": "2-1-22",
+       "title": "Unmanned Aircraft System (UAS) Activity Information"
+      },
+      {
+       "id": "2-1-23",
+       "title": "Bird Activity Information"
+      },
+      {
+       "id": "2-1-24",
+       "title": "Transfer of Position Responsibility"
+      },
+      {
+       "id": "2-1-25",
+       "title": "Wheels Down Check"
+      },
+      {
+       "id": "2-1-26",
+       "title": "Supervisory Notification"
+      },
+      {
+       "id": "2-1-27",
+       "title": "Possible Pilot Deviation Notification"
+      },
+      {
+       "id": "2-1-28",
+       "title": "TCAS Resolution Advisories"
+      },
+      {
+       "id": "2-1-29",
+       "title": "RVSM Operations"
+      },
+      {
+       "id": "2-1-30",
+       "title": "Terrain Awareness Warning System (TAWS) Alerts"
+      },
+      {
+       "id": "2-1-31",
+       "title": "\"Blue Lightning\" Events"
+      }
+     ]
+    },
+    {
+     "id": "2-2",
+     "title": "Flight Plans and Control Information",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap2_section_2.html",
+     "status": "opened",
+     "verified": "2026-12-26",
+     "snapshot": "2026-12-23",
+     "paragraphs": [
+      {
+       "id": "2-2-1",
+       "title": "Recording Information"
+      },
+      {
+       "id": "2-2-2",
+       "title": "Forwarding Information"
+      },
+      {
+       "id": "2-2-3",
+       "title": "Forwarding VFR Data"
+      },
+      {
+       "id": "2-2-4",
+       "title": "Military DVFR Departures"
+      },
+      {
+       "id": "2-2-5",
+       "title": "IFR to VFR Flight Plan Change"
+      },
+      {
+       "id": "2-2-6",
+       "title": "IFR Flight Progress Data"
+      },
+      {
+       "id": "2-2-7",
+       "title": "Manual Input of Computer-Assigned Beacon Codes"
+      },
+      {
+       "id": "2-2-8",
+       "title": "ALTRV Information"
+      },
+      {
+       "id": "2-2-9",
+       "title": "Computer Message Verification"
+      },
+      {
+       "id": "2-2-10",
+       "title": "Transmit Proposed Flight Plan"
+      },
+      {
+       "id": "2-2-11",
+       "title": "Forwarding Amended and UTM Data"
+      },
+      {
+       "id": "2-2-12",
+       "title": "Airborne Military Flights"
+      },
+      {
+       "id": "2-2-13",
+       "title": "Forwarding Flight Plan Data Between U.S. ARTCCs and Canadian ACCs"
+      },
+      {
+       "id": "2-2-14",
+       "title": "Teletype Flight Data Format- U.S. ARTCCs - Canadian ACCs"
+      },
+      {
+       "id": "2-2-15",
+       "title": "North American Route Program (NRP) Information"
+      }
+     ]
+    },
+    {
+     "id": "2-4",
+     "title": "Radio and Interphone Communications",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap2_section_4.html",
+     "status": "opened",
+     "verified": "2026-12-26",
+     "snapshot": "2026-12-24",
+     "paragraphs": [
+      {
+       "id": "2-4-1",
+       "title": "Radio Communications"
+      },
+      {
+       "id": "2-4-2",
+       "title": "Monitoring"
+      },
+      {
+       "id": "2-4-3",
+       "title": "Pilot Acknowledgment/Readback"
+      },
+      {
+       "id": "2-4-4",
+       "title": "Authorized Interruptions"
+      },
+      {
+       "id": "2-4-5",
+       "title": "Authorized Transmissions"
+      },
+      {
+       "id": "2-4-6",
+       "title": "False or Deceptive Communications"
+      },
+      {
+       "id": "2-4-7",
+       "title": "Authorized Relays"
+      },
+      {
+       "id": "2-4-8",
+       "title": "Radio Message Format"
+      },
+      {
+       "id": "2-4-9",
+       "title": "Abbreviated Transmissions"
+      },
+      {
+       "id": "2-4-10",
+       "title": "Interphone Transmission Priorities"
+      },
+      {
+       "id": "2-4-11",
+       "title": "Priority Interruption"
+      },
+      {
+       "id": "2-4-12",
+       "title": "Interphone Message Format"
+      },
+      {
+       "id": "2-4-13",
+       "title": "Interphone Message Termination"
+      },
+      {
+       "id": "2-4-14",
+       "title": "Words and Phrases"
+      },
+      {
+       "id": "2-4-15",
+       "title": "Emphasis for Clarity"
+      },
+      {
+       "id": "2-4-16",
+       "title": "ICAO Phonetics"
+      },
+      {
+       "id": "2-4-17",
+       "title": "Numbers Usage"
+      },
+      {
+       "id": "2-4-18",
+       "title": "Number Clarification"
+      },
+      {
+       "id": "2-4-19",
+       "title": "Facility Identification"
+      },
+      {
+       "id": "2-4-20",
+       "title": "Aircraft Identification"
+      },
+      {
+       "id": "2-4-21",
+       "title": "Description of Aircraft Types"
+      },
+      {
+       "id": "2-4-22",
+       "title": "Airspace Classes"
+      }
+     ]
+    },
+    {
+     "id": "2-6",
+     "title": "Weather Information",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap2_section_6.html",
+     "status": "opened",
+     "verified": "2026-12-26",
+     "paragraphs": [
+      {
+       "id": "2-6-1",
+       "title": "Familiarization"
+      },
+      {
+       "id": "2-6-2",
+       "title": "PIREP Solicitation and Dissemination"
+      },
+      {
+       "id": "2-6-3",
+       "title": "Reporting Weather Conditions"
+      },
+      {
+       "id": "2-6-4",
+       "title": "Issuing Weather and Chaff Areas"
+      },
+      {
+       "id": "2-6-5",
+       "title": "Disseminating Official Weather Information"
+      },
+      {
+       "id": "2-6-6",
+       "title": "Hazardous Inflight Weather Advisory"
+      }
+     ]
+    },
+    {
+     "id": "2-7",
+     "title": "Altimeter Settings",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap2_section_7.html",
+     "status": "opened",
+     "verified": "2026-12-26",
+     "snapshot": "2026-12-14",
+     "paragraphs": [
+      {
+       "id": "2-7-1",
+       "title": "Current Settings"
+      },
+      {
+       "id": "2-7-2",
+       "title": "Altimeter Setting Issuance Below Lowest Usable FL"
+      },
+      {
+       "id": "2-7-3",
+       "title": "Altimeter Settings Greater Than 31.00 Inches Mercury"
+      }
+     ]
+    },
+    {
+     "id": "2-9",
+     "title": "Automatic Terminal Information Service Procedures",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap2_section_9.html",
+     "status": "opened",
+     "verified": "2026-12-26",
+     "snapshot": "2026-12-25",
+     "paragraphs": [
+      {
+       "id": "2-9-1",
+       "title": "Application"
+      },
+      {
+       "id": "2-9-2",
+       "title": "Operating Procedures"
+      },
+      {
+       "id": "2-9-3",
+       "title": "Content"
+      }
+     ]
+    },
+    {
+     "id": "3-1",
+     "title": "General (terminal)",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap3_section_1.html",
+     "status": "opened",
+     "verified": "2026-12-26",
+     "snapshot": "2026-12-24",
+     "paragraphs": [
+      {
+       "id": "3-1-1",
+       "title": "Provide Service"
+      },
+      {
+       "id": "3-1-2",
+       "title": "Preventive Control"
+      },
+      {
+       "id": "3-1-3",
+       "title": "Use of Active Runways"
+      },
+      {
+       "id": "3-1-4",
+       "title": "Coordination Between Local and Ground Controllers"
+      },
+      {
+       "id": "3-1-5",
+       "title": "Vehicles/Equipment/Personnel Near/On Runways"
+      },
+      {
+       "id": "3-1-6",
+       "title": "Traffic Information"
+      },
+      {
+       "id": "3-1-7",
+       "title": "Position Determination"
+      },
+      {
+       "id": "3-1-8",
+       "title": "Low Level Wind Shear/Microburst Advisories"
+      },
+      {
+       "id": "3-1-9",
+       "title": "Use of Tower Radar Displays"
+      },
+      {
+       "id": "3-1-10",
+       "title": "Observed Abnormalities"
+      },
+      {
+       "id": "3-1-11",
+       "title": "Surface Area Restrictions"
+      },
+      {
+       "id": "3-1-12",
+       "title": "Visually Scanning Runways"
+      },
+      {
+       "id": "3-1-13",
+       "title": "Establishing Two-Way Communications"
+      },
+      {
+       "id": "3-1-14",
+       "title": "Ground Operations When Volcanic Ash is Present"
+      },
+      {
+       "id": "3-1-15",
+       "title": "Ground Operations Related to Three/Four-hour Tarmac Rule"
+      }
+     ]
+    },
+    {
+     "id": "3-2",
+     "title": "Visual Signals",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap3_section_2.html",
+     "status": "opened",
+     "verified": "2026-12-26",
+     "snapshot": "2026-12-23",
+     "paragraphs": [
+      {
+       "id": "3-2-1",
+       "title": "Light Signals"
+      },
+      {
+       "id": "3-2-2",
+       "title": "Warning Signal"
+      },
+      {
+       "id": "3-2-3",
+       "title": "Receiver-Only Acknowledgment"
+      }
+     ]
+    },
+    {
+     "id": "3-3",
+     "title": "Airport Conditions",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap3_section_3.html",
+     "status": "opened",
+     "verified": "2026-12-26",
+     "snapshot": "2026-12-23",
+     "paragraphs": [
+      {
+       "id": "3-3-1",
+       "title": "Landing Area Condition"
+      },
+      {
+       "id": "3-3-2",
+       "title": "Closed/Unsafe Runway Information"
+      },
+      {
+       "id": "3-3-3",
+       "title": "Timely Information"
+      },
+      {
+       "id": "3-3-4",
+       "title": "Braking Action"
+      },
+      {
+       "id": "3-3-5",
+       "title": "Braking Action Advisories"
+      },
+      {
+       "id": "3-3-6",
+       "title": "Arresting System Operation"
+      },
+      {
+       "id": "3-3-7",
+       "title": "FAR Field Monitor (FFM) Remote Status Unit"
+      }
+     ]
+    },
+    {
+     "id": "3-7",
+     "title": "Taxi and Ground Movement Procedures",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap3_section_7.html",
+     "status": "opened",
+     "verified": "2026-12-26",
+     "snapshot": "2026-12-25",
+     "paragraphs": [
+      {
+       "id": "3-7-1",
+       "title": "Ground Traffic Movement"
+      },
+      {
+       "id": "3-7-2",
+       "title": "Taxi and Ground Movement Operations"
+      },
+      {
+       "id": "3-7-3",
+       "title": "Ground Operations"
+      },
+      {
+       "id": "3-7-4",
+       "title": "Runway Proximity"
+      },
+      {
+       "id": "3-7-5",
+       "title": "Precision Approach Critical Area"
+      },
+      {
+       "id": "3-7-6",
+       "title": "Precision Obstacle Free Zone (POFZ) and Final Approach Obstacle Clearance Surfaces (OCS)"
+      }
+     ]
+    },
+    {
+     "id": "3-8",
+     "title": "Spacing and Sequencing",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap3_section_8.html",
+     "status": "opened",
+     "verified": "2026-12-26",
+     "snapshot": "2026-12-25",
+     "paragraphs": [
+      {
+       "id": "3-8-1",
+       "title": "Sequence/Spacing Application"
+      },
+      {
+       "id": "3-8-2",
+       "title": "Touch-and-Go or Stop-and-Go or Low Approach"
+      },
+      {
+       "id": "3-8-3",
+       "title": "Simultaneous Same Direction Operation"
+      },
+      {
+       "id": "3-8-4",
+       "title": "Simultaneous Opposite Direction Operation"
+      }
+     ]
+    },
+    {
+     "id": "3-9",
+     "title": "Departure Procedures and Separation",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap3_section_9.html",
+     "status": "opened",
+     "verified": "2026-12-26",
+     "snapshot": "2026-12-25",
+     "paragraphs": [
+      {
+       "id": "3-9-1",
+       "title": "Departure Information"
+      },
+      {
+       "id": "3-9-2",
+       "title": "Departure Delay Information"
+      },
+      {
+       "id": "3-9-3",
+       "title": "Departure Control Instructions"
+      },
+      {
+       "id": "3-9-4",
+       "title": "Line Up and Wait (LUAW)"
+      },
+      {
+       "id": "3-9-5",
+       "title": "Anticipating Separation"
+      },
+      {
+       "id": "3-9-6",
+       "title": "Same Runway Separation"
+      },
+      {
+       "id": "3-9-7",
+       "title": "Wake Turbulence Separation for Intersection Departures"
+      },
+      {
+       "id": "3-9-8",
+       "title": "Intersecting Runway/Intersecting Flight Path Operations"
+      },
+      {
+       "id": "3-9-9",
+       "title": "Nonintersecting Converging Runway Operations"
+      },
+      {
+       "id": "3-9-10",
+       "title": "Takeoff Clearance"
+      },
+      {
+       "id": "3-9-11",
+       "title": "Cancellation of Takeoff Clearance"
+      }
+     ]
+    },
+    {
+     "id": "3-10",
+     "title": "Arrival Procedures and Separation",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap3_section_10.html",
+     "status": "opened",
+     "verified": "2026-12-26",
+     "snapshot": "2026-12-25",
+     "paragraphs": [
+      {
+       "id": "3-10-1",
+       "title": "Landing Information"
+      },
+      {
+       "id": "3-10-2",
+       "title": "Forwarding Approach Information by Nonapproach Control Facilities"
+      },
+      {
+       "id": "3-10-3",
+       "title": "Same Runway Separation"
+      },
+      {
+       "id": "3-10-4",
+       "title": "Intersecting Runway/Intersecting Flight Path Operations"
+      },
+      {
+       "id": "3-10-5",
+       "title": "Landing Clearance"
+      },
+      {
+       "id": "3-10-6",
+       "title": "Anticipating Separation"
+      },
+      {
+       "id": "3-10-7",
+       "title": "Landing Clearance Without Observation"
+      },
+      {
+       "id": "3-10-8",
+       "title": "Withholding Landing Clearance"
+      },
+      {
+       "id": "3-10-9",
+       "title": "Runway Exiting"
+      },
+      {
+       "id": "3-10-10",
+       "title": "Altitude Restricted Low Approach"
+      },
+      {
+       "id": "3-10-11",
+       "title": "Closed Traffic"
+      },
+      {
+       "id": "3-10-12",
+       "title": "Overhead Maneuver"
+      },
+      {
+       "id": "3-10-13",
+       "title": "Simulated Flameout (SFO) Approaches/Emergency Landing Pattern (ELP) Operations/Practice Precautionary Approaches"
+      }
+     ]
+    },
+    {
+     "id": "3-11",
+     "title": "Helicopter Operations",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap3_section_11.html",
+     "status": "opened",
+     "verified": "2026-12-26",
+     "snapshot": "2026-12-26",
+     "paragraphs": [
+      {
+       "id": "3-11-1",
+       "title": "Taxi and Ground Movement Operation"
+      },
+      {
+       "id": "3-11-2",
+       "title": "Helicopter/Powered-Lift Takeoff Clearance"
+      },
+      {
+       "id": "3-11-3",
+       "title": "Helicopter/Powered-Lift Departure Separation"
+      },
+      {
+       "id": "3-11-4",
+       "title": "Helicopter/Powered-Lift Arrival Separation"
+      },
+      {
+       "id": "3-11-5",
+       "title": "Simultaneous Landings or Takeoffs"
+      },
+      {
+       "id": "3-11-6",
+       "title": "Helicopter/Powered-Lift Landing Clearance"
+      }
+     ]
+    },
+    {
+     "id": "4-2",
+     "title": "Clearances",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap4_section_2.html",
+     "status": "opened",
+     "verified": "2026-12-26",
+     "paragraphs": [
+      {
+       "id": "4-2-1",
+       "title": "Clearance Items"
+      },
+      {
+       "id": "4-2-2",
+       "title": "Clearance Prefix"
+      },
+      {
+       "id": "4-2-3",
+       "title": "Delivery Instructions"
+      },
+      {
+       "id": "4-2-4",
+       "title": "Clearance Relay"
+      },
+      {
+       "id": "4-2-5",
+       "title": "Route or Altitude Amendments"
+      },
+      {
+       "id": "4-2-6",
+       "title": "Through Clearances"
+      },
+      {
+       "id": "4-2-7",
+       "title": "ALTRV Clearance"
+      },
+      {
+       "id": "4-2-8",
+       "title": "IFR-VFR and VFR-IFR Flights"
+      },
+      {
+       "id": "4-2-9",
+       "title": "Clearance Items"
+      },
+      {
+       "id": "4-2-10",
+       "title": "Cancellation of IFR Flight Plan"
+      }
+     ]
+    },
+    {
+     "id": "4-3",
+     "title": "Departure Procedures",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap4_section_3.html",
+     "status": "opened",
+     "verified": "2026-12-26",
+     "snapshot": "2026-12-25",
+     "paragraphs": [
+      {
+       "id": "4-3-1",
+       "title": "Departure Terminology"
+      },
+      {
+       "id": "4-3-2",
+       "title": "Departure Clearances"
+      },
+      {
+       "id": "4-3-3",
+       "title": "Abbreviated Departure Clearance"
+      },
+      {
+       "id": "4-3-4",
+       "title": "Departure Release, Hold for Release, Release Times, Departure Restrictions, and Clearance Void Times"
+      },
+      {
+       "id": "4-3-5",
+       "title": "Ground Stop"
+      },
+      {
+       "id": "4-3-6",
+       "title": "Delay Sequencing"
+      },
+      {
+       "id": "4-3-7",
+       "title": "Forward Departure Delay Information"
+      },
+      {
+       "id": "4-3-8",
+       "title": "Coordination with Receiving Facility"
+      },
+      {
+       "id": "4-3-9",
+       "title": "VFR Release of IFR Departure"
+      },
+      {
+       "id": "4-3-10",
+       "title": "Forwarding Departure Times"
+      }
+     ]
+    },
+    {
+     "id": "4-4",
+     "title": "Route Assignment",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap4_section_4.html",
+     "status": "opened",
+     "verified": "2026-12-26",
+     "snapshot": "2026-12-25",
+     "paragraphs": [
+      {
+       "id": "4-4-1",
+       "title": "Route Use"
+      },
+      {
+       "id": "4-4-2",
+       "title": "Route Structure Transitions"
+      },
+      {
+       "id": "4-4-3",
+       "title": "Degree-Distance Route Definition for Military Operations"
+      },
+      {
+       "id": "4-4-4",
+       "title": "Alternative Routes"
+      },
+      {
+       "id": "4-4-5",
+       "title": "Class G Airspace"
+      },
+      {
+       "id": "4-4-6",
+       "title": "Direct Clearances"
+      }
+     ]
+    },
+    {
+     "id": "4-5",
+     "title": "Altitude Assignment and Verification",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap4_section_5.html",
+     "status": "opened",
+     "verified": "2026-12-26",
+     "snapshot": "2026-12-25",
+     "paragraphs": [
+      {
+       "id": "4-5-1",
+       "title": "Vertical Separation Minima"
+      },
+      {
+       "id": "4-5-2",
+       "title": "Flight Direction"
+      },
+      {
+       "id": "4-5-3",
+       "title": "Exceptions"
+      },
+      {
+       "id": "4-5-4",
+       "title": "Lowest Usable Flight Level"
+      },
+      {
+       "id": "4-5-5",
+       "title": "Adjusted Minimum Flight Level"
+      },
+      {
+       "id": "4-5-6",
+       "title": "Minimum En Route Altitudes (MEA)"
+      },
+      {
+       "id": "4-5-7",
+       "title": "Altitude Information"
+      },
+      {
+       "id": "4-5-8",
+       "title": "Anticipated Altitude Changes"
+      },
+      {
+       "id": "4-5-9",
+       "title": "Altitude Confirmation- Nonradar"
+      }
+     ]
+    },
+    {
+     "id": "4-6",
+     "title": "Holding Aircraft",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap4_section_6.html",
+     "status": "opened",
+     "verified": "2026-12-26",
+     "snapshot": "2026-12-23",
+     "paragraphs": [
+      {
+       "id": "4-6-1",
+       "title": "Clearance to Holding Fix"
+      },
+      {
+       "id": "4-6-2",
+       "title": "Clearance Beyond Fix"
+      },
+      {
+       "id": "4-6-3",
+       "title": "Delays"
+      },
+      {
+       "id": "4-6-4",
+       "title": "Holding Instructions"
+      },
+      {
+       "id": "4-6-5",
+       "title": "Visual Holding Points"
+      },
+      {
+       "id": "4-6-6",
+       "title": "Holding Flight Path Deviation"
+      },
+      {
+       "id": "4-6-7",
+       "title": "Unmonitored NAVAIDs"
+      },
+      {
+       "id": "4-6-8",
+       "title": "ILS Protection/Critical Areas"
+      }
+     ]
+    },
+    {
+     "id": "4-7",
+     "title": "Arrival Procedures",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap4_section_7.html",
+     "status": "opened",
+     "verified": "2026-12-26",
+     "snapshot": "2026-12-22",
+     "paragraphs": [
+      {
+       "id": "4-7-1",
+       "title": "Clearance Information"
+      },
+      {
+       "id": "4-7-2",
+       "title": "Advance Descent Clearance"
+      },
+      {
+       "id": "4-7-3",
+       "title": "Single Frequency Approaches (SFA)"
+      },
+      {
+       "id": "4-7-4",
+       "title": "Radio Frequency and Radar Beacon Changes for Military Aircraft"
+      },
+      {
+       "id": "4-7-5",
+       "title": "Military Turbojet En Route Descent"
+      },
+      {
+       "id": "4-7-6",
+       "title": "Arrival Information"
+      },
+      {
+       "id": "4-7-7",
+       "title": "Weather Information"
+      },
+      {
+       "id": "4-7-8",
+       "title": "Below Minima Report by Pilot"
+      },
+      {
+       "id": "4-7-9",
+       "title": "Transfer of Jurisdiction"
+      },
+      {
+       "id": "4-7-10",
+       "title": "Approach Information"
+      },
+      {
+       "id": "4-7-11",
+       "title": "Arrival Information by Approach Control Facilities"
+      },
+      {
+       "id": "4-7-12",
+       "title": "Airport Conditions"
+      },
+      {
+       "id": "4-7-13",
+       "title": "Switching ILS Runways"
+      }
+     ]
+    },
+    {
+     "id": "4-8",
+     "title": "Approach Clearance Procedures",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap4_section_8.html",
+     "status": "opened",
+     "verified": "2026-12-26",
+     "snapshot": "2026-12-21",
+     "paragraphs": [
+      {
+       "id": "4-8-1",
+       "title": "Approach Clearance"
+      },
+      {
+       "id": "4-8-2",
+       "title": "Approach Clearance to Uncontrolled Airports"
+      },
+      {
+       "id": "4-8-3",
+       "title": "Relayed Approach Clearance"
+      },
+      {
+       "id": "4-8-4",
+       "title": "Altitude Assignment for Military High Altitude Instrument Approaches"
+      },
+      {
+       "id": "4-8-5",
+       "title": "Specifying Altitude"
+      },
+      {
+       "id": "4-8-6",
+       "title": "Circling Approach"
+      },
+      {
+       "id": "4-8-7",
+       "title": "Side-Step Maneuver"
+      },
+      {
+       "id": "4-8-8",
+       "title": "Communications Release"
+      },
+      {
+       "id": "4-8-9",
+       "title": "Missed Approach"
+      },
+      {
+       "id": "4-8-10",
+       "title": "Approach Information"
+      },
+      {
+       "id": "4-8-11",
+       "title": "Practice Instrument Approaches"
+      },
+      {
+       "id": "4-8-12",
+       "title": "Low Approach and Touch-and-Go"
+      }
+     ]
+    },
+    {
+     "id": "5-1",
+     "title": "General (radar)",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap5_section_1.html",
+     "status": "opened",
+     "verified": "2026-12-26",
+     "snapshot": "2026-12-19",
+     "paragraphs": [
+      {
+       "id": "5-1-1",
+       "title": "Presentation and Equipment Performance"
+      },
+      {
+       "id": "5-1-2",
+       "title": "ATC Surveillance Source Use"
+      },
+      {
+       "id": "5-1-3",
+       "title": "Electronic Attack (EA) Activity"
+      },
+      {
+       "id": "5-1-4",
+       "title": "Merging Target Procedures"
+      },
+      {
+       "id": "5-1-5",
+       "title": "Holding Pattern Surveillance"
+      },
+      {
+       "id": "5-1-6",
+       "title": "Deviation Advisories"
+      },
+      {
+       "id": "5-1-7",
+       "title": "Manual Fix Posting"
+      },
+      {
+       "id": "5-1-8",
+       "title": "Position Reporting"
+      },
+      {
+       "id": "5-1-9",
+       "title": "Radar Service Termination"
+      }
+     ]
+    },
+    {
+     "id": "5-2",
+     "title": "Beacon/ADS-B Systems",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap5_section_2.html",
+     "status": "opened",
+     "verified": "2026-12-26",
+     "snapshot": "2026-12-23",
+     "paragraphs": [
+      {
+       "id": "5-2-1",
+       "title": "Assignment Criteria"
+      },
+      {
+       "id": "5-2-2",
+       "title": "Radar Beacon Code Changes"
+      },
+      {
+       "id": "5-2-3",
+       "title": "Emergency Code Assignment"
+      },
+      {
+       "id": "5-2-4",
+       "title": "Radio Failure"
+      },
+      {
+       "id": "5-2-5",
+       "title": "Hijack/Unlawful Interference"
+      },
+      {
+       "id": "5-2-6",
+       "title": "Unmanned Aircraft Systems (UAS) Lost Link"
+      },
+      {
+       "id": "5-2-7",
+       "title": "VFR Code Assignments"
+      },
+      {
+       "id": "5-2-8",
+       "title": "Beacon Codes for Pressure Suit Flights and Flights Above FL 600"
+      },
+      {
+       "id": "5-2-9",
+       "title": "Air Defense Exercise Beacon Code Assignment"
+      },
+      {
+       "id": "5-2-10",
+       "title": "Standby Operation"
+      },
+      {
+       "id": "5-2-11",
+       "title": "Code Monitor"
+      },
+      {
+       "id": "5-2-12",
+       "title": "Failure to Display Assigned Beacon Code or Inoperative/Malfunctioning Transponder"
+      },
+      {
+       "id": "5-2-13",
+       "title": "Inoperative or Malfunctioning Interrogator"
+      },
+      {
+       "id": "5-2-14",
+       "title": "Failed Transponder or ADS-B Out Transmitter"
+      },
+      {
+       "id": "5-2-15",
+       "title": "Validation of Mode C Altitude Readout"
+      },
+      {
+       "id": "5-2-16",
+       "title": "Altitude Confirmation- Mode C"
+      },
+      {
+       "id": "5-2-17",
+       "title": "Altitude Confirmation- Non-Mode C"
+      },
+      {
+       "id": "5-2-18",
+       "title": "Automatic Altitude Reporting"
+      },
+      {
+       "id": "5-2-19",
+       "title": "Inflight Deviations from Transponder/Mode C Requirements Between 10,000 Feet and 18,000 Feet"
+      },
+      {
+       "id": "5-2-20",
+       "title": "Beacon Termination"
+      },
+      {
+       "id": "5-2-21",
+       "title": "Altitude Filters"
+      },
+      {
+       "id": "5-2-22",
+       "title": "Inoperative or Malfunctioning ADS-B Transmitter"
+      },
+      {
+       "id": "5-2-23",
+       "title": "ADS-B Alerts"
+      },
+      {
+       "id": "5-2-24",
+       "title": "ADS-B Out OFF Operations"
+      }
+     ]
+    },
+    {
+     "id": "5-3",
+     "title": "Radar Identification",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap5_section_3.html",
+     "status": "opened",
+     "verified": "2026-12-26",
+     "snapshot": "2026-12-23",
+     "paragraphs": [
+      {
+       "id": "5-3-1",
+       "title": "Application"
+      },
+      {
+       "id": "5-3-2",
+       "title": "Primary Radar Identification Methods"
+      },
+      {
+       "id": "5-3-3",
+       "title": "Beacon/ADS-B Identification Methods"
+      },
+      {
+       "id": "5-3-4",
+       "title": "Terminal Automation Systems Identification Methods"
+      },
+      {
+       "id": "5-3-5",
+       "title": "Questionable Identification"
+      },
+      {
+       "id": "5-3-6",
+       "title": "Position Information"
+      },
+      {
+       "id": "5-3-7",
+       "title": "Identification Status"
+      },
+      {
+       "id": "5-3-8",
+       "title": "Data Blocks (En Route)"
+      },
+      {
+       "id": "5-3-9",
+       "title": "Data Blocks (Terminal)"
+      }
+     ]
+    },
+    {
+     "id": "5-5",
+     "title": "Radar Separation",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap5_section_5.html",
+     "status": "opened",
+     "verified": "2026-12-26",
+     "snapshot": "2026-12-24",
+     "paragraphs": [
+      {
+       "id": "5-5-1",
+       "title": "Application"
+      },
+      {
+       "id": "5-5-2",
+       "title": "Target Separation"
+      },
+      {
+       "id": "5-5-3",
+       "title": "Target Resolution"
+      },
+      {
+       "id": "5-5-4",
+       "title": "Minima"
+      },
+      {
+       "id": "5-5-5",
+       "title": "Vertical Application"
+      },
+      {
+       "id": "5-5-6",
+       "title": "Exceptions"
+      },
+      {
+       "id": "5-5-7",
+       "title": "Passing or Diverging"
+      },
+      {
+       "id": "5-5-8",
+       "title": "Additional Separation for Formation Flights"
+      },
+      {
+       "id": "5-5-9",
+       "title": "Separation from Obstructions"
+      },
+      {
+       "id": "5-5-10",
+       "title": "Adjacent Airspace"
+      },
+      {
+       "id": "5-5-11",
+       "title": "Edge of Scope"
+      },
+      {
+       "id": "5-5-12",
+       "title": "Beacon Target Displacement"
+      }
+     ]
+    },
+    {
+     "id": "5-6",
+     "title": "Vectoring",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap5_section_6.html",
+     "status": "opened",
+     "verified": "2026-12-26",
+     "snapshot": "2026-12-23",
+     "paragraphs": [
+      {
+       "id": "5-6-1",
+       "title": "Application"
+      },
+      {
+       "id": "5-6-2",
+       "title": "Methods"
+      },
+      {
+       "id": "5-6-3",
+       "title": "Vectors Below Minimum Altitude"
+      }
+     ]
+    },
+    {
+     "id": "5-7",
+     "title": "Speed Adjustment",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap5_section_7.html",
+     "status": "opened",
+     "verified": "2026-12-26",
+     "snapshot": "2026-12-22",
+     "paragraphs": [
+      {
+       "id": "5-7-1",
+       "title": "Application"
+      },
+      {
+       "id": "5-7-2",
+       "title": "Methods"
+      },
+      {
+       "id": "5-7-3",
+       "title": "Speed Assignments"
+      },
+      {
+       "id": "5-7-4",
+       "title": "Termination"
+      }
+     ]
+    },
+    {
+     "id": "5-8",
+     "title": "Radar Departures",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap5_section_8.html",
+     "status": "opened",
+     "verified": "2026-12-26",
+     "snapshot": "2026-12-25",
+     "paragraphs": [
+      {
+       "id": "5-8-1",
+       "title": "Procedures"
+      },
+      {
+       "id": "5-8-2",
+       "title": "Initial Heading"
+      },
+      {
+       "id": "5-8-3",
+       "title": "Successive or Simultaneous Departures"
+      },
+      {
+       "id": "5-8-4",
+       "title": "Departure and Arrival"
+      },
+      {
+       "id": "5-8-5",
+       "title": "Departures and Arrivals on Parallel or Nonintersecting Diverging Runways"
+      }
+     ]
+    },
+    {
+     "id": "5-9",
+     "title": "Radar Arrivals",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap5_section_9.html",
+     "status": "opened",
+     "verified": "2026-12-26",
+     "snapshot": "2026-12-25",
+     "paragraphs": [
+      {
+       "id": "5-9-1",
+       "title": "Vectors to Final Approach Course"
+      },
+      {
+       "id": "5-9-2",
+       "title": "Final Approach Course Interception"
+      },
+      {
+       "id": "5-9-3",
+       "title": "Vectors Across Final Approach Course"
+      },
+      {
+       "id": "5-9-4",
+       "title": "Arrival Instructions"
+      },
+      {
+       "id": "5-9-5",
+       "title": "Approach Separation Responsibility"
+      },
+      {
+       "id": "5-9-6",
+       "title": "Simultaneous Dependent Approaches"
+      },
+      {
+       "id": "5-9-7",
+       "title": "Simultaneous Independent Approaches- Dual & Triple"
+      },
+      {
+       "id": "5-9-8",
+       "title": "Simultaneous Independent Close Parallel Approaches- PRM Approaches"
+      },
+      {
+       "id": "5-9-9",
+       "title": "Simultaneous Offset Instrument Approaches (SOIA)"
+      },
+      {
+       "id": "5-9-10",
+       "title": "Simultaneous Independent Approaches to Widely-Spaced Parallel Runways Without Final Monitors"
+      },
+      {
+       "id": "5-9-11",
+       "title": "Transitional Procedure"
+      }
+     ]
+    },
+    {
+     "id": "5-10",
+     "title": "Radar Approaches- Terminal",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap5_section_10.html",
+     "status": "opened",
+     "verified": "2026-12-26",
+     "snapshot": "2026-12-19",
+     "paragraphs": [
+      {
+       "id": "5-10-1",
+       "title": "Application"
+      },
+      {
+       "id": "5-10-2",
+       "title": "Approach Information"
+      },
+      {
+       "id": "5-10-3",
+       "title": "No-Gyro Approach"
+      },
+      {
+       "id": "5-10-4",
+       "title": "Lost Communications"
+      },
+      {
+       "id": "5-10-5",
+       "title": "Radar Contact Lost"
+      },
+      {
+       "id": "5-10-6",
+       "title": "Landing Check"
+      },
+      {
+       "id": "5-10-7",
+       "title": "Position Information"
+      },
+      {
+       "id": "5-10-8",
+       "title": "Final Controller Changeover"
+      },
+      {
+       "id": "5-10-9",
+       "title": "Communications Check"
+      },
+      {
+       "id": "5-10-10",
+       "title": "Transmission Acknowledgment"
+      },
+      {
+       "id": "5-10-11",
+       "title": "Missed Approach"
+      },
+      {
+       "id": "5-10-12",
+       "title": "Low Approach and Touch-and-Go"
+      },
+      {
+       "id": "5-10-13",
+       "title": "Tower Clearance"
+      },
+      {
+       "id": "5-10-14",
+       "title": "Final Approach Abnormalities"
+      },
+      {
+       "id": "5-10-15",
+       "title": "Military Single Frequency Approaches"
+      }
+     ]
+    },
+    {
+     "id": "7-1",
+     "title": "General (visual)",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap7_section_1.html",
+     "status": "opened",
+     "verified": "2026-12-26",
+     "paragraphs": [
+      {
+       "id": "7-1-1",
+       "title": "Class A Airspace Restrictions"
+      },
+      {
+       "id": "7-1-2",
+       "title": "VFR Conditions"
+      },
+      {
+       "id": "7-1-3",
+       "title": "Approach Control Service for VFR Arriving Aircraft"
+      },
+      {
+       "id": "7-1-4",
+       "title": "Visual Holding of VFR Aircraft"
+      }
+     ]
+    },
+    {
+     "id": "7-2",
+     "title": "Visual Separation",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap7_section_2.html",
+     "status": "opened",
+     "verified": "2026-12-26",
+     "snapshot": "2026-12-25",
+     "paragraphs": [
+      {
+       "id": "7-2-1",
+       "title": "Visual Separation"
+      }
+     ]
+    },
+    {
+     "id": "7-3",
+     "title": "VFR-On-Top",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap7_section_3.html",
+     "status": "opened",
+     "verified": "2026-12-26",
+     "paragraphs": [
+      {
+       "id": "7-3-1",
+       "title": "VFR-on-Top"
+      },
+      {
+       "id": "7-3-2",
+       "title": "Altitude for Direction of Flight"
+      }
+     ]
+    },
+    {
+     "id": "7-4",
+     "title": "Approaches (visual)",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap7_section_4.html",
+     "status": "opened",
+     "verified": "2026-12-26",
+     "snapshot": "2026-12-24",
+     "paragraphs": [
+      {
+       "id": "7-4-1",
+       "title": "Visual Approach"
+      },
+      {
+       "id": "7-4-2",
+       "title": "Vectors for Visual Approach"
+      },
+      {
+       "id": "7-4-3",
+       "title": "Clearance for Visual Approach"
+      },
+      {
+       "id": "7-4-4",
+       "title": "Approaches to Multiple Runways"
+      },
+      {
+       "id": "7-4-5",
+       "title": "Charted Visual Flight Procedures (CVFP)"
+      },
+      {
+       "id": "7-4-6",
+       "title": "RNAV Visual Flight Procedures (RVFP)"
+      },
+      {
+       "id": "7-4-7",
+       "title": "Contact Approach"
+      }
+     ]
+    },
+    {
+     "id": "7-5",
+     "title": "Special VFR (SVFR)",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap7_section_5.html",
+     "status": "opened",
+     "verified": "2026-12-26",
+     "snapshot": "2026-12-23",
+     "paragraphs": [
+      {
+       "id": "7-5-1",
+       "title": "Authorization"
+      },
+      {
+       "id": "7-5-2",
+       "title": "Priority"
+      },
+      {
+       "id": "7-5-3",
+       "title": "Separation"
+      },
+      {
+       "id": "7-5-4",
+       "title": "Altitude Assignment"
+      },
+      {
+       "id": "7-5-5",
+       "title": "Local Operations"
+      },
+      {
+       "id": "7-5-6",
+       "title": "Climb to VFR"
+      },
+      {
+       "id": "7-5-7",
+       "title": "Ground Visibility Below 1 Mile"
+      },
+      {
+       "id": "7-5-8",
+       "title": "Flight Visibility Below 1 Mile"
+      }
+     ]
+    },
+    {
+     "id": "7-6",
+     "title": "Basic Radar Service to VFR Aircraft",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap7_section_6.html",
+     "status": "opened",
+     "verified": "2026-12-26",
+     "snapshot": "2026-12-23",
+     "paragraphs": [
+      {
+       "id": "7-6-1",
+       "title": "Application"
+      },
+      {
+       "id": "7-6-2",
+       "title": "Service Availability"
+      },
+      {
+       "id": "7-6-3",
+       "title": "Initial Contact"
+      },
+      {
+       "id": "7-6-4",
+       "title": "Identification"
+      },
+      {
+       "id": "7-6-5",
+       "title": "Holding"
+      },
+      {
+       "id": "7-6-6",
+       "title": "Approach Sequence"
+      },
+      {
+       "id": "7-6-7",
+       "title": "Sequencing"
+      },
+      {
+       "id": "7-6-8",
+       "title": "Control Transfer"
+      },
+      {
+       "id": "7-6-9",
+       "title": "Abandoned Approach"
+      },
+      {
+       "id": "7-6-10",
+       "title": "VFR Departure Information"
+      },
+      {
+       "id": "7-6-11",
+       "title": "Termination of Service"
+      },
+      {
+       "id": "7-6-12",
+       "title": "Service Provided When Tower is Inoperative"
+      }
+     ]
+    },
+    {
+     "id": "7-7",
+     "title": "Terminal Radar Service Area (TRSA)",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap7_section_7.html",
+     "status": "opened",
+     "verified": "2026-12-26",
+     "snapshot": "2026-12-16",
+     "paragraphs": [
+      {
+       "id": "7-7-1",
+       "title": "Application"
+      },
+      {
+       "id": "7-7-2",
+       "title": "Issuance of EFC"
+      },
+      {
+       "id": "7-7-3",
+       "title": "Separation"
+      },
+      {
+       "id": "7-7-4",
+       "title": "Helicopter/Powered-Lift Traffic"
+      },
+      {
+       "id": "7-7-5",
+       "title": "Altitude Assignments"
+      },
+      {
+       "id": "7-7-6",
+       "title": "Approach Interval"
+      },
+      {
+       "id": "7-7-7",
+       "title": "TRSA Departure Information"
+      }
+     ]
+    },
+    {
+     "id": "7-8",
+     "title": "Class C Service",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap7_section_8.html",
+     "status": "opened",
+     "verified": "2026-12-26",
+     "snapshot": "2026-12-16",
+     "paragraphs": [
+      {
+       "id": "7-8-1",
+       "title": "Application"
+      },
+      {
+       "id": "7-8-2",
+       "title": "Class C Services"
+      },
+      {
+       "id": "7-8-3",
+       "title": "Separation"
+      },
+      {
+       "id": "7-8-4",
+       "title": "Establishing Two-Way Communications"
+      },
+      {
+       "id": "7-8-5",
+       "title": "Altitude Assignments"
+      },
+      {
+       "id": "7-8-6",
+       "title": "Exceptions"
+      },
+      {
+       "id": "7-8-7",
+       "title": "Adjacent Airport Operations"
+      },
+      {
+       "id": "7-8-8",
+       "title": "Termination of Service"
+      }
+     ]
+    },
+    {
+     "id": "7-9",
+     "title": "Class B Service Area",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap7_section_9.html",
+     "status": "opened",
+     "verified": "2026-12-26",
+     "snapshot": "2026-12-24",
+     "paragraphs": [
+      {
+       "id": "7-9-1",
+       "title": "Application"
+      },
+      {
+       "id": "7-9-2",
+       "title": "VFR Aircraft in Class B Airspace"
+      },
+      {
+       "id": "7-9-3",
+       "title": "Methods"
+      },
+      {
+       "id": "7-9-4",
+       "title": "Separation"
+      },
+      {
+       "id": "7-9-5",
+       "title": "Traffic Advisories"
+      },
+      {
+       "id": "7-9-6",
+       "title": "Helicopter/Powered-Lift Traffic"
+      },
+      {
+       "id": "7-9-7",
+       "title": "Altitude Assignments"
+      },
+      {
+       "id": "7-9-8",
+       "title": "Approach Interval"
+      }
+     ]
+    },
+    {
+     "id": "8-1",
+     "title": "Offshore/Oceanic: General",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap8_section_1.html",
+     "status": "opened",
+     "verified": "2026-12-26",
+     "snapshot": "2026-12-22",
+     "paragraphs": [
+      {
+       "id": "8-1-1",
+       "title": "ATC Service"
+      },
+      {
+       "id": "8-1-2",
+       "title": "Operations in Offshore Airspace Areas"
+      },
+      {
+       "id": "8-1-3",
+       "title": "VFR Flight Plans"
+      },
+      {
+       "id": "8-1-4",
+       "title": "Types of Separation"
+      },
+      {
+       "id": "8-1-5",
+       "title": "Altimeter Setting"
+      },
+      {
+       "id": "8-1-6",
+       "title": "Receipt of Position Reports"
+      },
+      {
+       "id": "8-1-7",
+       "title": "Oceanic Error Report Procedures"
+      },
+      {
+       "id": "8-1-8",
+       "title": "Use of Control Estimates"
+      },
+      {
+       "id": "8-1-9",
+       "title": "RVSM Operations"
+      },
+      {
+       "id": "8-1-10",
+       "title": "Procedures for Weather Deviations and Other Contingencies in Oceanic Controlled Airspace"
+      }
+     ]
+    },
+    {
+     "id": "8-7",
+     "title": "North Atlantic ICAO Region",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap8_section_7.html",
+     "status": "opened",
+     "verified": "2026-12-26",
+     "paragraphs": [
+      {
+       "id": "8-7-1",
+       "title": "Application"
+      },
+      {
+       "id": "8-7-2",
+       "title": "Vertical Separation"
+      },
+      {
+       "id": "8-7-3",
+       "title": "Longitudinal Separation"
+      },
+      {
+       "id": "8-7-4",
+       "title": "Lateral Separation"
+      }
+     ]
+    },
+    {
+     "id": "9-2",
+     "title": "Special Operations",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap9_section_2.html",
+     "status": "opened",
+     "verified": "2026-12-26",
+     "snapshot": "2026-12-08",
+     "paragraphs": [
+      {
+       "id": "9-2-1",
+       "title": "Aircraft Carrying Dangerous Materials"
+      },
+      {
+       "id": "9-2-2",
+       "title": "Celestial Navigation Training"
+      },
+      {
+       "id": "9-2-3",
+       "title": "Experimental Aircraft Operations"
+      },
+      {
+       "id": "9-2-4",
+       "title": "FAA Research and Development Flights"
+      },
+      {
+       "id": "9-2-5",
+       "title": "FLYNET"
+      },
+      {
+       "id": "9-2-6",
+       "title": "IFR Military Training Routes"
+      },
+      {
+       "id": "9-2-7",
+       "title": "Interceptor Operations"
+      },
+      {
+       "id": "9-2-8",
+       "title": "Special Interest Sites"
+      },
+      {
+       "id": "9-2-9",
+       "title": "Special Air Traffic Rules (SATR) and Special Flight Rules Area (SFRA)"
+      },
+      {
+       "id": "9-2-10",
+       "title": "ATC Security Services for the Washington, DC, Special Flight Rules Area (DC SFRA)"
+      },
+      {
+       "id": "9-2-11",
+       "title": "Security Notice (SECNOT)"
+      },
+      {
+       "id": "9-2-12",
+       "title": "Law Enforcement and Sensitive Government Missions"
+      },
+      {
+       "id": "9-2-13",
+       "title": "Military Aerial Refueling"
+      },
+      {
+       "id": "9-2-14",
+       "title": "Military Operations Above FL 600"
+      },
+      {
+       "id": "9-2-15",
+       "title": "Military Special Use Frequencies"
+      },
+      {
+       "id": "9-2-16",
+       "title": "Avoidance of Areas of Nuclear Radiation"
+      },
+      {
+       "id": "9-2-17",
+       "title": "SAMP Flights"
+      },
+      {
+       "id": "9-2-18",
+       "title": "AWACS/NORAD Special Flights"
+      },
+      {
+       "id": "9-2-19",
+       "title": "Weather Reconnaissance Flights"
+      },
+      {
+       "id": "9-2-20",
+       "title": "Evasive Action Maneuver"
+      },
+      {
+       "id": "9-2-21",
+       "title": "Nonstandard Formation/Cell Operations"
+      }
+     ]
+    },
+    {
+     "id": "9-4",
+     "title": "Fuel Dumping",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap9_section_4.html",
+     "status": "opened",
+     "verified": "2026-12-26",
+     "snapshot": "2026-12-15",
+     "paragraphs": [
+      {
+       "id": "9-4-1",
+       "title": "Information Requirements"
+      },
+      {
+       "id": "9-4-2",
+       "title": "Routing"
+      },
+      {
+       "id": "9-4-3",
+       "title": "Altitude Assignment"
+      },
+      {
+       "id": "9-4-4",
+       "title": "Separation Minima"
+      },
+      {
+       "id": "9-4-5",
+       "title": "Information Dissemination"
+      }
+     ]
+    },
+    {
+     "id": "9-7",
+     "title": "Parachute Operations",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap9_section_7.html",
+     "status": "opened",
+     "verified": "2026-12-26",
+     "snapshot": "2026-12-23",
+     "paragraphs": [
+      {
+       "id": "9-7-1",
+       "title": "Coordination"
+      },
+      {
+       "id": "9-7-2",
+       "title": "Class A, Class B, and Class C Airspace"
+      },
+      {
+       "id": "9-7-3",
+       "title": "Class D Airspace"
+      },
+      {
+       "id": "9-7-4",
+       "title": "Other Control Airspace"
+      }
+     ]
+    },
+    {
+     "id": "10-1",
+     "title": "General (emergencies)",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap10_section_1.html",
+     "status": "opened",
+     "verified": "2026-12-26",
+     "snapshot": "2026-12-20",
+     "paragraphs": [
+      {
+       "id": "10-1-1",
+       "title": "Emergency Determinations"
+      },
+      {
+       "id": "10-1-2",
+       "title": "Obtaining Information"
+      },
+      {
+       "id": "10-1-3",
+       "title": "Providing Assistance"
+      },
+      {
+       "id": "10-1-4",
+       "title": "Responsibility"
+      },
+      {
+       "id": "10-1-5",
+       "title": "Coordination"
+      },
+      {
+       "id": "10-1-6",
+       "title": "Airport Ground Emergency"
+      },
+      {
+       "id": "10-1-7",
+       "title": "Inflight Emergencies Involving Military Fighter-Type Aircraft"
+      }
+     ]
+    },
+    {
+     "id": "10-2",
+     "title": "Emergency Assistance",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap10_section_2.html",
+     "status": "opened",
+     "verified": "2026-12-26",
+     "paragraphs": [
+      {
+       "id": "10-2-1",
+       "title": "Information Requirements"
+      },
+      {
+       "id": "10-2-2",
+       "title": "Frequency Changes"
+      },
+      {
+       "id": "10-2-3",
+       "title": "Aircraft Orientation"
+      },
+      {
+       "id": "10-2-4",
+       "title": "Altitude Change for Improved Reception"
+      },
+      {
+       "id": "10-2-5",
+       "title": "Emergency Situations"
+      },
+      {
+       "id": "10-2-6",
+       "title": "Hijacked Aircraft"
+      },
+      {
+       "id": "10-2-7",
+       "title": "VFR Aircraft in Weather Difficulty"
+      },
+      {
+       "id": "10-2-8",
+       "title": "Radar Assistance to VFR Aircraft in Weather Difficulty"
+      },
+      {
+       "id": "10-2-9",
+       "title": "Radar Assistance Techniques"
+      },
+      {
+       "id": "10-2-10",
+       "title": "Emergency Locator Transmitter (ELT) Signals"
+      },
+      {
+       "id": "10-2-11",
+       "title": "Aircraft Bomb Threats"
+      },
+      {
+       "id": "10-2-12",
+       "title": "Explosive Detection K-9 Teams"
+      },
+      {
+       "id": "10-2-13",
+       "title": "MANPADS Alert"
+      },
+      {
+       "id": "10-2-14",
+       "title": "Unauthorized Laser Illumination of Aircraft"
+      },
+      {
+       "id": "10-2-15",
+       "title": "Emergency Airport Recommendation"
+      },
+      {
+       "id": "10-2-16",
+       "title": "Guidance to Emergency Airport"
+      },
+      {
+       "id": "10-2-17",
+       "title": "Emergency Obstruction Video Map (EOVM)/Emergency Altitude Map (EAM)"
+      },
+      {
+       "id": "10-2-18",
+       "title": "Volcanic Ash"
+      },
+      {
+       "id": "10-2-19",
+       "title": "Reporting Death, Illness, or Other Public Health Risk on Board Aircraft"
+      }
+     ]
+    },
+    {
+     "id": "10-3",
+     "title": "Overdue Aircraft",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap10_section_3.html",
+     "status": "opened",
+     "verified": "2026-12-26",
+     "snapshot": "2026-12-24",
+     "paragraphs": [
+      {
+       "id": "10-3-1",
+       "title": "Overdue Aircraft/Other Situations"
+      },
+      {
+       "id": "10-3-2",
+       "title": "Information to Be Forwarded to ARTCC"
+      },
+      {
+       "id": "10-3-3",
+       "title": "Information to Be Forwarded to RCC"
+      },
+      {
+       "id": "10-3-4",
+       "title": "ALNOT"
+      },
+      {
+       "id": "10-3-5",
+       "title": "Responsibility Transfer to RCC"
+      },
+      {
+       "id": "10-3-6",
+       "title": "Last Known Position Determination"
+      },
+      {
+       "id": "10-3-7",
+       "title": "ALNOT Cancellation"
+      }
+     ]
+    },
+    {
+     "id": "10-4",
+     "title": "Control Actions (emergencies)",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap10_section_4.html",
+     "status": "opened",
+     "verified": "2026-12-26",
+     "snapshot": "2026-12-25",
+     "paragraphs": [
+      {
+       "id": "10-4-1",
+       "title": "Traffic Restrictions"
+      },
+      {
+       "id": "10-4-2",
+       "title": "Lighting Requirements"
+      },
+      {
+       "id": "10-4-3",
+       "title": "Traffic Resumption"
+      },
+      {
+       "id": "10-4-4",
+       "title": "Communications Failure"
+      }
+     ]
+    },
+    {
+     "id": "14-2",
+     "title": "En Route CPDLC - Domestic",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap14_section_2.html",
+     "status": "opened",
+     "verified": "2026-12-26",
+     "snapshot": "2026-12-16",
+     "paragraphs": [
+      {
+       "id": "14-2-1",
+       "title": "General"
+      },
+      {
+       "id": "14-2-2",
+       "title": "Abnormal Situations"
+      },
+      {
+       "id": "14-2-3",
+       "title": "System Situations"
+      },
+      {
+       "id": "14-2-4",
+       "title": "Specific Uplinks"
+      }
+     ]
+    }
+   ],
+   "notes": "Sections whose snapshot is before 2026-12-24 were served from copies that may be the previous edition, 7110.65BB. Recheck those paragraph numbers before release."
+  },
+  {
+   "key": "PCG",
+   "title": "Pilot/Controller Glossary",
+   "short": "P/CG",
+   "publisher": "FAA",
+   "kind": "manual",
+   "edition": "Basic, effective 24 December 2026",
+   "effective": "2026-12-24",
+   "goodFor": "The agreed meaning of words and phrases used by both pilots and controllers.",
+   "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/",
+   "status": "opened",
+   "verified": "2026-12-26",
+   "sections": [
+    {
+     "id": "A",
+     "title": "Glossary A",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-a.html",
+     "status": "opened",
+     "verified": "2026-12-26",
+     "snapshot": "2026-12-25"
+    },
+    {
+     "id": "B",
+     "title": "Glossary B",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-b.html",
+     "status": "opened",
+     "verified": "2026-12-26",
+     "snapshot": "2026-12-22"
+    },
+    {
+     "id": "C",
+     "title": "Glossary C",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-c.html",
+     "status": "opened",
+     "verified": "2026-12-26",
+     "snapshot": "2026-12-25"
+    },
+    {
+     "id": "D",
+     "title": "Glossary D",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-d.html",
+     "status": "opened",
+     "verified": "2026-12-26",
+     "snapshot": "2026-12-25"
+    },
+    {
+     "id": "E",
+     "title": "Glossary E",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-e.html",
+     "status": "opened",
+     "verified": "2026-12-26",
+     "snapshot": "2026-12-23"
+    },
+    {
+     "id": "F",
+     "title": "Glossary F",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-f.html",
+     "status": "opened",
+     "verified": "2026-12-26",
+     "snapshot": "2026-12-24"
+    },
+    {
+     "id": "G",
+     "title": "Glossary G",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-g.html",
+     "status": "opened",
+     "verified": "2026-12-26",
+     "snapshot": "2026-12-23"
+    },
+    {
+     "id": "H",
+     "title": "Glossary H",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-h.html",
+     "status": "opened",
+     "verified": "2026-12-26",
+     "snapshot": "2026-12-26"
+    },
+    {
+     "id": "I",
+     "title": "Glossary I",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-i.html",
+     "status": "opened",
+     "verified": "2026-12-26",
+     "snapshot": "2026-12-23"
+    },
+    {
+     "id": "L",
+     "title": "Glossary L",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-l.html",
+     "status": "opened",
+     "verified": "2026-12-26",
+     "snapshot": "2026-12-23"
+    },
+    {
+     "id": "M",
+     "title": "Glossary M",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-m.html",
+     "status": "opened",
+     "verified": "2026-12-26",
+     "snapshot": "2026-12-25"
+    },
+    {
+     "id": "N",
+     "title": "Glossary N",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-n.html",
+     "status": "opened",
+     "verified": "2026-12-26",
+     "snapshot": "2026-12-23"
+    },
+    {
+     "id": "O",
+     "title": "Glossary O",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-o.html",
+     "status": "opened",
+     "verified": "2026-12-26"
+    },
+    {
+     "id": "P",
+     "title": "Glossary P",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-p.html",
+     "status": "opened",
+     "verified": "2026-12-26",
+     "snapshot": "2026-12-24"
+    },
+    {
+     "id": "R",
+     "title": "Glossary R",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-r.html",
+     "status": "opened",
+     "verified": "2026-12-26",
+     "snapshot": "2026-12-25"
+    },
+    {
+     "id": "S",
+     "title": "Glossary S",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-s.html",
+     "status": "opened",
+     "verified": "2026-12-26",
+     "snapshot": "2026-12-25"
+    },
+    {
+     "id": "T",
+     "title": "Glossary T",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-t.html",
+     "status": "opened",
+     "verified": "2026-12-26",
+     "snapshot": "2026-12-24"
+    },
+    {
+     "id": "U",
+     "title": "Glossary U",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-u.html",
+     "status": "opened",
+     "verified": "2026-12-26",
+     "snapshot": "2026-12-25"
+    },
+    {
+     "id": "V",
+     "title": "Glossary V",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-v.html",
+     "status": "opened",
+     "verified": "2026-12-26",
+     "snapshot": "2026-12-25"
+    },
+    {
+     "id": "W",
+     "title": "Glossary W",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-w.html",
+     "status": "opened",
+     "verified": "2026-12-26",
+     "snapshot": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "key": "14CFR",
+   "title": "Title 14, Code of Federal Regulations",
+   "short": "14 CFR",
+   "publisher": "eCFR, National Archives and Records Administration",
+   "kind": "regulation",
+   "edition": "Current to 22 December 2026 (last amended 11 December 2026)",
+   "goodFor": "The rules themselves: clearances, airspace, equipment and lost communications.",
+   "url": "https://www.ecfr.gov/current/title-14/section-91.123",
+   "status": "opened",
+   "verified": "2026-12-26",
+   "sections": [
+    {
+     "id": "91.3",
+     "title": "Responsibility and authority of the pilot in command",
+     "url": "https://www.ecfr.gov/current/title-14/section-91.3",
+     "status": "opened",
+     "verified": "2026-12-26"
+    },
+    {
+     "id": "91.117",
+     "title": "Aircraft speed",
+     "url": "https://www.ecfr.gov/current/title-14/section-91.117",
+     "status": "opened",
+     "verified": "2026-12-26"
+    },
+    {
+     "id": "91.123",
+     "title": "Compliance with ATC clearances and instructions",
+     "url": "https://www.ecfr.gov/current/title-14/section-91.123",
+     "status": "opened",
+     "verified": "2026-12-26"
+    },
+    {
+     "id": "91.125",
+     "title": "ATC light signals",
+     "url": "https://www.ecfr.gov/current/title-14/section-91.125",
+     "status": "opened",
+     "verified": "2026-12-26"
+    },
+    {
+     "id": "91.126",
+     "title": "Operating on or in the vicinity of an airport in Class G airspace",
+     "url": "https://www.ecfr.gov/current/title-14/section-91.126",
+     "status": "opened",
+     "verified": "2026-12-26"
+    },
+    {
+     "id": "91.127",
+     "title": "Operating on or in the vicinity of an airport in Class E airspace",
+     "url": "https://www.ecfr.gov/current/title-14/section-91.127",
+     "status": "opened",
+     "verified": "2026-12-26"
+    },
+    {
+     "id": "91.129",
+     "title": "Operations in Class D airspace",
+     "url": "https://www.ecfr.gov/current/title-14/section-91.129",
+     "status": "opened",
+     "verified": "2026-12-26"
+    },
+    {
+     "id": "91.130",
+     "title": "Operations in Class C airspace",
+     "url": "https://www.ecfr.gov/current/title-14/section-91.130",
+     "status": "opened",
+     "verified": "2026-12-26"
+    },
+    {
+     "id": "91.131",
+     "title": "Operations in Class B airspace",
+     "url": "https://www.ecfr.gov/current/title-14/section-91.131",
+     "status": "opened",
+     "verified": "2026-12-26"
+    },
+    {
+     "id": "91.135",
+     "title": "Operations in Class A airspace",
+     "url": "https://www.ecfr.gov/current/title-14/section-91.135",
+     "status": "opened",
+     "verified": "2026-12-26"
+    },
+    {
+     "id": "91.157",
+     "title": "Special VFR weather minimums",
+     "url": "https://www.ecfr.gov/current/title-14/section-91.157",
+     "status": "unavailable",
+     "verified": "2026-12-26"
+    },
+    {
+     "id": "91.173",
+     "title": "ATC clearance and flight plan required",
+     "url": "https://www.ecfr.gov/current/title-14/section-91.173",
+     "status": "unavailable",
+     "verified": "2026-12-26"
+    },
+    {
+     "id": "91.181",
+     "title": "Course to be flown",
+     "url": "https://www.ecfr.gov/current/title-14/section-91.181",
+     "status": "opened",
+     "verified": "2026-12-26"
+    },
+    {
+     "id": "91.183",
+     "title": "IFR communications",
+     "url": "https://www.ecfr.gov/current/title-14/section-91.183",
+     "status": "unavailable",
+     "verified": "2026-12-26"
+    },
+    {
+     "id": "91.185",
+     "title": "IFR operations: Two-way radio communications failure",
+     "url": "https://www.ecfr.gov/current/title-14/section-91.185",
+     "status": "opened",
+     "verified": "2026-12-26"
+    },
+    {
+     "id": "91.187",
+     "title": "Operation under IFR in controlled airspace: Malfunction reports",
+     "url": "https://www.ecfr.gov/current/title-14/section-91.187",
+     "status": "opened",
+     "verified": "2026-12-26"
+    },
+    {
+     "id": "91.215",
+     "title": "ATC transponder and altitude reporting equipment and use",
+     "url": "https://www.ecfr.gov/current/title-14/section-91.215",
+     "status": "opened",
+     "verified": "2026-12-26"
+    },
+    {
+     "id": "91.225",
+     "title": "ADS-B Out equipment and use",
+     "url": "https://www.ecfr.gov/current/title-14/section-91.225",
+     "status": "opened",
+     "verified": "2026-12-26"
+    },
+    {
+     "id": "91.227",
+     "title": "ADS-B Out equipment performance requirements",
+     "url": "https://www.ecfr.gov/current/title-14/section-91.227",
+     "status": "opened",
+     "verified": "2026-12-26"
+    },
+    {
+     "id": "91.511",
+     "title": "Communication and navigation equipment for overwater operations",
+     "url": "https://www.ecfr.gov/current/title-14/section-91.511",
+     "status": "opened",
+     "verified": "2026-12-26"
+    },
+    {
+     "id": "121.99",
+     "title": "Communications facilities: domestic and flag operations",
+     "url": "https://www.ecfr.gov/current/title-14/section-121.99",
+     "status": "opened",
+     "verified": "2026-12-26"
+    },
+    {
+     "id": "121.542",
+     "title": "Flight crewmember duties (sterile flight deck)",
+     "url": "https://www.ecfr.gov/current/title-14/section-121.542",
+     "status": "opened",
+     "verified": "2026-12-26"
+    },
+    {
+     "id": "121.557",
+     "title": "Emergencies: Domestic and flag operations",
+     "url": "https://www.ecfr.gov/current/title-14/section-121.557",
+     "status": "opened",
+     "verified": "2026-12-26"
+    },
+    {
+     "id": "121.561",
+     "title": "Reporting potentially hazardous meteorological conditions and irregularities of ground facilities or navigation aids",
+     "url": "https://www.ecfr.gov/current/title-14/section-121.561",
+     "status": "opened",
+     "verified": "2026-12-26"
+    },
+    {
+     "id": "135.67",
+     "title": "Reporting potentially hazardous meteorological conditions and irregularities of ground facilities or navigation aids",
+     "url": "https://www.ecfr.gov/current/title-14/section-135.67",
+     "status": "opened",
+     "verified": "2026-12-26"
+    },
+    {
+     "id": "135.100",
+     "title": "Flight crewmember duties (sterile flight deck)",
+     "url": "https://www.ecfr.gov/current/title-14/section-135.100",
+     "status": "opened",
+     "verified": "2026-12-26"
+    }
+   ],
+   "notes": "The eCFR is the unofficial, continuously updated edition. Sections marked unavailable would not load when tried; their titles are not confirmed."
+  },
+  {
+   "key": "7110.10",
+   "title": "FAA Order JO 7110.10EE, Flight Services",
+   "short": "7110.10",
+   "publisher": "FAA",
+   "kind": "order",
+   "edition": "JO 7110.10EE Change 3, effective 9 July 2026, as last seen",
+   "goodFor": "What Flight Service says and asks when you file, brief or report.",
+   "url": "https://www.faa.gov/air_traffic/publications/atpubs/fs_html/",
+   "status": "opened",
+   "verified": "2026-12-26",
+   "sections": [],
+   "effective": "2026-07-09",
+   "notes": "The copy we were served dates from 23 October 2026. A newer edition may have come out on 24 December 2026."
+  },
+  {
+   "key": "AC90-66",
+   "title": "AC 90-66C, Non-Towered Airport Flight Operations",
+   "short": "AC 90-66C",
+   "publisher": "FAA",
+   "kind": "advisory-circular",
+   "edition": "90-66C, 6 June 2023, active",
+   "goodFor": "Self-announce calls and pattern practice at airports without a tower.",
+   "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_90-66C.pdf",
+   "status": "opened",
+   "verified": "2026-12-26",
+   "sections": [
+    {
+     "id": "9",
+     "title": "General Operating Practices",
+     "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_90-66C.pdf",
+     "status": "opened",
+     "verified": "2026-12-26",
+     "paragraphs": [
+      {
+       "id": "9.5",
+       "title": "Prior to Takeoff, VFR or IFR, Traffic Verification, and Communications"
+      },
+      {
+       "id": "9.6",
+       "title": "MULTICOM Frequencies"
+      },
+      {
+       "id": "9.8",
+       "title": "Self-Announce Position and/or Intentions"
+      },
+      {
+       "id": "9.11",
+       "title": "Traffic Flow"
+      },
+      {
+       "id": "9.11.1",
+       "title": "Straight-In Landings"
+      },
+      {
+       "id": "9.11.4",
+       "title": "Practice Instrument Approaches"
+      }
+     ]
+    },
+    {
+     "id": "10",
+     "title": "Communications Procedures",
+     "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_90-66C.pdf",
+     "status": "opened",
+     "verified": "2026-12-26",
+     "paragraphs": [
+      {
+       "id": "10.1",
+       "title": "Recommended Communication Practices"
+      },
+      {
+       "id": "10.2",
+       "title": "Unnecessary Communications"
+      },
+      {
+       "id": "10.3",
+       "title": "Avoid Confusing Language"
+      },
+      {
+       "id": "10.4",
+       "title": "Recommended Traffic Advisory Practices"
+      }
+     ]
+    }
+   ],
+   "effective": "2023-06-06"
+  },
+  {
+   "key": "AC91-73",
+   "title": "AC 91-73B, Parts 91 and 135 Single Pilot, Flight School Procedures During Taxi Operations",
+   "short": "AC 91-73B",
+   "publisher": "FAA",
+   "kind": "advisory-circular",
+   "edition": "91-73B, 30 July 2012, active",
+   "goodFor": "Taxi readbacks, first-call format and the 90 second rule for line up and wait.",
+   "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC%2091-73B.pdf",
+   "status": "opened",
+   "verified": "2026-12-26",
+   "sections": [
+    {
+     "id": "7",
+     "title": "Taxi procedures",
+     "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC%2091-73B.pdf",
+     "status": "opened",
+     "verified": "2026-12-26",
+     "paragraphs": [
+      {
+       "id": "7.d",
+       "title": "Situational awareness when entering or crossing runways"
+      },
+      {
+       "id": "7.f",
+       "title": "ATC communication"
+      }
+     ]
+    }
+   ],
+   "effective": "2012-07-30"
+  },
+  {
+   "key": "AC120-74",
+   "title": "AC 120-74B, Parts 91, 121, 125, and 135 Flightcrew Procedures During Taxi Operations",
+   "short": "AC 120-74B",
+   "publisher": "FAA",
+   "kind": "advisory-circular",
+   "edition": "120-74B, 30 July 2012",
+   "goodFor": "The two-pilot version: who listens, who reads back and how to cross-check.",
+   "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC%20120-74B.pdf",
+   "status": "opened",
+   "verified": "2026-12-26",
+   "sections": [],
+   "effective": "2012-07-30"
+  },
+  {
+   "key": "AC90-48",
+   "title": "AC 90-48E, Pilots' Role in Collision Avoidance",
+   "short": "AC 90-48E",
+   "publisher": "FAA",
+   "kind": "advisory-circular",
+   "edition": "90-48E, 20 October 2022, active",
+   "goodFor": "Why radio calls support looking outside and never replace it.",
+   "url": "https://www.faa.gov/regulations_policies/advisory_circulars/index.cfm/go/document.information/documentNumber/90-48E",
+   "status": "opened",
+   "verified": "2026-12-26",
+   "sections": [],
+   "effective": "2022-10-20",
+   "notes": "We read the summary page, not the full PDF."
+  },
+  {
+   "key": "AC91-92",
+   "title": "AC 91-92, Pilot's Guide to a Preflight Briefing",
+   "short": "AC 91-92",
+   "publisher": "FAA",
+   "kind": "advisory-circular",
+   "edition": "91-92, 15 March 2021",
+   "goodFor": "Self-briefing, and using Flight Service as a consultant.",
+   "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_91-92.pdf",
+   "status": "opened",
+   "verified": "2026-12-26",
+   "sections": [],
+   "effective": "2021-03-15"
+  },
+  {
+   "key": "AC120-71",
+   "title": "AC 120-71B, Standard Operating Procedures and Pilot Monitoring Duties for Flight Deck Crewmembers",
+   "short": "AC 120-71B",
+   "publisher": "FAA",
+   "kind": "advisory-circular",
+   "edition": "120-71B, 10 January 2017",
+   "goodFor": "Crew callouts and pilot monitoring.",
+   "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_120-71B.pdf",
+   "status": "opened",
+   "verified": "2026-12-26",
+   "sections": [],
+   "effective": "2017-01-10"
+  },
+  {
+   "key": "AC90-117",
+   "title": "AC 90-117, Data Link Communications",
+   "short": "AC 90-117",
+   "publisher": "FAA",
+   "kind": "advisory-circular",
+   "edition": "90-117, 3 October 2017, active",
+   "goodFor": "CPDLC and data link clearances, domestic and oceanic.",
+   "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_90-117.pdf",
+   "status": "opened",
+   "verified": "2026-12-26",
+   "sections": [],
+   "effective": "2017-10-03",
+   "notes": "The FAA page also lists an editorial update."
+  },
+  {
+   "key": "AC91-70",
+   "title": "AC 91-70D, Oceanic and Remote Continental Airspace Operations",
+   "short": "AC 91-70D",
+   "publisher": "FAA",
+   "kind": "advisory-circular",
+   "edition": "91-70D Change 1, 19 October 2026",
+   "goodFor": "HF, SELCAL, position reports and data link outside radar coverage, from the FAA side.",
+   "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_91-70D_CHG_1_Admin_Update.pdf",
+   "status": "opened",
+   "verified": "2026-12-26",
+   "sections": [
+    {
+     "id": "4.3",
+     "title": "Long-range voice communications (HF, SELCAL)",
+     "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_91-70D_CHG_1_Admin_Update.pdf",
+     "status": "opened",
+     "verified": "2026-12-26"
+    },
+    {
+     "id": "4.4",
+     "title": "CPDLC",
+     "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_91-70D_CHG_1_Admin_Update.pdf",
+     "status": "opened",
+     "verified": "2026-12-26"
+    },
+    {
+     "id": "4.7",
+     "title": "Position reports and conformance",
+     "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_91-70D_CHG_1_Admin_Update.pdf",
+     "status": "opened",
+     "verified": "2026-12-26"
+    }
+   ],
+   "effective": "2026-10-19",
+   "notes": "Base edition dated 3 April 2025.",
+   "usOnly": false
+  },
+  {
+   "key": "NAT007",
+   "title": "NAT Doc 007, North Atlantic Operations and Airspace Manual",
+   "short": "NAT 007",
+   "publisher": "ICAO North Atlantic (NAT) region",
+   "kind": "manual",
+   "edition": "V.2026-1, applicable from 19 March 2026",
+   "goodFor": "North Atlantic crossings: request for clearance, HF, SELCAL, position reports, lost communications.",
+   "url": "https://ops.group/blog/wp-content/uploads/2026/01/NAT-Doc-007-EN-Edition-V.2026-1-Amd-0.pdf",
+   "status": "opened",
+   "verified": "2026-12-26",
+   "sections": [
+    {
+     "id": "5.1",
+     "title": "ATS Communications",
+     "url": "https://ops.group/blog/wp-content/uploads/2026/01/NAT-Doc-007-EN-Edition-V.2026-1-Amd-0.pdf",
+     "status": "opened",
+     "verified": "2026-12-26"
+    },
+    {
+     "id": "5.2",
+     "title": "Inter-pilot 123.450 MHz and emergency 121.500 MHz",
+     "url": "https://ops.group/blog/wp-content/uploads/2026/01/NAT-Doc-007-EN-Edition-V.2026-1-Amd-0.pdf",
+     "status": "opened",
+     "verified": "2026-12-26"
+    },
+    {
+     "id": "5.3",
+     "title": "Position Reporting",
+     "url": "https://ops.group/blog/wp-content/uploads/2026/01/NAT-Doc-007-EN-Edition-V.2026-1-Amd-0.pdf",
+     "status": "opened",
+     "verified": "2026-12-26"
+    },
+    {
+     "id": "5.4",
+     "title": "When Able Higher reports",
+     "url": "https://ops.group/blog/wp-content/uploads/2026/01/NAT-Doc-007-EN-Edition-V.2026-1-Amd-0.pdf",
+     "status": "opened",
+     "verified": "2026-12-26"
+    },
+    {
+     "id": "5.6",
+     "title": "Communications Failure",
+     "url": "https://ops.group/blog/wp-content/uploads/2026/01/NAT-Doc-007-EN-Edition-V.2026-1-Amd-0.pdf",
+     "status": "opened",
+     "verified": "2026-12-26"
+    },
+    {
+     "id": "6.3",
+     "title": "Request for clearance (RCL) and SELCAL checks",
+     "url": "https://ops.group/blog/wp-content/uploads/2026/01/NAT-Doc-007-EN-Edition-V.2026-1-Amd-0.pdf",
+     "status": "opened",
+     "verified": "2026-12-26"
+    }
+   ],
+   "effective": "2026-03-19",
+   "notes": "We read a copy hosted by OPSGROUP. ICAO's own document page would not open.",
+   "usOnly": false
+  },
+  {
+   "key": "ICAO4444",
+   "title": "ICAO Doc 4444, Procedures for Air Navigation Services: Air Traffic Management",
+   "short": "Doc 4444",
+   "publisher": "ICAO",
+   "kind": "standard",
+   "edition": "Sixteenth edition, 2016, with later amendments",
+   "goodFor": "International phraseology. Reference only: US wording differs.",
+   "url": "https://www.icao.int/sites/default/files/publications/catalogue/cat_2026_en.pdf",
+   "status": "opened",
+   "verified": "2026-12-26",
+   "sections": [],
+   "notes": "A paid document. The link is the ICAO 2026 catalogue entry; we have not read the document.",
+   "usOnly": false
+  },
+  {
+   "key": "ICAO9432",
+   "title": "ICAO Doc 9432, Manual of Radiotelephony",
+   "short": "Doc 9432",
+   "publisher": "ICAO",
+   "kind": "standard",
+   "edition": "4th edition, 2007",
+   "goodFor": "Worked examples of international radio calls. Reference only: US wording differs.",
+   "url": "https://store.icao.int/en/manual-of-radiotelephony-doc-9432",
+   "status": "opened",
+   "verified": "2026-12-26",
+   "sections": [],
+   "notes": "A paid document. We confirmed the store page, not the contents.",
+   "usOnly": false
+  },
+  {
+   "key": "PHAK",
+   "title": "Pilot's Handbook of Aeronautical Knowledge, FAA-H-8083-25C",
+   "short": "PHAK",
+   "publisher": "FAA",
+   "kind": "handbook",
+   "edition": "FAA-H-8083-25C, 2023",
+   "goodFor": "Airport operations and airspace explained from the start.",
+   "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak",
+   "status": "opened",
+   "verified": "2026-12-26",
+   "sections": [
+    {
+     "id": "14",
+     "title": "Airport Operations",
+     "url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-14-airport-operations",
+     "status": "opened",
+     "verified": "2026-12-26"
+    },
+    {
+     "id": "15",
+     "title": "Airspace",
+     "url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/phak/chapter-15-airspace",
+     "status": "found",
+     "verified": "2026-12-26"
+    }
+   ],
+   "notes": "The chapter 14 page only links to a PDF, which would not open, so the text is unread. Cite the AIM instead."
+  },
+  {
+   "key": "AFH",
+   "title": "Airplane Flying Handbook, FAA-H-8083-3C",
+   "short": "AFH",
+   "publisher": "FAA",
+   "kind": "handbook",
+   "edition": "FAA-H-8083-3C, 2021",
+   "goodFor": "Traffic patterns, go-arounds and emergencies as flying skills.",
+   "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
+   "status": "opened",
+   "verified": "2026-12-26",
+   "sections": [
+    {
+     "id": "8",
+     "title": "Airport Traffic Patterns",
+     "url": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/airplane_handbook/09_afh_ch8.pdf",
+     "status": "opened",
+     "verified": "2026-12-26"
+    },
+    {
+     "id": "18",
+     "title": "Emergency Procedures",
+     "url": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/airplane_handbook/19_afh_ch18.pdf",
+     "status": "found",
+     "verified": "2026-12-26"
+    }
+   ]
+  },
+  {
+   "key": "IFH",
+   "title": "Instrument Flying Handbook, FAA-H-8083-15B",
+   "short": "IFH",
+   "publisher": "FAA",
+   "kind": "handbook",
+   "edition": "FAA-H-8083-15B, 2012",
+   "goodFor": "The ATC system and IFR flight for instrument students.",
+   "url": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/FAA-H-8083-15B.pdf",
+   "status": "found",
+   "verified": "2026-12-26",
+   "sections": [],
+   "notes": "Listed on the FAA handbooks page. The PDF would not open for us, so the text is unread."
+  },
+  {
+   "key": "IPH",
+   "title": "Instrument Procedures Handbook, FAA-H-8083-16B",
+   "short": "IPH",
+   "publisher": "FAA",
+   "kind": "handbook",
+   "edition": "FAA-H-8083-16B, 2017",
+   "goodFor": "Departures, en route, arrivals and approaches in depth.",
+   "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/instrument_procedures_handbook",
+   "status": "opened",
+   "verified": "2026-12-26",
+   "sections": [
+    {
+     "id": "1",
+     "title": "Departure Procedures",
+     "url": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/instrument_procedures_handbook/FAA-H-8083-16B_Chapter_1.pdf",
+     "status": "found",
+     "verified": "2026-12-26"
+    },
+    {
+     "id": "2",
+     "title": "En Route Operations",
+     "url": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/instrument_procedures_handbook/FAA-H-8083-16B_Chapter_2.pdf",
+     "status": "found",
+     "verified": "2026-12-26"
+    },
+    {
+     "id": "3",
+     "title": "Arrivals",
+     "url": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/instrument_procedures_handbook/FAA-H-8083-16B_Chapter_3.pdf",
+     "status": "found",
+     "verified": "2026-12-26"
+    },
+    {
+     "id": "4",
+     "title": "Approaches",
+     "url": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/instrument_procedures_handbook/FAA-H-8083-16B_Chapter_4.pdf",
+     "status": "found",
+     "verified": "2026-12-26"
+    }
+   ]
+  },
+  {
+   "key": "AWH",
+   "title": "Aviation Weather Handbook, FAA-H-8083-28B",
+   "short": "AWH",
+   "publisher": "FAA",
+   "kind": "handbook",
+   "edition": "FAA-H-8083-28B, 2026",
+   "goodFor": "Weather products and reports behind briefings and PIREPs.",
+   "url": "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/faa-h-8083-28-aviation-weather-handbook",
+   "status": "opened",
+   "verified": "2026-12-26",
+   "sections": []
+  },
+  {
+   "key": "CUG",
+   "title": "Aeronautical Chart Users' Guide",
+   "short": "Chart guide",
+   "publisher": "FAA",
+   "kind": "guide",
+   "edition": "Effective 9 July 2026",
+   "goodFor": "Finding frequencies, airspace and communication boxes on charts.",
+   "url": "https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/aero_guide",
+   "status": "opened",
+   "verified": "2026-12-26",
+   "sections": [],
+   "effective": "2026-07-09",
+   "notes": "The same page also says content is effective 22 January 2026."
+  },
+  {
+   "key": "CS",
+   "title": "Chart Supplement",
+   "short": "Chart Supplement",
+   "publisher": "FAA",
+   "kind": "guide",
+   "edition": "24 December 2026. Next edition 18 February 2027",
+   "goodFor": "The current frequencies, CTAF, hours and radio notes for each airport.",
+   "url": "https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dafd",
+   "status": "opened",
+   "verified": "2026-12-26",
+   "sections": [],
+   "effective": "2026-12-24"
+  },
+  {
+   "key": "NOTAM",
+   "title": "FAA NOTAM Search",
+   "short": "NOTAMs",
+   "publisher": "FAA",
+   "kind": "tool",
+   "edition": "Live",
+   "goodFor": "Frequency outages, closed runways and tower hours before you fly.",
+   "url": "https://notams.aim.faa.gov/",
+   "status": "opened",
+   "verified": "2026-12-26",
+   "sections": [],
+   "notes": "The page needs JavaScript, so we confirmed it loads but not its contents."
+  },
+  {
+   "key": "RWYSAFETY",
+   "title": "FAA Runway Safety: pilot pages",
+   "short": "Runway safety",
+   "publisher": "FAA",
+   "kind": "guide",
+   "edition": "Best practices page updated 3 June 2024",
+   "goodFor": "Hold short, crossing and taxi clearance habits.",
+   "url": "https://www.faa.gov/airports/runway_safety/pilots/best_practices",
+   "status": "opened",
+   "verified": "2026-12-26",
+   "sections": [
+    {
+     "id": "light-guns",
+     "title": "Pilot Procedures During Taxi Operations and light gun signals (March 2026)",
+     "url": "https://www.faa.gov/airports/runway_safety/publications/ATCT-Light-Gun-Signals-Pilot-Procedures-Taxi-Operations.pdf",
+     "status": "opened",
+     "verified": "2026-12-26"
+    },
+    {
+     "id": "non-towered-script",
+     "title": "Non-Towered Operations Part 1: Communications (video script)",
+     "url": "https://www.faa.gov/sites/faa.gov/files/2022-12/non-towered-airports-comms-script.pdf",
+     "status": "opened",
+     "verified": "2026-12-26"
+    },
+    {
+     "id": "surface-guide",
+     "title": "A Pilot's Guide to Safe Surface Operations (older booklet, still says position and hold)",
+     "url": "https://www.faasafety.gov/files/notices/2010/Jun/Communications_A_Key_Component_brochure.pdf",
+     "status": "opened",
+     "verified": "2026-12-26"
+    }
+   ]
+  },
+  {
+   "key": "ACS-PPL",
+   "title": "Private Pilot for Airplane Category ACS, FAA-S-ACS-6C",
+   "short": "Private ACS",
+   "publisher": "FAA",
+   "kind": "standard",
+   "edition": "FAA-S-ACS-6C, November 2023, effective 31 May 2024",
+   "goodFor": "What an examiner checks on the private practical test.",
+   "url": "https://www.faa.gov/training_testing/testing/acs/private_airplane_acs_6.pdf",
+   "status": "opened",
+   "verified": "2026-12-26",
+   "sections": [
+    {
+     "id": "III.A",
+     "title": "Communications, Light Signals, and Runway Lighting Systems",
+     "url": "https://www.faa.gov/training_testing/testing/acs/private_airplane_acs_6.pdf",
+     "status": "opened",
+     "verified": "2026-12-26",
+     "paragraphs": [
+      {
+       "id": "PA.III.A.K1",
+       "title": "Radio frequencies"
+      },
+      {
+       "id": "PA.III.A.K2",
+       "title": "Radio procedures and ATC phraseology"
+      },
+      {
+       "id": "PA.III.A.K3",
+       "title": "ATC light signals"
+      },
+      {
+       "id": "PA.III.A.K4",
+       "title": "Transponder use"
+      },
+      {
+       "id": "PA.III.A.K5",
+       "title": "Lost communication procedures"
+      },
+      {
+       "id": "PA.III.A.K6",
+       "title": "Equipment issues that cause loss of communication"
+      },
+      {
+       "id": "PA.III.A.K7",
+       "title": "Radar assistance"
+      },
+      {
+       "id": "PA.III.A.S1",
+       "title": "Select and activate frequencies"
+      },
+      {
+       "id": "PA.III.A.S2",
+       "title": "Standard phraseology"
+      },
+      {
+       "id": "PA.III.A.S3",
+       "title": "Acknowledge and comply with ATC"
+      }
+     ]
+    },
+    {
+     "id": "II.D",
+     "title": "Taxiing",
+     "url": "https://www.faa.gov/training_testing/testing/acs/private_airplane_acs_6.pdf",
+     "status": "opened",
+     "verified": "2026-12-26",
+     "paragraphs": [
+      {
+       "id": "PA.II.D.K2",
+       "title": "Taxi instructions and clearances"
+      },
+      {
+       "id": "PA.II.D.K6b",
+       "title": "Radio communications at towered and nontowered airports"
+      },
+      {
+       "id": "PA.II.D.S1",
+       "title": "Read back clearances"
+      },
+      {
+       "id": "PA.II.D.S7",
+       "title": "Comply with ATC clearances"
+      }
+     ]
+    },
+    {
+     "id": "VI.B",
+     "title": "Navigation Systems and Radar Services",
+     "url": "https://www.faa.gov/training_testing/testing/acs/private_airplane_acs_6.pdf",
+     "status": "opened",
+     "verified": "2026-12-26",
+     "paragraphs": [
+      {
+       "id": "PA.VI.B.K3",
+       "title": "Radar assistance to VFR aircraft"
+      },
+      {
+       "id": "PA.VI.B.S6",
+       "title": "Communication when using radar services"
+      }
+     ]
+    },
+    {
+     "id": "VI.D",
+     "title": "Lost Procedures",
+     "url": "https://www.faa.gov/training_testing/testing/acs/private_airplane_acs_6.pdf",
+     "status": "opened",
+     "verified": "2026-12-26",
+     "paragraphs": [
+      {
+       "id": "PA.VI.D.K2",
+       "title": "Assistance available if lost"
+      },
+      {
+       "id": "PA.VI.D.S4",
+       "title": "Contact ATC for assistance"
+      }
+     ]
+    },
+    {
+     "id": "VIII.F",
+     "title": "Radio Communications, Navigation Systems/Facilities, and Radar Services",
+     "url": "https://www.faa.gov/training_testing/testing/acs/private_airplane_acs_6.pdf",
+     "status": "opened",
+     "verified": "2026-12-26",
+     "paragraphs": [
+      {
+       "id": "PA.VIII.F.K1",
+       "title": "Operating communications equipment"
+      },
+      {
+       "id": "PA.VIII.F.S2",
+       "title": "Comply with ATC instructions"
+      }
+     ]
+    }
+   ],
+   "effective": "2024-05-31"
+  },
+  {
+   "key": "ACS-IR",
+   "title": "Instrument Rating - Airplane ACS, FAA-S-ACS-8C",
+   "short": "Instrument ACS",
+   "publisher": "FAA",
+   "kind": "standard",
+   "edition": "FAA-S-ACS-8C, November 2023, effective 31 May 2024",
+   "goodFor": "What an examiner checks on the instrument practical test.",
+   "url": "https://www.faa.gov/training_testing/testing/acs/instrument_rating_airplane_acs_8.pdf",
+   "status": "opened",
+   "verified": "2026-12-26",
+   "sections": [
+    {
+     "id": "III.A",
+     "title": "Compliance with Air Traffic Control Clearances",
+     "url": "https://www.faa.gov/training_testing/testing/acs/instrument_rating_airplane_acs_8.pdf",
+     "status": "opened",
+     "verified": "2026-12-26",
+     "paragraphs": [
+      {
+       "id": "IR.III.A.K1",
+       "title": "Clearance elements and procedures"
+      },
+      {
+       "id": "IR.III.A.K3",
+       "title": "Lost communication procedures"
+      },
+      {
+       "id": "IR.III.A.R1",
+       "title": "Less than full understanding of a clearance"
+      },
+      {
+       "id": "IR.III.A.R4",
+       "title": "Similar call signs"
+      },
+      {
+       "id": "IR.III.A.S1",
+       "title": "Copy, read back, interpret and comply"
+      }
+     ]
+    },
+    {
+     "id": "III.B",
+     "title": "Holding Procedures",
+     "url": "https://www.faa.gov/training_testing/testing/acs/instrument_rating_airplane_acs_8.pdf",
+     "status": "opened",
+     "verified": "2026-12-26",
+     "paragraphs": [
+      {
+       "id": "IR.III.B.K1",
+       "title": "Holding and reporting criteria"
+      },
+      {
+       "id": "IR.III.B.S7",
+       "title": "ATC reporting requirements"
+      }
+     ]
+    },
+    {
+     "id": "V.B",
+     "title": "Departure, En Route, and Arrival Operations",
+     "url": "https://www.faa.gov/training_testing/testing/acs/instrument_rating_airplane_acs_8.pdf",
+     "status": "opened",
+     "verified": "2026-12-26",
+     "paragraphs": [
+      {
+       "id": "IR.V.B.K2",
+       "title": "Pilot and controller responsibilities, communication"
+      },
+      {
+       "id": "IR.V.B.S4",
+       "title": "Two-way communication and phraseology"
+      }
+     ]
+    },
+    {
+     "id": "VI.C",
+     "title": "Missed Approach",
+     "url": "https://www.faa.gov/training_testing/testing/acs/instrument_rating_airplane_acs_8.pdf",
+     "status": "opened",
+     "verified": "2026-12-26",
+     "paragraphs": [
+      {
+       "id": "IR.VI.C.S1",
+       "title": "Start the missed approach and report it"
+      },
+      {
+       "id": "IR.VI.C.S10",
+       "title": "Request the next clearance"
+      }
+     ]
+    },
+    {
+     "id": "VII.A",
+     "title": "Loss of Communications",
+     "url": "https://www.faa.gov/training_testing/testing/acs/instrument_rating_airplane_acs_8.pdf",
+     "status": "opened",
+     "verified": "2026-12-26",
+     "paragraphs": [
+      {
+       "id": "IR.VII.A.K1",
+       "title": "Lost communication procedures by phase"
+      },
+      {
+       "id": "IR.VII.A.S2",
+       "title": "Actions to reestablish communication"
+      },
+      {
+       "id": "IR.VII.A.S3",
+       "title": "Continue or deviate"
+      },
+      {
+       "id": "IR.VII.A.S4",
+       "title": "When to begin the approach"
+      }
+     ]
+    }
+   ],
+   "effective": "2024-05-31"
+  },
+  {
+   "key": "ACS-COM",
+   "title": "Commercial Pilot for Airplane Category ACS, FAA-S-ACS-7B",
+   "short": "Commercial ACS",
+   "publisher": "FAA",
+   "kind": "standard",
+   "edition": "FAA-S-ACS-7B, November 2023, effective 31 May 2024",
+   "goodFor": "What an examiner checks on the commercial practical test.",
+   "url": "https://www.faa.gov/training_testing/testing/acs/commercial_airplane_acs_7.pdf",
+   "status": "opened",
+   "verified": "2026-12-26",
+   "sections": [
+    {
+     "id": "III.A",
+     "title": "Communications, Light Signals, and Runway Lighting Systems",
+     "url": "https://www.faa.gov/training_testing/testing/acs/commercial_airplane_acs_7.pdf",
+     "status": "opened",
+     "verified": "2026-12-26",
+     "paragraphs": [
+      {
+       "id": "CA.III.A.K1",
+       "title": "Radio frequencies"
+      },
+      {
+       "id": "CA.III.A.K2",
+       "title": "Radio procedures and ATC phraseology"
+      },
+      {
+       "id": "CA.III.A.K3",
+       "title": "ATC light signals"
+      },
+      {
+       "id": "CA.III.A.K5",
+       "title": "Lost communication procedures"
+      },
+      {
+       "id": "CA.III.A.S1",
+       "title": "Select and activate frequencies"
+      },
+      {
+       "id": "CA.III.A.S2",
+       "title": "Standard phraseology"
+      },
+      {
+       "id": "CA.III.A.S3",
+       "title": "Acknowledge and comply with ATC"
+      }
+     ]
+    },
+    {
+     "id": "II.D",
+     "title": "Taxiing",
+     "url": "https://www.faa.gov/training_testing/testing/acs/commercial_airplane_acs_7.pdf",
+     "status": "opened",
+     "verified": "2026-12-26",
+     "paragraphs": [
+      {
+       "id": "CA.II.D.K2",
+       "title": "Taxi instructions and clearances"
+      },
+      {
+       "id": "CA.II.D.S1",
+       "title": "Read back clearances"
+      },
+      {
+       "id": "CA.II.D.S7",
+       "title": "Comply with ATC clearances"
+      }
+     ]
+    }
+   ],
+   "effective": "2024-05-31",
+   "notes": "We read the first half of the document."
+  },
+  {
+   "key": "ACS-ATP",
+   "title": "Airline Transport Pilot and Type Rating for Airplane Category ACS, FAA-S-ACS-11A",
+   "short": "ATP ACS",
+   "publisher": "FAA",
+   "kind": "standard",
+   "edition": "FAA-S-ACS-11A, November 2023, effective 31 May 2024",
+   "goodFor": "What an examiner checks on the ATP and type rating practical tests.",
+   "url": "https://www.faa.gov/training_testing/testing/acs/atp_airplane_acs_11.pdf",
+   "status": "opened",
+   "verified": "2026-12-26",
+   "sections": [
+    {
+     "id": "II.C",
+     "title": "Taxiing",
+     "url": "https://www.faa.gov/training_testing/testing/acs/atp_airplane_acs_11.pdf",
+     "status": "opened",
+     "verified": "2026-12-26",
+     "paragraphs": [
+      {
+       "id": "AA.II.C.K2",
+       "title": "Taxi clearances"
+      },
+      {
+       "id": "AA.II.C.K7",
+       "title": "Communications at towered and nontowered airports"
+      },
+      {
+       "id": "AA.II.C.S1",
+       "title": "Receive, record and read back taxi clearances"
+      },
+      {
+       "id": "AA.II.C.S3",
+       "title": "Comply with ATC clearances"
+      }
+     ]
+    },
+    {
+     "id": "II.E",
+     "title": "Before Takeoff Checks",
+     "url": "https://www.faa.gov/training_testing/testing/acs/atp_airplane_acs_11.pdf",
+     "status": "opened",
+     "verified": "2026-12-26",
+     "paragraphs": [
+      {
+       "id": "AA.II.E.S6",
+       "title": "Obtain and interpret takeoff and departure clearances"
+      }
+     ]
+    },
+    {
+     "id": "VI.B",
+     "title": "Departure Procedures",
+     "url": "https://www.faa.gov/training_testing/testing/acs/atp_airplane_acs_11.pdf",
+     "status": "opened",
+     "verified": "2026-12-26",
+     "paragraphs": [
+      {
+       "id": "AA.VI.B.K4",
+       "title": "Radio failure after takeoff"
+      },
+      {
+       "id": "AA.VI.B.S5",
+       "title": "Two-way communication and phraseology"
+      }
+     ]
+    },
+    {
+     "id": "VI.C",
+     "title": "Arrival Procedures",
+     "url": "https://www.faa.gov/training_testing/testing/acs/atp_airplane_acs_11.pdf",
+     "status": "opened",
+     "verified": "2026-12-26",
+     "paragraphs": [
+      {
+       "id": "AA.VI.C.K4",
+       "title": "Radio failure during an arrival"
+      },
+      {
+       "id": "AA.VI.C.S5",
+       "title": "Two-way communication and phraseology"
+      }
+     ]
+    },
+    {
+     "id": "VI.J",
+     "title": "Holding Procedures",
+     "url": "https://www.faa.gov/training_testing/testing/acs/atp_airplane_acs_11.pdf",
+     "status": "opened",
+     "verified": "2026-12-26",
+     "paragraphs": [
+      {
+       "id": "AA.VI.J.S5",
+       "title": "ATC reporting requirements"
+      }
+     ]
+    },
+    {
+     "id": "VII.A",
+     "title": "Emergency Procedures",
+     "url": "https://www.faa.gov/training_testing/testing/acs/atp_airplane_acs_11.pdf",
+     "status": "opened",
+     "verified": "2026-12-26",
+     "paragraphs": [
+      {
+       "id": "AA.VII.A.K1",
+       "title": "Declaring an emergency"
+      },
+      {
+       "id": "AA.VII.A.S5",
+       "title": "Communicate with ATC"
+      }
+     ]
+    }
+   ],
+   "effective": "2024-05-31"
+  },
+  {
+   "key": "ASRS",
+   "title": "NASA ASRS Callback and Directline",
+   "short": "ASRS",
+   "publisher": "NASA Aviation Safety Reporting System",
+   "kind": "newsletter",
+   "edition": "Issue 561, October 2026, was the latest we could see",
+   "goodFor": "Real reports of misheard clearances and what caught them.",
+   "url": "https://asrs.arc.nasa.gov/publications/callback.html",
+   "status": "opened",
+   "verified": "2026-12-26",
+   "sections": [
+    {
+     "id": "cb-444",
+     "title": "Callback 444, January 2017: communications",
+     "url": "https://asrs.arc.nasa.gov/publications/callback/cb_444.html",
+     "status": "opened",
+     "verified": "2026-12-26"
+    },
+    {
+     "id": "dl1-readback",
+     "title": "Readback / Hearback, Directline issue 1, March 1991",
+     "url": "https://asrs.arc.nasa.gov/publications/directline/dl1_read.htm",
+     "status": "opened",
+     "verified": "2026-12-26"
+    }
+   ],
+   "notes": "The copies we were served date from autumn 2026."
+  },
+  {
+   "key": "AOPA",
+   "title": "AOPA Air Safety Institute: Radio Communications and ATC",
+   "short": "AOPA ASI",
+   "publisher": "AOPA Air Safety Institute",
+   "kind": "guide",
+   "edition": "Course page dated 28 October 2016",
+   "goodFor": "Free course, sample calls and short videos.",
+   "url": "https://www.aopa.org/training-and-safety/air-safety-institute/safety-spotlights/radio-communications-and-atc",
+   "status": "opened",
+   "verified": "2026-12-26",
+   "sections": [
+    {
+     "id": "say-it-right",
+     "title": "Say It Right: Mastering Radio Communications (course, about 40 minutes)",
+     "url": "https://www.aopa.org/training-and-safety/online-learning/online-courses/say-it-right",
+     "status": "opened",
+     "verified": "2026-12-26"
+    },
+    {
+     "id": "sample-calls",
+     "title": "Mastering Radio Communication: sample radio calls (PDF)",
+     "url": "https://www.aopa.org/-/media/Files/AOPA/Home/Pilot-Resources/ASI/SampleRadioCalls.pdf",
+     "status": "opened",
+     "verified": "2026-12-26"
+    }
+   ]
+  },
+  {
+   "key": "YT-FAA",
+   "title": "FAA From the Flight Deck videos",
+   "short": "FAA video",
+   "publisher": "FAA",
+   "kind": "video",
+   "edition": "Not stated on page",
+   "goodFor": "Short runway safety videos, including hold short and line up and wait.",
+   "url": "https://www.faa.gov/flight_deck",
+   "status": "opened",
+   "verified": "2026-12-26",
+   "sections": [
+    {
+     "id": "1D8-_p4f34I",
+     "title": "Phraseology",
+     "url": "https://www.youtube.com/watch?v=1D8-_p4f34I",
+     "status": "found",
+     "verified": "2026-12-26"
+    },
+    {
+     "id": "hvmVmu4o470",
+     "title": "Hold Short",
+     "url": "https://www.youtube.com/watch?v=hvmVmu4o470",
+     "status": "found",
+     "verified": "2026-12-26"
+    },
+    {
+     "id": "jMxUytwRDiA",
+     "title": "Line Up and Wait",
+     "url": "https://www.youtube.com/watch?v=jMxUytwRDiA",
+     "status": "found",
+     "verified": "2026-12-26"
+    },
+    {
+     "id": "FET0oUgClOI",
+     "title": "Wrong Direction Intersection Takeoffs",
+     "url": "https://www.youtube.com/watch?v=FET0oUgClOI",
+     "status": "found",
+     "verified": "2026-12-26"
+    },
+    {
+     "id": "n5fyP8FkZ5E",
+     "title": "Wrong Surface Landings",
+     "url": "https://www.youtube.com/watch?v=n5fyP8FkZ5E",
+     "status": "found",
+     "verified": "2026-12-26"
+    },
+    {
+     "id": "nrbzhBn_HnU",
+     "title": "Wrong Airport Landings",
+     "url": "https://www.youtube.com/watch?v=nrbzhBn_HnU",
+     "status": "found",
+     "verified": "2026-12-26"
+    }
+   ],
+   "notes": "YouTube would not open for us. Titles and links come from the FAA page; no transcript was read, so do not cite these for facts."
+  },
+  {
+   "key": "YT-AOPA",
+   "title": "AOPA Air Safety Institute radio videos",
+   "short": "AOPA video",
+   "publisher": "AOPA Air Safety Institute",
+   "kind": "video",
+   "edition": "Not stated on page",
+   "goodFor": "Ask ATC answers and the Say It Right shorts.",
+   "url": "https://www.aopa.org/training-and-safety/air-safety-institute/safety-spotlights/radio-communications-and-atc",
+   "status": "opened",
+   "verified": "2026-12-26",
+   "sections": [
+    {
+     "id": "IhI8Rpd2syY",
+     "title": "Safety Tip: Four Ws of Communication",
+     "url": "https://www.youtube.com/watch?v=IhI8Rpd2syY",
+     "status": "found",
+     "verified": "2026-12-26"
+    },
+    {
+     "id": "2cDE_t5QxrU",
+     "title": "Say It Right: First Things First",
+     "url": "https://www.youtube.com/watch?v=2cDE_t5QxrU",
+     "status": "found",
+     "verified": "2026-12-26"
+    },
+    {
+     "id": "99aD0zi1L3A",
+     "title": "Say It Right: Improving the Flow",
+     "url": "https://www.youtube.com/watch?v=99aD0zi1L3A",
+     "status": "found",
+     "verified": "2026-12-26"
+    },
+    {
+     "id": "yKKQ0rOgPcg",
+     "title": "Ask ATC: Bothering ATC",
+     "url": "https://www.youtube.com/watch?v=yKKQ0rOgPcg",
+     "status": "found",
+     "verified": "2026-12-26"
+    },
+    {
+     "id": "41UScn6SLcU",
+     "title": "Ask ATC: Transponder Operations",
+     "url": "https://www.youtube.com/watch?v=41UScn6SLcU",
+     "status": "found",
+     "verified": "2026-12-26"
+    },
+    {
+     "id": "gvIbzPf6my4",
+     "title": "Ask ATC: Am I Cleared for Class B?",
+     "url": "https://www.youtube.com/watch?v=gvIbzPf6my4",
+     "status": "found",
+     "verified": "2026-12-26"
+    },
+    {
+     "id": "gUeHr2UeBno",
+     "title": "Ask ATC: Traffic Alerts",
+     "url": "https://www.youtube.com/watch?v=gUeHr2UeBno",
+     "status": "found",
+     "verified": "2026-12-26"
+    },
+    {
+     "id": "0TEcbDLrbuw",
+     "title": "Ask ATC: Minimum Fuel vs. Fuel Emergency",
+     "url": "https://www.youtube.com/watch?v=0TEcbDLrbuw",
+     "status": "found",
+     "verified": "2026-12-26"
+    },
+    {
+     "id": "y5te3rT8BDc",
+     "title": "Ask ATC: Can ATC Declare an Emergency for me?",
+     "url": "https://www.youtube.com/watch?v=y5te3rT8BDc",
+     "status": "found",
+     "verified": "2026-12-26"
+    },
+    {
+     "id": "cyirzSfr0no",
+     "title": "Ask ATC: Weather Deviating",
+     "url": "https://www.youtube.com/watch?v=cyirzSfr0no",
+     "status": "found",
+     "verified": "2026-12-26"
+    },
+    {
+     "id": "SkZhdKQ-_cQ",
+     "title": "Ask ATC: VFR on Top",
+     "url": "https://www.youtube.com/watch?v=SkZhdKQ-_cQ",
+     "status": "found",
+     "verified": "2026-12-26"
+    },
+    {
+     "id": "eu0Ou_vVKWU",
+     "title": "Ask ATC: IFR Routes",
+     "url": "https://www.youtube.com/watch?v=eu0Ou_vVKWU",
+     "status": "found",
+     "verified": "2026-12-26"
+    },
+    {
+     "id": "qYwV20D6-ek",
+     "title": "Ask ATC: IFR Practice Approaches",
+     "url": "https://www.youtube.com/watch?v=qYwV20D6-ek",
+     "status": "found",
+     "verified": "2026-12-26"
+    }
+   ],
+   "notes": "YouTube would not open for us. Titles and links come from the AOPA page; no transcript was read, so do not cite these for facts."
+  }
+ ]
+}

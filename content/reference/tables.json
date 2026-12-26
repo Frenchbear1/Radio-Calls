@@ -1,0 +1,2079 @@
+{
+ "updated": "2026-12-26",
+ "tables": [
+  {
+   "id": "phonetic-alphabet",
+   "title": "Phonetic alphabet",
+   "intro": "Say letters this way for callsigns, taxiways, ATIS and fixes.",
+   "layout": "grid",
+   "columns": [
+    {
+     "key": "letter",
+     "label": "Letter"
+    },
+    {
+     "key": "word",
+     "label": "Word"
+    },
+    {
+     "key": "say",
+     "label": "Say it"
+    }
+   ],
+   "rows": [
+    {
+     "letter": "A",
+     "word": "Alfa",
+     "say": "AL-FAH"
+    },
+    {
+     "letter": "B",
+     "word": "Bravo",
+     "say": "BRAH-VOH"
+    },
+    {
+     "letter": "C",
+     "word": "Charlie",
+     "say": "CHAR-LEE or SHAR-LEE"
+    },
+    {
+     "letter": "D",
+     "word": "Delta",
+     "say": "DELL-TAH"
+    },
+    {
+     "letter": "E",
+     "word": "Echo",
+     "say": "ECK-OH"
+    },
+    {
+     "letter": "F",
+     "word": "Foxtrot",
+     "say": "FOKS-TROT"
+    },
+    {
+     "letter": "G",
+     "word": "Golf",
+     "say": "GOLF"
+    },
+    {
+     "letter": "H",
+     "word": "Hotel",
+     "say": "HOH-TEL"
+    },
+    {
+     "letter": "I",
+     "word": "India",
+     "say": "IN-DEE-AH"
+    },
+    {
+     "letter": "J",
+     "word": "Juliett",
+     "say": "JEW-LEE-ETT"
+    },
+    {
+     "letter": "K",
+     "word": "Kilo",
+     "say": "KEY-LOH"
+    },
+    {
+     "letter": "L",
+     "word": "Lima",
+     "say": "LEE-MAH"
+    },
+    {
+     "letter": "M",
+     "word": "Mike",
+     "say": "MIKE"
+    },
+    {
+     "letter": "N",
+     "word": "November",
+     "say": "NO-VEM-BER"
+    },
+    {
+     "letter": "O",
+     "word": "Oscar",
+     "say": "OSS-CAH"
+    },
+    {
+     "letter": "P",
+     "word": "Papa",
+     "say": "PAH-PAH"
+    },
+    {
+     "letter": "Q",
+     "word": "Quebec",
+     "say": "KEH-BECK"
+    },
+    {
+     "letter": "R",
+     "word": "Romeo",
+     "say": "ROW-ME-OH"
+    },
+    {
+     "letter": "S",
+     "word": "Sierra",
+     "say": "SEE-AIR-RAH"
+    },
+    {
+     "letter": "T",
+     "word": "Tango",
+     "say": "TANG-GO"
+    },
+    {
+     "letter": "U",
+     "word": "Uniform",
+     "say": "YOU-NEE-FORM or OO-NEE-FORM"
+    },
+    {
+     "letter": "V",
+     "word": "Victor",
+     "say": "VIK-TAH"
+    },
+    {
+     "letter": "W",
+     "word": "Whiskey",
+     "say": "WISS-KEY"
+    },
+    {
+     "letter": "X",
+     "word": "Xray",
+     "say": "ECKS-RAY"
+    },
+    {
+     "letter": "Y",
+     "word": "Yankee",
+     "say": "YANG-KEY"
+    },
+    {
+     "letter": "Z",
+     "word": "Zulu",
+     "say": "ZOO-LOO"
+    }
+   ],
+   "refs": [
+    {
+     "src": "AIM",
+     "para": "4-2-7",
+     "title": "Phonetic Alphabet",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+    }
+   ]
+  },
+  {
+   "id": "digits",
+   "title": "Digits",
+   "intro": "How each digit is spoken.",
+   "layout": "grid",
+   "columns": [
+    {
+     "key": "digit",
+     "label": "Digit"
+    },
+    {
+     "key": "say",
+     "label": "Say it"
+    }
+   ],
+   "rows": [
+    {
+     "digit": "0",
+     "say": "ZEE-RO"
+    },
+    {
+     "digit": "1",
+     "say": "WUN"
+    },
+    {
+     "digit": "2",
+     "say": "TOO"
+    },
+    {
+     "digit": "3",
+     "say": "TREE"
+    },
+    {
+     "digit": "4",
+     "say": "FOW-ER"
+    },
+    {
+     "digit": "5",
+     "say": "FIFE"
+    },
+    {
+     "digit": "6",
+     "say": "SIX"
+    },
+    {
+     "digit": "7",
+     "say": "SEV-EN"
+    },
+    {
+     "digit": "8",
+     "say": "AIT"
+    },
+    {
+     "digit": "9",
+     "say": "NIN-ER"
+    }
+   ],
+   "refs": [
+    {
+     "src": "AIM",
+     "para": "4-2-7",
+     "title": "Phonetic Alphabet",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+    },
+    {
+     "src": "AIM",
+     "para": "4-2-8",
+     "title": "Figures",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+    }
+   ]
+  },
+  {
+   "id": "number-formats",
+   "title": "How to say numbers",
+   "intro": "Each kind of number has its own pattern.",
+   "layout": "grid",
+   "columns": [
+    {
+     "key": "kind",
+     "label": "Kind"
+    },
+    {
+     "key": "written",
+     "label": "Written"
+    },
+    {
+     "key": "spoken",
+     "label": "Spoken"
+    }
+   ],
+   "rows": [
+    {
+     "kind": "Altitude below 10,000",
+     "written": "4,500",
+     "spoken": "four thousand five hundred",
+     "ref": "4-2-9"
+    },
+    {
+     "kind": "Altitude 10,000 to 17,999",
+     "written": "12,500",
+     "spoken": "one two thousand five hundred",
+     "ref": "4-2-9"
+    },
+    {
+     "kind": "Flight level",
+     "written": "FL190",
+     "spoken": "flight level one niner zero",
+     "ref": "4-2-9"
+    },
+    {
+     "kind": "Heading",
+     "written": "050",
+     "spoken": "heading zero five zero",
+     "ref": "4-2-10"
+    },
+    {
+     "kind": "Wind",
+     "written": "240 at 8",
+     "spoken": "wind two four zero at eight",
+     "ref": "4-2-10"
+    },
+    {
+     "kind": "Speed",
+     "written": "250",
+     "spoken": "two five zero knots",
+     "ref": "4-2-11"
+    },
+    {
+     "kind": "Mach",
+     "written": ".82",
+     "spoken": "mach point eight two",
+     "ref": "4-2-11"
+    },
+    {
+     "kind": "Time",
+     "written": "0920",
+     "spoken": "zero niner two zero",
+     "ref": "4-2-12"
+    },
+    {
+     "kind": "Frequency",
+     "written": "124.75",
+     "spoken": "one two four point seven five",
+     "ref": "4-2-8"
+    },
+    {
+     "kind": "Airway",
+     "written": "V12",
+     "spoken": "victor twelve",
+     "ref": "4-2-8"
+    },
+    {
+     "kind": "Altimeter",
+     "written": "30.02",
+     "spoken": "three zero zero two",
+     "ref": "7110.65 2-4-17"
+    }
+   ],
+   "refs": [
+    {
+     "src": "AIM",
+     "para": "4-2-8",
+     "title": "Figures",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+    },
+    {
+     "src": "AIM",
+     "para": "4-2-9",
+     "title": "Altitudes and Flight Levels",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+    },
+    {
+     "src": "AIM",
+     "para": "4-2-10",
+     "title": "Directions",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+    },
+    {
+     "src": "AIM",
+     "para": "4-2-11",
+     "title": "Speeds",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+    },
+    {
+     "src": "AIM",
+     "para": "4-2-12",
+     "title": "Time",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+    },
+    {
+     "src": "7110.65",
+     "para": "2-4-17",
+     "title": "Numbers Usage",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap2_section_4.html"
+    }
+   ],
+   "notes": [
+    "Headings are three digits and magnetic. Say \"true\" if you mean true.",
+    "Controllers may leave out \"knots\" when adjusting speed."
+   ]
+  },
+  {
+   "id": "light-gun",
+   "title": "Light gun signals",
+   "intro": "What the tower means when the radio is out.",
+   "layout": "grid",
+   "columns": [
+    {
+     "key": "signal",
+     "label": "Signal"
+    },
+    {
+     "key": "ground",
+     "label": "Aircraft on the ground"
+    },
+    {
+     "key": "air",
+     "label": "Aircraft in flight"
+    },
+    {
+     "key": "vehicle",
+     "label": "Vehicles and people"
+    }
+   ],
+   "rows": [
+    {
+     "signal": "Steady green",
+     "ground": "Cleared for takeoff",
+     "air": "Cleared to land",
+     "vehicle": "Cleared to cross, proceed or go"
+    },
+    {
+     "signal": "Flashing green",
+     "ground": "Cleared to taxi",
+     "air": "Return for landing. Steady green follows at the proper time",
+     "vehicle": "Not used"
+    },
+    {
+     "signal": "Steady red",
+     "ground": "Stop",
+     "air": "Give way to other aircraft and keep circling",
+     "vehicle": "Stop"
+    },
+    {
+     "signal": "Flashing red",
+     "ground": "Taxi clear of the runway in use",
+     "air": "Airport unsafe, do not land",
+     "vehicle": "Clear the taxiway or runway"
+    },
+    {
+     "signal": "Flashing white",
+     "ground": "Return to starting point on the airport",
+     "air": "Not used",
+     "vehicle": "Return to starting point on the airport"
+    },
+    {
+     "signal": "Alternating red and green",
+     "ground": "Use extreme caution",
+     "air": "Use extreme caution",
+     "vehicle": "Use extreme caution"
+    }
+   ],
+   "refs": [
+    {
+     "src": "AIM",
+     "para": "4-3-13",
+     "title": "Traffic Control Light Signals",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_3.html"
+    },
+    {
+     "src": "14CFR",
+     "para": "91.125",
+     "url": "https://www.ecfr.gov/current/title-14/section-91.125"
+    },
+    {
+     "src": "7110.65",
+     "para": "3-2-1",
+     "title": "Light Signals",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap3_section_2.html"
+    },
+    {
+     "src": "AIM",
+     "para": "4-2-13",
+     "title": "Communications with Tower when Aircraft Transmitter or Receiver or Both are Inoperative",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+    }
+   ],
+   "notes": [
+    "Acknowledge by day in flight by rocking your wings. On the ground, move ailerons or rudder.",
+    "Acknowledge at night by flashing landing or navigation lights."
+   ]
+  },
+  {
+   "id": "transponder-codes",
+   "title": "Transponder codes",
+   "intro": "Codes to know by heart.",
+   "layout": "grid",
+   "columns": [
+    {
+     "key": "code",
+     "label": "Code"
+    },
+    {
+     "key": "meaning",
+     "label": "Meaning"
+    },
+    {
+     "key": "note",
+     "label": "Note"
+    }
+   ],
+   "rows": [
+    {
+     "code": "1200",
+     "meaning": "VFR",
+     "note": "Unless ATC gives you another code",
+     "ref": "4-1-20"
+    },
+    {
+     "code": "1202",
+     "meaning": "Gliders, VFR",
+     "note": "Not talking to ATC",
+     "ref": "4-1-20"
+    },
+    {
+     "code": "1203",
+     "meaning": "Lead aircraft of a VFR formation",
+     "note": "Not receiving ATC service",
+     "ref": "4-1-20"
+    },
+    {
+     "code": "1255",
+     "meaning": "Firefighting aircraft",
+     "note": "",
+     "ref": "4-1-20"
+    },
+    {
+     "code": "1277",
+     "meaning": "Search and rescue",
+     "note": "US Air Force and Coast Guard missions",
+     "ref": "4-1-20"
+    },
+    {
+     "code": "2000",
+     "meaning": "North Atlantic oceanic",
+     "note": "From 10 minutes after the entry point, unless told otherwise",
+     "ref": "NAT 007 8.2.2"
+    },
+    {
+     "code": "4000",
+     "meaning": "Military in restricted areas",
+     "note": "Unless assigned another code",
+     "ref": "4-1-20"
+    },
+    {
+     "code": "7500",
+     "meaning": "Unlawful interference",
+     "note": "Say \"transponder seven five zero zero\" if you can speak",
+     "ref": "6-3-4"
+    },
+    {
+     "code": "7600",
+     "meaning": "Two-way radio failure",
+     "note": "",
+     "ref": "6-4-2"
+    },
+    {
+     "code": "7700",
+     "meaning": "Emergency",
+     "note": "Use it when you can't reach ATC at once. If you are already talking to them, keep your assigned code unless told otherwise",
+     "ref": "6-3-2"
+    },
+    {
+     "code": "7777",
+     "meaning": "Military interceptors",
+     "note": "Never used by civil pilots",
+     "ref": "4-1-20"
+    }
+   ],
+   "refs": [
+    {
+     "src": "AIM",
+     "para": "4-1-20",
+     "title": "Transponder and ADS-B Out Operation",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_1.html"
+    },
+    {
+     "src": "AIM",
+     "para": "6-2-2",
+     "title": "Transponder Emergency Operation",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap6_section_2.html"
+    },
+    {
+     "src": "AIM",
+     "para": "6-3-4",
+     "title": "Special Emergency (Air Piracy)",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap6_section_3.html"
+    },
+    {
+     "src": "AIM",
+     "para": "6-4-2",
+     "title": "Transponder Operation During Two-way Communications Failure",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap6_section_4.html"
+    },
+    {
+     "src": "AIM",
+     "para": "5-6-4",
+     "title": "ADIZ Requirements",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_6.html"
+    },
+    {
+     "src": "NAT007",
+     "para": "8.2.2",
+     "title": "North Atlantic Operations and Airspace Manual",
+     "url": "https://ops.group/blog/wp-content/uploads/2026/01/NAT-Doc-007-EN-Edition-V.2026-1-Amd-0.pdf"
+    }
+   ],
+   "notes": [
+    "Do not dial through the 7500, 7600 or 7700 series when changing codes.",
+    "1200 is not authorized for flight in an ADIZ. Use the discrete code you were given."
+   ]
+  },
+  {
+   "id": "craft",
+   "title": "CRAFT: copying an IFR clearance",
+   "intro": "A memory aid, not an FAA term. The order matches how controllers read a clearance.",
+   "layout": "steps",
+   "columns": [
+    {
+     "key": "letter",
+     "label": "Letter"
+    },
+    {
+     "key": "item",
+     "label": "Item"
+    },
+    {
+     "key": "listen",
+     "label": "Listen for"
+    },
+    {
+     "key": "example",
+     "label": "Example"
+    }
+   ],
+   "rows": [
+    {
+     "letter": "C",
+     "item": "Clearance limit",
+     "listen": "How far you are cleared, usually the destination",
+     "example": "Cleared to Teterboro Airport"
+    },
+    {
+     "letter": "R",
+     "item": "Route",
+     "listen": "SID, transition, then route or \"as filed\"",
+     "example": "Laura Two departure, then as filed"
+    },
+    {
+     "letter": "A",
+     "item": "Altitude",
+     "listen": "First altitude, climb via, and what to expect later",
+     "example": "Maintain 3,000, expect FL230 10 minutes after departure"
+    },
+    {
+     "letter": "F",
+     "item": "Frequency",
+     "listen": "Departure control",
+     "example": "Departure frequency 124.7"
+    },
+    {
+     "letter": "T",
+     "item": "Transponder",
+     "listen": "The code",
+     "example": "Squawk 4271"
+    }
+   ],
+   "refs": [
+    {
+     "src": "7110.65",
+     "para": "4-2-1",
+     "title": "Clearance Items",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap4_section_2.html"
+    },
+    {
+     "src": "AIM",
+     "para": "4-4-3",
+     "title": "Clearance Items",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+    },
+    {
+     "src": "AIM",
+     "para": "4-4-7",
+     "title": "Pilot Responsibility upon Clearance Issuance",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+    },
+    {
+     "src": "AIM",
+     "para": "5-2-6",
+     "title": "Abbreviated IFR Departure Clearance (Cleared...as Filed) Procedures",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_2.html"
+    }
+   ],
+   "notes": [
+    "Watch for extras: void time, hold for release or a release time.",
+    "\"As filed\" never includes the altitude. It is given separately.",
+    "Read back altitudes, restrictions and headings in the order they were given."
+   ]
+  },
+  {
+   "id": "ifr-reports",
+   "title": "IFR reports at all times",
+   "intro": "Make these to ATC without being asked, in radar contact or not.",
+   "layout": "grid",
+   "columns": [
+    {
+     "key": "report",
+     "label": "Report"
+    },
+    {
+     "key": "example",
+     "label": "Example"
+    }
+   ],
+   "rows": [
+    {
+     "report": "Leaving an assigned altitude for a new one",
+     "example": "Leaving 9,000 for 12,000"
+    },
+    {
+     "report": "Changing altitude on a VFR-on-top clearance",
+     "example": "VFR-on-top, leaving 6,500 for 8,500"
+    },
+    {
+     "report": "Unable to climb or descend at 500 feet per minute",
+     "example": "Unable to climb at 500 feet per minute"
+    },
+    {
+     "report": "Missed approach, with what you want next",
+     "example": "Missed approach, request vectors for another ILS"
+    },
+    {
+     "report": "Cruise true airspeed off by 5 percent or 10 knots from filed, whichever is greater",
+     "example": "True airspeed now 165 knots"
+    },
+    {
+     "report": "Reaching a holding fix, with time and altitude",
+     "example": "CSHEL at 1512, 9,000"
+    },
+    {
+     "report": "Leaving a holding fix",
+     "example": "Leaving CSHEL"
+    },
+    {
+     "report": "Loss of navigation, approach or communication capability",
+     "example": "VOR receiver inoperative, able GPS, no help needed"
+    },
+    {
+     "report": "Anything affecting safety of flight",
+     "example": "Flock of geese at 3,000, 5 miles south"
+    }
+   ],
+   "refs": [
+    {
+     "src": "AIM",
+     "para": "5-3-3",
+     "title": "Additional Reports",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_3.html"
+    },
+    {
+     "src": "14CFR",
+     "para": "91.187",
+     "url": "https://www.ecfr.gov/current/title-14/section-91.187"
+    }
+   ],
+   "notes": [
+    "For failed equipment, give your callsign, what failed, how it limits you and what help you need.",
+    "Report weather that wasn't forecast, or hazardous weather that was."
+   ]
+  },
+  {
+   "id": "ifr-reports-nonradar",
+   "title": "Extra IFR reports when not in radar contact",
+   "intro": "Add these to the reports you always make.",
+   "layout": "grid",
+   "columns": [
+    {
+     "key": "report",
+     "label": "Report"
+    },
+    {
+     "key": "example",
+     "label": "Example"
+    }
+   ],
+   "rows": [
+    {
+     "report": "Final approach fix inbound on a nonprecision approach",
+     "example": "CSHEL inbound"
+    },
+    {
+     "report": "Outer marker, or the fix used in its place, inbound on a precision approach",
+     "example": "Outer marker inbound"
+    },
+    {
+     "report": "Estimate off by more than 2 minutes",
+     "example": "Revised estimate CSHEL 1534"
+    },
+    {
+     "report": "Position over each compulsory reporting point",
+     "example": "See position report"
+    }
+   ],
+   "refs": [
+    {
+     "src": "AIM",
+     "para": "5-3-3",
+     "title": "Additional Reports",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_3.html"
+    },
+    {
+     "src": "AIM",
+     "para": "5-3-2",
+     "title": "Position Reporting",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_3.html"
+    }
+   ],
+   "notes": [
+    "In the North Atlantic the estimate threshold is 3 minutes or more.",
+    "Stop position reports on \"radar contact\". Start again on \"radar contact lost\" or \"radar service terminated\"."
+   ]
+  },
+  {
+   "id": "position-report",
+   "title": "Position report",
+   "intro": "Same order every time.",
+   "layout": "steps",
+   "columns": [
+    {
+     "key": "item",
+     "label": "Item"
+    },
+    {
+     "key": "ifr",
+     "label": "IFR example"
+    },
+    {
+     "key": "vfr",
+     "label": "VFR example"
+    }
+   ],
+   "rows": [
+    {
+     "item": "Identification",
+     "ifr": "Citation 5TX",
+     "vfr": "Skyhawk 738VT"
+    },
+    {
+     "item": "Position",
+     "ifr": "CSHEL",
+     "vfr": "Over Everglades Airport"
+    },
+    {
+     "item": "Time",
+     "ifr": "1512",
+     "vfr": "1512"
+    },
+    {
+     "item": "Altitude or flight level",
+     "ifr": "9,000",
+     "vfr": "4,500"
+    },
+    {
+     "item": "Type of flight plan",
+     "ifr": "Leave out when talking directly to Center or approach",
+     "vfr": "VFR flight plan"
+    },
+    {
+     "item": "Next reporting point and estimate",
+     "ifr": "Next point, estimated 1534",
+     "vfr": "Next checkpoint, estimated 1534"
+    },
+    {
+     "item": "The point after that, name only",
+     "ifr": "The following fix",
+     "vfr": "Leave out if you don't need it"
+    },
+    {
+     "item": "Remarks",
+     "ifr": "Weather or requests",
+     "vfr": "Weather or requests"
+    }
+   ],
+   "refs": [
+    {
+     "src": "AIM",
+     "para": "5-3-2",
+     "title": "Position Reporting",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_3.html"
+    }
+   ],
+   "notes": [
+    "The AIM gives one list for all flights. The VFR column shows how it is used with Flight Service."
+   ]
+  },
+  {
+   "id": "pirep",
+   "title": "Pilot report order",
+   "intro": "The first six belong in every report. Then add what you saw.",
+   "layout": "steps",
+   "columns": [
+    {
+     "key": "item",
+     "label": "Item"
+    },
+    {
+     "key": "code",
+     "label": "Code"
+    },
+    {
+     "key": "say",
+     "label": "Say"
+    }
+   ],
+   "rows": [
+    {
+     "item": "Station",
+     "code": "3 letters",
+     "say": "Nearest weather reporting place"
+    },
+    {
+     "item": "Report type",
+     "code": "UA or UUA",
+     "say": "Routine or urgent"
+    },
+    {
+     "item": "Location",
+     "code": "/OV",
+     "say": "Distance and direction from a VOR or airport"
+    },
+    {
+     "item": "Time",
+     "code": "/TM",
+     "say": "UTC"
+    },
+    {
+     "item": "Altitude",
+     "code": "/FL",
+     "say": "Altitude or flight level"
+    },
+    {
+     "item": "Aircraft type",
+     "code": "/TP",
+     "say": "Cessna 172"
+    },
+    {
+     "item": "Sky cover",
+     "code": "/SK",
+     "say": "Bases, tops and coverage"
+    },
+    {
+     "item": "Weather",
+     "code": "/WX",
+     "say": "Flight visibility and precipitation"
+    },
+    {
+     "item": "Temperature",
+     "code": "/TA",
+     "say": "Celsius"
+    },
+    {
+     "item": "Wind",
+     "code": "/WV",
+     "say": "Magnetic direction and knots"
+    },
+    {
+     "item": "Turbulence",
+     "code": "/TB",
+     "say": "Intensity, and chop or turbulence"
+    },
+    {
+     "item": "Icing",
+     "code": "/IC",
+     "say": "Intensity and type"
+    },
+    {
+     "item": "Remarks",
+     "code": "/RM",
+     "say": "Anything else"
+    }
+   ],
+   "refs": [
+    {
+     "src": "AIM",
+     "para": "7-1-18",
+     "title": "Pilot Weather Reports (PIREPs)",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_1.html"
+    },
+    {
+     "src": "AIM",
+     "para": "7-1-19",
+     "title": "PIREPs Relating to Airframe Icing",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_1.html"
+    },
+    {
+     "src": "AIM",
+     "para": "7-1-21",
+     "title": "PIREPs Relating to Turbulence",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_1.html"
+    },
+    {
+     "src": "AIM",
+     "para": "7-1-22",
+     "title": "Wind Shear PIREPs",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_1.html"
+    }
+   ],
+   "notes": [
+    "On the radio, say where, when, how high and what you fly, then the weather. Flight Service does the coding.",
+    "For wind shear, give the gain or loss in knots and the height."
+   ]
+  },
+  {
+   "id": "emergency-call",
+   "title": "Emergency call order",
+   "intro": "Say what you can. Fly the aircraft first.",
+   "layout": "steps",
+   "columns": [
+    {
+     "key": "item",
+     "label": "Item"
+    },
+    {
+     "key": "example",
+     "label": "Example"
+    }
+   ],
+   "rows": [
+    {
+     "item": "Mayday or pan-pan, three times",
+     "example": "Mayday, mayday, mayday"
+    },
+    {
+     "item": "Who you are calling",
+     "example": "Miami Center"
+    },
+    {
+     "item": "Callsign and type",
+     "example": "Skyhawk 738VT, Cessna 172"
+    },
+    {
+     "item": "What is wrong",
+     "example": "Engine failure"
+    },
+    {
+     "item": "Weather",
+     "example": "VFR"
+    },
+    {
+     "item": "What you intend, and what you want",
+     "example": "Landing in a field, request help"
+    },
+    {
+     "item": "Position and heading, or last known position",
+     "example": "5 miles east of Naples, heading 090"
+    },
+    {
+     "item": "Altitude",
+     "example": "2,500"
+    },
+    {
+     "item": "Fuel in minutes",
+     "example": "90 minutes"
+    },
+    {
+     "item": "People on board",
+     "example": "2 on board"
+    },
+    {
+     "item": "Anything else useful",
+     "example": "White airplane with a red stripe"
+    }
+   ],
+   "refs": [
+    {
+     "src": "AIM",
+     "para": "6-3-1",
+     "title": "Distress and Urgency Communications",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap6_section_3.html"
+    },
+    {
+     "src": "AIM",
+     "para": "6-3-2",
+     "title": "Obtaining Emergency Assistance",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap6_section_3.html"
+    },
+    {
+     "src": "AIM",
+     "para": "6-2-2",
+     "title": "Transponder Emergency Operation",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap6_section_2.html"
+    }
+   ],
+   "notes": [
+    "Use the frequency you are on. If there is no answer, use 121.5.",
+    "Already talking to ATC? Keep your assigned code and stay on that frequency unless told otherwise. Squawk 7700 if you cannot reach anyone at once.",
+    "Mayday means distress. Pan-pan means urgency."
+   ]
+  },
+  {
+   "id": "lost-comm-steps",
+   "title": "Radio failure: what to do",
+   "intro": "VFR and IFR, in order.",
+   "layout": "steps",
+   "columns": [
+    {
+     "key": "step",
+     "label": "Step"
+    },
+    {
+     "key": "detail",
+     "label": "Detail"
+    }
+   ],
+   "rows": [
+    {
+     "step": "Fly the aircraft and check the radio",
+     "detail": "Volume, frequency, headset, stuck mic, second radio",
+     "ref": "4-2-2"
+    },
+    {
+     "step": "Squawk 7600",
+     "detail": "You may be outside radar coverage, so keep trying to call",
+     "ref": "6-4-2"
+    },
+    {
+     "step": "Try other ways to talk",
+     "detail": "Last frequency, Flight Service, 121.5, and listen on NAVAID voice",
+     "ref": "6-4-3"
+    },
+    {
+     "step": "In VFR conditions",
+     "detail": "Stay VFR and land as soon as practicable, even if you were IFR",
+     "ref": "6-4-1"
+    },
+    {
+     "step": "VFR to a towered airport",
+     "detail": "Stay outside or above Class D until you know the traffic flow, join the pattern and watch for light signals",
+     "ref": "4-2-13"
+    },
+    {
+     "step": "In IFR conditions",
+     "detail": "Fly the route and altitude rules, then leave the clearance limit on time",
+     "ref": "6-4-1"
+    }
+   ],
+   "refs": [
+    {
+     "src": "AIM",
+     "para": "6-4-1",
+     "title": "Two-way Radio Communications Failure",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap6_section_4.html"
+    },
+    {
+     "src": "AIM",
+     "para": "6-4-2",
+     "title": "Transponder Operation During Two-way Communications Failure",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap6_section_4.html"
+    },
+    {
+     "src": "AIM",
+     "para": "6-4-3",
+     "title": "Reestablishing Radio Contact",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap6_section_4.html"
+    },
+    {
+     "src": "AIM",
+     "para": "4-2-13",
+     "title": "Communications with Tower when Aircraft Transmitter or Receiver or Both are Inoperative",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+    },
+    {
+     "src": "14CFR",
+     "para": "91.185",
+     "url": "https://www.ecfr.gov/current/title-14/section-91.185"
+    }
+   ],
+   "notes": [
+    "\"As soon as practicable\" does not mean the nearest airport at once. Use judgment.",
+    "If the failure is itself an emergency, 14 CFR 91.3(b) lets you deviate as needed."
+   ]
+  },
+  {
+   "id": "lost-comm-route",
+   "title": "Radio failure under IFR: route",
+   "intro": "Use the first one that applies.",
+   "layout": "steps",
+   "columns": [
+    {
+     "key": "order",
+     "label": "Order"
+    },
+    {
+     "key": "route",
+     "label": "Route"
+    },
+    {
+     "key": "detail",
+     "label": "Detail"
+    }
+   ],
+   "rows": [
+    {
+     "order": "1",
+     "route": "Assigned",
+     "detail": "The route in your last clearance"
+    },
+    {
+     "order": "2",
+     "route": "Vectored",
+     "detail": "Direct from where the radio failed to the fix, route or airway in the vector clearance"
+    },
+    {
+     "order": "3",
+     "route": "Expected",
+     "detail": "The route ATC told you to expect"
+    },
+    {
+     "order": "4",
+     "route": "Filed",
+     "detail": "The route in your flight plan"
+    }
+   ],
+   "refs": [
+    {
+     "src": "14CFR",
+     "para": "91.185",
+     "url": "https://www.ecfr.gov/current/title-14/section-91.185"
+    },
+    {
+     "src": "AIM",
+     "para": "6-4-1",
+     "title": "Two-way Radio Communications Failure",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap6_section_4.html"
+    }
+   ]
+  },
+  {
+   "id": "lost-comm-altitude",
+   "title": "Radio failure under IFR: altitude and leaving the limit",
+   "intro": "Fly the highest of the first three for each segment.",
+   "layout": "grid",
+   "columns": [
+    {
+     "key": "item",
+     "label": "Item"
+    },
+    {
+     "key": "rule",
+     "label": "Rule"
+    }
+   ],
+   "rows": [
+    {
+     "item": "Minimum",
+     "rule": "The minimum IFR altitude for the segment"
+    },
+    {
+     "item": "Expected",
+     "rule": "The altitude ATC told you to expect, from the time or fix given"
+    },
+    {
+     "item": "Assigned",
+     "rule": "Your last assigned altitude"
+    },
+    {
+     "item": "Clearance limit is where an approach begins",
+     "rule": "Start down as close as you can to the expect further clearance time. With none, use your estimated arrival time from the filed or amended time en route"
+    },
+    {
+     "item": "Clearance limit is anywhere else",
+     "rule": "Leave at the expect further clearance time, or on arrival if you had none. Go to a fix where an approach begins and start down as close as you can to your estimated arrival time"
+    }
+   ],
+   "refs": [
+    {
+     "src": "14CFR",
+     "para": "91.185",
+     "url": "https://www.ecfr.gov/current/title-14/section-91.185"
+    },
+    {
+     "src": "AIM",
+     "para": "6-4-1",
+     "title": "Two-way Radio Communications Failure",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap6_section_4.html"
+    }
+   ],
+   "notes": [
+    "Work it out again for each segment. The highest can change.",
+    "Altitudes marked \"expect\" on a STAR chart do not count unless ATC says so."
+   ]
+  },
+  {
+   "id": "wake-categories",
+   "title": "Wake categories",
+   "intro": "Classes used on the radio, and the letters behind them.",
+   "layout": "grid",
+   "columns": [
+    {
+     "key": "klass",
+     "label": "Class"
+    },
+    {
+     "key": "letters",
+     "label": "Category"
+    },
+    {
+     "key": "weight",
+     "label": "Weight or type"
+    },
+    {
+     "key": "radio",
+     "label": "On the radio"
+    }
+   ],
+   "rows": [
+    {
+     "klass": "Super",
+     "letters": "A",
+     "weight": "Airbus A380-800",
+     "radio": "Say \"super\" after the callsign"
+    },
+    {
+     "klass": "Heavy",
+     "letters": "B, C, D",
+     "weight": "300,000 pounds or more",
+     "radio": "Say \"heavy\" after the callsign"
+    },
+    {
+     "klass": "Boeing 757",
+     "letters": "E",
+     "weight": "All 757s",
+     "radio": "Named as a Boeing 757 in wake calls"
+    },
+    {
+     "klass": "Large",
+     "letters": "F, G",
+     "weight": "More than 41,000 pounds, up to 300,000",
+     "radio": "Nothing added"
+    },
+    {
+     "klass": "Small",
+     "letters": "H, I",
+     "weight": "41,000 pounds or less",
+     "radio": "Nothing added"
+    }
+   ],
+   "refs": [
+    {
+     "src": "PCG",
+     "para": "A",
+     "title": "Pilot/Controller Glossary",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-a.html"
+    },
+    {
+     "src": "AIM",
+     "para": "7-4-8",
+     "title": "Pilot Responsibility",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_4.html"
+    },
+    {
+     "src": "AIM",
+     "para": "7-4-9",
+     "title": "Air Traffic Wake Turbulence Separations",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_4.html"
+    },
+    {
+     "src": "7110.65",
+     "para": "2-1-20",
+     "title": "Wake Turbulence Cautionary Advisories",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap2_section_1.html"
+    }
+   ],
+   "notes": [
+    "Weight means the certificated takeoff weight, not the weight that day.",
+    "Accepting a visual approach, or an instruction to follow, makes wake spacing your job."
+   ]
+  },
+  {
+   "id": "airspace-requirements",
+   "title": "Airspace: radio and equipment",
+   "intro": "What you need before you go in.",
+   "layout": "grid",
+   "columns": [
+    {
+     "key": "klass",
+     "label": "Class"
+    },
+    {
+     "key": "entry",
+     "label": "To enter"
+    },
+    {
+     "key": "radio",
+     "label": "Radio"
+    },
+    {
+     "key": "equipment",
+     "label": "Transponder and ADS-B Out"
+    },
+    {
+     "key": "note",
+     "label": "Note"
+    }
+   ],
+   "rows": [
+    {
+     "klass": "A",
+     "entry": "ATC clearance, IFR only",
+     "radio": "Two-way, kept up throughout",
+     "equipment": "Both",
+     "note": "18,000 feet up to FL600",
+     "ref": "91.135"
+    },
+    {
+     "klass": "B",
+     "entry": "ATC clearance",
+     "radio": "Two-way",
+     "equipment": "Both, also within 30 nautical miles of the main airport up to 10,000 feet",
+     "note": "Private certificate, or a student with the right endorsement. Some airports need a private certificate",
+     "ref": "91.131"
+    },
+    {
+     "klass": "C",
+     "entry": "Two-way radio contact",
+     "radio": "Two-way, kept up throughout",
+     "equipment": "Both, also above it up to 10,000 feet",
+     "note": "No clearance needed for VFR",
+     "ref": "91.130"
+    },
+    {
+     "klass": "D",
+     "entry": "Two-way radio contact",
+     "radio": "Two-way, kept up throughout",
+     "equipment": "Not required by Class D itself",
+     "note": "Becomes Class E or G when the tower closes",
+     "ref": "91.129"
+    },
+    {
+     "klass": "E",
+     "entry": "VFR: nothing. IFR: a clearance",
+     "radio": "None for VFR, unless there is an operating tower",
+     "equipment": "Both at and above 10,000 feet MSL, except within 2,500 feet of the surface",
+     "note": "A tower in Class E still needs a call",
+     "ref": "91.127"
+    },
+    {
+     "klass": "G",
+     "entry": "Nothing",
+     "radio": "None, unless there is an operating tower",
+     "equipment": "Not required by Class G itself",
+     "note": "With a tower, call before 4 miles, up to 2,500 feet above the ground",
+     "ref": "91.126"
+    }
+   ],
+   "refs": [
+    {
+     "src": "AIM",
+     "para": "3-2-2",
+     "title": "Class A Airspace",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap3_section_2.html"
+    },
+    {
+     "src": "AIM",
+     "para": "3-2-3",
+     "title": "Class B Airspace",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap3_section_2.html"
+    },
+    {
+     "src": "AIM",
+     "para": "3-2-4",
+     "title": "Class C Airspace",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap3_section_2.html"
+    },
+    {
+     "src": "AIM",
+     "para": "3-2-5",
+     "title": "Class D Airspace",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap3_section_2.html"
+    },
+    {
+     "src": "AIM",
+     "para": "3-2-6",
+     "title": "Class E Airspace",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap3_section_2.html"
+    },
+    {
+     "src": "14CFR",
+     "para": "91.126",
+     "url": "https://www.ecfr.gov/current/title-14/section-91.126"
+    },
+    {
+     "src": "14CFR",
+     "para": "91.127",
+     "url": "https://www.ecfr.gov/current/title-14/section-91.127"
+    },
+    {
+     "src": "14CFR",
+     "para": "91.129",
+     "url": "https://www.ecfr.gov/current/title-14/section-91.129"
+    },
+    {
+     "src": "14CFR",
+     "para": "91.130",
+     "url": "https://www.ecfr.gov/current/title-14/section-91.130"
+    },
+    {
+     "src": "14CFR",
+     "para": "91.131",
+     "url": "https://www.ecfr.gov/current/title-14/section-91.131"
+    },
+    {
+     "src": "14CFR",
+     "para": "91.135",
+     "url": "https://www.ecfr.gov/current/title-14/section-91.135"
+    },
+    {
+     "src": "14CFR",
+     "para": "91.215",
+     "url": "https://www.ecfr.gov/current/title-14/section-91.215"
+    },
+    {
+     "src": "14CFR",
+     "para": "91.225",
+     "url": "https://www.ecfr.gov/current/title-14/section-91.225"
+    }
+   ],
+   "notes": [
+    "ATC can authorize exceptions. Ask at any time if equipment has failed, or at least 1 hour ahead if you don't have it.",
+    "Aircraft certificated without an engine-driven electrical system have some exceptions.",
+    "Over the Gulf, ADS-B Out is also needed at and above 3,000 feet MSL within 12 miles of the coast."
+   ]
+  },
+  {
+   "id": "airspace-entry-words",
+   "title": "Words that let you in",
+   "intro": "Listen for these exact things before you cross the line.",
+   "layout": "grid",
+   "columns": [
+    {
+     "key": "klass",
+     "label": "Airspace"
+    },
+    {
+     "key": "yes",
+     "label": "You may enter"
+    },
+    {
+     "key": "no",
+     "label": "You may not"
+    }
+   ],
+   "rows": [
+    {
+     "klass": "Class A",
+     "yes": "An IFR clearance",
+     "no": "\"Radar contact\", \"stand by\"",
+     "ref": "3-2-2"
+    },
+    {
+     "klass": "Class B",
+     "yes": "\"Cleared to enter Bravo airspace\", or cleared through",
+     "no": "\"Radar contact\", your callsign alone, a squawk code, \"remain outside Bravo\"",
+     "ref": "7110.65 7-9-2"
+    },
+    {
+     "klass": "Class C",
+     "yes": "Your callsign in the reply, even \"Skyhawk 738VT, stand by\"",
+     "no": "\"Aircraft calling, stand by\", or your callsign with \"remain outside\"",
+     "ref": "3-2-4"
+    },
+    {
+     "klass": "Class D",
+     "yes": "Your callsign in the reply, even with \"stand by\"",
+     "no": "\"Aircraft calling, stand by\", or your callsign with \"remain outside\"",
+     "ref": "3-2-5"
+    },
+    {
+     "klass": "TRSA",
+     "yes": "Nothing needed. Service is voluntary",
+     "no": "Class D inside it still needs contact",
+     "ref": "3-5-6"
+    },
+    {
+     "klass": "Restricted area",
+     "yes": "Permission from the using or controlling agency",
+     "no": "Silence. If it is active, stay out",
+     "ref": "3-4-3"
+    }
+   ],
+   "refs": [
+    {
+     "src": "AIM",
+     "para": "3-2-3",
+     "title": "Class B Airspace",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap3_section_2.html"
+    },
+    {
+     "src": "AIM",
+     "para": "3-2-4",
+     "title": "Class C Airspace",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap3_section_2.html"
+    },
+    {
+     "src": "AIM",
+     "para": "3-2-5",
+     "title": "Class D Airspace",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap3_section_2.html"
+    },
+    {
+     "src": "7110.65",
+     "para": "7-9-2",
+     "title": "VFR Aircraft in Class B Airspace",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap7_section_9.html"
+    },
+    {
+     "src": "7110.65",
+     "para": "7-8-4",
+     "title": "Establishing Two-Way Communications",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap7_section_8.html"
+    },
+    {
+     "src": "AIM",
+     "para": "3-4-3",
+     "title": "Restricted Areas",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap3_section_4.html"
+    },
+    {
+     "src": "AIM",
+     "para": "3-5-6",
+     "title": "Terminal Radar Service Area (TRSA)",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap3_section_5.html"
+    }
+   ],
+   "notes": [
+    "An instruction to remain outside always wins."
+   ]
+  },
+  {
+   "id": "frequencies",
+   "title": "Standard frequencies",
+   "intro": "The ones worth knowing. Always check the chart for local ones.",
+   "layout": "grid",
+   "columns": [
+    {
+     "key": "freq",
+     "label": "Frequency"
+    },
+    {
+     "key": "use",
+     "label": "Use"
+    },
+    {
+     "key": "note",
+     "label": "Note"
+    }
+   ],
+   "rows": [
+    {
+     "freq": "121.5",
+     "use": "Emergency (guard)",
+     "note": "Monitor it when you can",
+     "ref": "6-3-1"
+    },
+    {
+     "freq": "243.0",
+     "use": "Emergency, military UHF",
+     "note": "",
+     "ref": "6-3-1"
+    },
+    {
+     "freq": "122.2",
+     "use": "Flight Service, common en route",
+     "note": "Say which frequency you are on and where you are",
+     "ref": "4-2-14"
+    },
+    {
+     "freq": "121.6 to 121.9",
+     "use": "Ground control",
+     "note": "Most ground frequencies are in this range",
+     "ref": "4-3-14"
+    },
+    {
+     "freq": "122.7, 122.725, 122.8, 122.975, 123.0, 123.05, 123.075",
+     "use": "UNICOM, no operating tower",
+     "note": "Often the CTAF",
+     "ref": "4-1-11"
+    },
+    {
+     "freq": "122.9",
+     "use": "MULTICOM",
+     "note": "Self-announce where there is no tower, FSS or UNICOM",
+     "ref": "4-1-9"
+    },
+    {
+     "freq": "122.925",
+     "use": "MULTICOM, natural resources",
+     "note": "Forestry, fire, fish and game",
+     "ref": "4-1-11"
+    },
+    {
+     "freq": "122.95",
+     "use": "UNICOM where there is a tower or FSS",
+     "note": "",
+     "ref": "4-1-11"
+    },
+    {
+     "freq": "122.75",
+     "use": "Air to air, private fixed wing",
+     "note": "",
+     "ref": "4-1-11"
+    },
+    {
+     "freq": "123.025",
+     "use": "Air to air, helicopters",
+     "note": "",
+     "ref": "4-1-11"
+    },
+    {
+     "freq": "123.3 and 123.5",
+     "use": "Flight instruction, gliders and balloons",
+     "note": "Not for traffic advisories",
+     "ref": "4-1-11"
+    },
+    {
+     "freq": "123.45",
+     "use": "Air to air, oceanic",
+     "note": "In remote and oceanic areas only. Flight test use in the US",
+     "ref": "NAT 007 5.2"
+    }
+   ],
+   "refs": [
+    {
+     "src": "AIM",
+     "para": "4-1-11",
+     "title": "Designated UNICOM/MULTICOM Frequencies",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_1.html"
+    },
+    {
+     "src": "AIM",
+     "para": "4-1-9",
+     "title": "Traffic Advisory Practices at Airports Without Operating Control Towers",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_1.html"
+    },
+    {
+     "src": "AIM",
+     "para": "4-2-14",
+     "title": "Communications for VFR Flights",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+    },
+    {
+     "src": "AIM",
+     "para": "4-3-14",
+     "title": "Communications",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_3.html"
+    },
+    {
+     "src": "AIM",
+     "para": "6-3-1",
+     "title": "Distress and Urgency Communications",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap6_section_3.html"
+    },
+    {
+     "src": "NAT007",
+     "para": "5.2",
+     "title": "North Atlantic Operations and Airspace Manual",
+     "url": "https://ops.group/blog/wp-content/uploads/2026/01/NAT-Doc-007-EN-Edition-V.2026-1-Amd-0.pdf"
+    }
+   ]
+  },
+  {
+   "id": "runway-rules",
+   "title": "Runway hold short, crossing and line up and wait",
+   "intro": "Every runway needs its own words.",
+   "layout": "grid",
+   "columns": [
+    {
+     "key": "rule",
+     "label": "Rule"
+    },
+    {
+     "key": "detail",
+     "label": "Detail"
+    }
+   ],
+   "rows": [
+    {
+     "rule": "Taxi to a runway",
+     "detail": "Does not let you cross any runway on the way, or enter the departure runway",
+     "ref": "4-3-18"
+    },
+    {
+     "rule": "Crossing",
+     "detail": "You need a clearance for every runway you cross",
+     "ref": "4-3-18"
+    },
+    {
+     "rule": "One at a time",
+     "detail": "ATC normally waits until you are across one runway before clearing the next",
+     "ref": "7110.65 3-7-2"
+    },
+    {
+     "rule": "Always read back",
+     "detail": "Runway assignment, clearance to enter a runway, hold short, and line up and wait",
+     "ref": "4-3-18"
+    },
+    {
+     "rule": "Never just \"roger\"",
+     "detail": "Hold short needs the runway and your callsign",
+     "ref": "AC 91-73B 7.f"
+    },
+    {
+     "rule": "ATC doesn't say \"cleared\" to taxi",
+     "detail": "\"Cleared\" is kept for takeoff, landing and approaches",
+     "ref": "4-3-18"
+    },
+    {
+     "rule": "Line up and wait",
+     "detail": "Enter and stop. It is not a takeoff clearance",
+     "ref": "5-2-5"
+    },
+    {
+     "rule": "Waiting on the runway",
+     "detail": "Call ATC if you hear nothing for 90 seconds",
+     "ref": "AC 91-73B 7.d"
+    },
+    {
+     "rule": "Intersection",
+     "detail": "Say which one when you call ready, and in the readback",
+     "ref": "4-3-10"
+    },
+    {
+     "rule": "After landing",
+     "detail": "Clear the hold line, stop, and stay on tower until told to change",
+     "ref": "4-3-21"
+    },
+    {
+     "rule": "No tower",
+     "detail": "Don't line up and wait. Look, announce and go",
+     "ref": "FAA script"
+    },
+    {
+     "rule": "Unsure",
+     "detail": "Stop clear of the runway and ask",
+     "ref": "FAA best practices"
+    }
+   ],
+   "refs": [
+    {
+     "src": "AIM",
+     "para": "4-3-18",
+     "title": "Taxiing",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_3.html"
+    },
+    {
+     "src": "AIM",
+     "para": "5-2-5",
+     "title": "Line Up and Wait (LUAW)",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_2.html"
+    },
+    {
+     "src": "AIM",
+     "para": "4-3-10",
+     "title": "Intersection Takeoffs",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_3.html"
+    },
+    {
+     "src": "AIM",
+     "para": "4-3-21",
+     "title": "Exiting the Runway After Landing",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_3.html"
+    },
+    {
+     "src": "7110.65",
+     "para": "3-7-2",
+     "title": "Taxi and Ground Movement Operations",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap3_section_7.html"
+    },
+    {
+     "src": "7110.65",
+     "para": "3-9-4",
+     "title": "Line Up and Wait (LUAW)",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap3_section_9.html"
+    }
+   ],
+   "notes": [
+    "A few airports with runways close together may clear two crossings at once."
+   ]
+  },
+  {
+   "id": "ctaf-calls",
+   "title": "Self-announce points",
+   "intro": "Airport name first and last, aircraft, position, altitude, intention, runway.",
+   "layout": "grid",
+   "columns": [
+    {
+     "key": "when",
+     "label": "When"
+    },
+    {
+     "key": "say",
+     "label": "Say"
+    },
+    {
+     "key": "dir",
+     "label": "Direction"
+    }
+   ],
+   "rows": [
+    {
+     "when": "Before taxi",
+     "say": "Everglades traffic, Skyhawk 738VT, west ramp, taxiing to runway 15, Everglades",
+     "dir": "Out"
+    },
+    {
+     "when": "Before entering the runway",
+     "say": "Everglades traffic, Skyhawk 738VT, departing runway 15, southbound, Everglades",
+     "dir": "Out"
+    },
+    {
+     "when": "About 10 miles out",
+     "say": "Everglades traffic, Skyhawk 738VT, 10 miles north, 2,500, inbound runway 15, Everglades",
+     "dir": "In"
+    },
+    {
+     "when": "Entering downwind",
+     "say": "Everglades traffic, Skyhawk 738VT, entering left downwind runway 15, Everglades",
+     "dir": "In"
+    },
+    {
+     "when": "Base",
+     "say": "Everglades traffic, Skyhawk 738VT, turning left base runway 15, Everglades",
+     "dir": "In"
+    },
+    {
+     "when": "Final",
+     "say": "Everglades traffic, Skyhawk 738VT, final runway 15, full stop, Everglades",
+     "dir": "In"
+    },
+    {
+     "when": "Clear of the runway",
+     "say": "Everglades traffic, Skyhawk 738VT, clear of runway 15, Everglades",
+     "dir": "In"
+    },
+    {
+     "when": "Straight-in, 8 to 10 miles",
+     "say": "Everglades traffic, Skyhawk 738VT, 8 miles north, straight-in runway 15, Everglades",
+     "dir": "In"
+    },
+    {
+     "when": "Practice approach, final approach fix",
+     "say": "Everglades traffic, Skyhawk 738VT, 5 miles north, practice approach runway 15, low approach, Everglades",
+     "dir": "In"
+    },
+    {
+     "when": "Practice approach, finished or going missed",
+     "say": "Everglades traffic, Skyhawk 738VT, practice approach complete, departing south, Everglades",
+     "dir": "In"
+    }
+   ],
+   "refs": [
+    {
+     "src": "AIM",
+     "para": "4-1-9",
+     "title": "Traffic Advisory Practices at Airports Without Operating Control Towers",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_1.html"
+    },
+    {
+     "src": "AC90-66",
+     "para": "10.1",
+     "title": "Recommended Communication Practices",
+     "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_90-66C.pdf"
+    }
+   ],
+   "notes": [
+    "Listen from engine start until about 10 miles out, and from 10 miles out until you are clear.",
+    "Say the runway number, never \"the active\".",
+    "Straight-in aircraft have no priority over the pattern. The FAA discourages them for VFR.",
+    "Never ask \"any traffic in the area, please advise\"."
+   ]
+  },
+  {
+   "id": "speed-limits",
+   "title": "Speed limits that affect what you say",
+   "intro": "If ATC asks for more than the limit, or less than you can safely fly, say unable.",
+   "layout": "grid",
+   "columns": [
+    {
+     "key": "where",
+     "label": "Where"
+    },
+    {
+     "key": "limit",
+     "label": "Limit"
+    },
+    {
+     "key": "note",
+     "label": "Note"
+    }
+   ],
+   "rows": [
+    {
+     "where": "Below 10,000 feet MSL",
+     "limit": "250 knots indicated",
+     "note": "",
+     "ref": "91.117(a)"
+    },
+    {
+     "where": "Within 4 nautical miles of the primary Class C or D airport, at or below 2,500 feet above the surface",
+     "limit": "200 knots indicated",
+     "note": "Unless ATC approves or requires more",
+     "ref": "91.117(b)"
+    },
+    {
+     "where": "Under Class B, or in a VFR corridor through it",
+     "limit": "200 knots indicated",
+     "note": "",
+     "ref": "91.117(c)"
+    },
+    {
+     "where": "Inside Class B",
+     "limit": "250 knots below 10,000 feet",
+     "note": "The 200 knot limit near an airport doesn't apply",
+     "ref": "91.117(b)"
+    },
+    {
+     "where": "Minimum safe speed is higher than the limit",
+     "limit": "Fly the minimum safe speed",
+     "note": "",
+     "ref": "91.117(d)"
+    },
+    {
+     "where": "Procedure turn",
+     "limit": "200 knots indicated",
+     "note": "From the first fix over the course reversal",
+     "ref": "AIM 5-4-9"
+    },
+    {
+     "where": "Holding, up to 6,000 feet",
+     "limit": "200 knots indicated",
+     "note": "Unless charted otherwise",
+     "ref": "AIM 5-3-8"
+    },
+    {
+     "where": "Holding, 6,001 to 14,000 feet",
+     "limit": "230 knots indicated",
+     "note": "Some patterns are limited to 210",
+     "ref": "AIM 5-3-8"
+    },
+    {
+     "where": "Holding, above 14,000 feet",
+     "limit": "265 knots indicated",
+     "note": "",
+     "ref": "AIM 5-3-8"
+    },
+    {
+     "where": "ATC-assigned speed",
+     "limit": "Within 10 knots, or Mach .02",
+     "note": "Tell ATC if you can't",
+     "ref": "AIM 4-4-12"
+    },
+    {
+     "where": "Cruise speed change",
+     "limit": "Report 5 percent or 10 knots, whichever is greater",
+     "note": "From the true airspeed you filed",
+     "ref": "AIM 5-3-3"
+    }
+   ],
+   "refs": [
+    {
+     "src": "14CFR",
+     "para": "91.117",
+     "url": "https://www.ecfr.gov/current/title-14/section-91.117"
+    },
+    {
+     "src": "AIM",
+     "para": "4-4-12",
+     "title": "Speed Adjustments",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+    },
+    {
+     "src": "AIM",
+     "para": "5-3-8",
+     "title": "Holding",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_3.html"
+    },
+    {
+     "src": "AIM",
+     "para": "5-4-9",
+     "title": "Procedure Turn and Hold in Lieu of Procedure Turn",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_4.html"
+    },
+    {
+     "src": "AIM",
+     "para": "5-3-3",
+     "title": "Additional Reports",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_3.html"
+    }
+   ],
+   "notes": [
+    "\"Resume normal speed\" and \"delete speed restrictions\" never cancel 14 CFR 91.117."
+   ]
+  }
+ ]
+}
