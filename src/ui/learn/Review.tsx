@@ -1,26 +1,30 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import type { Scenario } from '../../core/types'
+import type { LatLon, Scenario } from '../../core/types'
 import { loadScenario } from '../../content'
 import { due, forget, ready, warmupFor, type DueItem } from '../../learn'
 import { useStore } from '../../store'
 import { Button, Mark } from '../kit'
 import { core } from '../session/deps'
+import { drillPlace } from '../session/drillPlace'
 import { Radio } from '../session/Radio'
 import { Stage } from '../session/Stage'
+import { stationAt } from '../session/stationAt'
+import { findAirport } from '../../map/data'
 import { onlyCalls, place, useFlight, type Placed } from '../session/useFlight'
 import { lessonSteps, LESSONS } from './Lesson'
 import { AWAY, Foot, Frame, PLANE, Title, useCallsign } from './parts'
 import { useLearn } from './useLearn'
 
-interface Go { key: string; from: string; aircraft: Scenario['aircraft']; steps: Placed[]; id: { scenarioId: string; stepId: string }; chart: Scenario['place']['chart']; zoom: number }
+interface Go { key: string; from: string; aircraft: Scenario['aircraft']; steps: Placed[]; id: { scenarioId: string; stepId: string }; chart: Scenario['place']['chart']; zoom: number; station?: LatLon; airport?: string }
 
 /** Turns a due item into something the radio can play, or null if what it came from is gone. */
 async function build(i: DueItem, n: number, cs: { callsign: string; short?: string }): Promise<Go | null> {
   const key = `${n}`
   if (i.type === 'skill') {
     const d = core.makeDrill(i.drill as Parameters<typeof core.makeDrill>[0], Math.floor(Math.random() * 1e9), cs)
-    const at = { state: AWAY }
-    return { key, from: `${i.label}, new numbers`, aircraft: PLANE, steps: [{ ...d.hear, ...at, id: 'h' }, { ...d.talk, ...at, id: 't' }], id: { scenarioId: `drill:${i.drill}`, stepId: 'readback' }, chart: 'none', zoom: 10 }
+    const { state, from, freq, zoom } = drillPlace(d)
+    const at = { state, freq }
+    return { key, from: `${i.label}, new numbers`, aircraft: PLANE, steps: [{ ...d.hear, ...at, id: 'h' }, { ...d.talk, ...at, id: 't' }], id: { scenarioId: `drill:${i.drill}`, stepId: 'readback' }, chart: 'sectional', zoom, station: from }
   }
   const id = { scenarioId: i.scenarioId, stepId: i.stepId }
   if (i.scenarioId.startsWith('lesson:')) {
@@ -33,7 +37,7 @@ async function build(i: DueItem, n: number, cs: { callsign: string; short?: stri
   const steps = s && onlyCalls(place(s), new Set([i.stepId]))
   // null = it didn't download, which is not the same as gone
   if (s === undefined || (s && !steps?.length)) forget(i.callId)
-  return s && steps?.length ? { key, from: s.title, aircraft: s.aircraft, steps, id, chart: s.place.chart, zoom: s.place.zoom } : null
+  return s && steps?.length ? { key, from: s.title, aircraft: s.aircraft, steps, id, chart: s.place.chart, zoom: s.place.zoom, airport: s.place.airport } : null
 }
 
 /** One call after another from different places. `flight` = the ones to say before that flight. */
@@ -65,6 +69,8 @@ export function Review({ mode, flight }: { mode: 'due' | 'before'; flight?: stri
 
 function One({ g, n, of, title, onDone }: { g: Go; n: number; of: number; title: string; onDone: (pass: boolean, help: boolean) => void }) {
   const cs = useCallsign(g.aircraft)
+  const [near, setNear] = useState<LatLon>()
+  useEffect(() => { let live = true; if (g.airport) findAirport(g.airport).then((a) => { if (live && a) setNear({ lat: a.lat, lon: a.lon }) }, () => {}); return () => { live = false } }, [g.airport])
   const first = useRef<{ pass: boolean; help: boolean } | null>(null)
   const f = useFlight({
     aircraft: g.aircraft, cs, steps: g.steps, noBrief: true, recordAs: () => g.id,
@@ -74,8 +80,8 @@ function One({ g, n, of, title, onDone }: { g: Go; n: number; of: number; title:
   })
   const now = useRef(f); now.current = f
   return (
-    <Stage title={title} exit={{ label: 'Stop here', to: '/learn' }} info={{ state: f.step.state, chart: g.chart, zoom: g.zoom, icon: g.aircraft.icon, who: f.phase === 'sending' ? 'you' : f.talking ? 'them' : null }}>
-      <Radio f={f} endLabel={n + 1 < of ? 'Next' : 'Finish'} status={<p className="tally nums"><span className="ln-from">{g.from}</span><span>{n + 1} of {of}</span></p>} />
+    <Stage title={title} exit={{ label: 'Stop here', to: '/learn' }} info={{ state: f.step.state, chart: g.chart, zoom: g.zoom, icon: g.aircraft.icon, who: f.phase === 'sending' ? 'you' : f.talking ? 'them' : null, from: f.talking ? g.station ?? stationAt(f.talking.role, f.talking.station, near) : undefined }}>
+      <Radio f={f} endLabel={n + 1 < of ? 'Next' : 'Finish'} status={<><p className="tally nums"><span className="ln-from">{g.from}</span><span>{n + 1} of {of}</span></p>{g.station && n === 0 && <p className="tally">Taxi routes, frequencies and codes here are made up.</p>}</>} />
     </Stage>
   )
 }

@@ -299,6 +299,7 @@ export class ChartEngine {
   private voice() {
     const t = this.talker, who = t?.who === 'them' && this.feed ? this.sim?.speaker(this.feed.speaking ?? this.feed.step) : undefined
     const at = who && this.sim!.poseOf(who.id)
+    this.ripple.view = this.padding
     this.ripple.talker = t && at ? { ...t, at } : t
   }
   /** Far enough out to see whoever this step puts near you, but no more than that. */

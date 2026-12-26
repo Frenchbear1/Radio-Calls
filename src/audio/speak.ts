@@ -82,7 +82,7 @@ async function fromBank(voice: string, names: string[], text: string, last: Tone
 const visiting = new Map<string, string>()
 function bankVoice(l: Line, cast: string | undefined, m: Manifest): string {
   const free = BANK_VOICES.filter(v => m.packs[`${v}-core`] || m.packs[`${v}-cs`])
-  if (cast && free.includes(cast)) return cast
+  if (cast && m.packs[`${cast}-core`]) return cast
   let v = visiting.get(l.station)
   if (!v || !free.includes(v)) {
     const last = [...visiting.values()].at(-1)
@@ -103,7 +103,7 @@ async function find(l: Line): Promise<Float32Array | undefined> {
   const human = m.human[boothKey(l)]
   if (human) try { return await decode(human, () => get(`human/${human}.mp3`).then(r => r.arrayBuffer())) } catch { /* keep looking */ }
   // 3. The whole line, exactly as written.
-  const voice = m.cast[castKey(l.role, l.station)], pace = rateFor(l.role, l.station)
+  const voice = m.cast[castKey(l.role, l.station)], pace = voice ? rateFor(l.role, l.station, voice) : 1
   const whole = voice && clipId(voice, pace, spokenLine(l))
   if (whole && Object.hasOwn(m.clips, whole)) return clip(whole)
   // 4. The line with this callsign set into it.

@@ -3,6 +3,7 @@ import { copyRung } from '../../learn'
 import { RUNGS } from '../../learn/ladder'
 import { Button, Icon, TextButton } from '../kit'
 import { audio, core } from '../session/deps'
+import { cityAt, drillPlace } from '../session/drillPlace'
 import { Radio } from '../session/Radio'
 import { Stage } from '../session/Stage'
 import { useFlight, type Placed } from '../session/useFlight'
@@ -20,7 +21,7 @@ export function Copy() {
   const [guide, setGuide] = useState(false)
   const [seed] = useState(() => Math.floor(Date.now() % 1e9))
   const rung = copyRung()
-  const info = { state: AWAY, chart: 'none' as const, zoom: 10, icon: 'single' as const, who: null }
+  const info = { state: AWAY, chart: 'sectional' as const, zoom: 10, icon: 'single' as const, who: null }
   if (!on) return (
     <Frame title="Copy and read back" info={info} foot={<Foot label="Start" onClick={() => { void audio.unlockAudio().catch(() => {}); setOn(true) }} quiet={{ label: guide ? 'Hide the shorthand' : 'Show me some shorthand', onClick: () => setGuide(!guide) }} />}>
       <Title>Paper and pencil ready?</Title>
@@ -38,13 +39,14 @@ function Round({ rung: now, seed, onNext }: { rung: number; seed: number; onNext
   const cs = useCallsign()
   const spec = RUNGS[rung]
   const d = useMemo(() => core.makeDrill(spec.kinds[seed % spec.kinds.length], seed, cs), [spec, seed, cs])
-  const steps = useMemo<Placed[]>(() => [{ ...d.talk, id: 'readback', state: AWAY }], [d])
+  const at = useMemo(() => drillPlace(d), [d])
+  const steps = useMemo<Placed[]>(() => [{ ...d.talk, id: 'readback', state: at.state, freq: at.freq }], [d, at])
   const [heard, setHeard] = useState(false)
   const voice = useVoice()
   const play = async () => { if (await voice.play({ text: d.hear.text, say: d.hear.say, role: d.hear.role, station: d.hear.station, cs }, spec.rate)) setHeard(true) }
   const first = useRef(play); first.current = play
   useEffect(() => { const t = setTimeout(() => void first.current(), 700); return () => clearTimeout(t) }, [])
-  const info = { state: AWAY, chart: 'none' as const, zoom: 10, icon: 'single' as const, who: voice.on ? 'them' as const : null }
+  const info = { state: at.state, from: at.from, chart: 'sectional' as const, zoom: at.zoom, icon: 'single' as const, who: voice.on ? 'them' as const : null }
   if (heard) return <ReadBack steps={steps} cs={cs} rung={rung} station={d.hear.station} text={d.hear.text} replay={() => void voice.play({ text: d.hear.text, say: d.hear.say, role: d.hear.role, station: d.hear.station, cs }, spec.rate)} passing={voice.passing} talking={voice.on} quiet={voice.stop} onNext={onNext} />
   return (
     <Frame title="Copy and read back" tall={false} info={info} foot={<div className="ln-row"><Button onClick={() => void play()} icon="replay">Start it over</Button><Button look="primary" onClick={() => { voice.stop(); setHeard(true) }}>Got it</Button></div>}>
@@ -62,7 +64,7 @@ function ReadBack({ steps, cs, rung, station, text, replay, passing, talking, qu
   const f = useFlight({ aircraft: { callsign: cs.callsign, short: cs.short, type: 'Cessna 172S', icon: 'single', customisable: true }, cs, steps, noBrief: true, recordAs: () => ({ scenarioId: `copy:${rung}`, stepId: 'readback' }), onDone: onNext })
   useEffect(() => { if (f.phase === 'sending') quiet() }, [f.phase, quiet])
   return (
-    <Stage title="Copy and read back" exit={{ label: 'Stop here', to: '/learn' }} info={{ state: AWAY, chart: 'none', zoom: 10, icon: 'single', who: f.phase === 'sending' ? 'you' : talking ? 'them' : null }}>
+    <Stage title="Copy and read back" exit={{ label: 'Stop here', to: '/learn' }} info={{ state: f.step.state, from: cityAt(station), chart: 'sectional', zoom: 10, icon: 'single', who: f.phase === 'sending' ? 'you' : talking ? 'them' : null }}>
       <Radio f={f} endLabel="Next one" answering={text} status={f.phase === 'result' ? undefined : <div className="ln-replay">{talking ? <Hearing station={station} on passing={passing} /> : <TextButton onClick={replay} disabled={f.phase !== 'ready'}><Icon name="replay" size={20} className="ln-inline" />Hear it again</TextButton>}</div>} />
     </Stage>
   )

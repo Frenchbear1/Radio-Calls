@@ -68,7 +68,7 @@ export default function ChartCanvas({
       <Credit chart={chart} padding={padding} />
       {away && follow && state && (
         <button type="button" className="chart-recenter" onClick={() => engine?.recenter()}
-          style={{ right: `calc(${right}px + max(12px, env(safe-area-inset-right)))`, bottom: `calc(${bottom}px + ${bottom ? '12px' : 'max(12px, env(safe-area-inset-bottom))'})` }}>
+          style={{ left: `calc(${padding.left}px + max(16px, env(safe-area-inset-left)))`, bottom: `calc(${bottom + 34}px + ${bottom ? '0px' : 'env(safe-area-inset-bottom)'})` }}>
           <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" aria-hidden="true">
             <circle cx="11" cy="11" r="5.5" /><path d="M11 1.5v4M11 16.5v4M1.5 11h4M16.5 11h4" />
           </svg>

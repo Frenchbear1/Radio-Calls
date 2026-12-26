@@ -7,6 +7,7 @@ import { findAirport } from '../../map/data'
 import { nextUp as pickNext } from '../progress/insight'
 import { usePrefs } from '../settings/prefs'
 import { Stage } from './Stage'
+import { stationAt } from './stationAt'
 import { zoomToSee } from './zoom'
 import { Radio } from './Radio'
 import { Debrief } from './Debrief'
@@ -30,7 +31,6 @@ export default function Fly({ params }: { params: string[] }) {
   return <Player key={s.id} s={s} />
 }
 
-const AT_FIELD = new Set(['atis', 'clearance', 'ground', 'tower', 'unicom', 'ramp'])
 
 function Player({ s }: { s: Scenario }) {
   const st = useStore()
@@ -65,7 +65,7 @@ function Player({ s }: { s: Scenario }) {
   const again = (next: Placed[]) => { setCalls(null); setStartAt(0); setSteps(next); setGo((n) => n + 1) }
 
   const talking: HearStep | null = f.talking
-  const them = talking && (AT_FIELD.has(talking.role) || !['traffic', 'crew', 'company', 'pilot'].includes(talking.role)) ? field : undefined
+  const them = talking ? stationAt(talking.role, talking.station, field) : undefined
   const best = bestScore(st.attempts, s.id)
 
   const brief = (

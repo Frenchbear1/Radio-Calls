@@ -4,19 +4,13 @@ import { useStore, callsignFor } from '../../store'
 import { Button, Empty, Row, Screen } from '../kit'
 import { go } from '../shell/router'
 import { core, type DrillInfo } from './deps'
+import { drillPlace } from './drillPlace'
 import { Radio } from './Radio'
 import { Stage } from './Stage'
 import { useFlight, type Placed } from './useFlight'
 
-/* The drill names a city; put the aeroplane a few miles out from its airport. */
-const CITY: Record<string, [number, number]> = {
-  Miami: [25.795, -80.287], Tampa: [27.975, -82.533], Orlando: [28.429, -81.309], Savannah: [32.128, -81.202], Charleston: [32.899, -80.041],
-  Jacksonville: [30.494, -81.688], Atlanta: [33.637, -84.428], Memphis: [35.042, -89.977], Nashville: [36.124, -86.678], Houston: [29.984, -95.341],
-  Immokalee: [26.433, -81.401], Okeechobee: [27.263, -80.85], Arcadia: [27.192, -81.837], 'La Belle': [26.744, -81.433], Airglades: [26.742, -81.05],
-}
-const near = (text: string): LatLon => { const c = Object.keys(CITY).find((k) => text.includes(k)); const [lat, lon] = CITY[c ?? 'Tampa']; return { lat, lon } }
 const PLANE: Scenario['aircraft'] = { callsign: 'Skyhawk 738VT', short: 'Skyhawk 8VT', type: 'Cessna 172S', icon: 'single', customisable: true }
-const MADE_UP = 'Runways and frequencies in drills are made up.'
+const MADE_UP = 'Taxi routes, frequencies and codes in drills are made up.'
 const MIXED: DrillInfo = { kind: 'mixed', title: 'Mixed', summary: 'Any of them, in any order', level: 'private' }
 
 export default function Drills({ params }: { params: string[] }) {
@@ -48,15 +42,16 @@ function Run({ info }: { info: DrillInfo }) {
   const addDrill = useStore((s) => s.addDrill), dropDrill = useStore((s) => s.dropDrill)
   const cs = useMemo(() => callsignFor(PLANE, { tail, make }), [tail, make])
   const seed = useRef(Math.floor(Date.now() % 1e9))
+  const kinds = useRef(new Map<string, string>())
+  const spots = useRef(new Map<string, { from?: LatLon; zoom: number }>())
   const pair = (n: number): Placed[] => {
     const k = info.kind === 'mixed' ? core.DRILL_KINDS[Math.floor(Math.random() * core.DRILL_KINDS.length)].kind : info.kind
     const d = core.makeDrill(k, seed.current++, cs)
-    const at = near(`${d.hear.station} ${d.hear.text}`)
-    const state = { lat: at.lat - 0.07, lon: at.lon - 0.08, altFt: 2500, hdg: 50, phase: 'cruise' as const, ...(d.hear.state ?? d.talk.state) }
+    const { state, freq, from, zoom } = drillPlace(d)
+    spots.current.set(`h${n}`, { from, zoom }); spots.current.set(`t${n}`, { from, zoom })
     kinds.current.set(`t${n}`, k)
-    return [{ ...d.hear, id: `h${n}`, state, freq: d.hear.freq ?? '120.6' }, { ...d.talk, id: `t${n}`, state, freq: d.talk.freq ?? d.hear.freq ?? '120.6' }]
+    return [{ ...d.hear, id: `h${n}`, state, freq }, { ...d.talk, id: `t${n}`, state, freq }]
   }
-  const kinds = useRef(new Map<string, string>())
   const [steps, setSteps] = useState<Placed[]>(() => [...pair(0), ...pair(1)])
   const [streak, setStreak] = useState(0)
   const [tally, setTally] = useState({ n: 0, ok: 0 })
@@ -85,7 +80,7 @@ function Run({ info }: { info: DrillInfo }) {
   useEffect(() => { const k = (e: KeyboardEvent) => { if (e.key === 'Escape' && !document.querySelector('dialog[open]')) go('/drills') }; addEventListener('keydown', k); return () => removeEventListener('keydown', k) }, [])
   return (
     <Stage title={info.title} exit={{ label: 'End this drill', to: '/drills' }}
-      info={{ state: f.step.state, chart: 'sectional', zoom: 10, icon: 'single', who: f.phase === 'sending' ? 'you' : f.talking ? 'them' : null, from: f.talking && f.talking.role !== 'traffic' ? near(`${f.talking.station} ${f.talking.text}`) : undefined }}>
+      info={{ state: f.step.state, chart: 'sectional', zoom: spots.current.get(f.step.id)?.zoom ?? 10, icon: 'single', who: f.phase === 'sending' ? 'you' : f.talking ? 'them' : null, from: f.talking ? spots.current.get(f.step.id)?.from : undefined }}>
       <Radio f={f} endLabel="Next" status={<>
         <p className="tally nums"><span><b>{streak}</b> in a row</span>{tally.n > 0 && <span>{tally.ok} of {tally.n} right</span>}</p>
         {f.i < 2 && <p className="tally">{MADE_UP}</p>}

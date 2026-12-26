@@ -27,7 +27,7 @@ button.chart-marker { cursor: pointer; }
 .chart-marker:focus-visible { outline: none; }
 .chart-marker:focus-visible::before { outline: 3px solid var(--c-ink); outline-offset: -2px; }
 
-.chart-recenter { position: absolute; height: 48px; padding: 0 18px 0 14px; display: flex; align-items: center; gap: 8px; border: 0; border-radius: 24px; background: var(--c-panel); color: var(--c-ink); font: 500 16px/1 'Jost Variable', sans-serif; cursor: pointer; animation: chart-in 180ms ease-out; touch-action: manipulation; }
+.chart-recenter { position: absolute; height: 44px; padding: 0 16px 0 12px; display: flex; align-items: center; gap: 8px; border: 1px solid var(--line, transparent); border-radius: var(--r-control, 12px); background: var(--c-panel); color: var(--c-ink); font: 500 16px/1 'Jost Variable', sans-serif; cursor: pointer; animation: chart-in 180ms ease-out; touch-action: manipulation; }
 .chart-recenter:focus-visible { outline: 3px solid var(--c-ink); outline-offset: 2px; }
 .chart-recenter:active { transform: scale(0.97); }
 .chart-credit { position: absolute; margin: 0; padding: 1px 6px; border-radius: 6px; background: color-mix(in srgb, var(--c-paper) 78%, transparent); color: var(--c-ink); font: 400 13px/1.35 'B612', sans-serif; pointer-events: none; }

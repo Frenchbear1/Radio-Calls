@@ -17,16 +17,15 @@
 }
 /* wide: radio docks right, chart runs behind it */
 @container stage (min-aspect-ratio: 1/1) and (min-width: 540px) {
-  .stage-radio, .stage[data-tall] .stage-radio { --edge-gap: 16px; left: auto; top: calc(var(--sat) + var(--edge-gap)); right: calc(var(--sar) + var(--edge-gap)); bottom: calc(var(--sab) + var(--edge-gap)); height: auto; width: clamp(300px, 46cqw, 420px); --pad: 22px; --key: 112px; }
+  .stage-radio, .stage[data-tall] .stage-radio { --edge-gap: 16px; left: auto; top: calc(var(--sat) + var(--edge-gap) + 56px); right: calc(var(--sar) + var(--edge-gap)); bottom: calc(var(--sab) + var(--edge-gap)); height: auto; width: clamp(300px, 46cqw, 420px); --pad: 22px; --key: 112px; }
   .radio { border-radius: var(--r-radio); padding: 16px var(--pad) 14px; }
-  .stage-top { right: calc(var(--sar) + clamp(300px, 46cqw, 420px) + 32px); top: calc(var(--sat) + 16px); left: calc(var(--sal) + 16px); }
+  .stage-top { right: calc(var(--sar) + 16px); top: calc(var(--sat) + 16px); left: calc(var(--sal) + 16px); }
 }
 @container stage (min-aspect-ratio: 1/1) and (min-width: 1280px) {
   .stage-radio, .stage[data-tall] .stage-radio { width: 440px; --pad: 26px; --key: 120px; }
-  .stage-top { right: calc(var(--sar) + 440px + 32px); }
 }
 @container stage (min-aspect-ratio: 1/1) and (min-width: 540px) and (max-height: 520px) {
-  .stage-radio, .stage[data-tall] .stage-radio { --edge-gap: 8px; --key: 72px; --pad: 16px; }
+  .stage-radio, .stage[data-tall] .stage-radio { --edge-gap: 8px; --key: 72px; --pad: 16px; top: calc(var(--sat) + 8px); }
   .stage-top { top: calc(var(--sat) + 8px); left: calc(var(--sal) + 8px); right: calc(var(--sar) + clamp(300px, 46cqw, 420px) + 16px); }
   .radio { padding: 8px var(--pad) 8px; }
   .foot-word { display: none; }

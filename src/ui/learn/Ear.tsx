@@ -62,7 +62,7 @@ function Round({ rung: now, seed, onNext }: { rung: number; seed: number; onNext
   }, []) // eslint-disable-line react-hooks/exhaustive-deps
   const mine = () => { if (tap === null && !over) { setTap(n); now2.current.tap = n } }
 
-  const info = { state: AWAY, chart: 'sectional' as const, zoom: 10, icon: 'single' as const, who: voice.on ? 'them' as const : null }
+  const info = { state: AWAY, chart: 'sectional' as const, zoom: 10, icon: 'single' as const, who: voice.on ? 'them' as const : null, from: { lat: 26.5362, lon: -81.7552 } /* Fort Myers Approach works from RSW */ }
   if (!over) return (
     <Frame title="Pick out your callsign" tall={false} info={info} foot={<Button look="primary" size="large" wide onClick={mine} disabled={tap !== null}>{tap !== null ? 'Got it' : 'That’s me'}</Button>}>
       <Title>You are {cs.callsign}</Title>

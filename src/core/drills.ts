@@ -14,7 +14,7 @@ export const DRILL_KINDS: { kind: DrillKind; title: string; summary: string; lev
   { kind: 'line-up', title: 'Line up and wait', summary: 'Entering the runway without a takeoff clearance.', level: 'private' },
   { kind: 'landing', title: 'Landing clearance', summary: 'Cleared to land, touch and go, or the option. They are not the same.', level: 'private' },
   { kind: 'lahso', title: 'Land and hold short', summary: 'Read it back in full, or turn it down.', level: 'private' },
-  { kind: 'altitude', title: 'Altitudes', summary: 'Climbs and descents, thousands, hundreds and flight levels.', level: 'private' },
+  { kind: 'altitude', title: 'Altitudes', summary: 'Climbs and descents, thousands and hundreds.', level: 'private' },
   { kind: 'heading', title: 'Heading and altitude', summary: 'Two numbers at once, each in its own slot.', level: 'private' },
   { kind: 'frequency', title: 'Frequency changes', summary: 'Catch the facility and the frequency the first time.', level: 'private' },
   { kind: 'squawk', title: 'Squawk codes', summary: 'Four digits, in order.', level: 'private' },
@@ -54,8 +54,6 @@ class Rng {
 const pad3 = (n: number) => String(n).padStart(3, '0')
 const cap = (s: string) => s[0].toUpperCase() + s.slice(1)
 const alt = (n: number) => n >= 18000 ? `FL${n / 100}` : n.toLocaleString('en-US')
-/** A second runway that really could cross the first: 30 to 150 degrees apart. */
-const crossingRunway = (r: Rng, n: number) => ((n - 1 + r.int(3, 15) * r.pick([1, -1]) + 36) % 36) + 1
 const NEVER = new Set(['1200', '1202', '1255', '1277', '7500', '7600', '7700', '7777', '0000'])
 function squawk(r: Rng): string { for (;;) { const c = Array.from({ length: 4 }, () => r.int(0, 7)).join(''); if (!NEVER.has(c) && !c.endsWith('00')) return c } }
 /** 25 kHz steps inside the band. Skips guard, ground control, and the unicom and flight service blocks. */
@@ -71,6 +69,19 @@ const altimeter = (r: Rng) => { const n = r.int(2965, 3045); return `${Math.floo
 const lowAlt = (r: Rng) => r.chance(0.3) ? r.int(2, 9) * 1000 + 500 : r.int(2, 17) * 1000
 const heading = (r: Rng) => r.int(1, 36) * 10
 const TAXI = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'J', 'K', 'M', 'N', 'P', 'S', 'T']
+/** Each drill airport's real runways, one row per strip (OurAirports, 2026-12). Center runways are left out so "center" always means the facility. */
+export const DRILL_RUNWAYS: Record<string, string[][]> = {
+  Miami: [['8L', '26R'], ['8R', '26L'], ['9', '27'], ['12', '30']], Tampa: [['1L', '19R'], ['1R', '19L'], ['10', '28']],
+  Orlando: [['17L', '35R'], ['17R', '35L'], ['18L', '36R'], ['18R', '36L']], Savannah: [['1', '19'], ['10', '28']], Charleston: [['3', '21'], ['15', '33']],
+  Jacksonville: [['8', '26'], ['14', '32']], Atlanta: [['8L', '26R'], ['8R', '26L'], ['9L', '27R'], ['9R', '27L'], ['10', '28']],
+  Memphis: [['9', '27'], ['18L', '36R'], ['18R', '36L']], Nashville: [['2L', '20R'], ['2R', '20L'], ['13', '31']], Houston: [['8L', '26R'], ['8R', '26L'], ['9', '27'], ['15L', '33R'], ['15R', '33L']],
+}
+/** Airports whose runways really cross, for land and hold short. */
+const CROSSING = ['Savannah', 'Charleston']
+/** The center that really works each city's airspace. */
+const CENTER: Record<string, string> = { Miami: 'Miami', Tampa: 'Miami', Orlando: 'Jacksonville', Savannah: 'Jacksonville', Charleston: 'Jacksonville', Jacksonville: 'Jacksonville', Atlanta: 'Atlanta', Memphis: 'Memphis', Nashville: 'Memphis', Houston: 'Houston' }
+/** Neighbors, so a handoff from one to the next makes sense. */
+const NEXT_CENTER: Record<string, string> = { Miami: 'Jacksonville', Jacksonville: 'Atlanta', Atlanta: 'Memphis', Memphis: 'Atlanta', Houston: 'Memphis' }
 const CITIES = ['Miami', 'Tampa', 'Orlando', 'Savannah', 'Charleston', 'Jacksonville', 'Atlanta', 'Memphis', 'Nashville', 'Houston']
 const VORS = ['Lakeland', 'Ocala', 'Orlando', 'Melbourne', 'Sarasota', 'Pahokee', 'Savannah', 'Charleston']
 const FIELDS: [string, number[]][] = [['Immokalee', [9, 27, 18, 36]], ['Okeechobee', [5, 23, 14, 32]], ['Arcadia', [6, 24, 14, 32]], ['La Belle', [14, 32]], ['Airglades', [13, 31]]]
@@ -90,7 +101,7 @@ const DESCEND = ['descend and maintain', 'descending', 'descend', 'down to']
 export function makeDrill(kind: DrillKind, seed: number, cs: Callsign): Drill {
   const r = new Rng(seed * 31 + DRILL_KINDS.findIndex(k => k.kind === kind) * 7919)
   const short = (cs.short || shortCallsign(cs.callsign)) !== cs.callsign
-  const city = r.pick(CITIES)
+  const city = r.pick(kind === 'lahso' ? CROSSING : CITIES)
   const make = (h: Pick<HearStep, 'role' | 'station' | 'text'>, t: Pick<TalkStep, 'ideal' | 'elements' | 'refs' | 'situation' | 'hint'> & Partial<TalkStep>): Drill => {
     const id = `drill-${kind}-${seed}`
     return {
@@ -98,7 +109,7 @@ export function makeDrill(kind: DrillKind, seed: number, cs: Callsign): Drill {
       talk: { type: 'talk', id: `${id}-talk`, to: h.station, ...(short && h.text.includes('{cs}') ? { allowShortCallsign: true } : {}), ...t },
     }
   }
-  const n = r.int(1, 36), runway = `${n}${r.chance(0.35) ? r.pick(['L', 'R']) : ''}`, other = String(crossingRunway(r, n))
+  const strips = DRILL_RUNWAYS[city], strip = r.pick(strips), runway = r.pick(strip), n = parseInt(runway, 10), other = r.pick(r.pick(strips.filter(x => x !== strip)))
 
   switch (kind) {
     case 'taxi': {
@@ -181,8 +192,8 @@ export function makeDrill(kind: DrillKind, seed: number, cs: Callsign): Drill {
       })
     }
     case 'altitude': {
-      const high = r.chance(0.25), up = r.chance(0.5), a = high ? r.int(18, 41) * 1000 : lowAlt(r), verb = up ? 'climb and maintain' : 'descend and maintain'
-      const station = high ? `${city} Center` : `${city} Approach`
+      const high = r.chance(0.25), up = r.chance(0.5), a = high ? r.int(9, 13) * 1000 : lowAlt(r), verb = up ? 'climb and maintain' : 'descend and maintain'
+      const station = high ? `${CENTER[city]} Center` : `${city} Approach`
       return make({ role: high ? 'center' : 'approach', station, text: `{cs}, ${verb} ${alt(a)}.` }, {
         situation: 'You are level and the controller has a new altitude for you.', hint: 'Which way, how high, who you are.',
         ideal: `${cap(verb)} ${alt(a)}, {cs}.`, alternates: [`{cs}, ${up ? 'climbing' : 'descending'} ${alt(a)}.`],
@@ -201,11 +212,13 @@ export function makeDrill(kind: DrillKind, seed: number, cs: Callsign): Drill {
     case 'frequency': {
       const type = r.pick(['Approach', 'Departure', 'Center', 'Tower', 'Ground'] as const)
       const f = type === 'Ground' ? groundFreq(r) : type === 'Tower' ? frequency(r, 118, 120.95) : frequency(r)
-      const [role, station] = type === 'Ground' ? ['tower', `${city} Tower`] as const : type === 'Tower' ? ['approach', `${city} Approach`] as const : type === 'Departure' ? ['tower', `${city} Tower`] as const : ['center', `${r.pick(CITIES.filter(c => c !== city))} Center`] as const
-      return make({ role, station, text: `{cs}, contact ${city} ${type} ${f}.` }, {
+      const [role, station] = type === 'Ground' ? ['tower', `${city} Tower`] as const : type === 'Tower' ? ['approach', `${city} Approach`] as const : type === 'Departure' ? ['tower', `${city} Tower`] as const : ['center', `${CENTER[city]} Center`] as const
+      // a center hands you to its approach control or to the next center; approach hands you to its own
+      const to = type === 'Center' ? `${NEXT_CENTER[CENTER[city]]} Center` : `${city} ${type}`
+      return make({ role, station, text: `{cs}, contact ${to} ${f}.` }, {
         situation: type === 'Ground' ? 'You have landed and turned off the runway.' : 'You are being handed off.', hint: 'Who and what frequency.',
-        ideal: `${city} ${type} ${f}, {cs}.`, alternates: [`${f} for ${city} ${type}, {cs}.`],
-        elements: [{ kind: 'frequency', value: f, label: f, weight: crit, why: 'A wrong digit leaves you talking to nobody.', ref: REF.contact }, { kind: 'facility', value: `${city} ${type}`, label: `${city} ${type}`, weight: 'nice' }, me()], refs: [REF.contact],
+        ideal: `${to} ${f}, {cs}.`, alternates: [`${f} for ${to}, {cs}.`],
+        elements: [{ kind: 'frequency', value: f, label: f, weight: crit, why: 'A wrong digit leaves you talking to nobody.', ref: REF.contact }, { kind: 'facility', value: to, label: to, weight: 'nice' }, me()], refs: [REF.contact],
       })
     }
     case 'squawk': {
@@ -256,7 +269,7 @@ export function makeDrill(kind: DrillKind, seed: number, cs: Callsign): Drill {
       const radial = ((mid + r.int(-20, 20) + 359) % 360) + 1, fix = r.pick(VORS), left = r.chance(0.4), a = r.int(4, 11) * 1000
       const mins = r.int(0, 23) * 60 + r.int(0, 11) * 5, z = String(Math.floor(mins / 60)).padStart(2, '0') + String(mins % 60).padStart(2, '0')
       const tail = `on the ${pad3(radial)} radial${left ? ', left turns' : ''}`
-      return make({ role: 'center', station: `${city} Center`, text: `{cs}, cleared to the ${fix} VOR, hold ${dir} ${tail}. Maintain ${alt(a)}, expect further clearance ${z} Zulu.` }, {
+      return make({ role: 'center', station: `${CENTER[city]} Center`, text: `{cs}, cleared to the ${fix} VOR, hold ${dir} ${tail}. Maintain ${alt(a)}, expect further clearance ${z} Zulu.` }, {
         situation: 'You are en route and arrivals are backed up. Copy the hold.', hint: 'Fix, direction, radial, turns if stated, altitude, time.',
         ideal: `Cleared to the ${fix} VOR, hold ${dir} ${tail}, maintain ${alt(a)}, expect further clearance ${z} Zulu, {cs}.`,
         alternates: [`{cs}, hold ${dir} of ${fix} ${tail}, ${alt(a)}, expect further clearance ${z} Zulu.`],
@@ -269,7 +282,7 @@ export function makeDrill(kind: DrillKind, seed: number, cs: Callsign): Drill {
     case 'crossing': {
       const fix = r.pick(VORS), a = r.int(4, 14) * 1000, how = r.pick(['at', 'at or above', 'at or below'] as const), miles = r.chance(0.4) ? r.int(1, 6) * 5 : 0, dir = r.pick(['north', 'south', 'east', 'west'])
       const where = miles ? `${miles} miles ${dir} of ${fix}` : fix
-      return make({ role: 'center', station: `${city} Center`, text: `{cs}, cross ${where} ${how} ${alt(a)}.` }, {
+      return make({ role: 'center', station: `${CENTER[city]} Center`, text: `{cs}, cross ${where} ${how} ${alt(a)}.` }, {
         situation: 'You are en route and the controller needs you at an altitude by a point.', hint: 'Where, what altitude, and whether it is a floor or a ceiling.',
         ideal: `Cross ${where} ${how} ${alt(a)}, {cs}.`, alternates: [`{cs}, crossing ${where} ${how} ${alt(a)}.`],
         elements: [say('Cross', ['cross', 'crossing', 'will cross'], 'It is a restriction, not just an altitude.', { weight: 'standard', ref: REF.crossing }), say(fix, [fix.toLowerCase()], 'Where it applies.', { weight: 'standard' }),

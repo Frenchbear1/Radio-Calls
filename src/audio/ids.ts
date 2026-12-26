@@ -55,41 +55,58 @@ export const boothKey = (l: Line) => hash(`booth|${l.station}|${spokenLine(l)}`)
 
 /* ---------- who sounds like what ---------- */
 
-export interface Voice { sid: number; sex: 'm' | 'f'; pool: 'atc' | 'air' | 'intl' | 'atis' | 'you'; bank?: boolean }
+export interface Voice {
+  engine: 'kokoro' | 'piper'
+  /** speaker number, or the Piper voice name */
+  sid: number | string
+  sex: 'm' | 'f'
+  pool: 'atc' | 'air' | 'intl' | 'atis' | 'you'
+  /** natural speed: under 1 is unhurried, over 1 is clipped */
+  pace: number
+  /** voices with the same letter sound related, so they never meet in one scenario */
+  kin: string
+  /** has the whole word bank, so it can say lines nobody rendered */
+  bank?: boolean
+}
+/** Every voice here read number-heavy test calls back correctly through the radio filter (scripts/voice/check.py). */
 export const VOICES: Record<string, Voice> = {
-  mason: { sid: 16, sex: 'm', pool: 'atc', bank: true },
-  frost: { sid: 14, sex: 'm', pool: 'atc', bank: true },
-  hollis: { sid: 3, sex: 'f', pool: 'atc', bank: true },
-  gray: { sid: 28, sex: 'm', pool: 'atc' },
-  parker: { sid: 31, sex: 'm', pool: 'atc' },
-  oaks: { sid: 34, sex: 'm', pool: 'atc' },
-  sloan: { sid: 9, sex: 'f', pool: 'atc' },
-  avery: { sid: 1, sex: 'f', pool: 'atc' },
-  blake: { sid: 33, sex: 'f', pool: 'atc' },
-  dane: { sid: 30, sex: 'm', pool: 'atc' },
-  lee: { sid: 15, sex: 'm', pool: 'air' },
-  ellis: { sid: 12, sex: 'm', pool: 'air' },
-  fox: { sid: 35, sex: 'm', pool: 'air' },
-  nora: { sid: 7, sex: 'f', pool: 'air' },
-  reed: { sid: 8, sex: 'f', pool: 'air' },
-  dunn: { sid: 24, sex: 'm', pool: 'intl' },
-  emery: { sid: 36, sex: 'f', pool: 'intl' },
-  alder: { sid: 0, sex: 'f', pool: 'atis' },
-  marsh: { sid: 37, sex: 'm', pool: 'atis' },
+  mason: { engine: 'kokoro', sid: 16, sex: 'm', pool: 'atc', pace: 0.95, kin: 'a', bank: true }, // calm
+  hollis: { engine: 'kokoro', sid: 3, sex: 'f', pool: 'atc', pace: 1, kin: 'b', bank: true }, // warm, clear
+  frost: { engine: 'kokoro', sid: 14, sex: 'm', pool: 'atc', pace: 1.05, kin: 'c' }, // clipped
+  sloan: { engine: 'kokoro', sid: 9, sex: 'f', pool: 'atc', pace: 1.03, kin: 'd' }, // brisk
+  oaks: { engine: 'kokoro', sid: 34, sex: 'm', pool: 'atc', pace: 0.9, kin: 'c' }, // deep, end of a night shift
+  quinn: { engine: 'kokoro', sid: 4, sex: 'f', pool: 'atc', pace: 1.07, kin: 'e' }, // young, quick
+  parker: { engine: 'kokoro', sid: 31, sex: 'm', pool: 'atc', pace: 1.04, kin: 'a' },
+  skye: { engine: 'kokoro', sid: 10, sex: 'f', pool: 'atc', pace: 0.94, kin: 'f' }, // low, steady
+  dane: { engine: 'kokoro', sid: 30, sex: 'm', pool: 'atc', pace: 1, kin: 'g' },
+  reed: { engine: 'kokoro', sid: 8, sex: 'f', pool: 'atc', pace: 1, kin: 'h' },
+  bryce: { engine: 'piper', sid: 'en_US-bryce-medium', sex: 'm', pool: 'air', pace: 1.02, kin: 'i' },
+  kristin: { engine: 'piper', sid: 'en_US-kristin-medium', sex: 'f', pool: 'air', pace: 0.95, kin: 'j' },
+  lee: { engine: 'kokoro', sid: 15, sex: 'm', pool: 'air', pace: 1.03, kin: 'k' },
+  linda: { engine: 'piper', sid: 'en_US-ljspeech-high', sex: 'f', pool: 'air', pace: 0.94, kin: 'l' }, // older
+  fox: { engine: 'kokoro', sid: 35, sex: 'm', pool: 'air', pace: 0.97, kin: 'm' },
+  nora: { engine: 'kokoro', sid: 7, sex: 'f', pool: 'air', pace: 1, kin: 'n' },
+  dunn: { engine: 'kokoro', sid: 24, sex: 'm', pool: 'intl', pace: 1, kin: 'o' },
+  emery: { engine: 'kokoro', sid: 36, sex: 'f', pool: 'intl', pace: 1, kin: 'p' },
+  alder: { engine: 'kokoro', sid: 0, sex: 'f', pool: 'atis', pace: 1, kin: 'q' },
+  marsh: { engine: 'kokoro', sid: 37, sex: 'm', pool: 'atis', pace: 0.98, kin: 'a' },
   /** Reserved: the learner's own earlier call, played back. Nobody else ever has this voice. */
-  you: { sid: 11, sex: 'm', pool: 'you' },
+  you: { engine: 'kokoro', sid: 11, sex: 'm', pool: 'you', pace: 1, kin: 'z' },
 }
 export const BANK_VOICES = Object.keys(VOICES).filter(v => VOICES[v].bank)
 
 export const RATE: Record<Role, number> = {
-  atis: 1, clearance: 1.18, ground: 1.2, tower: 1.2, departure: 1.26, approach: 1.28, center: 1.14, fss: 1.05, unicom: 1.1,
-  traffic: 1.2, ramp: 1.18, company: 1.15, oceanic: 1.02, guard: 1.1, crew: 1.1, pilot: 1.15,
+  atis: 1, clearance: 1.16, ground: 1.2, tower: 1.22, departure: 1.24, approach: 1.26, center: 1.1, fss: 1.04, unicom: 1.06,
+  traffic: 1.14, ramp: 1.12, company: 1.1, oceanic: 1.02, guard: 1.1, crew: 1.08, pilot: 1.1,
 }
 export const poolFor = (role: Role, station: string): Voice['pool'] =>
   station === 'You' ? 'you' : role === 'atis' ? 'atis'
     : /speedbird|shamrock|virgin|qantas|emirates|gander|shanwick|santa maria|london|heathrow|scottish/i.test(station) ? 'intl'
-      : role === 'traffic' || role === 'pilot' || role === 'crew' || role === 'company' ? 'air' : 'atc'
+      : ['traffic', 'pilot', 'crew', 'company', 'ramp', 'unicom'].includes(role) ? 'air' : 'atc'
 
 export const castKey = (role: Role, station: string) => `${role}|${station}`
-/** Small steady difference in pace between people doing the same job. */
-export const rateFor = (role: Role, station: string) => Math.round((RATE[role] + ((parseInt(hash(station).slice(-4), 36) % 7) - 3) * .012) * 100) / 100
+/** The job sets the pace, the person bends it, and New York is New York. */
+export function rateFor(role: Role, station: string, voice: string): number {
+  const rush = ['tower', 'ground', 'approach', 'departure', 'clearance'].includes(role) && /new york|kennedy|la ?guardia|newark|teterboro/i.test(station) ? 0.08 : 0
+  return Math.round(Math.min(1.36, Math.max(0.92, (RATE[role] + rush) * (VOICES[voice]?.pace ?? 1))) * 100) / 100
+}
