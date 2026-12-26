@@ -13,6 +13,7 @@ import argparse, fcntl, hashlib, json, os, re, subprocess, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np
 import tts
+from check import digits
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '../..'))
 OUT = f'{ROOT}/public/voice'
@@ -23,6 +24,8 @@ ap.add_argument('--only', choices=['lines', 'bank'])
 ap.add_argument('--prune', action='store_true')
 ap.add_argument('--status', action='store_true')
 ap.add_argument('--packs', default='cs,core,names')
+ap.add_argument('--rank', type=int, default=99, help='lines up to this level: 0 ppl and lessons, 1 ifr, 2 com, 3 emergency, 4 abnormal, 5 atp')
+ap.add_argument('--shard', default='0/1', help='i/n: this run takes every nth line, so n runs can share the work')
 ap.add_argument('--duty', type=float, default=1, help='share of one core to use, e.g. 0.5 beside another run')
 ap.add_argument('--redo', help='comma-separated words: re-render every clip that says one of them')
 ap.add_argument('--limit', type=int, default=10 ** 9)
@@ -86,6 +89,8 @@ tts.SAY['panpan'] = 'pˈɑnpˌɑn'
 
 
 packtags = {}
+PIPER = os.environ.get('PIPER_DIR', '/home/claude/models/piper')
+unsure = []
 
 
 def manifest(plan, clips):
@@ -111,10 +116,38 @@ def rest(since):
         time.sleep((time.time() - since) * (1 / A.duty - 1))
 
 
+class Voices:
+    def __init__(self, lex, cast):
+        self.lex, self.cast, self.made = lex, cast, {}
+        self.ear = None
+
+    def say(self, name, text, speed, take=0):
+        c = self.cast[name]
+        k = 'kokoro' if c['engine'] == 'kokoro' else c['sid']
+        if k not in self.made:
+            self.made[k] = tts.Voice(self.lex) if k == 'kokoro' else tts.Piper(f'{PIPER}/vits-piper-{k}')
+        return self.made[k].say(text, c['sid'], speed)
+
+    def line(self, name, text, said, speed, pause):
+        """Piper varies from take to take, so its numbers are checked by ear and the take repeated if one is unclear."""
+        tries = 4 if self.cast[name]['engine'] == 'piper' and digits(said) else 1
+        best = None
+        for _ in range(tries):
+            x = tts.finish(*self.say(name, text, speed), pause=pause)
+            if tries == 1:
+                return x
+            self.ear = self.ear or tts.Ear()
+            if digits(self.ear.hear(tts.radio(x))) == digits(said):
+                return x
+            best = x if best is None else best
+        unsure.append(f'{name}: {said}')
+        return best
+
+
 def blocked(v):
     """Two transmitters at once: both voices unreadable under the beat note."""
-    a = tts.finish(*v.say('Cherokee five two bravo is turning left base runway two three.', 15, 1.2))
-    b = tts.finish(*v.say('Archer four one romeo, ready to go at runway two three.', 7, 1.15))
+    a = tts.finish(*v.say('lee', 'Cherokee five two bravo is turning left base runway two three.', 1.2))
+    b = tts.finish(*v.say('nora', 'Archer four one romeo, ready to go at runway two three.', 1.15))
     n = min(len(a), len(b), int(2.6 * tts.SR_OUT)); t = np.arange(n) / tts.SR_OUT
     beat = np.sin(2 * np.pi * np.cumsum(980 + 35 * np.sin(2 * np.pi * 1.3 * t) + 60 * t) / tts.SR_OUT)
     mix = np.tanh((a[:n] * (1 + .9 * beat) + b[:n] * (1 - .9 * beat)) * 4) * .22 + beat * .3 + .5 * beat * a[:n] * 2
@@ -165,21 +198,24 @@ def main():
     lex, oov = tts.build_lexicon(texts)
     with open(f'{tts.WORK}/oov.json', 'w') as f:
         json.dump(oov, f, ensure_ascii=False, indent=0)
-    v = tts.Voice(lex)
+    v = Voices(lex, voices)
     if not os.path.exists(f'{OUT}/fx/blocked.mp3'):
         blocked(v)
     t0 = time.time()
+    shard = tuple(map(int, A.shard.split('/')))
 
-    def do_lines(kinds, limit=10 ** 9):
-        n, batch = 0, [j for j in todo if j['kind'] in kinds and j['id'] not in clips][:limit]
+    def do_lines(kinds, rank, limit=10 ** 9):
+        n, batch = 0, [j for j in todo if j['kind'] in kinds and j['id'] not in clips and j['rank'] <= rank and int(j['id'], 36) % shard[1] == shard[0]][:limit]
         for j in batch:
+            if os.path.exists(f"{OUT}/l/{j['id']}.mp3"):  # another run got there first
+                continue
             s0 = time.time()
-            x = tts.finish(*v.say(respell(j['text']), j['sid'], j['rate']), pause=.42 if j['kind'] == 'atis' else .24)
+            x = v.line(j['voice'], respell(j['text']), j['text'], j['rate'], .42 if j['kind'] == 'atis' else .24)
             write(f"{OUT}/l/{j['id']}.mp3", tts.mp3(x))
             clips[j['id']] = round(len(x) / tts.SR_OUT, 2); n += 1; rest(s0)
             if n % 25 == 0:
                 manifest(plan, clips)
-                print(f'{kinds} {n}/{len(batch)} {time.time() - t0:.0f}s', flush=True)
+                print(f'{kinds} to level {rank} {n}/{len(batch)} {time.time() - t0:.0f}s', flush=True)
         manifest(plan, clips)
 
     def do_bank(vn, name, es):
@@ -188,7 +224,7 @@ def main():
             p = key(vn, e)
             if not os.path.exists(p):
                 s0 = time.time()
-                x = tts.finish(*v.say(respell(e[0]) + (',' if e[1] == 'mid' else '.'), voices[vn]['sid'], BANK_RATE), pause=.1)
+                x = tts.finish(*v.say(vn, respell(e[0]) + (',' if e[1] == 'mid' else '.'), BANK_RATE), pause=.1)
                 write(p, tts.mp3(x)); n += 1; rest(s0)
                 if n % 100 == 0:
                     print(f'bank {vn}-{name} {n} {time.time() - t0:.0f}s', flush=True)
@@ -209,20 +245,16 @@ def main():
                 os.remove(f'{OUT}/bank/{f}')
 
     # Most useful first, so stopping early still leaves something complete.
-    if A.only != 'bank':
-        do_lines(('line', 'atis'), A.limit)
     if A.only != 'lines':
-        first = sorted((w for w in wanted if w[1] == 'cs'), key=lambda w: not voices[w[0]].get('bank')) + sorted((w for w in wanted if w[1] == 'core'), key=lambda w: w[0] == 'frost')
-        for w in first:
+        order = {'cs': 0, 'core': 1, 'names': 2}
+        for w in sorted(wanted, key=lambda w: (order[w[1]], not voices[w[0]].get('bank'))):
             do_bank(*w)
     if A.only != 'bank':
-        do_lines(('part',), A.limit)
-    if A.only != 'lines':
-        for w in sorted(wanted, key=lambda w: w[0] == 'frost'):
-            if w[1] == 'names':
-                do_bank(*w)
-    if A.only != 'bank':
-        do_lines(('ideal',), A.limit)
+        for r in range(min(A.rank, 5) + 1):
+            do_lines(('line', 'atis'), r, A.limit)
+            do_lines(('part',), r, A.limit)
+        for r in range(min(A.rank, 5) + 1):
+            do_lines(('ideal',), r, A.limit)
         if A.prune and not plan['bad']:
             live = {j['id'] for j in plan['jobs']}
             for k in [k for k in clips if k not in live]:
@@ -231,6 +263,8 @@ def main():
                 if f[:-4] not in clips and not f.endswith('.tmp'):
                     os.remove(f'{OUT}/l/{f}')
         manifest(plan, clips)
+    with open(f'{tts.WORK}/unsure-{os.getpid()}.txt', 'w') as f:
+        f.write('\n'.join(unsure))
     size = sum(os.path.getsize(os.path.join(d, f)) for d, _, fs in os.walk(OUT) for f in fs)
     print(f'done: {len(clips)} clips, {sum(clips.values()) / 60:.0f} min, {size / 1e6:.1f} MB', flush=True)
 

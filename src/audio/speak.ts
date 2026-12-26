@@ -22,9 +22,9 @@ async function get(path: string, ms = 9000): Promise<Response> {
 }
 
 let man: Promise<Manifest> | undefined
-/** The list changes when clips are added, but caches hold /voice/ files for good, so it's asked for by day. Offline, any copy will do. */
+/** The list changes when clips are added; vite.config.ts always asks the network for it first. Offline, the last copy will do. */
 const manifest = () => man ??= (async () => {
-  const path = `manifest.json?d=${new Date().toISOString().slice(0, 10)}`
+  const path = 'manifest.json'
   try { return await (await get(path)).json() as Manifest } catch (e) {
     const old = typeof caches === 'undefined' ? undefined : await caches.match(base() + 'manifest.json', { ignoreSearch: true }).catch(() => undefined)
     if (old) return old.json() as Promise<Manifest>

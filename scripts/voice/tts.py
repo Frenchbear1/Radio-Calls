@@ -103,16 +103,6 @@ def build_lexicon(texts):
     return path, oov
 
 
-SWALLOWS = set()
-
-
-def tempo(x, sr, speed):
-    """Faster at the same pitch."""
-    p = subprocess.run(['ffmpeg', '-v', 'error', '-f', 'f32le', '-ar', str(sr), '-ac', '1', '-i', '-', '-af', f'atempo={speed:.3f}', '-f', 'f32le', '-'],
-                       input=x.tobytes(), capture_output=True, check=True)
-    return np.frombuffer(p.stdout, dtype=np.float32)
-
-
 class Voice:
     def __init__(self, lexicon, threads=1):
         import sherpa_onnx as so
@@ -121,11 +111,18 @@ class Voice:
         self.tts = so.OfflineTts(so.OfflineTtsConfig(model=so.OfflineTtsModelConfig(kokoro=k, num_threads=threads), max_num_sentences=1))
 
     def say(self, text, sid, speed):
-        # Asked to hurry, some voices swallow opening consonants ("Tampa" -> "ampa"). Those speak normally and are sped up after.
-        slow = sid in SWALLOWS and speed > 1.04
-        a = self.tts.generate(text, sid=sid, speed=1.0 if slow else speed)
-        x = np.asarray(a.samples, dtype=np.float32)
-        return (tempo(x, a.sample_rate, speed) if slow else x), a.sample_rate
+        # Asked to hurry, these voices swallow opening consonants ("Tampa" -> "ampa"), so they speak normally and are sped up after.
+        a = self.tts.generate(text, sid=sid, speed=min(1.0, speed))
+        return tempo(np.asarray(a.samples, dtype=np.float32), a.sample_rate, speed), a.sample_rate
+
+
+def tempo(x, sr, speed):
+    """Faster at the same pitch."""
+    if speed <= 1.02:
+        return x
+    p = subprocess.run(['ffmpeg', '-v', 'error', '-f', 'f32le', '-ar', str(sr), '-ac', '1', '-i', '-', '-af', f'atempo={speed:.3f}', '-f', 'f32le', '-'],
+                       input=x.tobytes(), capture_output=True, check=True)
+    return np.frombuffer(p.stdout, dtype=np.float32)
 
 
 def resample(x, a, b):
@@ -241,8 +238,8 @@ class Piper:
     def say(self, text, sid, speed):
         got = []
         for s in re.split(r'(?<=[.?!])\s+', text):
-            g = self.so.GenerationConfig(); g.sid = sid; g.speed = speed
+            g = self.so.GenerationConfig(); g.sid = 0; g.speed = min(1.0, speed)
             g.phoneme_codepoints = [[ord(c) for c in self.phonemes(s)]]
             a = self.tts.generate(s, g)
             got += [np.asarray(a.samples, dtype=np.float32), np.zeros(int(a.sample_rate * .2), np.float32)]
-        return np.concatenate(got), a.sample_rate
+        return tempo(np.concatenate(got), a.sample_rate, speed), a.sample_rate

@@ -30,6 +30,8 @@ export default defineConfig({
         cleanupOutdatedCaches: true,
         runtimeCaching: [
           // Voice clips never change under a given name. Range support lets Safari play them from the cache.
+          // The list of clips grows with each release: ask for the newest, keep the last one for offline.
+          { urlPattern: ({ url, sameOrigin }) => sameOrigin && url.pathname === '/voice/manifest.json', handler: 'NetworkFirst', options: { cacheName: 'voice-list', networkTimeoutSeconds: 4, matchOptions: { ignoreSearch: true }, cacheableResponse: { statuses: [200] } } },
           { urlPattern: ({ url, sameOrigin }) => sameOrigin && url.pathname.startsWith('/voice/'), handler: 'CacheFirst',
             options: { cacheName: 'voice', rangeRequests: true, cacheableResponse: { statuses: [200] }, expiration: { maxEntries: 4000, purgeOnQuotaError: true } } },
           { urlPattern: ({ url, sameOrigin }) => sameOrigin && url.pathname.startsWith('/data/'), handler: 'StaleWhileRevalidate', options: { cacheName: 'data', cacheableResponse: { statuses: [200] } } },
