@@ -85,6 +85,9 @@ export function toSpoken(text: string, cs?: Callsign): string {
   R(/\bA(220|3[0-8]0|3[12][89]|321|350)\b/g, (_, a) => `A ${sayGroup(a)}`)
   R(/\b7([1-8])7(?=s?\b)(?! (?:knots|feet|miles))/g, (_, a) => `seven ${sayGroup(a + '7')}`)
 
+  // A middle initial in a place name (Laurence G. Hanscom Field) is said as the letter
+  R(/\b(?!(?:Runway|Taxiway|Taxilane|Class|Gate|Spot|Stand|Ramp|Pad|Exit|Terminal|Concourse|Information|Via|Cross|On|At|With)\b)([A-Z][a-z]+) ([A-Z])\.? (?=(?:[A-Z][\w'.-]+ ){1,4}(?:Field|Airport|Airfield|Airpark|International|Regional|Municipal|Memorial|Executive)\b)/g, (_, a, l) => `${a} ${l} `)
+
   // Airways, taxiways with numbers, lone letters
   R(/\bV-?(\d{1,3})\b(?!')/g, (_, a) => a.length === 1 ? `Victor ${sayDigits(a)}` : `Victor ${sayGroup(a)}`)
   R(/\b([JQT])-?(\d{2,3})\b/g, (_, l, a) => `${l === 'T' ? 'tango' : l} ${sayGroup(a)}`)

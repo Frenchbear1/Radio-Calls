@@ -176,8 +176,11 @@ def main():
             clips.setdefault(j['id'], round(os.path.getsize(p) * 8 / 24000, 2))
     clips = {k: d for k, d in clips.items() if os.path.exists(f'{OUT}/l/{k}.mp3')}
     redo = re.compile(r'\b(' + '|'.join(map(re.escape, A.redo.lower().split(','))) + r')\b') if A.redo else None
-    if redo:
-        clips = {k: d for k, d in clips.items() if k not in {j['id'] for j in plan['jobs'] if redo.search(j['text'].lower())}}
+    if redo and A.only != 'bank':
+        for j in plan['jobs']:
+            p = f"{OUT}/l/{j['id']}.mp3"
+            if j['rank'] <= A.rank and redo.search(j['text'].lower()) and os.path.exists(p):
+                os.remove(p); clips.pop(j['id'], None)
     todo = [j for j in plan['jobs'] if j['id'] not in clips]
 
     packs = node('bank.ts')
@@ -188,7 +191,7 @@ def main():
             if A.voice in (None, vn) and ((name == 'cs' and (v.get('bank') or vn in plan['csVoices'])) or (name != 'cs' and v.get('bank'))):
                 wanted.append((vn, name, packs[name]))
     key = lambda vn, e: f"{CACHE}/{vn}/{e[1]}-{re.sub(r'[^a-z0-9]+', '_', e[0].lower())}.mp3"
-    if redo:
+    if redo and A.only != 'lines':
         for vn, _, es in wanted:
             for e in es:
                 if redo.search(e[0].lower()) and os.path.exists(key(vn, e)):

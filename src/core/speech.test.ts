@@ -46,3 +46,10 @@ describe('callsigns', () => {
     for (const bad of ['N0123', '738VTX', 'N738IO', '1234567', '', 'NVT']) expect(customCallsign(bad, 'Skyhawk')).toBeNull()
   })
 })
+
+it('says a middle initial in a place name as the letter', () => {
+  expect(toSpoken('Laurence G. Hanscom Field')).toBe('Laurence G Hanscom Field')
+  expect(toSpoken('William P Hobby Airport')).toBe('William P Hobby Airport')
+  expect(toSpoken('Taxiway A Naples Airport')).toBe('Taxiway alpha Naples Airport')
+  expect(toSpoken('Information C Naples Municipal Airport')).toBe('Information charlie Naples Municipal Airport')
+})
