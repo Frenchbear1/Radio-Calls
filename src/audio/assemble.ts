@@ -10,7 +10,7 @@ export const normPhrase = (s: string) => s.toLowerCase().replace(/[\u2018\u2019]
 
 /** Longest phrase in the bank, in words. Bounds the search. */
 export const MAX_WORDS = 12
-const GAP = { none: 14, comma: 95, stop: 210 }
+const GAP = { none: 6, comma: 70, stop: 180 }
 
 interface Word { w: string; after: 'none' | 'comma' | 'stop' }
 export function words(spoken: string): Word[] {

@@ -1,7 +1,7 @@
 /** Sample-level helpers. Plain arrays in and out. */
 
-/** Where the sound starts and stops, ignoring encoder padding. */
-export function edges(x: Float32Array, rate: number, floor = 0.012, pad = 0.006): [number, number] {
+/** Where the sound starts and stops, ignoring encoder padding. The floor is low so the "t" of "eight" survives. */
+export function edges(x: Float32Array, rate: number, floor = 0.005, pad = 0.008): [number, number] {
   let peak = 0
   for (let i = 0; i < x.length; i += 2) { const v = Math.abs(x[i]); if (v > peak) peak = v }
   const t = peak * floor + 1e-5, p = Math.round(pad * rate)

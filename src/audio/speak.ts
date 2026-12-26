@@ -122,7 +122,8 @@ async function find(l: Line): Promise<Float32Array | undefined> {
   }
   // 5. Built from the word bank.
   const bits = await fromBank(bankVoice(l, voice, m), ['cs', 'core', 'names'], spokenLine(l), 'end', m)
-  return bits && join(bits, rate)
+  // Phrases said on their own come out unhurried. Close the gap to how fast this job really talks.
+  return bits && stretch(join(bits, rate), rate, l.station === 'Reference' ? 1 : Math.min(1.16, Math.max(1, rateFor(l.role, l.station, '') - 0.1)))
 }
 
 let turn = 0, now: Playing | undefined

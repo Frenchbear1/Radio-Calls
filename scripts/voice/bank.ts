@@ -25,7 +25,9 @@ const TYPES = ['November', 'Skyhawk', 'Cessna', 'Skylane', 'Cirrus', 'Cherokee',
 const AIRLINES = ['Delta', 'American', 'United', 'Southwest', 'JetBlue', 'Citrus', 'Alaska', 'Frontier', 'Skywest', 'Envoy', 'Endeavor', 'FedEx', 'UPS', 'Brickyard', 'Speedbird']
 
 /** Enough to say any callsign, in every voice that might have to. */
-const cs: Entry[] = [...both(DIGIT_NAMES), ...both(Object.values(PHONETIC)), ...mid(TYPES)]
+/** The app's own aeroplane, whole, because it's the callsign most people will hear. */
+const HOUSE = ['Skyhawk seven three eight victor tango', 'Skyhawk eight victor tango']
+const cs: Entry[] = [...both(HOUSE), ...both(DIGIT_NAMES), ...both(Object.values(PHONETIC)), ...mid(TYPES)]
 
 const pairs = Array.from({ length: 100 }, (_, i) => sayDigits(String(i).padStart(2, '0')))
 const tens = Array.from({ length: 90 }, (_, i) => i + 10).map(n => n < 20 ? TEENS[n - 10] : TENS[Math.floor(n / 10)] + (n % 10 ? ' ' + DIGIT_NAMES[n % 10].replace('niner', 'nine') : ''))
@@ -445,6 +447,9 @@ const CLOSE = lines(`
   until established
   VOR`)
 
+/** Every place a drill can name. In the core pack, so drills never wait for the airport names. */
+const DRILL_PLACES = ['Miami', 'Jacksonville', 'Atlanta', 'Memphis', 'Houston', 'Tampa', 'Orlando', 'Savannah', 'Charleston', 'Nashville', 'Lakeland', 'Ocala', 'Melbourne',
+  'Sarasota', 'Pahokee', 'Immokalee', 'Okeechobee', 'Arcadia', 'La Belle', 'Airglades']
 const letters = Object.values(PHONETIC)
 const freqTails = Array.from({ length: 40 }, (_, i) => String(i * 25).padStart(3, '0')).map(x => x === '000' ? '0' : x.endsWith('00') ? x[0] : x.slice(0, 2))
 const core: Entry[] = [
@@ -455,7 +460,7 @@ const core: Entry[] = [
   ...mid(Array.from({ length: 19 }, (_, i) => sayDigits(String(118 + i)))), ...both(freqTails.map(t => `point ${sayDigits(t)}`)),
   ...mid(letters.map(l => `information ${l}`)), ...end(letters.map(l => `information ${l}`)),
   ...mid(TEENS.slice(0, 3).concat(DIGIT_NAMES.slice(1)).map(h => `${h} o'clock`)),
-  ...mid(LEAD), ...end(CLOSE),
+  ...mid(LEAD), ...end(CLOSE), ...both(DRILL_PLACES),
 ]
 
 /** Towered airports, approach controls and centers, the way they're said on the air. */
@@ -471,8 +476,6 @@ function names(): Entry[] {
     }
     if (r[10]) out.add(airportName(String(r[10])))
   }
-  // Drill places
-  for (const n of ['Immokalee', 'Okeechobee', 'Arcadia', 'La Belle', 'Airglades', 'Lakeland', 'Ocala', 'Orlando', 'Melbourne', 'Sarasota', 'Pahokee', 'Savannah', 'Charleston', 'Tampa', 'Nashville']) out.add(n)
   // One tone each: a name nearly always has more after it ("Naples Tower").
   return mid([...out].map(x => x.replace(/[()]/g, '').trim()).filter(x => x.length > 1).sort())
 }

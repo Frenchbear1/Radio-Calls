@@ -28,6 +28,7 @@ ap.add_argument('--rank', type=int, default=99, help='lines up to this level: 0 
 ap.add_argument('--shard', default='0/1', help='i/n: this run takes every nth line, so n runs can share the work')
 ap.add_argument('--duty', type=float, default=1, help='share of one core to use, e.g. 0.5 beside another run')
 ap.add_argument('--redo', help='comma-separated words: re-render every clip that says one of them')
+ap.add_argument('--voice', help='only this voice, for the word bank')
 ap.add_argument('--limit', type=int, default=10 ** 9)
 A = ap.parse_args()
 
@@ -88,7 +89,6 @@ def respell(t):
 tts.SAY['panpan'] = 'pˈɑnpˌɑn'
 
 
-packtags = {}
 PIPER = os.environ.get('PIPER_DIR', '/home/claude/models/piper')
 unsure = []
 
@@ -105,7 +105,11 @@ def manifest(plan, clips):
                 old = json.load(f)
         every = {**old.get('clips', {}), **clips}
         every = {k: every[k] for k in sorted(every) if os.path.exists(f'{OUT}/l/{k}.mp3')}
-        tags = {**old.get('packs', {}), **packtags}
+        # Names come from the files themselves: another run may have replaced a pack since this one started.
+        tags = {}
+        for f in sorted(os.listdir(f'{OUT}/bank'), key=lambda f: os.path.getmtime(f'{OUT}/bank/{f}')) if os.path.isdir(f'{OUT}/bank') else []:
+            if f.endswith('.bin') and os.path.exists(f'{OUT}/bank/{f[:-4]}.json'):
+                tags.__setitem__(*f[:-4].rsplit('-', 1))
         tags = {k: tags[k] for k in sorted(tags) if os.path.exists(f'{OUT}/bank/{k}-{tags[k]}.bin')}
         d = {'rev': plan['rev'], 'cast': dict(sorted({**old.get('cast', {}), **plan['cast']}.items())), 'packs': tags, 'human': old.get('human', {}), 'clips': every}
         write(p, json.dumps(d, ensure_ascii=False, separators=(',', ':')).encode())
@@ -165,7 +169,6 @@ def main():
         with open(mp) as f:
             old = json.load(f)
         clips = old['clips']
-        packtags.update({k: t for k, t in old['packs'].items() if isinstance(t, str) and os.path.exists(f'{OUT}/bank/{k}-{t}.bin')})
     # Trust what's on disk: a run that was stopped between manifest writes loses nothing.
     for j in plan['jobs']:
         p = f"{OUT}/l/{j['id']}.mp3"
@@ -182,7 +185,7 @@ def main():
     wanted = []  # (voice, pack, entries)
     for name in A.packs.split(','):
         for vn, v in voices.items():
-            if (name == 'cs' and (v.get('bank') or vn in plan['csVoices'])) or (name != 'cs' and v.get('bank')):
+            if A.voice in (None, vn) and ((name == 'cs' and (v.get('bank') or vn in plan['csVoices'])) or (name != 'cs' and v.get('bank'))):
                 wanted.append((vn, name, packs[name]))
     key = lambda vn, e: f"{CACHE}/{vn}/{e[1]}-{re.sub(r'[^a-z0-9]+', '_', e[0].lower())}.mp3"
     if redo:
@@ -238,7 +241,6 @@ def main():
         idx = json.dumps(index, separators=(',', ':')).encode()
         tag = hashlib.sha1(bytes(blob) + idx).hexdigest()[:8]
         write(f'{OUT}/bank/{vn}-{name}-{tag}.bin', bytes(blob)); write(f'{OUT}/bank/{vn}-{name}-{tag}.json', idx)
-        packtags[f'{vn}-{name}'] = tag
         manifest(plan, clips)
         for f in os.listdir(f'{OUT}/bank'):
             if f.startswith(f'{vn}-{name}') and tag not in f:

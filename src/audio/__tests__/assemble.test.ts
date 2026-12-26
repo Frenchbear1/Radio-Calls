@@ -17,8 +17,8 @@ describe('joining phrases', () => {
   })
   it('drops the voice at a full stop and carries on at a comma', () => {
     const p = build('Runway two three, cleared to land. Altimeter three zero zero two.')
-    expect(p[0]).toMatchObject({ phrase: 'runway two three', tone: 'mid', gap: 95 })
-    expect(p[1]).toMatchObject({ phrase: 'cleared to land', tone: 'end', gap: 210 })
+    expect(p[0]).toMatchObject({ phrase: 'runway two three', tone: 'mid', gap: 70 })
+    expect(p[1]).toMatchObject({ phrase: 'cleared to land', tone: 'end', gap: 180 })
     expect(p.at(-1)).toMatchObject({ phrase: 'zero two', tone: 'end', gap: 0 })
   })
   it('never runs a phrase over a full stop', () => {
