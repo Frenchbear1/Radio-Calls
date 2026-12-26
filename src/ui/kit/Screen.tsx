@@ -4,7 +4,7 @@ import { go } from '../shell/router'
 
 /**
  * Page frame for every screen that isn't the radio. Owns the scrolling, safe areas and measure.
- * `aside` sits beside the content from 1000px of available width and under it below that.
+ * `aside` sits beside the content from 900px of available width and under it below that.
  */
 export function Screen({ title, intro, actions, back, aside, wide, children }: {
   title: string; intro?: ReactNode; actions?: ReactNode; back?: { label: string; to: string }; aside?: ReactNode; wide?: boolean; children?: ReactNode

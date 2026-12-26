@@ -93,8 +93,8 @@ a.k-row, button.k-row { cursor: pointer; }
 .k-screen-intro { color: var(--ink-2); margin-top: var(--s2); max-width: 84ch; }
 .k-screen-back { margin: -8px 0 4px -12px; }
 .k-screen-split > aside { margin-top: var(--s6); }
-@container screen (min-width: 1000px) {
-  .k-screen-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 30cqi); gap: clamp(32px, 4cqi, 64px); align-items: start; }
+@container screen (min-width: 900px) {
+  .k-screen-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(290px, 30cqi); gap: clamp(32px, 4cqi, 64px); align-items: start; }
   .k-screen-split > aside { margin-top: 0; position: sticky; top: 24px; }
 }
 .k-empty { padding: 32px 0; max-width: 46ch; }

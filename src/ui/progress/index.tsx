@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { LEVELS, loadIndex, type ScenarioInfo } from '../../content'
 import { setResults, useResults, useStore } from '../../store'
-import { Button, Empty, Icon, Row, Screen, Sheet, TextButton, toast } from '../kit'
+import { Button, Icon, Row, Screen, Sheet, TextButton, toast } from '../kit'
 import { cleanPrefs, setPrefs, usePrefs } from '../settings/prefs'
 import { ready, weakSkills } from '../../learn'
 import { nextUp, passedIds, skillBars, when } from './insight'
@@ -24,10 +24,21 @@ export default function Progress() {
   const next = index && nextUp(index, attempts, st.resume, goal)
   const recent = [...attempts].reverse()
 
+  const passedBars = (
+      <section>
+        <h2>Passed</h2>
+        {failed ? <p>The scenario list didn’t download, so this can’t be counted right now.</p> : <ul className="pg-bars">{index && LEVELS.map((l) => {
+          const list = index.filter((s) => s.level === l.id), n = list.filter((s) => passed.has(s.id)).length
+          return list.length > 0 && <li key={l.id}><b>{l.short}</b><span className="pg-track" data-full={n === list.length || undefined} aria-hidden="true"><i style={{ width: `${(100 * n) / list.length}%` }} /></span><span>{n} of {list.length}</span></li>
+        })}</ul>}
+      </section>
+  )
   if (!attempts.length && !results.length) return (
-    <Screen title="Progress">
-      <Empty title="Nothing to show yet" action={<Button look="primary" href="#/">Go to your first scenario</Button>}>After a scenario you’ll see which parts of a call you leave out or get wrong, and what to practice for them.</Empty>
-      <div className="pg"><Files empty /></div>
+    <Screen title="Progress" aside={<div className="pg"><Files empty /></div>}>
+      <div className="pg">
+        <section className="pg-start"><h2>Nothing to show yet</h2><p>After a scenario you’ll see which parts of a call you leave out or get wrong, and what to practice for them.</p><Button look="primary" href="#/">Go to your first scenario</Button></section>
+        {passedBars}
+      </div>
     </Screen>
   )
   return (
@@ -39,13 +50,7 @@ export default function Progress() {
           {next && <li><Row href={`#/scenarios/${next.info.id}`} title={next.info.title} detail={next.why === 'retry' ? 'Not passed last time' : next.why === 'resume' ? 'Part way through' : 'Next scenario'} trailing={<Icon name="forward" />} /></li>}
         </ul>
       </section>
-      <section>
-        <h2>Passed</h2>
-        {failed ? <p>The scenario list didn’t download, so this can’t be counted right now.</p> : <ul className="pg-bars">{index && LEVELS.map((l) => {
-          const list = index.filter((s) => s.level === l.id), n = list.filter((s) => passed.has(s.id)).length
-          return list.length > 0 && <li key={l.id}><b>{l.short}</b><span className="pg-track" data-full={n === list.length || undefined} aria-hidden="true"><i style={{ width: `${(100 * n) / list.length}%` }} /></span><span>{n} of {list.length}</span></li>
-        })}</ul>}
-      </section>
+      {passedBars}
     </div>}>
       <div className="pg">
         <section>

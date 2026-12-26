@@ -1,5 +1,7 @@
 .st section + section { margin-top: 36px; }
 .st h2 { font-size: var(--t-lead); font-weight: 500; margin-bottom: 10px; }
+/* three fields in two columns: the last one takes the row */
+@container screen (min-width: 860px) and (max-width: 1360px) { .st-pair > :last-child:nth-child(odd) { grid-column: 1 / -1; } }
 .st-stack { display: grid; gap: 18px; }
 .st-stack .k-toggle + .k-toggle { margin-top: -10px; }
 .st-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 16px; align-items: start; }

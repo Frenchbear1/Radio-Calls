@@ -63,15 +63,20 @@ export function Stage({ info, title, exit, tall, children }: { info: ChartInfo; 
   const [opts, setOpts] = useState(false)
   useEffect(() => {
     const measure = () => {
-      const a = root.current?.getBoundingClientRect(), b = dock.current?.getBoundingClientRect()
+      const a = root.current?.getBoundingClientRect(), b = (dock.current?.firstElementChild ?? dock.current)?.getBoundingClientRect()
       if (!a || !b) return
       const side = b.left - a.left > a.width * 0.2
       const p = side ? { top: 24, right: Math.round(a.right - b.left), bottom: 24, left: 0 } : { top: 64, right: 0, bottom: Math.min(Math.round(a.bottom - b.top), Math.round(a.height * 0.7)), left: 0 }
       setPad((o) => (o.top === p.top && o.right === p.right && o.bottom === p.bottom ? o : p))
     }
     const ro = new ResizeObserver(measure)
-    ro.observe(root.current!); ro.observe(dock.current!); measure()
-    return () => ro.disconnect()
+    ro.observe(root.current!); ro.observe(dock.current!)
+    // the panel is as tall as its content, and is swapped as the flight goes on
+    let panel: Element | null = null
+    const follow = () => { const p = dock.current?.firstElementChild ?? null; if (p !== panel) { if (panel) ro.unobserve(panel); if (p) ro.observe(p); panel = p } measure() }
+    const mo = new MutationObserver(follow)
+    mo.observe(dock.current!, { childList: true }); follow()
+    return () => { ro.disconnect(); mo.disconnect() }
   }, [])
   return (
     <div ref={root} className="stage" data-tall={tall || undefined}>

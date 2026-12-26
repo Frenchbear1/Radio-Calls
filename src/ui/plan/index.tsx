@@ -32,6 +32,9 @@ const issuesOf = (e: unknown): PlanIssue[] => {
     : [{ message: 'You’re offline, and the airport data isn’t saved on this device yet.', suggestion: 'Connect once, then planning works offline too, without live weather.' }]
 }
 
+/** Somewhere to look until there's a home airport or a route: the first example's departure. */
+const NAPLES: AircraftState = { lat: 26.1525, lon: -81.7797, altFt: 8, hdg: 50, phase: 'ramp' }
+
 export default function Plan() {
   const { draft, plan, adjust, editing } = usePlan()
   const settings = useStore((s) => s.settings), saveFlight = useStore((s) => s.saveFlight)
@@ -75,7 +78,7 @@ export default function Plan() {
   const stops = useMemo(() => (plan ? buildStrip(plan) : []), [plan])
   const say = (t: string) => core.fillCallsign(t, plan!.scenario.aircraft)
   const view = useMemo((): View | null => {
-    if (!plan || editing) return near && { state: near, chart: 'sectional', zoom: 9.5 }
+    if (!plan || editing) return { state: near ?? NAPLES, chart: 'sectional', zoom: 9 }
     const s = stops.find((x) => x.id === open)
     const own = s?.kind === 'talk' ? s.steps.find((x) => x.state)?.state : undefined
     const side = innerWidth > innerHeight, wide = innerWidth >= 1000 && innerHeight >= 480

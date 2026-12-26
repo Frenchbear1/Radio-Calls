@@ -33,13 +33,22 @@
 .rf-table td:last-child, .rf-table th:last-child { padding-right: 0; }
 .rf-table td:first-child { font: 500 1.0625rem/1.4 var(--title); }
 .rf-table thead th { color: var(--ink-2); }
-.rf-notes { margin-top: 14px; display: grid; gap: 8px; max-width: 84ch; font-size: var(--t-note); color: var(--ink-2); }
+.rf-notes { margin-top: 14px; display: grid; gap: 8px; text-wrap: pretty; font-size: var(--t-note); color: var(--ink-2); }
 .rf-refs { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 12px; }
-.rf-steps { counter-reset: s; display: grid; gap: 16px; margin-top: 14px; }
-.rf-steps li { counter-increment: s; display: grid; grid-template-columns: 2rem 1fr; max-width: 84ch; }
+.rf-steps { counter-reset: s; margin-top: 14px; }
+.rf-steps li { counter-increment: s; display: grid; grid-template-columns: 2.25rem minmax(0, 1fr); padding: 13px 0; border-bottom: 1px solid var(--line); }
+.rf-steps li > :not(b) { grid-column: 2; }
 .rf-steps li::before { content: counter(s); font: 500 1.25rem/1.3 var(--title); color: var(--ink-2); font-variant-numeric: tabular-nums; }
-.rf-steps b { font: 500 1.0625rem/1.4 var(--title); display: block; }
+.rf-steps b { font: 500 1.0625rem/1.4 var(--title); }
 .rf-steps small { font-size: var(--t-note); color: var(--ink-2); display: block; }
+.rf-steps [data-none] { display: none; }
+@container screen (min-width: 720px) {
+  .rf-steps { display: grid; grid-template-columns: 2.25rem fit-content(34%) repeat(var(--n), auto); column-gap: 28px; }
+  .rf-steps li { grid-column: 1 / -1; grid-template-columns: subgrid; align-items: baseline; }
+  .rf-steps li > :not(b) { grid-column: auto; }
+  .rf-steps li:not(:first-child) small { display: none; }
+  .rf-steps [data-none] { display: block; }
+}
 @container screen (max-width: 719px) {
   .rf-wide thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
   .rf-wide table, .rf-wide tbody, .rf-wide tr, .rf-wide td { display: block; }
@@ -82,3 +91,5 @@
   .rf-phrases { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(380px, 100%), 1fr)); column-gap: clamp(28px, 4cqi, 56px); align-items: start; }
   .rf-phrases > h2, .rf-phrases > [open] { grid-column: 1 / -1; }
 }
+/* narrow: a short label sits beside its value, not above it */
+@container screen (max-width: 719px) { .rf-steps p:has(> small) { display: grid; grid-template-columns: 5.6rem minmax(0, 1fr); align-items: baseline; margin-top: 2px; } }

@@ -17,3 +17,4 @@
 .pg-ask { display: flex; flex-wrap: wrap; gap: 10px; }
 .pg-ask p { flex-basis: 100%; margin-bottom: 8px; }
 .pg-aside { color: var(--ink-2); font-size: var(--t-note); margin-top: 10px; max-width: 84ch; }
+.pg-start .k-btn { margin-top: 16px; }
