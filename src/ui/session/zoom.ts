@@ -1,0 +1,16 @@
+import type { AircraftState, LatLon } from '../../core/types'
+import { distanceNm } from '../../map/geo'
+
+/**
+ * Flying to or from somewhere, you should be able to see it. In the air the chart opens out until the
+ * scenario's airport is in view, and closes in as you get near. Never closer than the scenario asks.
+ */
+export function zoomToSee(own: number, at: AircraftState, field?: LatLon): number {
+  if (!field || ['ramp', 'taxi', 'runway'].includes(at.phase)) return own
+  const nm = distanceNm(at, field)
+  if (nm < 0.5 || nm > 60) return own // over the field, or it isn't part of the picture
+  // room beside the plane: the chart shares the screen with the radio
+  const side = innerWidth > innerHeight, room = Math.min(side ? innerWidth - 440 : innerWidth, side ? innerHeight : innerHeight * 0.5) * 0.4
+  const fit = Math.log2((360 * 60 * room) / (512 * nm * Math.cos((at.lat * Math.PI) / 180)))
+  return Math.min(own, Math.max(7.5, Math.round(fit * 4) / 4))
+}

@@ -7,6 +7,7 @@ import { findAirport } from '../../map/data'
 import { nextUp as pickNext } from '../progress/insight'
 import { usePrefs } from '../settings/prefs'
 import { Stage } from './Stage'
+import { zoomToSee } from './zoom'
 import { Radio } from './Radio'
 import { Debrief } from './Debrief'
 import { onlyCalls, place, useFlight, type Placed } from './useFlight'
@@ -90,7 +91,7 @@ function Player({ s }: { s: Scenario }) {
   )
   return (
     <Stage title={s.title} exit={{ label: 'Leave this flight', to: '/scenarios' }} tall={!!calls}
-      info={{ state: f.step.state, route: s.route, chart: s.place.chart, zoom: s.place.zoom, icon: s.aircraft.icon, who: f.phase === 'sending' ? 'you' : talking ? 'them' : null, from: them, traffic: { scenario: s, step: f.step.id, speaking: talking?.id } }}>
+      info={{ state: f.step.state, route: s.route, chart: s.place.chart, zoom: zoomToSee(s.place.zoom, f.step.state, field), icon: s.aircraft.icon, who: f.phase === 'sending' ? 'you' : talking ? 'them' : null, from: them, traffic: { scenario: s, step: f.step.id, speaking: talking?.id } }}>
       {calls ? <Debrief scenario={s} steps={steps} calls={calls} nextUp={nextUp} fill={f.fill} missedOnly={partial} onAgain={() => again(all)}
         onMissed={() => again(onlyCalls(steps, new Set(steps.filter((x) => x.type === 'talk' && !calls.find((c) => c.stepId === x.id)?.pass).map((x) => x.id))))} />
         : <Radio f={f} brief={brief} endLabel="Debrief" status={<Ticks n={steps.length} at={f.i} />} />}
