@@ -10,7 +10,7 @@ export function zoomToSee(own: number, at: AircraftState, field?: LatLon): numbe
   const nm = distanceNm(at, field)
   if (nm < 0.5 || nm > 60) return own // over the field, or it isn't part of the picture
   // room beside the plane: the chart shares the screen with the radio
-  const side = innerWidth > innerHeight, room = Math.min(side ? innerWidth - 440 : innerWidth, side ? innerHeight : innerHeight * 0.5) * 0.4
+  const side = innerWidth > innerHeight, room = Math.min(side ? innerWidth - 440 : innerWidth, side ? innerHeight : innerHeight * 0.5) * 0.3
   const fit = Math.log2((360 * 60 * room) / (512 * nm * Math.cos((at.lat * Math.PI) / 180)))
-  return Math.min(own, Math.max(7.5, Math.round(fit * 4) / 4))
+  return Math.min(own, Math.max(7.5, Math.floor(fit * 4) / 4))
 }
