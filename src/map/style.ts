@@ -30,7 +30,8 @@ export const RASTERS = ['sectional', 'tac', 'ifr-low', 'ifr-high'] as const
 
 /** Night keeps the chart's hues but turns its paper dark: lightness is inverted, then hue spun back. */
 function rasterPaint(theme: Theme, vfr: boolean) {
-  const opacity = vfr ? byZoom(12.4, 1, 13.4, 0.35, 14.2, 0) : byZoom(12.4, 1, 13.4, 0.35, 14.2, 0)
+  // close in, a printed chart is only a blur: the airport diagram takes over
+  const opacity = byZoom(11.6, 1, 12.3, 0)
   return theme === 'light'
     ? { 'raster-opacity': opacity, 'raster-saturation': vfr ? -0.12 : 0, 'raster-contrast': 0, 'raster-brightness-min': 0, 'raster-brightness-max': 1, 'raster-hue-rotate': 0, 'raster-fade-duration': 180 }
     : { 'raster-opacity': opacity, 'raster-saturation': vfr ? -0.3 : -0.2, 'raster-contrast': vfr ? 0.05 : 0, 'raster-brightness-min': 0.94, 'raster-brightness-max': 0.1, 'raster-hue-rotate': 180, 'raster-fade-duration': 180 }

@@ -144,7 +144,7 @@ export function transmit(data: Float32Array, rate: number, role: Role, onLevel?:
       if (finished) return
       an.getFloatTimeDomainData(d)
       let s = 0; for (const x of d) s += x * x
-      const now = Math.min(1, Math.sqrt(s / 1024) * 5); v = now > v ? now : v * 0.86 + now * 0.14
+      const now = Math.min(1, Math.sqrt(s / 1024) * 3.2); v = now > v ? now : v * 0.86 + now * 0.14
       onLevel(v); raf = requestAnimationFrame(tick)
     }
     raf = requestAnimationFrame(tick)

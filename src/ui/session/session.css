@@ -68,7 +68,7 @@
 .tally b { font: 600 1.125rem/1 var(--title); color: var(--ink); }
 
 /* ---------- what's said ---------- */
-.radio-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 14px 0 10px; }
+.radio-body { flex: 1 1 auto; min-height: 0; overflow: hidden auto; overscroll-behavior: contain; padding: 14px 0 10px; }
 .radio-body:focus { outline: none; }
 .radio-body:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
 .radio-body > * + * { margin-top: 14px; }
