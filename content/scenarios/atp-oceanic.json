@@ -1,0 +1,3794 @@
+[
+  {
+    "id": "atp-oceanic-shanwick-voice-clearance",
+    "title": "Westbound clearance from Shanwick by voice",
+    "level": "atp",
+    "category": "oceanic",
+    "difficulty": 3,
+    "minutes": 6,
+    "summary": "Data link is down. Ask Shanwick for your oceanic clearance, read it back, and get to the right level in time.",
+    "skills": [
+      "oceanic clearance",
+      "rcl",
+      "shanwick",
+      "nat track",
+      "mach",
+      "ocr"
+    ],
+    "aircraft": {
+      "callsign": "Citrus 90 Heavy",
+      "type": "Boeing 787-9",
+      "icon": "heavy",
+      "customisable": false
+    },
+    "place": {
+      "airport": "EINN",
+      "name": "Shannon",
+      "chart": "ifr-high",
+      "zoom": 7
+    },
+    "route": [
+      {
+        "lat": 55.9501,
+        "lon": -3.3723
+      },
+      {
+        "lat": 51.9947,
+        "lon": -5.0403
+      },
+      {
+        "lat": 52,
+        "lon": -9.5
+      },
+      {
+        "lat": 52,
+        "lon": -15
+      },
+      {
+        "lat": 53,
+        "lon": -20
+      },
+      {
+        "lat": 53,
+        "lon": -30
+      },
+      {
+        "lat": 52,
+        "lon": -40
+      },
+      {
+        "lat": 50,
+        "lon": -50
+      },
+      {
+        "lat": 42.362,
+        "lon": -71.0079
+      }
+    ],
+    "asOf": "2026-12",
+    "brief": "Edinburgh to Boston, tracking west over the Irish Sea at FL330. Your ACARS has failed. The entry point is LIMRI, at 52 north 015 west. Shanwick still issues oceanic clearances, although most of the North Atlantic has stopped.",
+    "steps": [
+      {
+        "id": "s1",
+        "type": "decide",
+        "situation": "Your clock says 1146 Zulu and you will reach LIMRI at 1235.",
+        "question": "When should you make the request to Shanwick?",
+        "options": [
+          {
+            "text": "Now. The window is 90 to 30 minutes before the entry point",
+            "correct": true,
+            "why": "You are 49 minutes out, with time to sort out a problem."
+          },
+          {
+            "text": "At LIMRI",
+            "correct": false,
+            "why": "You may not enter the Shanwick area without the clearance."
+          },
+          {
+            "text": "No need. Oceanic clearances are no longer issued",
+            "correct": false,
+            "why": "That is true of Gander, Reykjavik, Santa Maria and New York. Shanwick had not changed when this was written."
+          }
+        ],
+        "refs": [
+          {
+            "src": "NAT007",
+            "para": "6.3.24 to 6.3.28",
+            "title": "Request for clearance and Shanwick oceanic clearances",
+            "url": "https://ops.group/blog/wp-content/uploads/2026/01/NAT-Doc-007-EN-Edition-V.2026-1-Amd-0.pdf"
+          }
+        ],
+        "state": {
+          "lat": 51.9947,
+          "lon": -5.0403,
+          "altFt": 33000,
+          "hdg": 275,
+          "ktas": 470,
+          "phase": "cruise"
+        }
+      },
+      {
+        "id": "s2",
+        "type": "talk",
+        "to": "Shanwick",
+        "situation": "You estimate LIMRI at 1235 and want Track B at FL350, Mach .82. FL370 is the highest you can accept.",
+        "ideal": "Shanwick, {CS}, request oceanic clearance. Estimating LIMRI 1235, request Track B, FL350, Mach .82, max FL370.",
+        "elements": [
+          {
+            "kind": "phrase",
+            "any": [
+              "shanwick",
+              "shannick",
+              "shanwick oceanic"
+            ],
+            "label": "Shanwick",
+            "weight": "standard"
+          },
+          {
+            "kind": "callsign",
+            "label": "Callsign",
+            "weight": "critical",
+            "why": "It says who is calling."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "oceanic clearance",
+              "request clearance",
+              "requesting oceanic"
+            ],
+            "label": "Request oceanic clearance",
+            "weight": "critical",
+            "why": "The point of the call."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "limri",
+              "limerick",
+              "lim ree"
+            ],
+            "label": "LIMRI",
+            "weight": "critical",
+            "why": "The entry point is the first thing they enter."
+          },
+          {
+            "kind": "time",
+            "value": "1235",
+            "label": "LIMRI at 1235",
+            "weight": "critical",
+            "why": "Spacing at entry is built on this time."
+          },
+          {
+            "kind": "altitude",
+            "value": 35000,
+            "label": "Request FL350",
+            "weight": "critical",
+            "why": "It tells the controller your altitude, or the one you want or are cleared to, so a mismatch shows at once."
+          },
+          {
+            "kind": "speed",
+            "value": 82,
+            "label": "Mach .82",
+            "weight": "critical",
+            "why": "Oceanic spacing on the same track rests on assigned Mach.",
+            "mach": true
+          },
+          {
+            "kind": "altitude",
+            "value": 37000,
+            "label": "Maximum FL370",
+            "weight": "standard",
+            "why": "It gives them a second option without another call."
+          }
+        ],
+        "hint": "Entry point, time, route, level, Mach, highest level.",
+        "refs": [
+          {
+            "src": "NAT007",
+            "para": "6.3.24 to 6.3.28",
+            "title": "Request for clearance and Shanwick oceanic clearances",
+            "url": "https://ops.group/blog/wp-content/uploads/2026/01/NAT-Doc-007-EN-Edition-V.2026-1-Amd-0.pdf"
+          },
+          {
+            "src": "NAT007",
+            "para": "6.3.25",
+            "title": "Contents of the request",
+            "url": "https://ops.group/blog/wp-content/uploads/2026/01/NAT-Doc-007-EN-Edition-V.2026-1-Amd-0.pdf"
+          }
+        ],
+        "tip": "Write it out in this order before you press the button."
+      },
+      {
+        "id": "s3",
+        "type": "hear",
+        "role": "oceanic",
+        "station": "Shanwick",
+        "text": "{CS}, Shanwick clears you to Boston via LIMRI, Track B, track message 361. From LIMRI, maintain FL350, Mach .82."
+      },
+      {
+        "id": "s4",
+        "type": "talk",
+        "to": "Shanwick",
+        "situation": "You have checked the track against the current track message, and the number is right.",
+        "ideal": "{CS} is cleared to Boston via LIMRI, Track B, track message 361. From LIMRI, maintain FL350, Mach .82.",
+        "elements": [
+          {
+            "kind": "callsign",
+            "label": "Callsign",
+            "weight": "critical",
+            "why": "Your callsign tells the controller who is taking the instruction."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "boston",
+              "to boston",
+              "boston logan"
+            ],
+            "label": "Boston",
+            "weight": "standard"
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "limri",
+              "limerick",
+              "lim ree"
+            ],
+            "label": "Via LIMRI",
+            "weight": "critical",
+            "why": "Entry point errors put you on someone else's track."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "track bravo",
+              "track b",
+              "bravo"
+            ],
+            "label": "Track B",
+            "weight": "critical",
+            "why": "Track letters are reused every day."
+          },
+          {
+            "kind": "number",
+            "value": 361,
+            "label": "Track message 361",
+            "weight": "standard",
+            "why": "The number proves that you are both using the same day's tracks."
+          },
+          {
+            "kind": "altitude",
+            "value": 35000,
+            "label": "FL350",
+            "weight": "critical",
+            "why": "Altitudes are read back so a mishearing is caught before the airplane moves."
+          },
+          {
+            "kind": "speed",
+            "value": 82,
+            "label": "Mach .82",
+            "weight": "critical",
+            "why": "Oceanic spacing on the same track rests on assigned Mach.",
+            "mach": true
+          }
+        ],
+        "hint": "Limit, entry point, track, message number, level, Mach.",
+        "refs": [
+          {
+            "src": "NAT007",
+            "para": "6.3.28",
+            "title": "Shanwick oceanic clearances",
+            "url": "https://ops.group/blog/wp-content/uploads/2026/01/NAT-Doc-007-EN-Edition-V.2026-1-Amd-0.pdf"
+          },
+          {
+            "src": "AC91-70",
+            "para": "6.4.1.5",
+            "title": "Oceanic clearances",
+            "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_91-70D_CHG_1.pdf"
+          }
+        ]
+      },
+      {
+        "id": "s5",
+        "type": "hear",
+        "role": "oceanic",
+        "station": "Shanwick",
+        "text": "{CS}, readback correct. Return to domestic frequency."
+      },
+      {
+        "id": "s6",
+        "type": "talk",
+        "to": "Shannon Control",
+        "situation": "You are still at FL330 and Shannon is still your controller. You must enter at FL350.",
+        "ideal": "Shannon Control, {CS}, oceanic clearance received, FL350 at LIMRI. Request climb FL350.",
+        "elements": [
+          {
+            "kind": "callsign",
+            "label": "Callsign",
+            "weight": "critical",
+            "why": "Your callsign tells the controller who is taking the instruction."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "oceanic clearance",
+              "our oceanic",
+              "clearance received"
+            ],
+            "label": "Oceanic clearance",
+            "weight": "standard"
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "limri",
+              "limerick",
+              "lim ree"
+            ],
+            "label": "LIMRI",
+            "weight": "standard"
+          },
+          {
+            "kind": "altitude",
+            "value": 35000,
+            "label": "Request FL350",
+            "weight": "critical",
+            "why": "Shanwick's clearance starts at LIMRI. It does not let you climb now."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "request climb",
+              "request higher",
+              "request",
+              "requesting climb"
+            ],
+            "label": "Request climb",
+            "weight": "critical",
+            "why": "You need your present controller to clear the climb."
+          }
+        ],
+        "hint": "Tell them what you have and ask for what you need.",
+        "refs": [
+          {
+            "src": "NAT007",
+            "para": "6.3.24 to 6.3.28",
+            "title": "Request for clearance and Shanwick oceanic clearances",
+            "url": "https://ops.group/blog/wp-content/uploads/2026/01/NAT-Doc-007-EN-Edition-V.2026-1-Amd-0.pdf"
+          }
+        ],
+        "state": {
+          "lat": 52,
+          "lon": -9.5,
+          "altFt": 33000,
+          "hdg": 270,
+          "ktas": 470,
+          "phase": "cruise"
+        }
+      },
+      {
+        "id": "s7",
+        "type": "hear",
+        "role": "center",
+        "station": "Shannon Control",
+        "text": "{CS}, climb flight level 350, report level."
+      },
+      {
+        "id": "s8",
+        "type": "talk",
+        "to": "Shannon Control",
+        "situation": "You are cleared up in good time.",
+        "ideal": "Climb flight level 350, will report level, {CS}.",
+        "elements": [
+          {
+            "kind": "callsign",
+            "label": "Callsign",
+            "weight": "critical",
+            "why": "Your callsign tells the controller who is taking the instruction."
+          },
+          {
+            "kind": "altitude",
+            "value": 35000,
+            "label": "FL350",
+            "weight": "critical",
+            "why": "Altitudes are read back so a mishearing is caught before the airplane moves."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "report level",
+              "will report",
+              "wilco"
+            ],
+            "label": "Report level",
+            "weight": "standard"
+          }
+        ],
+        "hint": "Level, report, callsign.",
+        "refs": [
+          {
+            "src": "AIP",
+            "para": "ENR 7.8, 1",
+            "title": "Report Leaving, Report Reaching",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aip_html/part2_enr_section_7.8.html"
+          }
+        ]
+      },
+      {
+        "id": "s9",
+        "type": "decide",
+        "situation": "Next week you go eastbound through Gander and send the request message. \"RCL RECEIVED\" comes back.",
+        "question": "What do you have?",
+        "options": [
+          {
+            "text": "Only proof that your message arrived. You fly your current ATC clearance across",
+            "correct": true,
+            "why": "Gander uses the message for planning. Any change will come from your domestic controller before you enter."
+          },
+          {
+            "text": "An oceanic clearance",
+            "correct": false,
+            "why": "None is issued."
+          },
+          {
+            "text": "A rejected request. Call by voice",
+            "correct": false,
+            "why": "That would say \"RCL REJECTED\"."
+          }
+        ],
+        "refs": [
+          {
+            "src": "NAT007",
+            "para": "6.3.24 to 6.3.28",
+            "title": "Request for clearance and Shanwick oceanic clearances",
+            "url": "https://ops.group/blog/wp-content/uploads/2026/01/NAT-Doc-007-EN-Edition-V.2026-1-Amd-0.pdf"
+          }
+        ]
+      }
+    ],
+    "debrief": [
+      {
+        "point": "As of December 2026, Shanwick issues oceanic clearances and the other North Atlantic areas do not. Check the current bulletin before every crossing.",
+        "ref": {
+          "src": "NAT007",
+          "para": "6.3.24 to 6.3.28",
+          "title": "Request for clearance and Shanwick oceanic clearances",
+          "url": "https://ops.group/blog/wp-content/uploads/2026/01/NAT-Doc-007-EN-Edition-V.2026-1-Amd-0.pdf"
+        }
+      },
+      {
+        "point": "The oceanic clearance starts at the entry point. Your domestic controller must get you to that level."
+      },
+      {
+        "point": "Revert to voice if data link is out, you get a rejection, or 15 minutes pass with no reply.",
+        "ref": {
+          "src": "NAT007",
+          "para": "6.3.24 to 6.3.28",
+          "title": "Request for clearance and Shanwick oceanic clearances",
+          "url": "https://ops.group/blog/wp-content/uploads/2026/01/NAT-Doc-007-EN-Edition-V.2026-1-Amd-0.pdf"
+        }
+      }
+    ],
+    "refs": [
+      {
+        "src": "NAT007",
+        "para": "6.3.24 to 6.3.28",
+        "title": "Request for clearance and Shanwick oceanic clearances",
+        "url": "https://ops.group/blog/wp-content/uploads/2026/01/NAT-Doc-007-EN-Edition-V.2026-1-Amd-0.pdf"
+      },
+      {
+        "src": "NAT007",
+        "para": "6.3.35",
+        "title": "Entering on your existing clearance",
+        "url": "https://ops.group/blog/wp-content/uploads/2026/01/NAT-Doc-007-EN-Edition-V.2026-1-Amd-0.pdf"
+      }
+    ]
+  },
+  {
+    "id": "atp-oceanic-hf-position-selcal",
+    "title": "HF check-in, SELCAL and a position report",
+    "level": "atp",
+    "category": "oceanic",
+    "difficulty": 2,
+    "minutes": 5,
+    "summary": "Call New York Radio on HF, prove the SELCAL works, and send a position report in the right order.",
+    "skills": [
+      "hf",
+      "selcal",
+      "position report",
+      "new york radio"
+    ],
+    "aircraft": {
+      "callsign": "Citrus 90 Heavy",
+      "type": "Boeing 787-9",
+      "icon": "heavy",
+      "customisable": false
+    },
+    "place": {
+      "airport": "TXKF",
+      "name": "L.F. Wade International, Bermuda",
+      "chart": "ifr-high",
+      "zoom": 7
+    },
+    "route": [
+      {
+        "lat": 40.6394,
+        "lon": -73.7793
+      },
+      {
+        "lat": 39.8,
+        "lon": -66.5
+      },
+      {
+        "lat": 39,
+        "lon": -60
+      },
+      {
+        "lat": 41,
+        "lon": -50
+      },
+      {
+        "lat": 42,
+        "lon": -40
+      }
+    ],
+    "asOf": "2026-12",
+    "brief": "New York to Lisbon at FL370, leaving VHF range south of Nova Scotia. HF has just been tuned. New York Radio relays your messages to the controller.",
+    "steps": [
+      {
+        "id": "s1",
+        "type": "talk",
+        "to": "New York Radio",
+        "situation": "You are entering the New York Oceanic area. You need a SELCAL check on code CKFM.",
+        "ideal": "New York Radio, New York Radio, {CS}, FL370, request SELCAL check, C K F M.",
+        "elements": [
+          {
+            "kind": "facility",
+            "value": "New York Radio",
+            "label": "New York Radio",
+            "weight": "standard"
+          },
+          {
+            "kind": "callsign",
+            "label": "Callsign",
+            "weight": "critical",
+            "why": "It says who is calling."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "selcal check",
+              "request selcal",
+              "selcal",
+              "sel cal"
+            ],
+            "label": "Request SELCAL check",
+            "weight": "critical",
+            "why": "Without a working SELCAL one of you has to listen to HF static all the way across."
+          },
+          {
+            "kind": "altitude",
+            "value": 37000,
+            "label": "FL370",
+            "weight": "nice"
+          }
+        ],
+        "hint": "Say the station twice, then who you are and what you want.",
+        "refs": [
+          {
+            "src": "AIP",
+            "para": "ENR 7.2, 3.3",
+            "title": "Data link and HF requirements, New York Oceanic",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aip_html/part2_enr_section_7.2.html"
+          },
+          {
+            "src": "NAT007",
+            "para": "5.1.22",
+            "title": "SELCAL",
+            "url": "https://ops.group/blog/wp-content/uploads/2026/01/NAT-Doc-007-EN-Edition-V.2026-1-Amd-0.pdf"
+          }
+        ],
+        "state": {
+          "lat": 39.8,
+          "lon": -66.5,
+          "altFt": 37000,
+          "hdg": 95,
+          "ktas": 490,
+          "phase": "cruise"
+        },
+        "tip": "On HF, pause after pressing the button and speak more slowly than on VHF."
+      },
+      {
+        "id": "s2",
+        "type": "hear",
+        "role": "oceanic",
+        "station": "New York Radio",
+        "text": "{CS}, New York Radio, C K F M, stand by for SELCAL."
+      },
+      {
+        "id": "s3",
+        "type": "talk",
+        "to": "New York Radio",
+        "situation": "The chime has sounded and the light is on.",
+        "ideal": "{CS}, SELCAL check okay.",
+        "elements": [
+          {
+            "kind": "callsign",
+            "label": "Callsign",
+            "weight": "critical",
+            "why": "Your callsign tells the controller who is taking the instruction."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "selcal check okay",
+              "selcal okay",
+              "selcal ok",
+              "selcal good",
+              "good check",
+              "selcal check good",
+              "good selcal",
+              "selcal check"
+            ],
+            "label": "SELCAL good",
+            "weight": "critical",
+            "why": "It allows you to stop listening to the static."
+          }
+        ],
+        "hint": "Did it work?",
+        "refs": [
+          {
+            "src": "AC91-70",
+            "para": "4.3.2",
+            "title": "SELCAL",
+            "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_91-70D_CHG_1.pdf"
+          }
+        ]
+      },
+      {
+        "id": "s4",
+        "type": "hear",
+        "role": "oceanic",
+        "station": "New York Radio",
+        "text": "{CS}, roger. Report 39 north 060 west."
+      },
+      {
+        "id": "s5",
+        "type": "talk",
+        "to": "New York Radio",
+        "situation": "You crossed 39 north 060 west at 0142, at FL370. You estimate 41 north 050 west at 0238, and 42 north 040 west is after that.",
+        "ideal": "New York Radio, {CS}, position 39 north 060 west at 0142, FL370, estimating 41 north 050 west at 0238, 42 north 040 west next.",
+        "elements": [
+          {
+            "kind": "callsign",
+            "label": "Callsign",
+            "weight": "critical",
+            "why": "Your callsign tells the controller who is taking the instruction."
+          },
+          {
+            "kind": "number",
+            "value": 39,
+            "label": "Over: 39 north",
+            "weight": "standard"
+          },
+          {
+            "kind": "number",
+            "value": 60,
+            "label": "Over: 060 west",
+            "weight": "critical",
+            "why": "This is the fix you have just crossed."
+          },
+          {
+            "kind": "time",
+            "value": "0142",
+            "label": "Time over: 0142",
+            "weight": "critical",
+            "why": "Everyone behind you is spaced from this time."
+          },
+          {
+            "kind": "altitude",
+            "value": 37000,
+            "label": "FL370",
+            "weight": "critical",
+            "why": "It tells the controller your altitude, or the one you want or are cleared to, so a mismatch shows at once."
+          },
+          {
+            "kind": "number",
+            "value": 41,
+            "label": "Next: 41 north",
+            "weight": "standard"
+          },
+          {
+            "kind": "number",
+            "value": 50,
+            "label": "Next: 050 west",
+            "weight": "critical",
+            "why": "The controller builds separation at the next fix."
+          },
+          {
+            "kind": "time",
+            "value": "0238",
+            "label": "Estimate 0238",
+            "weight": "critical",
+            "why": "If it changes by three minutes or more, send a correction."
+          },
+          {
+            "kind": "number",
+            "value": 42,
+            "label": "Then: 42 north 040 west",
+            "weight": "standard"
+          }
+        ],
+        "hint": "Position, time, level, next position and time, the one after.",
+        "refs": [
+          {
+            "src": "AC91-70",
+            "para": "6.4.6.1",
+            "title": "Position report contents",
+            "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_91-70D_CHG_1.pdf"
+          },
+          {
+            "src": "NAT007",
+            "para": "5.3.11",
+            "title": "Position report contents",
+            "url": "https://ops.group/blog/wp-content/uploads/2026/01/NAT-Doc-007-EN-Edition-V.2026-1-Amd-0.pdf"
+          },
+          {
+            "src": "AIM",
+            "para": "5-3-2",
+            "title": "Position Reporting",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_3.html"
+          }
+        ],
+        "state": {
+          "lat": 39,
+          "lon": -60,
+          "altFt": 37000,
+          "hdg": 90,
+          "ktas": 490,
+          "phase": "cruise"
+        }
+      },
+      {
+        "id": "s6",
+        "type": "hear",
+        "role": "oceanic",
+        "station": "New York Radio",
+        "text": "{CS}, New York Radio copies position 39 north 060 west at 0142, FL370, estimating 41 north 050 west at 0248, 42 north 040 west next.",
+        "trap": "The operator read back the estimate as 0248. You said 0238."
+      },
+      {
+        "id": "s7",
+        "type": "talk",
+        "to": "New York Radio",
+        "situation": "The estimate was read back wrong.",
+        "ideal": "{CS}, negative. Estimating 41 north 050 west at 0238.",
+        "elements": [
+          {
+            "kind": "callsign",
+            "label": "Callsign",
+            "weight": "critical",
+            "why": "Your callsign tells the controller who is taking the instruction."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "negative",
+              "correction",
+              "incorrect",
+              "not correct"
+            ],
+            "label": "Correction",
+            "weight": "critical",
+            "why": "Ten minutes is a serious error when separation is built on time."
+          },
+          {
+            "kind": "time",
+            "value": "0238",
+            "label": "Correct estimate 0238",
+            "weight": "critical",
+            "why": "Repeat the item that was wrong."
+          },
+          {
+            "kind": "number",
+            "value": 41,
+            "label": "41 north",
+            "weight": "standard"
+          },
+          {
+            "kind": "number",
+            "value": 50,
+            "label": "050 west",
+            "weight": "standard"
+          }
+        ],
+        "hint": "Say it is wrong, then say it right.",
+        "refs": [
+          {
+            "src": "AC91-70",
+            "para": "4.3.1",
+            "title": "HF communications",
+            "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_91-70D_CHG_1.pdf"
+          }
+        ]
+      },
+      {
+        "id": "s8",
+        "type": "hear",
+        "role": "oceanic",
+        "station": "New York Radio",
+        "text": "{CS}, copied, 0238."
+      },
+      {
+        "id": "s9",
+        "type": "decide",
+        "situation": "The operator now says \"expect FL390 after 050 west\".",
+        "question": "May you climb at 050 west?",
+        "options": [
+          {
+            "text": "No. Wait for a message that begins \"ATC clears\"",
+            "correct": true,
+            "why": "A radio operator only relays. \"Expect\" is information."
+          },
+          {
+            "text": "Yes. It was given on the ATC frequency",
+            "correct": false,
+            "why": "New York Radio is not a controller."
+          },
+          {
+            "text": "Yes, if you report leaving FL370",
+            "correct": false,
+            "why": "A report does not make a clearance."
+          }
+        ],
+        "refs": [
+          {
+            "src": "AC91-70",
+            "para": "4.3.1",
+            "title": "HF communications",
+            "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_91-70D_CHG_1.pdf"
+          }
+        ]
+      }
+    ],
+    "debrief": [
+      {
+        "point": "Order: position and time, level, next fix and estimate, then the fix after.",
+        "ref": {
+          "src": "AC91-70",
+          "para": "6.4.6.1",
+          "title": "Position report contents",
+          "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_91-70D_CHG_1.pdf"
+        }
+      },
+      {
+        "point": "Do a SELCAL check before you enter, and again at each new control area, even with CPDLC working.",
+        "ref": {
+          "src": "AC91-70",
+          "para": "6.4.2.2",
+          "title": "SELCAL checks",
+          "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_91-70D_CHG_1.pdf"
+        }
+      },
+      {
+        "point": "Aircraft reporting by ADS-C may be excused from voice reports. You still need HF.",
+        "ref": {
+          "src": "AIP",
+          "para": "ENR 7.2, 3.3",
+          "title": "Data link and HF requirements, New York Oceanic",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/aip_html/part2_enr_section_7.2.html"
+        }
+      }
+    ],
+    "refs": [
+      {
+        "src": "AC91-70",
+        "para": "6.4.6.1",
+        "title": "Position report contents",
+        "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_91-70D_CHG_1.pdf"
+      },
+      {
+        "src": "AIP",
+        "para": "ENR 7.2",
+        "title": "Data Link Procedures",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aip_html/part2_enr_section_7.2.html"
+      }
+    ]
+  },
+  {
+    "id": "atp-oceanic-cpdlc-voice-revert",
+    "title": "CPDLC goes quiet: back to voice",
+    "level": "atp",
+    "category": "oceanic",
+    "difficulty": 3,
+    "minutes": 4,
+    "summary": "Log on in the right window, then deal with a clearance that arrives too late to trust.",
+    "skills": [
+      "cpdlc",
+      "logon",
+      "voice revert",
+      "latency",
+      "satvoice"
+    ],
+    "aircraft": {
+      "callsign": "Citrus 90 Heavy",
+      "type": "Boeing 787-9",
+      "icon": "heavy",
+      "customisable": false
+    },
+    "place": {
+      "airport": "TXKF",
+      "name": "L.F. Wade International, Bermuda",
+      "chart": "ifr-high",
+      "zoom": 7
+    },
+    "route": [
+      {
+        "lat": 18.4394,
+        "lon": -66.0018
+      },
+      {
+        "lat": 22.2,
+        "lon": -63.6
+      },
+      {
+        "lat": 28.5,
+        "lon": -57
+      },
+      {
+        "lat": 34,
+        "lon": -48
+      }
+    ],
+    "asOf": "2026-12",
+    "brief": "San Juan to Madrid, about to enter New York Oceanic from airspace without data link. HF SELCAL is checked.",
+    "steps": [
+      {
+        "id": "s1",
+        "type": "decide",
+        "situation": "You will cross the boundary at 0410 Zulu.",
+        "question": "When do you log on to KZWY?",
+        "options": [
+          {
+            "text": "Between 0325 and 0355",
+            "correct": true,
+            "why": "At least 15 and no more than 45 minutes before entry."
+          },
+          {
+            "text": "At the boundary",
+            "correct": false,
+            "why": "The connection would not be ready in time."
+          },
+          {
+            "text": "More than an hour before",
+            "correct": false,
+            "why": "More than 45 minutes early is outside the window."
+          }
+        ],
+        "refs": [
+          {
+            "src": "AIP",
+            "para": "ENR 7.2, 3.5.1",
+            "title": "CPDLC logon, New York Oceanic",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aip_html/part2_enr_section_7.2.html"
+          }
+        ],
+        "state": {
+          "lat": 21.2,
+          "lon": -64.6,
+          "altFt": 35000,
+          "hdg": 45,
+          "ktas": 480,
+          "phase": "cruise"
+        }
+      },
+      {
+        "id": "s2",
+        "type": "decide",
+        "situation": "An hour later a message appears: climb and maintain FL370. The time stamp shows that it was sent eight minutes ago, and the system flags it as late.",
+        "question": "What do you do with it?",
+        "options": [
+          {
+            "text": "Do not act on it. Check by voice",
+            "correct": true,
+            "why": "Conditions have moved on since it was sent. A late message is not safe to follow."
+          },
+          {
+            "text": "Climb now, since it is from ATC",
+            "correct": false,
+            "why": "The controller may have given that level to someone else."
+          },
+          {
+            "text": "Send WILCO and start the climb slowly",
+            "correct": false,
+            "why": "WILCO is an acceptance."
+          }
+        ],
+        "refs": [
+          {
+            "src": "AIP",
+            "para": "ENR 7.2, 5.4",
+            "title": "CPDLC latency monitor",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aip_html/part2_enr_section_7.2.html"
+          }
+        ],
+        "state": {
+          "lat": 28.5,
+          "lon": -57,
+          "altFt": 35000,
+          "hdg": 45,
+          "ktas": 480,
+          "phase": "cruise"
+        }
+      },
+      {
+        "id": "s3",
+        "type": "talk",
+        "to": "New York Radio",
+        "situation": "You are at FL350 and need to know whether the climb to FL370 is still good.",
+        "ideal": "New York Radio, {CS}, received a delayed CPDLC message to climb FL370. Request ATC confirm clearance. Maintaining FL350.",
+        "elements": [
+          {
+            "kind": "facility",
+            "value": "New York Radio",
+            "label": "New York Radio",
+            "weight": "standard"
+          },
+          {
+            "kind": "callsign",
+            "label": "Callsign",
+            "weight": "critical",
+            "why": "It says who is calling."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "delayed cpdlc",
+              "cpdlc",
+              "delayed message",
+              "data link",
+              "late message"
+            ],
+            "label": "Delayed data link message",
+            "weight": "critical",
+            "why": "It explains why you are on voice about a clearance they think you have."
+          },
+          {
+            "kind": "altitude",
+            "value": 37000,
+            "label": "The clearance in question: FL370",
+            "weight": "standard"
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "confirm",
+              "verify",
+              "clarify",
+              "clarification",
+              "is it still valid",
+              "still valid"
+            ],
+            "label": "Ask for confirmation",
+            "weight": "critical",
+            "why": "This is the question."
+          },
+          {
+            "kind": "altitude",
+            "value": 35000,
+            "label": "Maintaining FL350",
+            "weight": "critical",
+            "why": "It tells them you have not moved."
+          }
+        ],
+        "hint": "What came, what you want confirmed, where you are now.",
+        "refs": [
+          {
+            "src": "AIP",
+            "para": "ENR 7.2, 4.1",
+            "title": "Data link failure",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aip_html/part2_enr_section_7.2.html"
+          },
+          {
+            "src": "AIP",
+            "para": "ENR 7.2, 5.4",
+            "title": "CPDLC latency monitor",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aip_html/part2_enr_section_7.2.html"
+          }
+        ]
+      },
+      {
+        "id": "s4",
+        "type": "hear",
+        "role": "oceanic",
+        "station": "New York Radio",
+        "text": "{CS}, stand by."
+      },
+      {
+        "id": "s5",
+        "type": "hear",
+        "role": "oceanic",
+        "station": "New York Radio",
+        "text": "{CS}, ATC clears {CS}, climb and maintain FL370, report leaving, report reaching. Disregard the CPDLC message."
+      },
+      {
+        "id": "s6",
+        "type": "talk",
+        "to": "New York Radio",
+        "situation": "You have a fresh clearance by voice.",
+        "ideal": "ATC clears {CS}, climb and maintain FL370, report leaving and reaching. Leaving FL350 now.",
+        "elements": [
+          {
+            "kind": "callsign",
+            "label": "Callsign",
+            "weight": "critical",
+            "why": "Your callsign tells the controller who is taking the instruction."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "climb and maintain",
+              "climb maintain",
+              "climb"
+            ],
+            "label": "Climb and maintain",
+            "weight": "standard"
+          },
+          {
+            "kind": "altitude",
+            "value": 37000,
+            "label": "FL370",
+            "weight": "critical",
+            "why": "Altitudes are read back so a mishearing is caught before the airplane moves."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "report leaving",
+              "report reaching",
+              "leaving and reaching",
+              "will report"
+            ],
+            "label": "Report leaving and reaching",
+            "weight": "standard"
+          },
+          {
+            "kind": "altitude",
+            "value": 35000,
+            "label": "Leaving FL350",
+            "weight": "standard",
+            "why": "Prompt level reports catch errors before anyone gets close."
+          }
+        ],
+        "hint": "Clearance, reports, and the first of those reports.",
+        "refs": [
+          {
+            "src": "AIP",
+            "para": "ENR 7.8, 1",
+            "title": "Report Leaving, Report Reaching",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aip_html/part2_enr_section_7.8.html"
+          },
+          {
+            "src": "AC91-70",
+            "para": "4.3.1.4",
+            "title": "HF communications",
+            "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_91-70D_CHG_1.pdf"
+          }
+        ]
+      }
+    ],
+    "debrief": [
+      {
+        "point": "Log on 15 to 45 minutes before entry when you are coming from airspace without data link.",
+        "ref": {
+          "src": "AIP",
+          "para": "ENR 7.2, 3.5.1",
+          "title": "CPDLC logon, New York Oceanic",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/aip_html/part2_enr_section_7.2.html"
+        }
+      },
+      {
+        "point": "A late uplink is a question, not a clearance.",
+        "ref": {
+          "src": "AIP",
+          "para": "ENR 7.2, 5.4",
+          "title": "CPDLC latency monitor",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/aip_html/part2_enr_section_7.2.html"
+        }
+      },
+      {
+        "point": "If data link fails, HF through the radio operator is the routine fallback. SATVOICE direct to ATC is for when it matters and nothing else works.",
+        "ref": {
+          "src": "AIP",
+          "para": "ENR 7.2, 4.1",
+          "title": "Data link failure",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/aip_html/part2_enr_section_7.2.html"
+        }
+      }
+    ],
+    "refs": [
+      {
+        "src": "AIP",
+        "para": "ENR 7.2",
+        "title": "Data Link Procedures",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aip_html/part2_enr_section_7.2.html"
+      }
+    ]
+  },
+  {
+    "id": "atp-oceanic-weather-deviation-contingency",
+    "title": "Storm ahead and no clearance to go round it",
+    "level": "atp",
+    "category": "oceanic",
+    "difficulty": 3,
+    "minutes": 6,
+    "summary": "Ask for the deviation. When no answer comes in time, use the published contingency and tell everyone.",
+    "skills": [
+      "weather deviation",
+      "contingency",
+      "slop",
+      "121.5",
+      "pan-pan"
+    ],
+    "aircraft": {
+      "callsign": "Citrus 90 Heavy",
+      "type": "Boeing 787-9",
+      "icon": "heavy",
+      "customisable": false
+    },
+    "place": {
+      "airport": "TXKF",
+      "name": "L.F. Wade International, Bermuda",
+      "chart": "ifr-high",
+      "zoom": 7
+    },
+    "route": [
+      {
+        "lat": 35.2,
+        "lon": -64
+      },
+      {
+        "lat": 35.5,
+        "lon": -60
+      },
+      {
+        "lat": 36,
+        "lon": -56
+      },
+      {
+        "lat": 36.5,
+        "lon": -50
+      }
+    ],
+    "asOf": "2026-12",
+    "brief": "Eastbound at FL350 over the western Atlantic, magnetic track about 100. You are flying SLOP, one mile right of centerline. A line of storms lies 60 miles ahead.",
+    "steps": [
+      {
+        "id": "s1",
+        "type": "decide",
+        "situation": "First, the offset you are flying.",
+        "question": "Which strategic lateral offsets may you use without asking?",
+        "options": [
+          {
+            "text": "Any tenth of a mile, up to two miles right of centerline",
+            "correct": true,
+            "why": "No clearance or report is needed. Left is never allowed."
+          },
+          {
+            "text": "Up to two miles, either side",
+            "correct": false,
+            "why": "Two airplanes offset toward each other would defeat the purpose."
+          },
+          {
+            "text": "Only those ATC assigns",
+            "correct": false,
+            "why": "The offset is your choice."
+          }
+        ],
+        "refs": [
+          {
+            "src": "AIP",
+            "para": "ENR 7.1, 8.4",
+            "title": "Strategic Lateral Offset Procedures",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aip_html/part2_enr_section_7.1.html"
+          }
+        ],
+        "state": {
+          "lat": 35.5,
+          "lon": -60,
+          "altFt": 35000,
+          "hdg": 100,
+          "ktas": 480,
+          "phase": "cruise"
+        }
+      },
+      {
+        "id": "s2",
+        "type": "talk",
+        "to": "New York Radio",
+        "situation": "The gap is to the right. You need up to 20 miles right of route.",
+        "ideal": "New York Radio, {CS}, weather deviation required. Request up to 20 miles right of route, FL350.",
+        "elements": [
+          {
+            "kind": "facility",
+            "value": "New York Radio",
+            "label": "New York Radio",
+            "weight": "standard"
+          },
+          {
+            "kind": "callsign",
+            "label": "Callsign",
+            "weight": "critical",
+            "why": "It says who is calling."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "weather deviation required",
+              "deviation required",
+              "weather deviation"
+            ],
+            "label": "Weather deviation required",
+            "weight": "critical",
+            "why": "These words get you priority on the frequency."
+          },
+          {
+            "kind": "number",
+            "value": 20,
+            "label": "20 miles",
+            "weight": "critical",
+            "why": "Oceanic deviations are given in miles, not degrees."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "right",
+              "right of route",
+              "right of track"
+            ],
+            "label": "Right",
+            "weight": "critical",
+            "why": "Side as well as distance."
+          },
+          {
+            "kind": "altitude",
+            "value": 35000,
+            "label": "FL350",
+            "weight": "standard"
+          }
+        ],
+        "hint": "Use the exact opening words, then distance and side.",
+        "refs": [
+          {
+            "src": "AIP",
+            "para": "ENR 7.3, 4.1.1",
+            "title": "Weather deviation: initiating communications",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aip_html/part2_enr_section_7.3.html"
+          }
+        ]
+      },
+      {
+        "id": "s3",
+        "type": "hear",
+        "role": "oceanic",
+        "station": "New York Radio",
+        "text": "{CS}, stand by, request has been sent."
+      },
+      {
+        "id": "s4",
+        "type": "decide",
+        "situation": "Five minutes later the cell is 15 miles away. You still have no clearance and you cannot turn back into the clear. You will go right, more than 5 miles off track.",
+        "question": "Eastbound, deviating right by more than 5 miles. What level change do you make about 5 miles from track?",
+        "options": [
+          {
+            "text": "Climb 300 feet",
+            "correct": true,
+            "why": "Eastbound: right is up, left is down. You will be at FL353."
+          },
+          {
+            "text": "Descend 300 feet",
+            "correct": false,
+            "why": "That is for a left deviation when eastbound, or a right one when westbound."
+          },
+          {
+            "text": "None. Stay at FL350",
+            "correct": false,
+            "why": "That is right only while you are within 5 miles of track."
+          }
+        ],
+        "refs": [
+          {
+            "src": "AIP",
+            "para": "ENR 7.3, table 7.3-1",
+            "title": "Weather deviation without a revised clearance",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aip_html/part2_enr_section_7.3.html"
+          }
+        ],
+        "state": {
+          "lat": 35.92,
+          "lon": -56.7,
+          "altFt": 35000,
+          "hdg": 100,
+          "ktas": 480,
+          "phase": "cruise"
+        }
+      },
+      {
+        "id": "s5",
+        "type": "talk",
+        "to": "All stations on 121.5",
+        "situation": "All your exterior lights are on. You are 20 miles west of 36 north 056 west, turning right of track, and you will climb to FL353.",
+        "ideal": "Pan-pan, pan-pan, pan-pan, all stations, {CS}, FL350, 20 miles west of 36 north 056 west, deviating right of track for weather, climbing 300 feet.",
+        "elements": [
+          {
+            "kind": "phrase",
+            "any": [
+              "pan pan",
+              "pan-pan",
+              "all stations"
+            ],
+            "label": "Pan-pan",
+            "weight": "standard",
+            "why": "It tells crews to stop talking and listen."
+          },
+          {
+            "kind": "callsign",
+            "label": "Callsign",
+            "weight": "critical",
+            "why": "Your callsign tells the controller who is taking the instruction."
+          },
+          {
+            "kind": "altitude",
+            "value": 35000,
+            "label": "FL350",
+            "weight": "critical",
+            "why": "Airplanes at other levels need to know whether this concerns them."
+          },
+          {
+            "kind": "number",
+            "value": 36,
+            "label": "Position: 36 north",
+            "weight": "standard"
+          },
+          {
+            "kind": "number",
+            "value": 56,
+            "label": "Position: 056 west",
+            "weight": "critical",
+            "why": "They must be able to work out where you are compared with them."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "deviating right",
+              "right of track",
+              "right of route",
+              "to the right",
+              "turning right"
+            ],
+            "label": "Deviating right",
+            "weight": "critical",
+            "why": "The side tells the parallel track whether you are coming their way."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "weather",
+              "thunderstorm",
+              "storm"
+            ],
+            "label": "For weather",
+            "weight": "standard"
+          },
+          {
+            "kind": "number",
+            "value": 300,
+            "label": "300 feet",
+            "weight": "standard"
+          }
+        ],
+        "hint": "Who, level, where, which way, why.",
+        "refs": [
+          {
+            "src": "AIP",
+            "para": "ENR 7.3, 4.3.1",
+            "title": "Actions if a revised clearance cannot be obtained",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aip_html/part2_enr_section_7.3.html"
+          }
+        ],
+        "freq": "121.5",
+        "state": {
+          "lat": 35.97,
+          "lon": -56.41,
+          "altFt": 35000,
+          "hdg": 115,
+          "ktas": 480,
+          "phase": "cruise"
+        }
+      },
+      {
+        "id": "s6",
+        "type": "hear",
+        "role": "traffic",
+        "station": "Speedbird 218",
+        "text": "{CS}, Speedbird 218, copied, we are at FL370 on the track to your south."
+      },
+      {
+        "id": "s7",
+        "type": "hear",
+        "role": "oceanic",
+        "station": "New York Radio",
+        "text": "{CS}, ATC clears {CS}, deviate up to 20 miles right of route, maintain FL350, report back on route.",
+        "state": {
+          "lat": 35.8,
+          "lon": -55.9,
+          "altFt": 35300,
+          "hdg": 110,
+          "ktas": 480,
+          "phase": "cruise"
+        }
+      },
+      {
+        "id": "s8",
+        "type": "talk",
+        "to": "New York Radio",
+        "situation": "You are at FL353 and now have a clearance at FL350.",
+        "ideal": "ATC clears {CS}, deviate up to 20 miles right of route, maintain FL350, will report back on route. Leaving FL353.",
+        "elements": [
+          {
+            "kind": "callsign",
+            "label": "Callsign",
+            "weight": "critical",
+            "why": "Your callsign tells the controller who is taking the instruction."
+          },
+          {
+            "kind": "number",
+            "value": 20,
+            "label": "20 miles",
+            "weight": "critical",
+            "why": "This is the limit of your new clearance."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "right",
+              "right of route",
+              "right of track"
+            ],
+            "label": "Right",
+            "weight": "critical",
+            "why": "The clearance is for one side only."
+          },
+          {
+            "kind": "altitude",
+            "value": 35000,
+            "label": "FL350",
+            "weight": "critical",
+            "why": "With a clearance in hand you go back to your assigned level."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "back on route",
+              "report back",
+              "will report"
+            ],
+            "label": "Report back on route",
+            "weight": "standard"
+          }
+        ],
+        "hint": "Deviation, level, report.",
+        "refs": [
+          {
+            "src": "AIP",
+            "para": "ENR 7.3, 4",
+            "title": "Weather deviation procedures",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aip_html/part2_enr_section_7.3.html"
+          },
+          {
+            "src": "AIP",
+            "para": "ENR 7.1, 5.4",
+            "title": "Back on route",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aip_html/part2_enr_section_7.1.html"
+          }
+        ]
+      }
+    ],
+    "debrief": [
+      {
+        "point": "Say \"weather deviation required\" early, while there is time for the relay.",
+        "ref": {
+          "src": "AIP",
+          "para": "ENR 7.3, 4.1.1",
+          "title": "Weather deviation: initiating communications",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/aip_html/part2_enr_section_7.3.html"
+        }
+      },
+      {
+        "point": "No clearance: within 5 miles keep your level. Beyond 5 miles, 300 feet. Eastbound: left down, right up. Westbound: left up, right down.",
+        "ref": {
+          "src": "AIP",
+          "para": "ENR 7.3, table 7.3-1",
+          "title": "Weather deviation without a revised clearance",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/aip_html/part2_enr_section_7.3.html"
+        }
+      },
+      {
+        "point": "Be back at your assigned level before you are within 5 miles of track again.",
+        "ref": {
+          "src": "AIP",
+          "para": "ENR 7.3, 4.3.1.8",
+          "title": "Returning to track",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/aip_html/part2_enr_section_7.3.html"
+        }
+      }
+    ],
+    "refs": [
+      {
+        "src": "AIP",
+        "para": "ENR 7.3",
+        "title": "Special Procedures for In-Flight Contingencies in Oceanic Airspace",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aip_html/part2_enr_section_7.3.html"
+      }
+    ],
+    "traffic": [
+      {
+        "id": "t1",
+        "callsign": "Speedbird 218",
+        "type": "Boeing 777",
+        "icon": "heavy",
+        "role": "story",
+        "anchors": [
+          {
+            "step": "s6",
+            "lat": 35.61213,
+            "lon": -56.77864,
+            "altFt": 37000,
+            "hdg": 100,
+            "ktas": 485,
+            "phase": "cruise"
+          }
+        ],
+        "then": "enroute",
+        "speaks": [
+          "s6"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "atp-oceanic-relayed-reroute-mach",
+    "title": "A relayed reroute with a Mach number",
+    "level": "atp",
+    "category": "oceanic",
+    "difficulty": 3,
+    "minutes": 4,
+    "summary": "Copy new coordinates over HF, fly the Mach you are given, and say so when you cannot.",
+    "skills": [
+      "reroute",
+      "mach",
+      "coordinates",
+      "atc clears",
+      "readback"
+    ],
+    "aircraft": {
+      "callsign": "Citrus 90 Heavy",
+      "type": "Boeing 787-9",
+      "icon": "heavy",
+      "customisable": false
+    },
+    "place": {
+      "airport": "TXKF",
+      "name": "L.F. Wade International, Bermuda",
+      "chart": "ifr-high",
+      "zoom": 7
+    },
+    "route": [
+      {
+        "lat": 40.6394,
+        "lon": -73.7793
+      },
+      {
+        "lat": 39,
+        "lon": -60
+      },
+      {
+        "lat": 42,
+        "lon": -50
+      },
+      {
+        "lat": 43,
+        "lon": -40
+      }
+    ],
+    "asOf": "2026-12",
+    "brief": "New York to Lisbon at FL370. Your cleared route is 39 north 060 west, 41 north 050 west, 42 north 040 west. New York Radio calls you on SELCAL.",
+    "steps": [
+      {
+        "id": "s1",
+        "type": "talk",
+        "to": "New York Radio",
+        "situation": "The SELCAL chime has just sounded.",
+        "ideal": "New York Radio, {CS}, answering SELCAL.",
+        "elements": [
+          {
+            "kind": "facility",
+            "value": "New York Radio",
+            "label": "New York Radio",
+            "weight": "standard"
+          },
+          {
+            "kind": "callsign",
+            "label": "Callsign",
+            "weight": "critical",
+            "why": "It says who is calling."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "answering selcal",
+              "selcal",
+              "sel cal",
+              "go ahead"
+            ],
+            "label": "Answering SELCAL",
+            "weight": "standard",
+            "why": "It saves the operator asking why you called."
+          }
+        ],
+        "hint": "Who you are and why you are calling.",
+        "refs": [
+          {
+            "src": "AC91-70",
+            "para": "4.3.2",
+            "title": "SELCAL",
+            "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_91-70D_CHG_1.pdf"
+          }
+        ],
+        "state": {
+          "lat": 39.15,
+          "lon": -61.5,
+          "altFt": 37000,
+          "hdg": 105,
+          "ktas": 490,
+          "phase": "cruise"
+        }
+      },
+      {
+        "id": "s2",
+        "type": "hear",
+        "role": "oceanic",
+        "station": "New York Radio",
+        "text": "{CS}, ATC clears {CS}, after 39 north 060 west, direct 42 north 050 west, direct 43 north 040 west, then as filed. Maintain FL370, Mach .84."
+      },
+      {
+        "id": "s3",
+        "type": "talk",
+        "to": "New York Radio",
+        "situation": "Both pilots have written it down separately and the copies agree.",
+        "ideal": "ATC clears {CS}, after 39 north 060 west, direct 42 north 050 west, direct 43 north 040 west, then as filed. Maintain FL370, Mach .84.",
+        "elements": [
+          {
+            "kind": "callsign",
+            "label": "Callsign",
+            "weight": "critical",
+            "why": "Your callsign tells the controller who is taking the instruction."
+          },
+          {
+            "kind": "number",
+            "value": 42,
+            "label": "42 north",
+            "weight": "critical",
+            "why": "One degree of latitude is 60 miles."
+          },
+          {
+            "kind": "number",
+            "value": 50,
+            "label": "050 west",
+            "weight": "critical",
+            "why": "Read back every coordinate in full."
+          },
+          {
+            "kind": "number",
+            "value": 43,
+            "label": "43 north",
+            "weight": "critical",
+            "why": "It is one degree north of the point before. That is easy to miss."
+          },
+          {
+            "kind": "number",
+            "value": 40,
+            "label": "040 west",
+            "weight": "critical",
+            "why": "The last changed point is the one that gets dropped."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "as filed",
+              "then as filed",
+              "rest as filed"
+            ],
+            "label": "Then as filed",
+            "weight": "standard"
+          },
+          {
+            "kind": "altitude",
+            "value": 37000,
+            "label": "FL370",
+            "weight": "critical",
+            "why": "Altitudes are read back so a mishearing is caught before the airplane moves."
+          },
+          {
+            "kind": "speed",
+            "value": 84,
+            "label": "Mach .84",
+            "weight": "critical",
+            "why": "Oceanic spacing on the same track rests on assigned Mach.",
+            "mach": true
+          }
+        ],
+        "hint": "Every coordinate, then level and Mach.",
+        "refs": [
+          {
+            "src": "AC91-70",
+            "para": "6.4.1.6",
+            "title": "Revised clearances",
+            "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_91-70D_CHG_1.pdf"
+          },
+          {
+            "src": "AC91-70",
+            "para": "6.4.1.5",
+            "title": "Oceanic clearances",
+            "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_91-70D_CHG_1.pdf"
+          }
+        ],
+        "tip": "Reroutes are a leading cause of large navigation errors over the ocean. Reprogram, then have the other pilot check each point from the paper."
+      },
+      {
+        "id": "s4",
+        "type": "hear",
+        "role": "oceanic",
+        "station": "New York Radio",
+        "text": "{CS}, readback correct."
+      },
+      {
+        "id": "s5",
+        "type": "decide",
+        "situation": "Your best speed at this weight is Mach .82, and there is a company flight behind you.",
+        "question": "You have been assigned Mach .84. What speed do you fly?",
+        "options": [
+          {
+            "text": ".84, until ATC changes it",
+            "correct": true,
+            "why": "An assigned Mach is mandatory. If you cannot hold it, ask for another."
+          },
+          {
+            "text": ".82, because it saves fuel",
+            "correct": false,
+            "why": "The airplane behind is spaced on .84."
+          },
+          {
+            "text": "Anything within .04",
+            "correct": false,
+            "why": "You must tell ATC about a change of .02 or more."
+          }
+        ],
+        "refs": [
+          {
+            "src": "AC91-70",
+            "para": "4.7.1.4",
+            "title": "Assigned speeds",
+            "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_91-70D_CHG_1.pdf"
+          }
+        ]
+      },
+      {
+        "id": "s6",
+        "type": "talk",
+        "to": "New York Radio",
+        "situation": "An hour later it is rough. The turbulence speed in your manual is Mach .82, and you need to slow down.",
+        "ideal": "New York Radio, {CS}, unable Mach .84 due to turbulence. Request Mach .82.",
+        "elements": [
+          {
+            "kind": "callsign",
+            "label": "Callsign",
+            "weight": "critical",
+            "why": "Your callsign tells the controller who is taking the instruction."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "unable",
+              "cannot maintain",
+              "not maintain"
+            ],
+            "label": "Unable",
+            "weight": "critical",
+            "why": "You are about to depart from an assigned speed."
+          },
+          {
+            "kind": "speed",
+            "value": 84,
+            "label": "Mach .84",
+            "weight": "standard",
+            "why": "Oceanic spacing on the same track rests on assigned Mach.",
+            "mach": true
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "turbulence",
+              "rough ride",
+              "moderate turbulence",
+              "rough air"
+            ],
+            "label": "Reason",
+            "weight": "standard"
+          },
+          {
+            "kind": "speed",
+            "value": 82,
+            "label": "Mach .82",
+            "weight": "critical",
+            "why": "Oceanic spacing on the same track rests on assigned Mach.",
+            "mach": true
+          }
+        ],
+        "hint": "What you cannot fly, why, and what you want.",
+        "refs": [
+          {
+            "src": "AC91-70",
+            "para": "4.7.1.4",
+            "title": "Assigned speeds",
+            "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_91-70D_CHG_1.pdf"
+          },
+          {
+            "src": "AIM",
+            "para": "4-4-12",
+            "title": "Speed Adjustments",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+          }
+        ],
+        "state": {
+          "lat": 42.1,
+          "lon": -49,
+          "altFt": 37000,
+          "hdg": 105,
+          "ktas": 490,
+          "phase": "cruise"
+        }
+      },
+      {
+        "id": "s7",
+        "type": "hear",
+        "role": "oceanic",
+        "station": "New York Radio",
+        "text": "{CS}, ATC clears {CS}, maintain Mach .82."
+      },
+      {
+        "id": "s8",
+        "type": "talk",
+        "to": "New York Radio",
+        "situation": "You have the slower speed.",
+        "ideal": "ATC clears {CS}, maintain Mach .82.",
+        "elements": [
+          {
+            "kind": "callsign",
+            "label": "Callsign",
+            "weight": "critical",
+            "why": "Your callsign tells the controller who is taking the instruction."
+          },
+          {
+            "kind": "speed",
+            "value": 82,
+            "label": "Mach .82",
+            "weight": "critical",
+            "why": "Oceanic spacing on the same track rests on assigned Mach.",
+            "mach": true
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "maintain",
+              "maintaining",
+              "cleared"
+            ],
+            "label": "Maintain",
+            "weight": "nice"
+          }
+        ],
+        "hint": "The clearance as given.",
+        "refs": [
+          {
+            "src": "AIP",
+            "para": "ENR 7.6, 2",
+            "title": "NAT route clearance procedures",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aip_html/part2_enr_section_7.6.html"
+          }
+        ]
+      }
+    ],
+    "debrief": [
+      {
+        "point": "Two pilots copy, one reads back, both check the box against the paper.",
+        "ref": {
+          "src": "AC91-70",
+          "para": "6.4.1.6",
+          "title": "Revised clearances",
+          "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_91-70D_CHG_1.pdf"
+        }
+      },
+      {
+        "point": "Fly the last assigned route, level and Mach, whenever it was given.",
+        "ref": {
+          "src": "AIP",
+          "para": "ENR 7.6, 2",
+          "title": "NAT route clearance procedures",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/aip_html/part2_enr_section_7.6.html"
+        }
+      },
+      {
+        "point": "\"ATC clears\" is a clearance. \"Expect\" is not.",
+        "ref": {
+          "src": "AC91-70",
+          "para": "4.3.1",
+          "title": "HF communications",
+          "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_91-70D_CHG_1.pdf"
+        }
+      }
+    ],
+    "refs": [
+      {
+        "src": "AC91-70",
+        "para": "6.4.1.6",
+        "title": "Revised clearances",
+        "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_91-70D_CHG_1.pdf"
+      },
+      {
+        "src": "AIP",
+        "para": "ENR 7.6",
+        "title": "NAT Route Clearance Procedures",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aip_html/part2_enr_section_7.6.html"
+      }
+    ]
+  },
+  {
+    "id": "atp-oceanic-engine-failure-turnback",
+    "title": "Engine failure and a turn back to Bermuda",
+    "level": "atp",
+    "category": "emergency",
+    "difficulty": 3,
+    "minutes": 6,
+    "summary": "You cannot stay at your level. Leave the track the right way, broadcast, then get a clearance.",
+    "skills": [
+      "engine failure",
+      "contingency",
+      "offset",
+      "mayday",
+      "turnback",
+      "edto"
+    ],
+    "aircraft": {
+      "callsign": "Citrus 90 Heavy",
+      "type": "Boeing 787-9",
+      "icon": "heavy",
+      "customisable": false
+    },
+    "place": {
+      "airport": "TXKF",
+      "name": "L.F. Wade International, Bermuda",
+      "chart": "ifr-high",
+      "zoom": 7
+    },
+    "route": [
+      {
+        "lat": 33.8,
+        "lon": -64
+      },
+      {
+        "lat": 34.1,
+        "lon": -59.3
+      },
+      {
+        "lat": 33.95,
+        "lon": -58.8
+      },
+      {
+        "lat": 32.3638,
+        "lon": -64.6782
+      }
+    ],
+    "asOf": "2026-12",
+    "brief": "Eastbound at FL370, 280 miles from Bermuda. The right engine has failed and is secured. You will drift down whether anyone clears you or not, and there are airplanes on parallel routes.",
+    "steps": [
+      {
+        "id": "s1",
+        "type": "decide",
+        "situation": "You have no clearance yet and you cannot hold FL370.",
+        "question": "What do you do with the flight path?",
+        "options": [
+          {
+            "text": "Turn at least 30 degrees, offset 5 miles from track, and get below FL290 before you head back",
+            "correct": true,
+            "why": "Below FL290 and offset 500 feet from the usual levels, there is far less traffic to meet."
+          },
+          {
+            "text": "Descend on track",
+            "correct": false,
+            "why": "You would go through every level below you on the busiest line in the sky."
+          },
+          {
+            "text": "Turn straight back along the track",
+            "correct": false,
+            "why": "You would be nose to nose with everyone behind you."
+          }
+        ],
+        "refs": [
+          {
+            "src": "AIP",
+            "para": "ENR 7.3, 2.2 and 2.3",
+            "title": "In-flight contingencies without prior clearance",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aip_html/part2_enr_section_7.3.html"
+          }
+        ],
+        "state": {
+          "lat": 34.1,
+          "lon": -59.3,
+          "altFt": 37000,
+          "hdg": 95,
+          "ktas": 480,
+          "phase": "cruise"
+        }
+      },
+      {
+        "id": "s2",
+        "type": "talk",
+        "to": "New York Radio",
+        "situation": "You are turning right off the track, descending through FL360. You have an engine out and are diverting to Bermuda.",
+        "ideal": "Mayday, mayday, mayday, New York Radio, {CS}, engine failure, turning right off track, descending through FL360, diverting to Bermuda.",
+        "elements": [
+          {
+            "kind": "phrase",
+            "any": [
+              "mayday",
+              "declaring an emergency",
+              "emergency",
+              "declare an emergency"
+            ],
+            "label": "Mayday",
+            "weight": "critical",
+            "why": "It silences the frequency and starts everything moving."
+          },
+          {
+            "kind": "facility",
+            "value": "New York Radio",
+            "label": "New York Radio",
+            "weight": "standard"
+          },
+          {
+            "kind": "callsign",
+            "label": "Callsign",
+            "weight": "critical",
+            "why": "It says who is calling."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "engine failure",
+              "engine out",
+              "lost an engine",
+              "engine has failed",
+              "failed engine"
+            ],
+            "label": "Engine failure",
+            "weight": "critical",
+            "why": "The nature of the emergency."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "off track",
+              "turning right",
+              "right of track",
+              "leaving the track",
+              "offset right"
+            ],
+            "label": "Leaving the track",
+            "weight": "critical",
+            "why": "You are now where nobody expects you."
+          },
+          {
+            "kind": "altitude",
+            "value": 36000,
+            "label": "Passing FL360",
+            "weight": "standard"
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "bermuda",
+              "diverting bermuda",
+              "to bermuda"
+            ],
+            "label": "Diverting to Bermuda",
+            "weight": "critical",
+            "why": "They will begin clearing the way."
+          }
+        ],
+        "hint": "Mayday three times, station, callsign, problem, what you are doing, where you are going.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "6-3-2",
+            "title": "Obtaining Emergency Assistance",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap6_section_3.html"
+          },
+          {
+            "src": "AIP",
+            "para": "ENR 7.3, 2.2",
+            "title": "In-flight contingencies: general procedures",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aip_html/part2_enr_section_7.3.html"
+          }
+        ],
+        "state": {
+          "lat": 34.06,
+          "lon": -59.15,
+          "altFt": 36000,
+          "hdg": 135,
+          "ktas": 440,
+          "phase": "descent"
+        }
+      },
+      {
+        "id": "s3",
+        "type": "talk",
+        "to": "All stations on 121.5",
+        "situation": "You are 5 miles south of the track near 34 north 059 west. You are passing FL330 for FL285, on your offset.",
+        "ideal": "Mayday, mayday, mayday, all stations, {CS}, engine failure, near 34 north 059 west, 5 miles south of track, passing FL330, descending FL285.",
+        "elements": [
+          {
+            "kind": "phrase",
+            "any": [
+              "mayday",
+              "all stations",
+              "emergency",
+              "declare an emergency"
+            ],
+            "label": "Mayday",
+            "weight": "critical",
+            "why": "It tells crews that this is not a routine position call."
+          },
+          {
+            "kind": "callsign",
+            "label": "Callsign",
+            "weight": "critical",
+            "why": "It says who is calling."
+          },
+          {
+            "kind": "number",
+            "value": 34,
+            "label": "Position: 34 north",
+            "weight": "standard"
+          },
+          {
+            "kind": "number",
+            "value": 59,
+            "label": "Position: 059 west",
+            "weight": "critical",
+            "why": "Other crews have to compare it with their own position."
+          },
+          {
+            "kind": "altitude",
+            "value": 33000,
+            "label": "Passing FL330",
+            "weight": "critical",
+            "why": "It is the one thing nearby crews need most."
+          },
+          {
+            "kind": "altitude",
+            "value": 28500,
+            "label": "Descending FL285",
+            "weight": "critical",
+            "why": "They need to know which levels you are going through."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "south of track",
+              "south of the track",
+              "right of track",
+              "miles south"
+            ],
+            "label": "Where you are from the track",
+            "weight": "standard"
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "engine failure",
+              "engine out",
+              "lost an engine"
+            ],
+            "label": "Reason",
+            "weight": "nice"
+          }
+        ],
+        "hint": "This one is for other crews: where, what level, going to what level.",
+        "refs": [
+          {
+            "src": "AIP",
+            "para": "ENR 7.3, 2.2.10",
+            "title": "Broadcast to other aircraft",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aip_html/part2_enr_section_7.3.html"
+          }
+        ],
+        "freq": "121.5",
+        "state": {
+          "lat": 34,
+          "lon": -59,
+          "altFt": 33000,
+          "hdg": 95,
+          "ktas": 420,
+          "phase": "descent"
+        }
+      },
+      {
+        "id": "s4",
+        "type": "hear",
+        "role": "oceanic",
+        "station": "New York Radio",
+        "text": "{CS}, New York Radio, roger mayday. ATC clears {CS} to Bermuda via direct, descend and maintain FL240. Say souls on board and fuel remaining.",
+        "state": {
+          "lat": 33.95,
+          "lon": -58.8,
+          "altFt": 28500,
+          "hdg": 250,
+          "ktas": 380,
+          "phase": "descent"
+        }
+      },
+      {
+        "id": "s5",
+        "type": "talk",
+        "to": "New York Radio",
+        "situation": "You have a clearance now. There are 241 people on board and 6 hours of fuel.",
+        "ideal": "ATC clears {CS} to Bermuda via direct, descend and maintain FL240. 241 souls on board, 6 hours of fuel.",
+        "elements": [
+          {
+            "kind": "callsign",
+            "label": "Callsign",
+            "weight": "critical",
+            "why": "Your callsign tells the controller who is taking the instruction."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "bermuda",
+              "direct bermuda",
+              "to bermuda"
+            ],
+            "label": "Direct Bermuda",
+            "weight": "critical",
+            "why": "You have a real clearance again, so you can stop using the contingency."
+          },
+          {
+            "kind": "altitude",
+            "value": 24000,
+            "label": "FL240",
+            "weight": "critical",
+            "why": "Altitudes are read back so a mishearing is caught before the airplane moves."
+          },
+          {
+            "kind": "number",
+            "value": 241,
+            "label": "241 on board",
+            "weight": "standard"
+          },
+          {
+            "kind": "number",
+            "value": 6,
+            "label": "6 hours of fuel",
+            "weight": "standard"
+          }
+        ],
+        "hint": "Clearance first, then the numbers.",
+        "refs": [
+          {
+            "src": "7110.65",
+            "para": "10-2-1",
+            "title": "Information Requirements",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap10_section_2.html"
+          },
+          {
+            "src": "AC91-70",
+            "para": "4.3.1.4",
+            "title": "HF communications",
+            "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_91-70D_CHG_1.pdf"
+          }
+        ]
+      },
+      {
+        "id": "s6",
+        "type": "decide",
+        "situation": "Bermuda has good weather and is the nearest suitable airport by time.",
+        "question": "Dispatch asks if you would rather go on to New York, where there is a spare airplane. It is more than an hour farther. What do you say?",
+        "options": [
+          {
+            "text": "No. Bermuda, and tell them why",
+            "correct": true,
+            "why": "With one engine shut down on a twin you land at the nearest suitable airport in time."
+          },
+          {
+            "text": "Yes, if the other engine looks good",
+            "correct": false,
+            "why": "The good engine is now the only one."
+          },
+          {
+            "text": "Ask ATC to decide",
+            "correct": false,
+            "why": "It is the captain's decision."
+          }
+        ],
+        "refs": [
+          {
+            "src": "14CFR",
+            "para": "121.565",
+            "title": "Engine inoperative: landing and reporting",
+            "url": "https://www.ecfr.gov/current/title-14/section-121.565"
+          },
+          {
+            "src": "14CFR",
+            "para": "91.3",
+            "title": "Responsibility and authority of the pilot in command",
+            "url": "https://www.ecfr.gov/current/title-14/section-91.3"
+          }
+        ]
+      }
+    ],
+    "debrief": [
+      {
+        "point": "Turn, offset 5 miles, descend below FL290, then divert with a 500 foot vertical offset.",
+        "ref": {
+          "src": "AIP",
+          "para": "ENR 7.3, 2.2 and 2.3",
+          "title": "In-flight contingencies without prior clearance",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/aip_html/part2_enr_section_7.3.html"
+        }
+      },
+      {
+        "point": "Two audiences: ATC through the radio operator, and every airplane near you on 121.5.",
+        "ref": {
+          "src": "AIP",
+          "para": "ENR 7.3, 2.2.10",
+          "title": "Broadcast to other aircraft",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/aip_html/part2_enr_section_7.3.html"
+        }
+      },
+      {
+        "point": "Exterior lights on, transponder on, and watch for traffic by eye and on TCAS.",
+        "ref": {
+          "src": "AIP",
+          "para": "ENR 7.3, 2.2",
+          "title": "In-flight contingencies: general procedures",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/aip_html/part2_enr_section_7.3.html"
+        }
+      }
+    ],
+    "refs": [
+      {
+        "src": "AIP",
+        "para": "ENR 7.3",
+        "title": "Special Procedures for In-Flight Contingencies in Oceanic Airspace",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aip_html/part2_enr_section_7.3.html"
+      }
+    ]
+  },
+  {
+    "id": "atp-oceanic-edto-alternate-check",
+    "title": "Checking ETOPS alternates before the entry point",
+    "level": "atp",
+    "category": "airline",
+    "difficulty": 2,
+    "minutes": 4,
+    "summary": "Forty minutes before the ETOPS entry point, one alternate has gone below limits. Sort it out with dispatch.",
+    "skills": [
+      "etops",
+      "edto",
+      "alternate",
+      "dispatch",
+      "amended release"
+    ],
+    "aircraft": {
+      "callsign": "Citrus 90 Heavy",
+      "type": "Boeing 787-9",
+      "icon": "heavy",
+      "customisable": false
+    },
+    "place": {
+      "airport": "KBOS",
+      "name": "Boston Logan International",
+      "chart": "ifr-high",
+      "zoom": 7
+    },
+    "route": [
+      {
+        "lat": 42.362,
+        "lon": -71.0079
+      },
+      {
+        "lat": 47.6,
+        "lon": -57
+      },
+      {
+        "lat": 51,
+        "lon": -45
+      },
+      {
+        "lat": 53,
+        "lon": -30
+      },
+      {
+        "lat": 53.4287,
+        "lon": -6.2621
+      }
+    ],
+    "asOf": "2026-12",
+    "brief": "Boston to Dublin on a twin. Shannon, Keflavik and St. John's are the ETOPS alternates on your release. ICAO calls the same thing EDTO. You are 40 minutes from the entry point.",
+    "steps": [
+      {
+        "id": "s1",
+        "type": "decide",
+        "situation": "The latest forecast has Shannon below its minimums for the whole period you might need it.",
+        "question": "Can you continue past the ETOPS entry point on this release?",
+        "options": [
+          {
+            "text": "Not as it stands. The release needs an alternate that meets the minimums",
+            "correct": true,
+            "why": "Every required alternate has to be good for the time you could use it, and the crew must know of changes."
+          },
+          {
+            "text": "Yes. You were legal when you left",
+            "correct": false,
+            "why": "The check is made again before the entry point."
+          },
+          {
+            "text": "Yes, as long as Dublin is good",
+            "correct": false,
+            "why": "Dublin helps only once it is on the release as an ETOPS alternate."
+          }
+        ],
+        "refs": [
+          {
+            "src": "14CFR",
+            "para": "121.631",
+            "title": "Original dispatch or flight release, redispatch or amendment",
+            "url": "https://www.ecfr.gov/current/title-14/section-121.631"
+          }
+        ],
+        "state": {
+          "lat": 47.6,
+          "lon": -57,
+          "altFt": 36000,
+          "hdg": 80,
+          "ktas": 490,
+          "phase": "cruise"
+        }
+      },
+      {
+        "id": "s2",
+        "type": "talk",
+        "to": "Citrus Dispatch",
+        "situation": "You want Shannon taken off the release. Dublin looks good, and you think it would work as a replacement within your diversion time.",
+        "ideal": "Citrus Dispatch, {CS}, Shannon forecast is below ETOPS minimums. Request an amended release with a new ETOPS alternate. Dublin looks good.",
+        "elements": [
+          {
+            "kind": "callsign",
+            "label": "Callsign",
+            "weight": "critical",
+            "why": "It says who is calling."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "shannon",
+              "shannon forecast",
+              "shannon weather"
+            ],
+            "label": "Shannon",
+            "weight": "critical",
+            "why": "Name the airport that has failed."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "below minimums",
+              "below etops minimums",
+              "below minima",
+              "below limits",
+              "not legal"
+            ],
+            "label": "Below minimums",
+            "weight": "critical",
+            "why": "It is the reason the release no longer works."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "amended release",
+              "amend the release",
+              "amendment",
+              "new alternate",
+              "new etops alternate",
+              "redispatch",
+              "amended dispatch"
+            ],
+            "label": "Amended release",
+            "weight": "critical",
+            "why": "A chat is not enough. The change has to be made and recorded."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "dublin",
+              "use dublin",
+              "dublin looks good"
+            ],
+            "label": "Suggested replacement",
+            "weight": "standard"
+          }
+        ],
+        "hint": "Which airport, what is wrong, what you need, your suggestion.",
+        "refs": [
+          {
+            "src": "14CFR",
+            "para": "121.631",
+            "title": "Original dispatch or flight release, redispatch or amendment",
+            "url": "https://www.ecfr.gov/current/title-14/section-121.631"
+          }
+        ]
+      },
+      {
+        "id": "s3",
+        "type": "hear",
+        "role": "company",
+        "station": "Citrus Dispatch",
+        "text": "{CS}, Dispatch agrees. Amendment 1 at 0318 Zulu: delete Shannon, add Dublin as ETOPS alternate. Dublin forecast is good for the period. Fuel and diversion time checked. Read back."
+      },
+      {
+        "id": "s4",
+        "type": "talk",
+        "to": "Citrus Dispatch",
+        "situation": "You are writing the amendment on the release.",
+        "ideal": "{CS}, amendment 1 at 0318 Zulu, delete Shannon, add Dublin as ETOPS alternate. Captain concurs.",
+        "elements": [
+          {
+            "kind": "callsign",
+            "label": "Callsign",
+            "weight": "critical",
+            "why": "Your callsign tells the controller who is taking the instruction."
+          },
+          {
+            "kind": "number",
+            "value": 1,
+            "label": "Amendment 1",
+            "weight": "standard"
+          },
+          {
+            "kind": "time",
+            "value": "0318",
+            "label": "Time 0318",
+            "weight": "standard",
+            "why": "The time goes on the record with the change."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "delete shannon",
+              "remove shannon",
+              "shannon deleted",
+              "shannon off"
+            ],
+            "label": "Delete Shannon",
+            "weight": "critical",
+            "why": "Leaving it on would leave you planning on an airport you cannot use."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "add dublin",
+              "dublin added",
+              "dublin as",
+              "adding dublin"
+            ],
+            "label": "Add Dublin",
+            "weight": "critical",
+            "why": "This is your new alternate."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "concurs",
+              "concur",
+              "agree",
+              "agreed",
+              "accept"
+            ],
+            "label": "Agreement",
+            "weight": "standard",
+            "why": "The release is a joint responsibility."
+          }
+        ],
+        "hint": "Number, time, what comes off, what goes on, agreed.",
+        "refs": [
+          {
+            "src": "14CFR",
+            "para": "121.631",
+            "title": "Original dispatch or flight release, redispatch or amendment",
+            "url": "https://www.ecfr.gov/current/title-14/section-121.631"
+          }
+        ]
+      },
+      {
+        "id": "s5",
+        "type": "decide",
+        "situation": "You pass the entry point. An hour later Keflavik also drops below its minimums.",
+        "question": "Must you turn back?",
+        "options": [
+          {
+            "text": "Not automatically. Tell dispatch and plan with what is left",
+            "correct": true,
+            "why": "The weather check applies before the entry point. After it, this is a judgment for you and dispatch, but it needs one."
+          },
+          {
+            "text": "Yes. Every alternate must stay good until landing",
+            "correct": false,
+            "why": "The check is made before you go beyond the entry point."
+          },
+          {
+            "text": "No, and there is no need to tell anyone",
+            "correct": false,
+            "why": "You would want a plan before you needed one."
+          }
+        ],
+        "refs": [
+          {
+            "src": "14CFR",
+            "para": "121.631",
+            "title": "Original dispatch or flight release, redispatch or amendment",
+            "url": "https://www.ecfr.gov/current/title-14/section-121.631"
+          },
+          {
+            "src": "14CFR",
+            "para": "121.627",
+            "title": "Continuing flight in unsafe conditions",
+            "url": "https://www.ecfr.gov/current/title-14/section-121.627"
+          }
+        ]
+      }
+    ],
+    "debrief": [
+      {
+        "point": "Before the entry point: weather at every required alternate, and any change passed to the crew.",
+        "ref": {
+          "src": "14CFR",
+          "para": "121.631",
+          "title": "Original dispatch or flight release, redispatch or amendment",
+          "url": "https://www.ecfr.gov/current/title-14/section-121.631"
+        }
+      },
+      {
+        "point": "An amendment is recorded, with a time and both parties agreeing.",
+        "ref": {
+          "src": "14CFR",
+          "para": "121.631",
+          "title": "Original dispatch or flight release, redispatch or amendment",
+          "url": "https://www.ecfr.gov/current/title-14/section-121.631"
+        }
+      }
+    ],
+    "refs": [
+      {
+        "src": "14CFR",
+        "para": "121.631",
+        "title": "Original dispatch or flight release, redispatch or amendment",
+        "url": "https://www.ecfr.gov/current/title-14/section-121.631"
+      }
+    ]
+  },
+  {
+    "id": "atp-oceanic-icao-departure-edinburgh",
+    "title": "Departing Edinburgh in ICAO words",
+    "level": "atp",
+    "category": "oceanic",
+    "difficulty": 2,
+    "minutes": 5,
+    "summary": "Holding points, \"behind the landing\", and decimal. The same job with different words.",
+    "skills": [
+      "icao",
+      "holding point",
+      "conditional clearance",
+      "line up and wait",
+      "decimal"
+    ],
+    "aircraft": {
+      "callsign": "Citrus 90 Heavy",
+      "type": "Boeing 787-9",
+      "icon": "heavy",
+      "customisable": false
+    },
+    "place": {
+      "airport": "EGPH",
+      "name": "Edinburgh",
+      "chart": "none",
+      "zoom": 13
+    },
+    "asOf": "2026-12",
+    "brief": "Edinburgh to Boston, runway 24 in use. Some of what you hear differs from home. In the UK a taxi clearance normally ends at a runway holding point.",
+    "steps": [
+      {
+        "id": "s1",
+        "type": "talk",
+        "to": "Edinburgh Ground",
+        "situation": "You are on stand 10 with information H, ready for pushback and start.",
+        "ideal": "Edinburgh Ground, {CS}, stand 10, information H, request pushback and start.",
+        "elements": [
+          {
+            "kind": "facility",
+            "value": "Edinburgh Ground",
+            "label": "Edinburgh Ground",
+            "weight": "standard"
+          },
+          {
+            "kind": "callsign",
+            "label": "Callsign",
+            "weight": "critical",
+            "why": "It says who is calling."
+          },
+          {
+            "kind": "number",
+            "value": 10,
+            "label": "Stand 10",
+            "weight": "standard"
+          },
+          {
+            "kind": "atis",
+            "value": "H",
+            "label": "Information H",
+            "weight": "standard"
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "request pushback",
+              "request push",
+              "pushback and start",
+              "push and start",
+              "pushback"
+            ],
+            "label": "Request pushback",
+            "weight": "critical",
+            "why": "This is the point of the call. Here you ask ATC, not a ramp tower."
+          }
+        ],
+        "hint": "Station, callsign, stand, ATIS, request.",
+        "refs": [
+          {
+            "src": "CAP413",
+            "para": "4.8 to 4.11",
+            "title": "Start-up and pushback",
+            "url": "https://www.caa.co.uk/publication/download/18165"
+          }
+        ],
+        "freq": "121.75",
+        "state": {
+          "lat": 55.949,
+          "lon": -3.363,
+          "altFt": 130,
+          "hdg": 240,
+          "ktas": 0,
+          "phase": "ramp"
+        }
+      },
+      {
+        "id": "s2",
+        "type": "hear",
+        "role": "ground",
+        "station": "Edinburgh Ground",
+        "text": "{CS}, pushback and start approved, face east."
+      },
+      {
+        "id": "s3",
+        "type": "talk",
+        "to": "Edinburgh Ground",
+        "situation": "You have approval with a direction.",
+        "ideal": "Pushback and start approved, face east, {CS}.",
+        "elements": [
+          {
+            "kind": "callsign",
+            "label": "Callsign",
+            "weight": "critical",
+            "why": "Your callsign tells the controller who is taking the instruction."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "pushback approved",
+              "push approved",
+              "pushback and start approved",
+              "push and start approved",
+              "start approved"
+            ],
+            "label": "Approved",
+            "weight": "standard"
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "face east",
+              "facing east",
+              "nose east"
+            ],
+            "label": "Face east",
+            "weight": "critical",
+            "why": "They gave the direction of the nose. At home you often get the tail."
+          }
+        ],
+        "hint": "Approval, direction, callsign.",
+        "refs": [
+          {
+            "src": "CAP413",
+            "para": "4.11",
+            "title": "Pushback and powerback",
+            "url": "https://www.caa.co.uk/publication/download/18165"
+          }
+        ]
+      },
+      {
+        "id": "s4",
+        "type": "hear",
+        "role": "ground",
+        "station": "Edinburgh Ground",
+        "text": "{CS}, taxi to holding point runway 24."
+      },
+      {
+        "id": "s5",
+        "type": "talk",
+        "to": "Edinburgh Ground",
+        "situation": "The chart shows which holding points serve runway 24.",
+        "ideal": "Taxi to holding point runway 24, {CS}.",
+        "elements": [
+          {
+            "kind": "callsign",
+            "label": "Callsign",
+            "weight": "critical",
+            "why": "Your callsign tells the controller who is taking the instruction."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "holding point",
+              "hold point",
+              "the holding point"
+            ],
+            "label": "Holding point",
+            "weight": "critical",
+            "why": "It is the end of your clearance. You stop there."
+          },
+          {
+            "kind": "runway",
+            "value": "24",
+            "label": "Runway 24",
+            "weight": "critical",
+            "why": "Runway assignments are read back in full, including left, right or center."
+          }
+        ],
+        "hint": "Clearance limit, runway, callsign.",
+        "refs": [
+          {
+            "src": "CAP413",
+            "para": "4.12",
+            "title": "Taxi instructions",
+            "url": "https://www.caa.co.uk/publication/download/18165"
+          }
+        ]
+      },
+      {
+        "id": "s6",
+        "type": "hear",
+        "role": "tower",
+        "station": "Edinburgh Tower",
+        "text": "{CS}, behind the landing Airbus A320, line up runway 24 behind.",
+        "say": "{CS}, behind the landing Airbus A three twenty, line up and wait runway two four, behind.",
+        "freq": "118.7",
+        "state": {
+          "lat": 55.9565,
+          "lon": -3.3565,
+          "altFt": 100,
+          "hdg": 150,
+          "ktas": 0,
+          "phase": "taxi"
+        },
+        "situation": "You are at the holding point. An A320 is on short final, and a second one is about four miles behind it."
+      },
+      {
+        "id": "s7",
+        "type": "decide",
+        "situation": "You have the first A320 in sight.",
+        "question": "What does this clearance allow?",
+        "options": [
+          {
+            "text": "Line up after that A320 has landed and passed you",
+            "correct": true,
+            "why": "The condition names one airplane. You must see it, and be sure it is the right one."
+          },
+          {
+            "text": "Line up now",
+            "correct": false,
+            "why": "\"Behind\" comes first and last because it is a condition."
+          },
+          {
+            "text": "Line up after both arrivals",
+            "correct": false,
+            "why": "Only one was named."
+          }
+        ],
+        "refs": [
+          {
+            "src": "CAP413",
+            "para": "4.33 to 4.34",
+            "title": "Conditional clearances",
+            "url": "https://www.caa.co.uk/publication/download/18165"
+          }
+        ]
+      },
+      {
+        "id": "s8",
+        "type": "talk",
+        "to": "Edinburgh Tower",
+        "situation": "You are ready to move behind it.",
+        "ideal": "Behind the landing Airbus A320, line up runway 24 behind, {CS}.",
+        "elements": [
+          {
+            "kind": "phrase",
+            "any": [
+              "behind the landing",
+              "behind landing",
+              "after the landing"
+            ],
+            "label": "The condition, first",
+            "weight": "critical",
+            "why": "Without it you have read back a clearance to enter in front of a landing jet."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "line up and wait",
+              "lining up",
+              "line up"
+            ],
+            "label": "Line up and wait",
+            "weight": "critical",
+            "why": "The instruction itself."
+          },
+          {
+            "kind": "runway",
+            "value": "24",
+            "label": "Runway 24",
+            "weight": "critical",
+            "why": "Runway assignments are read back in full, including left, right or center."
+          },
+          {
+            "kind": "callsign",
+            "label": "Callsign",
+            "weight": "critical",
+            "why": "Your callsign tells the controller who is taking the instruction."
+          }
+        ],
+        "hint": "Condition, clearance, condition again.",
+        "refs": [
+          {
+            "src": "CAP413",
+            "para": "4.33 to 4.34",
+            "title": "Conditional clearances",
+            "url": "https://www.caa.co.uk/publication/download/18165"
+          }
+        ],
+        "tip": "You will not hear this form from an FAA tower. If you are not sure which airplane is meant, ask.",
+        "alternates": [
+          "Behind the landing A320, line up and wait runway 24 behind, {CS}."
+        ]
+      },
+      {
+        "id": "s9",
+        "type": "hear",
+        "role": "tower",
+        "station": "Edinburgh Tower",
+        "text": "{CS}, runway 24, cleared for take-off, surface wind 230 degrees, 12 knots.",
+        "state": {
+          "lat": 55.9558,
+          "lon": -3.3552,
+          "altFt": 100,
+          "hdg": 240,
+          "ktas": 0,
+          "phase": "runway"
+        }
+      },
+      {
+        "id": "s10",
+        "type": "talk",
+        "to": "Edinburgh Tower",
+        "situation": "You are lined up with the runway clear ahead.",
+        "ideal": "Runway 24, cleared for take-off, {CS}.",
+        "elements": [
+          {
+            "kind": "callsign",
+            "label": "Callsign",
+            "weight": "critical",
+            "why": "Your callsign tells the controller who is taking the instruction."
+          },
+          {
+            "kind": "runway",
+            "value": "24",
+            "label": "Runway 24",
+            "weight": "critical",
+            "why": "Runway assignments are read back in full, including left, right or center."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "cleared for takeoff",
+              "cleared for take off",
+              "cleared takeoff"
+            ],
+            "label": "Cleared for take-off",
+            "weight": "critical",
+            "why": "Used only for the takeoff itself. Before that they say \"departure\"."
+          }
+        ],
+        "hint": "Runway, clearance, callsign.",
+        "refs": [
+          {
+            "src": "CAP413",
+            "para": "4.27 to 4.30",
+            "title": "Take-off clearance",
+            "url": "https://www.caa.co.uk/publication/download/18165"
+          }
+        ]
+      },
+      {
+        "id": "s11",
+        "type": "hear",
+        "role": "tower",
+        "station": "Edinburgh Tower",
+        "text": "{CS}, contact Edinburgh Radar 121.2.",
+        "say": "{CS}, contact Edinburgh Radar, one two one decimal two.",
+        "state": {
+          "lat": 55.945,
+          "lon": -3.41,
+          "altFt": 1500,
+          "hdg": 240,
+          "ktas": 180,
+          "phase": "climb"
+        }
+      },
+      {
+        "id": "s12",
+        "type": "talk",
+        "to": "Edinburgh Tower",
+        "situation": "They use \"decimal\" where you would say \"point\".",
+        "ideal": "Edinburgh Radar 121.2, {CS}.",
+        "elements": [
+          {
+            "kind": "callsign",
+            "label": "Callsign",
+            "weight": "critical",
+            "why": "Your callsign tells the controller who is taking the instruction."
+          },
+          {
+            "kind": "frequency",
+            "value": "121.2",
+            "label": "121.2",
+            "weight": "critical",
+            "why": "Reading the frequency back catches a wrong digit before you leave the sector."
+          }
+        ],
+        "hint": "Station, frequency, callsign.",
+        "refs": [
+          {
+            "src": "CAP413",
+            "para": "2.14",
+            "title": "Decimal",
+            "url": "https://www.caa.co.uk/publication/download/18165"
+          },
+          {
+            "src": "AIM",
+            "para": "4-2-8",
+            "title": "Figures",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+          }
+        ]
+      }
+    ],
+    "debrief": [
+      {
+        "point": "A UK taxi clearance always has a limit, normally the runway holding point.",
+        "ref": {
+          "src": "CAP413",
+          "para": "4.12",
+          "title": "Taxi instructions",
+          "url": "https://www.caa.co.uk/publication/download/18165"
+        }
+      },
+      {
+        "point": "Read back a conditional clearance in full, with the condition.",
+        "ref": {
+          "src": "CAP413",
+          "para": "4.33 to 4.34",
+          "title": "Conditional clearances",
+          "url": "https://www.caa.co.uk/publication/download/18165"
+        }
+      },
+      {
+        "point": "\"Take-off\" is said only when you are cleared to go, or when that clearance is canceled.",
+        "ref": {
+          "src": "CAP413",
+          "para": "2.67",
+          "title": "Use of the words take-off",
+          "url": "https://www.caa.co.uk/publication/download/18165"
+        }
+      }
+    ],
+    "refs": [
+      {
+        "src": "CAP413",
+        "para": "Chapter 4",
+        "title": "Aerodrome phraseology",
+        "url": "https://www.caa.co.uk/publication/download/18165"
+      }
+    ],
+    "traffic": [
+      {
+        "id": "t1",
+        "callsign": "Airbus A320",
+        "type": "Airbus A320",
+        "icon": "jet",
+        "role": "story",
+        "anchors": [
+          {
+            "step": "s6",
+            "lat": 55.96525,
+            "lon": -3.32744,
+            "altFt": 570,
+            "hdg": 239,
+            "ktas": 140,
+            "phase": "final"
+          },
+          {
+            "step": "s7",
+            "lat": 55.95163,
+            "lon": -3.36764,
+            "altFt": 135,
+            "hdg": 239,
+            "ktas": 80,
+            "phase": "runway"
+          },
+          {
+            "step": "s8",
+            "lat": 55.94727,
+            "lon": -3.3805,
+            "altFt": 135,
+            "hdg": 239,
+            "ktas": 30,
+            "phase": "runway"
+          },
+          {
+            "step": "s9",
+            "lat": 55.94663,
+            "lon": -3.3864,
+            "altFt": 135,
+            "hdg": 329,
+            "ktas": 0,
+            "phase": "taxi"
+          }
+        ],
+        "then": "taxi-clear",
+        "runway": "24"
+      }
+    ]
+  },
+  {
+    "id": "atp-oceanic-exit-icao-arrival",
+    "title": "Coasting in, and an unclear level",
+    "level": "atp",
+    "category": "oceanic",
+    "difficulty": 3,
+    "minutes": 6,
+    "summary": "Leave the ocean, untangle a level you did not hear properly, and descend on hectopascals.",
+    "skills": [
+      "oceanic exit",
+      "radar contact",
+      "flight level one hundred",
+      "qnh",
+      "hectopascals",
+      "say again"
+    ],
+    "aircraft": {
+      "callsign": "Citrus 90 Heavy",
+      "type": "Boeing 787-9",
+      "icon": "heavy",
+      "customisable": false
+    },
+    "place": {
+      "airport": "EGPH",
+      "name": "Edinburgh",
+      "chart": "none",
+      "zoom": 7
+    },
+    "route": [
+      {
+        "lat": 55.9,
+        "lon": -9.2
+      },
+      {
+        "lat": 55.93,
+        "lon": -6.8
+      },
+      {
+        "lat": 55.94,
+        "lon": -4.8
+      },
+      {
+        "lat": 56.03,
+        "lon": -3.6
+      },
+      {
+        "lat": 55.9559,
+        "lon": -3.3551
+      }
+    ],
+    "asOf": "2026-12",
+    "brief": "Boston to Edinburgh, coming off the ocean at FL370 after six hours. You are back on VHF. The transition altitude and level come from the chart and the ATIS, not from habit.",
+    "steps": [
+      {
+        "id": "s1",
+        "type": "talk",
+        "to": "Scottish Control",
+        "situation": "You are checking in on VHF for the first time, level at FL370 and still squawking 2000.",
+        "ideal": "Scottish Control, {CS}, FL370, squawking 2000.",
+        "elements": [
+          {
+            "kind": "facility",
+            "value": "Scottish Control",
+            "label": "Scottish Control",
+            "weight": "standard"
+          },
+          {
+            "kind": "callsign",
+            "label": "Callsign",
+            "weight": "critical",
+            "why": "It says who is calling."
+          },
+          {
+            "kind": "altitude",
+            "value": 37000,
+            "label": "FL370",
+            "weight": "critical",
+            "why": "It tells the controller your altitude, or the one you want or are cleared to, so a mismatch shows at once."
+          },
+          {
+            "kind": "squawk",
+            "value": "2000",
+            "label": "Squawk 2000",
+            "weight": "standard"
+          }
+        ],
+        "hint": "Station, callsign, level, code.",
+        "refs": [
+          {
+            "src": "CAP413",
+            "para": "3.26",
+            "title": "Transfer of communications",
+            "url": "https://www.caa.co.uk/publication/download/18165"
+          },
+          {
+            "src": "AC91-70",
+            "para": "6.4.3.1",
+            "title": "Transponder",
+            "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_91-70D_CHG_1.pdf"
+          }
+        ],
+        "state": {
+          "lat": 55.9,
+          "lon": -9.2,
+          "altFt": 37000,
+          "hdg": 90,
+          "ktas": 490,
+          "phase": "cruise"
+        }
+      },
+      {
+        "id": "s2",
+        "type": "hear",
+        "role": "center",
+        "station": "Scottish Control",
+        "text": "{CS}, Scottish Control, squawk 6214. When ready, descend flight level 200.",
+        "say": "{CS}, Scottish Control, squawk six two one four. When ready, descend flight level two hundred.",
+        "state": {
+          "lat": 55.93,
+          "lon": -6.8,
+          "altFt": 37000,
+          "hdg": 92,
+          "ktas": 480,
+          "phase": "cruise"
+        }
+      },
+      {
+        "id": "s3",
+        "type": "talk",
+        "to": "Scottish Control",
+        "situation": "\"When ready\" leaves the timing to you.",
+        "ideal": "Squawk 6214. When ready, descend flight level two hundred, {CS}.",
+        "elements": [
+          {
+            "kind": "callsign",
+            "label": "Callsign",
+            "weight": "critical",
+            "why": "Your callsign tells the controller who is taking the instruction."
+          },
+          {
+            "kind": "squawk",
+            "value": "6214",
+            "label": "Squawk 6214",
+            "weight": "critical",
+            "why": "A wrong code puts the wrong tag on you."
+          },
+          {
+            "kind": "altitude",
+            "value": 20000,
+            "label": "FL200",
+            "weight": "critical",
+            "why": "Altitudes are read back so a mishearing is caught before the airplane moves."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "when ready",
+              "own discretion",
+              "at our discretion"
+            ],
+            "label": "When ready",
+            "weight": "standard",
+            "why": "It tells them you may not start down yet."
+          }
+        ],
+        "hint": "Code, timing, level, callsign.",
+        "refs": [
+          {
+            "src": "CAP413",
+            "para": "2.69",
+            "title": "Items to be read back",
+            "url": "https://www.caa.co.uk/publication/download/18165"
+          },
+          {
+            "src": "CAP413",
+            "para": "3.15",
+            "title": "Level instructions",
+            "url": "https://www.caa.co.uk/publication/download/18165"
+          }
+        ]
+      },
+      {
+        "id": "s4",
+        "type": "hear",
+        "role": "center",
+        "station": "Scottish Control",
+        "text": "{CS}, descend flight level one (static).",
+        "say": "{CS}, descend flight level one.",
+        "state": {
+          "lat": 55.94,
+          "lon": -4.8,
+          "altFt": 20000,
+          "hdg": 92,
+          "ktas": 380,
+          "phase": "descent"
+        },
+        "trap": "The transmission was broken. It could have been one hundred, or one one zero."
+      },
+      {
+        "id": "s5",
+        "type": "decide",
+        "situation": "One of you heard one hundred and the other heard one one zero.",
+        "question": "What now?",
+        "options": [
+          {
+            "text": "Ask for the level again before you leave FL200",
+            "correct": true,
+            "why": "Two pilots who disagree means neither of you knows."
+          },
+          {
+            "text": "Descend to FL110, the higher one, to be safe",
+            "correct": false,
+            "why": "It may be the level of the airplane they are keeping you above."
+          },
+          {
+            "text": "Read back FL100 and see if they object",
+            "correct": false,
+            "why": "A readback is a check, not a guess. They may miss it too."
+          }
+        ],
+        "refs": [
+          {
+            "src": "14CFR",
+            "para": "91.123",
+            "title": "Compliance with ATC clearances and instructions",
+            "url": "https://www.ecfr.gov/current/title-14/section-91.123"
+          },
+          {
+            "src": "CAP413",
+            "para": "3.9",
+            "title": "Flight levels in whole hundreds",
+            "url": "https://www.caa.co.uk/publication/download/18165"
+          }
+        ]
+      },
+      {
+        "id": "s6",
+        "type": "talk",
+        "to": "Scottish Control",
+        "situation": "You are still at FL200 and need the level repeated.",
+        "ideal": "Scottish Control, {CS}, say again level. Maintaining flight level two hundred.",
+        "elements": [
+          {
+            "kind": "callsign",
+            "label": "Callsign",
+            "weight": "critical",
+            "why": "Your callsign tells the controller who is taking the instruction."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "say again",
+              "confirm level",
+              "verify level",
+              "repeat the level",
+              "confirm cleared level"
+            ],
+            "label": "Say again",
+            "weight": "critical",
+            "why": "\"Say again\" is understood everywhere. \"What was that\" is not."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "level",
+              "altitude",
+              "cleared level"
+            ],
+            "label": "Level",
+            "weight": "standard",
+            "why": "Naming the missing item gets you a short answer."
+          },
+          {
+            "kind": "altitude",
+            "value": 20000,
+            "label": "Maintaining FL200",
+            "weight": "standard"
+          }
+        ],
+        "hint": "Ask for only what you missed.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-4-7",
+            "title": "Pilot Responsibility upon Clearance Issuance",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+          }
+        ],
+        "tip": "When an accent or a poor radio gives you trouble, use standard words, slow down, and ask for one item at a time."
+      },
+      {
+        "id": "s7",
+        "type": "hear",
+        "role": "center",
+        "station": "Scottish Control",
+        "text": "{CS}, I say again, descend flight level 100.",
+        "say": "{CS}, I say again, descend flight level one hundred, one zero zero."
+      },
+      {
+        "id": "s8",
+        "type": "talk",
+        "to": "Scottish Control",
+        "situation": "Now you both agree.",
+        "ideal": "Descend flight level one hundred, {CS}.",
+        "elements": [
+          {
+            "kind": "callsign",
+            "label": "Callsign",
+            "weight": "critical",
+            "why": "Your callsign tells the controller who is taking the instruction."
+          },
+          {
+            "kind": "altitude",
+            "value": 10000,
+            "label": "FL100",
+            "weight": "critical",
+            "why": "This was the item in doubt."
+          }
+        ],
+        "hint": "The level and your callsign.",
+        "refs": [
+          {
+            "src": "CAP413",
+            "para": "3.9",
+            "title": "Flight levels in whole hundreds",
+            "url": "https://www.caa.co.uk/publication/download/18165"
+          }
+        ],
+        "alternates": [
+          "Descend flight level 100, {CS}."
+        ]
+      },
+      {
+        "id": "s9",
+        "type": "hear",
+        "role": "approach",
+        "station": "Edinburgh Radar",
+        "text": "{CS}, descend to altitude 4,000 feet, QNH 998 hectopascals. Vectoring ILS approach runway 24.",
+        "state": {
+          "lat": 56.03,
+          "lon": -3.6,
+          "altFt": 10000,
+          "hdg": 95,
+          "ktas": 250,
+          "phase": "descent"
+        }
+      },
+      {
+        "id": "s10",
+        "type": "decide",
+        "situation": "You fly with inches at home.",
+        "question": "What do you set?",
+        "options": [
+          {
+            "text": "998 hectopascals, after both pilots have changed the units and cross-checked",
+            "correct": true,
+            "why": "It is 29.47 inches."
+          },
+          {
+            "text": "29.98 inches",
+            "correct": false,
+            "why": "That is 1015 hectopascals. You would be about 460 feet lower than your altimeter says."
+          },
+          {
+            "text": "1013, the standard setting",
+            "correct": false,
+            "why": "You have been cleared to an altitude on QNH, so QNH is what you set."
+          }
+        ],
+        "refs": [
+          {
+            "src": "CAP413",
+            "para": "3.4",
+            "title": "Pressure settings below 1000",
+            "url": "https://www.caa.co.uk/publication/download/18165"
+          }
+        ]
+      },
+      {
+        "id": "s11",
+        "type": "talk",
+        "to": "Edinburgh Radar",
+        "situation": "The setting is below 1000, so the units matter.",
+        "ideal": "Descend to altitude 4,000 feet, QNH 998 hectopascals. Vectors ILS runway 24, {CS}.",
+        "elements": [
+          {
+            "kind": "callsign",
+            "label": "Callsign",
+            "weight": "critical",
+            "why": "Your callsign tells the controller who is taking the instruction."
+          },
+          {
+            "kind": "altitude",
+            "value": 4000,
+            "label": "4,000 feet",
+            "weight": "critical",
+            "why": "Altitudes are read back so a mishearing is caught before the airplane moves."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "qnh",
+              "q n h",
+              "setting"
+            ],
+            "label": "QNH",
+            "weight": "standard"
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "nine nine eight",
+              "niner niner eight",
+              "qnh nine nine eight"
+            ],
+            "label": "QNH 998",
+            "weight": "critical",
+            "why": "A wrong setting near the ground is a terrain problem."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "hectopascals",
+              "hectopascal",
+              "hecto pascals"
+            ],
+            "label": "Hectopascals",
+            "weight": "standard",
+            "why": "Below 1000 the units are always said, so it cannot be heard as inches."
+          },
+          {
+            "kind": "runway",
+            "value": "24",
+            "label": "Runway 24",
+            "weight": "standard"
+          }
+        ],
+        "hint": "Altitude, setting with units, approach, callsign.",
+        "refs": [
+          {
+            "src": "CAP413",
+            "para": "2.69",
+            "title": "Items to be read back",
+            "url": "https://www.caa.co.uk/publication/download/18165"
+          },
+          {
+            "src": "CAP413",
+            "para": "3.4",
+            "title": "Pressure settings below 1000",
+            "url": "https://www.caa.co.uk/publication/download/18165"
+          }
+        ]
+      }
+    ],
+    "debrief": [
+      {
+        "point": "In the UK \"one hundred\" is used for FL100 so that it does not sound like FL110.",
+        "ref": {
+          "src": "CAP413",
+          "para": "3.9",
+          "title": "Flight levels in whole hundreds",
+          "url": "https://www.caa.co.uk/publication/download/18165"
+        }
+      },
+      {
+        "point": "They say \"descend to altitude\" with QNH, and drop \"to\" for flight levels.",
+        "ref": {
+          "src": "CAP413",
+          "para": "3.9",
+          "title": "Level instructions",
+          "url": "https://www.caa.co.uk/publication/download/18165"
+        }
+      },
+      {
+        "point": "Below 1000, \"hectopascals\" is part of the setting.",
+        "ref": {
+          "src": "CAP413",
+          "para": "3.4",
+          "title": "Pressure settings below 1000",
+          "url": "https://www.caa.co.uk/publication/download/18165"
+        }
+      }
+    ],
+    "refs": [
+      {
+        "src": "CAP413",
+        "para": "Chapters 2 and 3",
+        "title": "General procedures",
+        "url": "https://www.caa.co.uk/publication/download/18165"
+      }
+    ]
+  }
+]

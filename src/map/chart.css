@@ -1,0 +1,36 @@
+.chart { position: absolute; inset: 0; overflow: hidden; background: var(--c-paper); isolation: isolate; user-select: none; -webkit-user-select: none; }
+.chart .chart-gl { position: absolute; inset: 0; width: 100%; height: 100%; font: inherit; }
+.chart-gl canvas:focus-visible { outline: 3px solid var(--c-ink); outline-offset: -4px; }
+.chart-rings { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.chart-plane { position: absolute; left: 0; top: 0; width: 0; height: 0; pointer-events: none; will-change: transform; color: var(--c-you); --casing: var(--c-panel); --size: 1; transition: opacity 180ms ease-out; }
+.chart-plane > span { position: absolute; display: block; transform: translate(-50%, -50%) scale(var(--size)); transition: transform 240ms ease-out; }
+
+/* Other traffic: plain ink, never blue or magenta, so the two voices keep their colours */
+.chart-traffic { position: absolute; left: 0; top: 0; width: 0; height: 0; color: var(--c-ink); --casing: var(--c-panel); --size: 1; --turn: 0deg; will-change: transform; }
+.chart-traffic[data-open] { z-index: 1; }
+.chart-traffic button { position: absolute; left: -22px; top: -22px; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: none; color: inherit; cursor: pointer; touch-action: manipulation; }
+.chart-traffic button > span { position: absolute; left: 50%; top: 50%; display: block; transform: translate(-50%, -50%) rotate(var(--turn)) scale(var(--size)); }
+.chart-traffic button:focus-visible { outline: 3px solid var(--c-ink); outline-offset: -2px; }
+.chart-traffic p { position: absolute; left: 20px; top: 0; transform: translateY(-50%); margin: 0; padding: 6px 10px 7px; border-radius: 9px; background: var(--c-panel); white-space: nowrap; font: 400 13px/1.4 'B612', sans-serif; font-variant-numeric: tabular-nums; pointer-events: none; }
+.chart-traffic[data-side='left'] p { left: auto; right: 20px; }
+.chart-traffic p b { display: block; font: 600 15px/1.25 'Jost Variable', sans-serif; }
+.chart-traffic p span { display: block; }
+.chart-traffic[data-noted] button::after { content: ''; position: absolute; inset: 3px; border: 2px solid var(--c-ink); border-radius: 50%; box-shadow: 0 0 0 1.5px var(--c-panel); animation: chart-note 2.2s ease-out both; }
+@keyframes chart-note { 0% { opacity: 0; transform: scale(1.5); } 15% { opacity: 0.9; transform: scale(1); } 65% { opacity: 0.9; } 100% { opacity: 0; } }
+
+.chart-marker { position: absolute; left: 0; top: 0; width: 0; height: 0; padding: 0; border: 0; background: none; color: var(--c-ink); font: 600 14px/1.1 'Jost Variable', sans-serif; }
+button.chart-marker { cursor: pointer; }
+/* 44 px target centred on the point, whatever size the symbol is */
+.chart-marker::before { content: ''; position: absolute; left: -22px; top: -22px; width: 44px; height: 44px; border-radius: 50%; }
+.chart-marker svg { position: absolute; left: -13px; top: -13px; width: 26px; height: 26px; overflow: visible; pointer-events: none; }
+.chart-marker span { position: absolute; left: 15px; top: 0; transform: translateY(-50%); white-space: nowrap; padding: 3px 7px; border-radius: 7px; background: var(--c-panel); }
+.chart-marker:focus-visible { outline: none; }
+.chart-marker:focus-visible::before { outline: 3px solid var(--c-ink); outline-offset: -2px; }
+
+.chart-recenter { position: absolute; height: 48px; padding: 0 18px 0 14px; display: flex; align-items: center; gap: 8px; border: 0; border-radius: 24px; background: var(--c-panel); color: var(--c-ink); font: 500 16px/1 'Jost Variable', sans-serif; cursor: pointer; animation: chart-in 180ms ease-out; touch-action: manipulation; }
+.chart-recenter:focus-visible { outline: 3px solid var(--c-ink); outline-offset: 2px; }
+.chart-recenter:active { transform: scale(0.97); }
+.chart-credit { position: absolute; margin: 0; padding: 1px 6px; border-radius: 6px; background: color-mix(in srgb, var(--c-paper) 78%, transparent); color: var(--c-ink); font: 400 13px/1.35 'B612', sans-serif; pointer-events: none; }
+@keyframes chart-in { from { opacity: 0; transform: translateY(6px); } }
+@media (prefers-reduced-motion: reduce) { .chart-recenter { animation: none; } .chart-plane > span { transition: none; } .chart-traffic[data-noted] button::after { animation: none; } }
+@media (forced-colors: active) { .chart-marker span, .chart-traffic p, .chart-recenter { border: 1px solid; } }

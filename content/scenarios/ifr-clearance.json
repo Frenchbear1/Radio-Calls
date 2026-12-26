@@ -1,0 +1,5253 @@
+[
+  {
+    "id": "ifr-clearance-craft-as-filed",
+    "title": "Copy a cleared-as-filed clearance",
+    "level": "instrument",
+    "category": "clearance",
+    "difficulty": 1,
+    "minutes": 4,
+    "summary": "Call for an IFR clearance at Madison, copy the five parts and read them back.",
+    "skills": [
+      "craft",
+      "cleared as filed",
+      "clearance delivery",
+      "readback",
+      "initial altitude"
+    ],
+    "aircraft": {
+      "callsign": "Skyhawk 738VT",
+      "short": "Skyhawk 8VT",
+      "type": "Cessna 172S",
+      "icon": "single",
+      "customisable": true
+    },
+    "place": {
+      "airport": "KMSN",
+      "name": "Dane County Regional-Truax Field",
+      "chart": "ifr-low",
+      "zoom": 11
+    },
+    "route": [
+      {
+        "lat": 43.1385,
+        "lon": -89.3365
+      },
+      {
+        "lat": 44.4835,
+        "lon": -88.1308
+      }
+    ],
+    "asOf": "2026-12",
+    "brief": "You filed Madison to Green Bay, direct, at 5,000. The engine is running, you have ATIS C and a pen.",
+    "steps": [
+      {
+        "id": "s1",
+        "type": "talk",
+        "state": {
+          "lat": 43.1385,
+          "lon": -89.3365,
+          "altFt": 887,
+          "hdg": 180,
+          "phase": "ramp"
+        },
+        "freq": "121.625",
+        "to": "Madison Clearance",
+        "situation": "You are on the general aviation ramp with information C and want your IFR clearance to Green Bay.",
+        "ideal": "Madison Clearance, {CS}, at the ramp with information C, IFR to Green Bay, ready to copy.",
+        "alternates": [
+          "Madison Clearance, {CS}, ramp, information C, request IFR clearance to Green Bay."
+        ],
+        "elements": [
+          {
+            "kind": "facility",
+            "value": "Madison Clearance",
+            "label": "Madison Clearance",
+            "weight": "standard",
+            "why": "Naming the facility tells everyone who the call is for."
+          },
+          {
+            "kind": "callsign",
+            "label": "Callsign",
+            "weight": "critical",
+            "why": "Give the full callsign on the first call to any facility."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "ifr",
+              "instrument",
+              "instrument flight rules",
+              "request clearance",
+              "clearance to green bay",
+              "pick up our clearance"
+            ],
+            "label": "IFR",
+            "weight": "standard",
+            "why": "The controller is looking for an IFR strip."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "green bay"
+            ],
+            "label": "Destination",
+            "weight": "critical",
+            "why": "Destination confirms they have the right flight plan."
+          },
+          {
+            "kind": "atis",
+            "value": "C",
+            "label": "Information C",
+            "weight": "nice",
+            "why": "Saves the controller asking whether you have the weather."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "ready to copy",
+              "ready for clearance",
+              "clearance",
+              "ready to write"
+            ],
+            "label": "Ready to copy",
+            "weight": "nice"
+          }
+        ],
+        "hint": "Who you are, where you are, IFR, and where you are going.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "5-2-6",
+            "title": "Abbreviated IFR Departure Clearance (Cleared...as Filed) Procedures",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_2.html"
+          },
+          {
+            "src": "AIM",
+            "para": "4-2-3",
+            "title": "Contact Procedures",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+          }
+        ]
+      },
+      {
+        "id": "s2",
+        "type": "hear",
+        "freq": "121.625",
+        "role": "clearance",
+        "station": "Madison Clearance",
+        "text": "{CS}, Madison Clearance, cleared to Green Bay Austin Straubel Airport as filed. Climb and maintain 3,000, expect 5,000 10 minutes after departure. Departure frequency 135.45, squawk 4271."
+      },
+      {
+        "id": "s3",
+        "type": "talk",
+        "freq": "121.625",
+        "to": "Madison Clearance",
+        "situation": "You have the whole clearance on paper. Give it back in the order you received it.",
+        "ideal": "{CS}, cleared to Green Bay as filed, climb and maintain 3,000, expect 5,000 10 minutes after departure, departure 135.45, squawk 4271.",
+        "alternates": [
+          "Cleared to Green Bay as filed, maintain 3,000, expect 5,000 in 10 minutes, 135.45, squawk 4271, {CS}."
+        ],
+        "elements": [
+          {
+            "kind": "callsign",
+            "label": "Callsign",
+            "weight": "critical",
+            "why": "The controller has to know which aircraft answered."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "green bay",
+              "austin straubel",
+              "straubel"
+            ],
+            "label": "Clearance limit",
+            "weight": "standard",
+            "why": "The clearance limit is how far you may go."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "as filed"
+            ],
+            "label": "As filed",
+            "weight": "standard",
+            "why": "It confirms you will fly the filed route."
+          },
+          {
+            "kind": "altitude",
+            "value": 3000,
+            "label": "Maintain 3,000",
+            "weight": "critical",
+            "why": "This is the altitude you will climb to and stop at."
+          },
+          {
+            "kind": "altitude",
+            "value": 5000,
+            "label": "Expect 5,000",
+            "weight": "standard",
+            "why": "You would use this if the radios failed."
+          },
+          {
+            "kind": "frequency",
+            "value": "135.45",
+            "label": "135.45",
+            "weight": "standard",
+            "why": "Reading the frequency back catches a wrong digit before you leave this controller."
+          },
+          {
+            "kind": "squawk",
+            "value": "4271",
+            "label": "Squawk 4271",
+            "weight": "critical",
+            "why": "The wrong code tags you as someone else."
+          }
+        ],
+        "hint": "Limit, route, altitude, frequency, transponder.",
+        "tip": "Write C R A F T down the page before you call. The controller speaks in that order.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-4-7",
+            "title": "Pilot Responsibility upon Clearance Issuance",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+          },
+          {
+            "src": "AIM",
+            "para": "5-2-6",
+            "title": "Abbreviated IFR Departure Clearance (Cleared...as Filed) Procedures",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_2.html"
+          }
+        ]
+      },
+      {
+        "id": "s4",
+        "type": "hear",
+        "freq": "121.625",
+        "role": "clearance",
+        "station": "Madison Clearance",
+        "text": "{CS}, readback correct. Contact Madison Ground 121.9 when ready to taxi."
+      },
+      {
+        "id": "s5",
+        "type": "decide",
+        "state": {
+          "lat": 43.6093,
+          "lon": -88.9145,
+          "altFt": 3000,
+          "hdg": 30,
+          "ktas": 115,
+          "phase": "cruise"
+        },
+        "freq": "135.45",
+        "situation": "Fifteen minutes after takeoff you are in cloud, level at 3,000, and the radios have failed. No one had cleared you higher.",
+        "question": "Which altitude do you fly, if the minimum IFR altitude here is below 3,000?",
+        "options": [
+          {
+            "text": "3,000, because it was the last altitude assigned",
+            "correct": false,
+            "why": "The assigned altitude is only one of three to compare."
+          },
+          {
+            "text": "5,000, because you were told to expect it and it is the highest of the three",
+            "correct": true,
+            "why": "You fly the highest of assigned, minimum IFR, and expected altitude for the segment."
+          },
+          {
+            "text": "Any VFR altitude until the approach",
+            "correct": false,
+            "why": "You are in cloud, so the IFR rule applies."
+          }
+        ],
+        "refs": [
+          {
+            "src": "14CFR",
+            "para": "91.185",
+            "title": "IFR operations: Two-way radio communications failure",
+            "url": "https://www.ecfr.gov/current/title-14/section-91.185"
+          }
+        ]
+      }
+    ],
+    "debrief": [
+      {
+        "point": "Limit, route, altitude, frequency, transponder: copy and read back in that order.",
+        "ref": {
+          "src": "AIM",
+          "para": "4-4-7",
+          "title": "Pilot Responsibility upon Clearance Issuance",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+        }
+      },
+      {
+        "point": "As filed covers the route only. The altitude is always stated separately.",
+        "ref": {
+          "src": "AIM",
+          "para": "5-2-6",
+          "title": "Abbreviated IFR Departure Clearance (Cleared...as Filed) Procedures",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_2.html"
+        }
+      },
+      {
+        "point": "The expected altitude matters if you lose communication.",
+        "ref": {
+          "src": "14CFR",
+          "para": "91.185",
+          "title": "IFR operations: Two-way radio communications failure",
+          "url": "https://www.ecfr.gov/current/title-14/section-91.185"
+        }
+      }
+    ],
+    "refs": [
+      {
+        "src": "AIM",
+        "para": "5-2-6",
+        "title": "Abbreviated IFR Departure Clearance (Cleared...as Filed) Procedures",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_2.html"
+      },
+      {
+        "src": "AIM",
+        "para": "4-4-7",
+        "title": "Pilot Responsibility upon Clearance Issuance",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+      },
+      {
+        "src": "14CFR",
+        "para": "91.185",
+        "title": "IFR operations: Two-way radio communications failure",
+        "url": "https://www.ecfr.gov/current/title-14/section-91.185"
+      }
+    ]
+  },
+  {
+    "id": "ifr-clearance-tower-en-route",
+    "title": "Request a tower en route clearance",
+    "level": "instrument",
+    "category": "clearance",
+    "difficulty": 1,
+    "minutes": 4,
+    "summary": "No flight plan on file. Ask Santa Barbara for a tower en route clearance down the coast to Santa Monica.",
+    "skills": [
+      "tower en route",
+      "tec",
+      "short ifr flight",
+      "southern california"
+    ],
+    "aircraft": {
+      "callsign": "Skyhawk 9641L",
+      "short": "Skyhawk 41L",
+      "type": "Cessna 172S",
+      "icon": "single",
+      "customisable": true
+    },
+    "place": {
+      "airport": "KSBA",
+      "name": "Santa Barbara Municipal Airport",
+      "chart": "ifr-low",
+      "zoom": 8
+    },
+    "route": [
+      {
+        "lat": 34.4305,
+        "lon": -119.8365
+      },
+      {
+        "lat": 34.1151,
+        "lon": -119.0495
+      },
+      {
+        "lat": 34.0102,
+        "lon": -118.4567
+      },
+      {
+        "lat": 34.0158,
+        "lon": -118.4513
+      }
+    ],
+    "asOf": "2026-12",
+    "brief": "Tower en route control strings together approach controls for short, low flights. Published routes for this area are in the Chart Supplement, so check there for the current one. The route in this exercise is simplified.",
+    "steps": [
+      {
+        "id": "s1",
+        "type": "talk",
+        "state": {
+          "lat": 34.4305,
+          "lon": -119.8365,
+          "altFt": 13,
+          "hdg": 70,
+          "phase": "ramp"
+        },
+        "freq": "132.9",
+        "to": "Santa Barbara Clearance",
+        "situation": "You are at the ramp with information L, aircraft type Cessna 172 slant golf. You want to go IFR to Santa Monica without talking to a center.",
+        "ideal": "Santa Barbara Clearance, {CS}, Cessna 172 slant G, at the ramp with information L, request tower en route to Santa Monica.",
+        "elements": [
+          {
+            "kind": "facility",
+            "value": "Santa Barbara Clearance",
+            "label": "Santa Barbara Clearance",
+            "weight": "standard",
+            "why": "Naming the facility tells everyone who the call is for."
+          },
+          {
+            "kind": "callsign",
+            "label": "Callsign",
+            "weight": "critical",
+            "why": "It says who is calling."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "tower en route",
+              "tower enroute",
+              "tec",
+              "tower in route",
+              "tower on route"
+            ],
+            "label": "Tower en route",
+            "weight": "critical",
+            "why": "This is what tells the controller there may be no flight plan to look for."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "santa monica"
+            ],
+            "label": "Destination",
+            "weight": "critical",
+            "why": "It lets the controller find the right flight plan."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "slant",
+              "cessna",
+              "golf"
+            ],
+            "label": "Type and equipment",
+            "weight": "standard",
+            "why": "With nothing on file, they need your type and equipment to build a strip."
+          },
+          {
+            "kind": "atis",
+            "value": "L",
+            "label": "Information L",
+            "weight": "nice",
+            "why": "Saves the controller asking whether you have the weather."
+          }
+        ],
+        "hint": "Name the service and the destination, and give your type.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-1-19",
+            "title": "Tower En Route Control (TEC)",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_1.html"
+          },
+          {
+            "src": "AIM",
+            "para": "4-2-3",
+            "title": "Contact Procedures",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+          }
+        ]
+      },
+      {
+        "id": "s2",
+        "type": "hear",
+        "freq": "132.9",
+        "role": "clearance",
+        "station": "Santa Barbara Clearance",
+        "text": "{CS}, Santa Barbara Clearance, cleared to Santa Monica Airport, Santa Barbara Five departure, radar vectors Ventura, direct Santa Monica VOR, direct. Maintain 3,000, expect 5,000 5 minutes after departure. Departure frequency 120.55, squawk 4617."
+      },
+      {
+        "id": "s3",
+        "type": "talk",
+        "freq": "132.9",
+        "to": "Santa Barbara Clearance",
+        "situation": "It came quickly, but it is a normal IFR clearance.",
+        "ideal": "{CS}, cleared to Santa Monica, Santa Barbara Five departure, radar vectors Ventura, direct Santa Monica VOR, direct, maintain 3,000, expect 5,000 5 minutes after departure, 120.55, squawk 4617.",
+        "elements": [
+          {
+            "kind": "callsign",
+            "label": "Callsign",
+            "weight": "critical",
+            "why": "The controller has to know which aircraft answered."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "santa barbara five",
+              "santa barbara departure"
+            ],
+            "label": "Santa Barbara Five",
+            "weight": "standard"
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "ventura"
+            ],
+            "label": "Vectors Ventura",
+            "weight": "critical",
+            "why": "You filed nothing, so this is the only route you have."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "santa monica"
+            ],
+            "label": "Santa Monica",
+            "weight": "standard"
+          },
+          {
+            "kind": "altitude",
+            "value": 3000,
+            "label": "Maintain 3,000",
+            "weight": "critical",
+            "why": "The controller can only catch a misheard altitude if you say it back."
+          },
+          {
+            "kind": "altitude",
+            "value": 5000,
+            "label": "Expect 5,000",
+            "weight": "standard"
+          },
+          {
+            "kind": "frequency",
+            "value": "120.55",
+            "label": "120.55",
+            "weight": "standard",
+            "why": "Reading the frequency back catches a wrong digit before you leave this controller."
+          },
+          {
+            "kind": "squawk",
+            "value": "4617",
+            "label": "Squawk 4617",
+            "weight": "critical",
+            "why": "The wrong code tags you as someone else."
+          }
+        ],
+        "hint": "Full route readback, because nothing was filed.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-4-7",
+            "title": "Pilot Responsibility upon Clearance Issuance",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+          }
+        ]
+      },
+      {
+        "id": "s4",
+        "type": "hear",
+        "freq": "132.9",
+        "role": "clearance",
+        "station": "Santa Barbara Clearance",
+        "text": "{CS}, readback correct. Contact ground 121.7 when ready to taxi."
+      },
+      {
+        "id": "s5",
+        "type": "decide",
+        "freq": "132.9",
+        "situation": "A friend with a light jet wants to do the same thing to San Diego at 11,000.",
+        "question": "What do you tell them?",
+        "options": [
+          {
+            "text": "It is meant mainly for non-turbojets at 10,000 and below, on short flights",
+            "correct": true,
+            "why": "That is the audience the program was built for. Two hours or less is the suggested length."
+          },
+          {
+            "text": "It gets you there ahead of other IFR traffic",
+            "correct": false,
+            "why": "You take the same delays as everyone else."
+          },
+          {
+            "text": "It needs special equipment on board",
+            "correct": false,
+            "why": "No special equipment or procedure is needed."
+          }
+        ],
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-1-19",
+            "title": "Tower En Route Control (TEC)",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_1.html"
+          }
+        ]
+      }
+    ],
+    "debrief": [
+      {
+        "point": "Tower en route is IFR within linked approach controls, usually at 10,000 or below.",
+        "ref": {
+          "src": "AIM",
+          "para": "4-1-19",
+          "title": "Tower En Route Control (TEC)",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_1.html"
+        }
+      },
+      {
+        "point": "If you file, put TEC in the remarks.",
+        "ref": {
+          "src": "AIM",
+          "para": "4-1-19",
+          "title": "Tower En Route Control (TEC)",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_1.html"
+        }
+      },
+      {
+        "point": "Look up the current route before you call so the clearance holds no surprises."
+      }
+    ],
+    "refs": [
+      {
+        "src": "AIM",
+        "para": "4-1-19",
+        "title": "Tower En Route Control (TEC)",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_1.html"
+      },
+      {
+        "src": "AIM",
+        "para": "4-4-7",
+        "title": "Pilot Responsibility upon Clearance Issuance",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+      }
+    ]
+  },
+  {
+    "id": "ifr-clearance-full-route",
+    "title": "Ask for a full route clearance after a flight plan change",
+    "level": "instrument",
+    "category": "clearance",
+    "difficulty": 2,
+    "minutes": 5,
+    "summary": "Your flight plan was amended just before departure. Get the whole route and read it back.",
+    "skills": [
+      "full route clearance",
+      "amended flight plan",
+      "victor airway",
+      "readback"
+    ],
+    "aircraft": {
+      "callsign": "Archer 4527K",
+      "short": "Archer 27K",
+      "type": "Piper PA-28-181",
+      "icon": "single",
+      "customisable": true
+    },
+    "place": {
+      "airport": "KVRB",
+      "name": "Vero Beach Regional Airport",
+      "chart": "ifr-low",
+      "zoom": 7
+    },
+    "route": [
+      {
+        "lat": 27.6535,
+        "lon": -80.4165
+      },
+      {
+        "lat": 28.1053,
+        "lon": -80.6353
+      },
+      {
+        "lat": 29.3033,
+        "lon": -81.1127
+      },
+      {
+        "lat": 31.0505,
+        "lon": -81.446
+      },
+      {
+        "lat": 32.1463,
+        "lon": -81.1991
+      },
+      {
+        "lat": 32.1276,
+        "lon": -81.2021
+      }
+    ],
+    "asOf": "2026-12",
+    "brief": "You first filed Vero Beach to Savannah direct at 8,000. Twenty minutes ago you refiled over the airways, and the system may still hold the old plan.",
+    "steps": [
+      {
+        "id": "s1",
+        "type": "talk",
+        "state": {
+          "lat": 27.6535,
+          "lon": -80.4165,
+          "altFt": 24,
+          "hdg": 300,
+          "phase": "ramp"
+        },
+        "freq": "134.975",
+        "to": "Vero Beach Clearance",
+        "situation": "You are parked at the terminal ramp with information H. The flight plan to Savannah has been changed, so you do not want the short version.",
+        "ideal": "Vero Beach Clearance, {CS}, at the terminal ramp with information H, IFR to Savannah, flight plan has been amended, request full route clearance.",
+        "alternates": [
+          "Vero Beach Clearance, {CS}, IFR to Savannah, information H, we refiled, request a full route clearance."
+        ],
+        "elements": [
+          {
+            "kind": "facility",
+            "value": "Vero Beach Clearance",
+            "label": "Vero Beach Clearance",
+            "weight": "standard",
+            "why": "Naming the facility tells everyone who the call is for."
+          },
+          {
+            "kind": "callsign",
+            "label": "Callsign",
+            "weight": "critical",
+            "why": "It says who is calling."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "savannah"
+            ],
+            "label": "Destination",
+            "weight": "critical",
+            "why": "It lets the controller find the right flight plan."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "amended",
+              "changed",
+              "refiled",
+              "revised",
+              "new flight plan"
+            ],
+            "label": "Plan was changed",
+            "weight": "critical",
+            "why": "An as-filed clearance is not usable if the plan changed. The controller may be looking at the old one."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "full route",
+              "full route clearance",
+              "whole route",
+              "entire route",
+              "complete route",
+              "full clearance"
+            ],
+            "label": "Full route clearance",
+            "weight": "critical",
+            "why": "This is how you ask to hear every fix."
+          },
+          {
+            "kind": "atis",
+            "value": "H",
+            "label": "Information H",
+            "weight": "nice",
+            "why": "Saves the controller asking whether you have the weather."
+          }
+        ],
+        "hint": "Say that the plan changed, then name the kind of clearance you need.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "5-2-6",
+            "title": "Abbreviated IFR Departure Clearance (Cleared...as Filed) Procedures",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_2.html"
+          }
+        ]
+      },
+      {
+        "id": "s2",
+        "type": "hear",
+        "freq": "134.975",
+        "role": "clearance",
+        "station": "Vero Beach Clearance",
+        "text": "{CS}, Vero Beach Clearance, cleared to Savannah Hilton Head Airport via radar vectors Melbourne, V3 Savannah, direct. Climb and maintain 2,000, expect 8,000 10 minutes after departure. Departure frequency 123.625, squawk 3344."
+      },
+      {
+        "id": "s3",
+        "type": "talk",
+        "freq": "134.975",
+        "to": "Vero Beach Clearance",
+        "situation": "You have it all written down. The route matches the plan you refiled.",
+        "ideal": "{CS}, cleared to Savannah via radar vectors Melbourne, V3 Savannah, direct. Climb and maintain 2,000, expect 8,000 10 minutes after departure, 123.625, squawk 3344.",
+        "elements": [
+          {
+            "kind": "callsign",
+            "label": "Callsign",
+            "weight": "critical",
+            "why": "The controller has to know which aircraft answered."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "vectors melbourne",
+              "vectors to melbourne",
+              "melbourne"
+            ],
+            "label": "Radar vectors Melbourne",
+            "weight": "critical",
+            "why": "The route changed, so each part of it needs to come back."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "victor three",
+              "v three"
+            ],
+            "label": "Victor 3",
+            "weight": "critical",
+            "why": "The airway is the part that differs from your first plan."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "savannah"
+            ],
+            "label": "Savannah direct",
+            "weight": "standard"
+          },
+          {
+            "kind": "altitude",
+            "value": 2000,
+            "label": "Maintain 2,000",
+            "weight": "critical",
+            "why": "The controller can only catch a misheard altitude if you say it back."
+          },
+          {
+            "kind": "altitude",
+            "value": 8000,
+            "label": "Expect 8,000",
+            "weight": "standard"
+          },
+          {
+            "kind": "frequency",
+            "value": "123.625",
+            "label": "123.625",
+            "weight": "standard",
+            "why": "Reading the frequency back catches a wrong digit before you leave this controller."
+          },
+          {
+            "kind": "squawk",
+            "value": "3344",
+            "label": "Squawk 3344",
+            "weight": "critical",
+            "why": "The wrong code tags you as someone else."
+          }
+        ],
+        "hint": "Read every route element, in order, then altitude, frequency and code.",
+        "tip": "Trace the route on the chart as you read it. A fix that does not connect is easier to fix on the ramp.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-4-7",
+            "title": "Pilot Responsibility upon Clearance Issuance",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+          },
+          {
+            "src": "AIM",
+            "para": "5-2-6",
+            "title": "Abbreviated IFR Departure Clearance (Cleared...as Filed) Procedures",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_2.html"
+          }
+        ]
+      },
+      {
+        "id": "s4",
+        "type": "hear",
+        "situation": "The controller wants to be certain the new plan is the one you will fly.",
+        "freq": "134.975",
+        "role": "clearance",
+        "station": "Vero Beach Clearance",
+        "text": "{cs}, readback correct. Verify your route after Melbourne."
+      },
+      {
+        "id": "s5",
+        "type": "talk",
+        "freq": "134.975",
+        "to": "Vero Beach Clearance",
+        "situation": "Confirm only what was asked.",
+        "ideal": "After Melbourne, V3 Savannah, then direct, {cs}.",
+        "elements": [
+          {
+            "kind": "callsign",
+            "label": "Callsign",
+            "weight": "critical",
+            "why": "The controller has to know which aircraft answered."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "victor three",
+              "v three"
+            ],
+            "label": "Victor 3",
+            "weight": "critical",
+            "why": "This is the point of the question."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "savannah"
+            ],
+            "label": "Savannah",
+            "weight": "critical",
+            "why": "It is where you leave the airway."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "direct"
+            ],
+            "label": "Direct",
+            "weight": "standard"
+          }
+        ],
+        "allowShortCallsign": true,
+        "hint": "One airway, one fix, then the airport.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-4-7",
+            "title": "Pilot Responsibility upon Clearance Issuance",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+          },
+          {
+            "src": "7110.65",
+            "para": "2-4-3",
+            "title": "Pilot Acknowledgment/Readback",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap2_section_4.html"
+          }
+        ]
+      }
+    ],
+    "debrief": [
+      {
+        "point": "You may not accept as filed if the route or destination was changed after filing.",
+        "ref": {
+          "src": "AIM",
+          "para": "5-2-6",
+          "title": "Abbreviated IFR Departure Clearance (Cleared...as Filed) Procedures",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_2.html"
+        }
+      },
+      {
+        "point": "Tell clearance delivery on the first call that the plan was amended.",
+        "ref": {
+          "src": "AIM",
+          "para": "5-2-6",
+          "title": "Abbreviated IFR Departure Clearance (Cleared...as Filed) Procedures",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_2.html"
+        }
+      },
+      {
+        "point": "Check the full route against the box and the chart before taxi."
+      }
+    ],
+    "refs": [
+      {
+        "src": "AIM",
+        "para": "5-2-6",
+        "title": "Abbreviated IFR Departure Clearance (Cleared...as Filed) Procedures",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_2.html"
+      },
+      {
+        "src": "AIM",
+        "para": "4-4-7",
+        "title": "Pilot Responsibility upon Clearance Issuance",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+      }
+    ]
+  },
+  {
+    "id": "ifr-clearance-amended-on-the-ground",
+    "title": "Rewrite an amended clearance during the run-up",
+    "level": "instrument",
+    "category": "clearance",
+    "difficulty": 2,
+    "minutes": 5,
+    "summary": "Ground changes your route and code at Monterey. Copy the change, read it back, brief it again.",
+    "skills": [
+      "amended clearance",
+      "change route to read",
+      "new squawk",
+      "readback"
+    ],
+    "aircraft": {
+      "callsign": "Bonanza 5536D",
+      "short": "Bonanza 36D",
+      "type": "Beechcraft A36",
+      "icon": "single",
+      "customisable": true
+    },
+    "place": {
+      "airport": "KMRY",
+      "name": "Monterey Regional Airport",
+      "chart": "ifr-low",
+      "zoom": 8
+    },
+    "route": [
+      {
+        "lat": 36.5868,
+        "lon": -121.8482
+      },
+      {
+        "lat": 36.1813,
+        "lon": -121.642
+      },
+      {
+        "lat": 35.2523,
+        "lon": -120.76
+      },
+      {
+        "lat": 34.5313,
+        "lon": -120.091
+      },
+      {
+        "lat": 34.4262,
+        "lon": -119.84
+      }
+    ],
+    "asOf": "2026-12",
+    "brief": "You hold a clearance to Santa Barbara: Toro Seven departure, radar vectors Paso Robles, V25 San Marcus, direct, climb and maintain 7,000, expect 9,000, squawk 4631. You are finishing the run-up for runway 10R.",
+    "steps": [
+      {
+        "id": "s1",
+        "type": "hear",
+        "state": {
+          "lat": 36.5862,
+          "lon": -121.85,
+          "altFt": 240,
+          "hdg": 100,
+          "phase": "taxi"
+        },
+        "freq": "120.875",
+        "role": "ground",
+        "station": "Monterey Ground",
+        "text": "{CS}, Monterey Ground, I have an amendment to your clearance, advise when ready to copy."
+      },
+      {
+        "id": "s2",
+        "type": "talk",
+        "freq": "120.875",
+        "to": "Monterey Ground",
+        "situation": "You stop the checklist, set the brake and pick up the pen.",
+        "ideal": "{CS}, ready to copy.",
+        "elements": [
+          {
+            "kind": "callsign",
+            "label": "Callsign",
+            "weight": "critical",
+            "why": "The controller has to know which aircraft answered."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "ready to copy",
+              "go ahead",
+              "ready to write",
+              "ready for the amendment"
+            ],
+            "label": "Ready to copy",
+            "weight": "critical",
+            "why": "The controller waits for this before reading a change."
+          }
+        ],
+        "hint": "Two or three words are enough.",
+        "tip": "Finish or stop the checklist first. Copying a route in the middle of a mag check is how items get missed.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-4-4",
+            "title": "Amended Clearances",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+          },
+          {
+            "src": "AIM",
+            "para": "4-2-3",
+            "title": "Contact Procedures",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+          }
+        ]
+      },
+      {
+        "id": "s3",
+        "type": "hear",
+        "freq": "120.875",
+        "role": "ground",
+        "station": "Monterey Ground",
+        "text": "{CS}, change route to read: Toro Seven departure, radar vectors Big Sur, V27 Gaviota, direct. Climb and maintain 7,000, expect 9,000 5 minutes after departure."
+      },
+      {
+        "id": "s4",
+        "type": "talk",
+        "freq": "120.875",
+        "to": "Monterey Ground",
+        "situation": "The inland airway is gone and you are now going down the coast. The altitudes are as before.",
+        "ideal": "{CS}, Toro Seven departure, radar vectors Big Sur, V27 Gaviota, direct. Climb and maintain 7,000, expect 9,000 5 minutes after departure.",
+        "elements": [
+          {
+            "kind": "callsign",
+            "label": "Callsign",
+            "weight": "critical",
+            "why": "The controller has to know which aircraft answered."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "toro seven",
+              "toro departure",
+              "toro"
+            ],
+            "label": "Toro Seven departure",
+            "weight": "standard"
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "big sur"
+            ],
+            "label": "Vectors Big Sur",
+            "weight": "critical",
+            "why": "This is the first fix of the new route."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "victor twenty seven",
+              "victor two seven",
+              "v twenty seven"
+            ],
+            "label": "Victor 27",
+            "weight": "critical",
+            "why": "It replaces V25. Reading back the old airway would show you missed the change."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "gaviota",
+              "gaviotta",
+              "gavioda"
+            ],
+            "label": "Gaviota",
+            "weight": "critical",
+            "why": "It is where you leave the airway."
+          },
+          {
+            "kind": "altitude",
+            "value": 7000,
+            "label": "Maintain 7,000",
+            "weight": "critical",
+            "why": "The controller can only catch a misheard altitude if you say it back."
+          },
+          {
+            "kind": "altitude",
+            "value": 9000,
+            "label": "Expect 9,000",
+            "weight": "standard"
+          }
+        ],
+        "forbidden": [
+          {
+            "any": [
+              "victor twenty five",
+              "san marcus"
+            ],
+            "why": "V25 and San Marcus belong to the old route."
+          }
+        ],
+        "hint": "Read the new route from the departure to the airport, then both altitudes.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-4-4",
+            "title": "Amended Clearances",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+          },
+          {
+            "src": "AIM",
+            "para": "4-4-7",
+            "title": "Pilot Responsibility upon Clearance Issuance",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+          },
+          {
+            "src": "7110.65",
+            "para": "4-2-5",
+            "title": "Route or Altitude Amendments",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap4_section_2.html"
+          }
+        ]
+      },
+      {
+        "id": "s5",
+        "type": "hear",
+        "freq": "120.875",
+        "role": "ground",
+        "station": "Monterey Ground",
+        "text": "{cs}, readback correct. New squawk 4613. Monitor tower 118.4 when ready."
+      },
+      {
+        "id": "s6",
+        "type": "talk",
+        "freq": "120.875",
+        "to": "Monterey Ground",
+        "situation": "You have 4631 in the transponder from the first clearance.",
+        "ideal": "Squawk 4613, monitor tower 118.4, {cs}.",
+        "elements": [
+          {
+            "kind": "callsign",
+            "label": "Callsign",
+            "weight": "critical",
+            "why": "The controller has to know which aircraft answered."
+          },
+          {
+            "kind": "squawk",
+            "value": "4613",
+            "label": "Squawk 4613",
+            "weight": "critical",
+            "why": "Only two digits moved. Saying it back catches the swap."
+          },
+          {
+            "kind": "frequency",
+            "value": "118.4",
+            "label": "118.4",
+            "weight": "standard",
+            "why": "Reading the frequency back catches a wrong digit before you leave this controller."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "monitor",
+              "monitoring",
+              "listening",
+              "over to tower"
+            ],
+            "label": "Monitor",
+            "weight": "nice",
+            "why": "Monitor means listen. Contact means call."
+          }
+        ],
+        "allowShortCallsign": true,
+        "hint": "Compare each digit with what is already set.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-4-7",
+            "title": "Pilot Responsibility upon Clearance Issuance",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+          }
+        ]
+      },
+      {
+        "id": "s7",
+        "type": "decide",
+        "freq": "118.4",
+        "situation": "Both changes are read back. The GPS still shows V25 and the runway is clear.",
+        "question": "What do you do before you take the runway?",
+        "options": [
+          {
+            "text": "Load the new route, set the new code, strike the old lines, and brief it again",
+            "correct": true,
+            "why": "The paper, the box and the transponder now all have to agree."
+          },
+          {
+            "text": "Take off on the Toro Seven and load V27 once level",
+            "correct": false,
+            "why": "The first turn after vectors is to a fix you have not loaded."
+          },
+          {
+            "text": "Keep V25, since both routes end at Santa Barbara",
+            "correct": false,
+            "why": "You were cleared on V27. Flying V25 is a deviation."
+          }
+        ],
+        "refs": [
+          {
+            "src": "14CFR",
+            "para": "91.123",
+            "title": "Compliance with ATC clearances and instructions",
+            "url": "https://www.ecfr.gov/current/title-14/section-91.123"
+          },
+          {
+            "src": "AIM",
+            "para": "4-4-10",
+            "title": "Adherence to Clearance",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+          }
+        ]
+      }
+    ],
+    "debrief": [
+      {
+        "point": "ATC can amend a clearance at any time. The newest version is the only one that counts.",
+        "ref": {
+          "src": "AIM",
+          "para": "4-4-4",
+          "title": "Amended Clearances",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+        }
+      },
+      {
+        "point": "When the route or altitude changes, the controller restates the altitudes. Copy them again.",
+        "ref": {
+          "src": "7110.65",
+          "para": "4-2-5",
+          "title": "Route or Altitude Amendments",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap4_section_2.html"
+        }
+      },
+      {
+        "point": "Cross out the old lines so you cannot read from them later."
+      }
+    ],
+    "refs": [
+      {
+        "src": "AIM",
+        "para": "4-4-4",
+        "title": "Amended Clearances",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+      },
+      {
+        "src": "AIM",
+        "para": "4-4-7",
+        "title": "Pilot Responsibility upon Clearance Issuance",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+      },
+      {
+        "src": "7110.65",
+        "para": "4-2-5",
+        "title": "Route or Altitude Amendments",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap4_section_2.html"
+      }
+    ]
+  },
+  {
+    "id": "ifr-clearance-climb-via-sid",
+    "title": "Accept a climb via SID clearance",
+    "level": "instrument",
+    "category": "clearance",
+    "difficulty": 2,
+    "minutes": 5,
+    "summary": "Copy the Wentz One at Teterboro, work out what climb via requires, and check in with departure.",
+    "skills": [
+      "climb via",
+      "sid",
+      "rnav departure",
+      "top altitude",
+      "crossing restriction"
+    ],
+    "aircraft": {
+      "callsign": "Citation 525DM",
+      "short": "Citation 5DM",
+      "type": "Cessna Citation CJ3",
+      "icon": "jet",
+      "customisable": true
+    },
+    "place": {
+      "airport": "KTEB",
+      "name": "Teterboro Airport",
+      "chart": "ifr-low",
+      "zoom": 11
+    },
+    "route": [
+      {
+        "lat": 40.8521,
+        "lon": -74.0567
+      },
+      {
+        "lat": 40.83,
+        "lon": -74.0949
+      },
+      {
+        "lat": 40.8129,
+        "lon": -74.157
+      },
+      {
+        "lat": 40.8146,
+        "lon": -74.2891
+      }
+    ],
+    "asOf": "2026-12",
+    "brief": "You are going to Allegheny County near Pittsburgh. The Wentz One (RNAV) from runway 24 crosses WENTZ at 1,500 and shows a top altitude of 1,500, with Newark traffic overhead at 2,500.",
+    "steps": [
+      {
+        "id": "s1",
+        "type": "hear",
+        "state": {
+          "lat": 40.8521,
+          "lon": -74.0567,
+          "altFt": 9,
+          "hdg": 240,
+          "phase": "ramp"
+        },
+        "freq": "128.05",
+        "role": "clearance",
+        "station": "Teterboro Clearance",
+        "text": "{CS}, Teterboro Clearance, cleared to Allegheny County Airport, Wentz One departure, then as filed. Climb via SID. Expect FL280, 10 minutes after departure. Departure frequency 126.7, squawk 1725."
+      },
+      {
+        "id": "s2",
+        "type": "talk",
+        "freq": "128.05",
+        "to": "Teterboro Clearance",
+        "situation": "You have the clearance and the chart side by side. The controller did not speak any altitude except the expected one.",
+        "ideal": "{CS}, cleared to Allegheny County Airport, Wentz One departure, then as filed, climb via SID, expect FL280, 10 minutes after departure, 126.7, squawk 1725.",
+        "elements": [
+          {
+            "kind": "callsign",
+            "label": "Callsign",
+            "weight": "critical",
+            "why": "The controller has to know which aircraft answered."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "allegheny"
+            ],
+            "label": "Clearance limit",
+            "weight": "standard"
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "wentz one",
+              "wentz departure",
+              "wentz",
+              "wents one",
+              "wence one"
+            ],
+            "label": "Wentz One departure",
+            "weight": "critical",
+            "why": "The procedure name is what you are cleared to fly."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "climb via",
+              "climbing via",
+              "climb via the sid"
+            ],
+            "label": "Climb via SID",
+            "weight": "critical",
+            "why": "These words carry every published altitude and speed. Drop them and nobody knows what you will level at."
+          },
+          {
+            "kind": "altitude",
+            "value": 28000,
+            "label": "Expect FL280",
+            "weight": "standard"
+          },
+          {
+            "kind": "frequency",
+            "value": "126.7",
+            "label": "126.7",
+            "weight": "standard",
+            "why": "Reading the frequency back catches a wrong digit before you leave this controller."
+          },
+          {
+            "kind": "squawk",
+            "value": "1725",
+            "label": "Squawk 1725",
+            "weight": "critical",
+            "why": "The wrong code tags you as someone else."
+          }
+        ],
+        "hint": "Repeat the vertical part word for word. Do not swap in an altitude of your own.",
+        "tip": "You do not read back charted altitudes unless the controller says them.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "5-2-9",
+            "title": "Instrument Departure Procedures (DP): ODP, SID, and DVA",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_2.html"
+          },
+          {
+            "src": "AIM",
+            "para": "4-4-7",
+            "title": "Pilot Responsibility upon Clearance Issuance",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+          },
+          {
+            "src": "7110.65",
+            "para": "4-3-2",
+            "title": "Departure Clearances",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap4_section_3.html"
+          }
+        ]
+      },
+      {
+        "id": "s3",
+        "type": "hear",
+        "freq": "128.05",
+        "role": "clearance",
+        "station": "Teterboro Clearance",
+        "text": "{CS}, readback correct. Ground 121.9 when ready."
+      },
+      {
+        "id": "s4",
+        "type": "decide",
+        "freq": "128.05",
+        "situation": "You are setting the altitude selector before engine start.",
+        "question": "What does this clearance let you do after takeoff from runway 24?",
+        "options": [
+          {
+            "text": "Climb straight to FL280, crossing WENTZ whenever you get there",
+            "correct": false,
+            "why": "FL280 is only an altitude to expect."
+          },
+          {
+            "text": "Fly the charted track, cross WENTZ at 1,500 and stay at 1,500",
+            "correct": true,
+            "why": "Climb via means comply with the lateral path and every published restriction, up to the top altitude."
+          },
+          {
+            "text": "Climb to 2,500, since that is on the chart",
+            "correct": false,
+            "why": "2,500 is the Newark traffic passing over you, not an altitude for you."
+          }
+        ],
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "5-2-9",
+            "title": "Instrument Departure Procedures (DP): ODP, SID, and DVA",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_2.html"
+          },
+          {
+            "src": "PCG",
+            "para": "CLIMB VIA",
+            "title": "CLIMB VIA",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-c.html"
+          }
+        ]
+      },
+      {
+        "id": "s5",
+        "type": "talk",
+        "state": {
+          "lat": 40.835,
+          "lon": -74.0875,
+          "altFt": 700,
+          "hdg": 240,
+          "ktas": 170,
+          "phase": "climb"
+        },
+        "freq": "126.7",
+        "to": "Newark Departure",
+        "situation": "You are airborne off runway 24, passing 700, and tower has just handed you over. The restrictions are all on the chart.",
+        "ideal": "Newark Departure, {CS}, leaving 700, climbing via the Wentz One departure.",
+        "elements": [
+          {
+            "kind": "facility",
+            "value": "Newark Departure",
+            "label": "Newark Departure",
+            "weight": "standard",
+            "why": "Naming the facility tells everyone who the call is for."
+          },
+          {
+            "kind": "callsign",
+            "label": "Callsign",
+            "weight": "critical",
+            "why": "The controller has to know which aircraft answered."
+          },
+          {
+            "kind": "altitude",
+            "value": 700,
+            "label": "Leaving 700",
+            "weight": "critical",
+            "why": "Departure compares this with your altitude readout before using it."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "climbing via",
+              "climb via"
+            ],
+            "label": "Climbing via",
+            "weight": "critical",
+            "why": "It tells departure which altitudes you are following."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "wentz one",
+              "wentz departure",
+              "wentz",
+              "wents one",
+              "wence one"
+            ],
+            "label": "Wentz One",
+            "weight": "standard"
+          }
+        ],
+        "hint": "Altitude leaving, then the procedure you are climbing on.",
+        "tip": "You leave out the top altitude unless ATC assigned one that differs from the chart.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "5-2-9",
+            "title": "Instrument Departure Procedures (DP): ODP, SID, and DVA",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_2.html"
+          }
+        ]
+      },
+      {
+        "id": "s6",
+        "type": "hear",
+        "state": {
+          "lat": 40.8132,
+          "lon": -74.1834,
+          "altFt": 1500,
+          "hdg": 283,
+          "ktas": 220,
+          "phase": "climb"
+        },
+        "freq": "126.7",
+        "role": "departure",
+        "station": "Newark Departure",
+        "text": "{cs}, Newark Departure, radar contact. Climb and maintain 6,000."
+      },
+      {
+        "id": "s7",
+        "type": "talk",
+        "freq": "126.7",
+        "to": "Newark Departure",
+        "situation": "You have crossed WENTZ and are level at 1,500.",
+        "ideal": "Climb and maintain 6,000, leaving 1,500, {cs}.",
+        "elements": [
+          {
+            "kind": "callsign",
+            "label": "Callsign",
+            "weight": "critical",
+            "why": "The controller has to know which aircraft answered."
+          },
+          {
+            "kind": "altitude",
+            "value": 6000,
+            "label": "Climb and maintain 6,000",
+            "weight": "critical",
+            "why": "This replaces the altitudes on the SID."
+          },
+          {
+            "kind": "altitude",
+            "value": 1500,
+            "label": "Leaving 1,500",
+            "weight": "nice",
+            "why": "Reporting an altitude you vacate is expected at all times."
+          }
+        ],
+        "allowShortCallsign": true,
+        "hint": "New altitude, and the one you are leaving.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-4-7",
+            "title": "Pilot Responsibility upon Clearance Issuance",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+          },
+          {
+            "src": "AIM",
+            "para": "5-3-3",
+            "title": "Additional Reports",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_3.html"
+          }
+        ]
+      }
+    ],
+    "debrief": [
+      {
+        "point": "Climb via means the track, the speeds and the altitudes, up to the top altitude.",
+        "ref": {
+          "src": "PCG",
+          "para": "CLIMB VIA",
+          "title": "CLIMB VIA",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-c.html"
+        }
+      },
+      {
+        "point": "First call: altitude leaving and climbing via the named SID. Add an altitude only if ATC changed it.",
+        "ref": {
+          "src": "AIM",
+          "para": "5-2-9",
+          "title": "Instrument Departure Procedures (DP): ODP, SID, and DVA",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_2.html"
+        }
+      },
+      {
+        "point": "A later climb and maintain cancels the altitude restrictions, but not the track or published speeds.",
+        "ref": {
+          "src": "AIM",
+          "para": "5-2-9",
+          "title": "Instrument Departure Procedures (DP): ODP, SID, and DVA",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_2.html"
+        }
+      }
+    ],
+    "refs": [
+      {
+        "src": "AIM",
+        "para": "5-2-9",
+        "title": "Instrument Departure Procedures (DP): ODP, SID, and DVA",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_2.html"
+      },
+      {
+        "src": "7110.65",
+        "para": "4-3-2",
+        "title": "Departure Clearances",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap4_section_3.html"
+      },
+      {
+        "src": "PCG",
+        "para": "CLIMB VIA",
+        "title": "CLIMB VIA",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-c.html"
+      }
+    ]
+  },
+  {
+    "id": "ifr-clearance-airborne-pickup",
+    "title": "Pick up an IFR clearance in the air",
+    "level": "instrument",
+    "category": "clearance",
+    "difficulty": 2,
+    "minutes": 5,
+    "summary": "You left Nashua VFR ahead of lowering ceilings. Get your clearance to Albany without busting VFR.",
+    "skills": [
+      "pop up",
+      "ifr pickup",
+      "maintain vfr",
+      "terrain clearance",
+      "airborne clearance"
+    ],
+    "aircraft": {
+      "callsign": "Arrow 4398J",
+      "short": "Arrow 98J",
+      "type": "Piper PA-28R-201",
+      "icon": "single",
+      "customisable": true
+    },
+    "place": {
+      "airport": "KASH",
+      "name": "Boire Field",
+      "chart": "ifr-low",
+      "zoom": 9
+    },
+    "route": [
+      {
+        "lat": 42.7817,
+        "lon": -71.5148
+      },
+      {
+        "lat": 42.546,
+        "lon": -72.0582
+      },
+      {
+        "lat": 42.7483,
+        "lon": -73.8017
+      }
+    ],
+    "asOf": "2026-12",
+    "brief": "Your flight plan to Albany is on file at 6,000. You are VFR at 2,500, five miles southwest of Nashua, and the overcast ahead is near 3,500. The minimum altitude the controller quotes is made up for practice.",
+    "steps": [
+      {
+        "id": "s1",
+        "type": "talk",
+        "state": {
+          "lat": 42.74,
+          "lon": -71.6131,
+          "altFt": 2500,
+          "hdg": 255,
+          "ktas": 130,
+          "phase": "cruise"
+        },
+        "freq": "124.9",
+        "to": "Boston Approach",
+        "situation": "You are clear of clouds and want the clearance that is on file.",
+        "ideal": "Boston Approach, {CS}, 5 miles southwest of Nashua, VFR 2,500, request IFR clearance to Albany, on file.",
+        "alternates": [
+          "Boston Approach, {CS}, VFR, 5 miles southwest of Nashua, 2,500, IFR to Albany on file, ready to copy."
+        ],
+        "elements": [
+          {
+            "kind": "facility",
+            "value": "Boston Approach",
+            "label": "Boston Approach",
+            "weight": "standard",
+            "why": "Naming the facility tells everyone who the call is for."
+          },
+          {
+            "kind": "callsign",
+            "label": "Callsign",
+            "weight": "critical",
+            "why": "It says who is calling."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "nashua"
+            ],
+            "label": "Position",
+            "weight": "critical",
+            "why": "They have to find you before they can clear you."
+          },
+          {
+            "kind": "altitude",
+            "value": 2500,
+            "label": "Altitude 2,500",
+            "weight": "standard"
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "vfr",
+              "visual",
+              "visual conditions"
+            ],
+            "label": "VFR now",
+            "weight": "standard",
+            "why": "It tells the controller you are not in cloud waiting for help."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "albany"
+            ],
+            "label": "IFR to Albany",
+            "weight": "critical",
+            "why": "It lets the controller find the right flight plan."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "on file",
+              "filed",
+              "flight plan"
+            ],
+            "label": "On file",
+            "weight": "standard",
+            "why": "Without it, they may think you want a pop-up clearance."
+          }
+        ],
+        "hint": "Position, altitude, VFR, then the request and that it is on file.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-4-9",
+            "title": "VFR/IFR Flights",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+          },
+          {
+            "src": "AIM",
+            "para": "4-2-3",
+            "title": "Contact Procedures",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+          }
+        ]
+      },
+      {
+        "id": "s2",
+        "type": "hear",
+        "freq": "124.9",
+        "role": "approach",
+        "station": "Boston Approach",
+        "text": "{CS}, Boston Approach, squawk 4326, maintain VFR. Nashua altimeter 29.94."
+      },
+      {
+        "id": "s3",
+        "type": "talk",
+        "freq": "124.9",
+        "to": "Boston Approach",
+        "situation": "You do not have an IFR clearance yet.",
+        "ideal": "{CS}, squawk 4326, maintain VFR, altimeter 29.94.",
+        "elements": [
+          {
+            "kind": "callsign",
+            "label": "Callsign",
+            "weight": "critical",
+            "why": "The controller has to know which aircraft answered."
+          },
+          {
+            "kind": "squawk",
+            "value": "4326",
+            "label": "Squawk 4326",
+            "weight": "critical",
+            "why": "The wrong code tags you as someone else."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "vfr",
+              "visual",
+              "visual conditions"
+            ],
+            "label": "Maintain VFR",
+            "weight": "critical",
+            "why": "A code is not a clearance. You stay out of the cloud."
+          },
+          {
+            "kind": "altimeter",
+            "value": "29.94",
+            "label": "Altimeter 29.94",
+            "weight": "nice",
+            "why": "A wrong setting puts you at the wrong altitude."
+          }
+        ],
+        "hint": "Code, and the condition that still applies.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-4-7",
+            "title": "Pilot Responsibility upon Clearance Issuance",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+          },
+          {
+            "src": "AIM",
+            "para": "4-4-9",
+            "title": "VFR/IFR Flights",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+          }
+        ]
+      },
+      {
+        "id": "s4",
+        "type": "hear",
+        "state": {
+          "lat": 42.7234,
+          "lon": -71.6525,
+          "altFt": 2500,
+          "hdg": 255,
+          "ktas": 130,
+          "phase": "cruise"
+        },
+        "freq": "124.9",
+        "role": "approach",
+        "station": "Boston Approach",
+        "text": "{cs}, radar contact 7 miles southwest of Nashua. The minimum IFR altitude in your area is 3,000. Are you able to maintain your own terrain and obstruction clearance until reaching 3,000?"
+      },
+      {
+        "id": "s5",
+        "type": "talk",
+        "freq": "124.9",
+        "to": "Boston Approach",
+        "situation": "You can see the ground and the hills ahead, and the climb will take a minute.",
+        "ideal": "Affirmative, able to maintain own terrain and obstruction clearance until 3,000, {cs}.",
+        "elements": [
+          {
+            "kind": "callsign",
+            "label": "Callsign",
+            "weight": "critical",
+            "why": "The controller has to know which aircraft answered."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "affirmative",
+              "able",
+              "yes"
+            ],
+            "label": "Yes, able",
+            "weight": "critical",
+            "why": "Below the minimum IFR altitude this is your job, so the answer has to be clear."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "terrain",
+              "obstruction",
+              "obstructions",
+              "obstacle"
+            ],
+            "label": "Terrain and obstructions",
+            "weight": "standard"
+          },
+          {
+            "kind": "altitude",
+            "value": 3000,
+            "label": "Until 3,000",
+            "weight": "nice"
+          }
+        ],
+        "allowShortCallsign": true,
+        "hint": "Answer the question asked, using its own words.",
+        "tip": "If you cannot see the ground, say unable. Nobody else is watching the terrain for you at this point.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-4-9",
+            "title": "VFR/IFR Flights",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+          }
+        ]
+      },
+      {
+        "id": "s6",
+        "type": "hear",
+        "state": {
+          "lat": 42.7067,
+          "lon": -71.6918,
+          "altFt": 2500,
+          "hdg": 255,
+          "ktas": 130,
+          "phase": "cruise"
+        },
+        "freq": "124.9",
+        "role": "approach",
+        "station": "Boston Approach",
+        "text": "{cs}, cleared to Albany Airport via direct Gardner, then as filed. Climb and maintain 6,000."
+      },
+      {
+        "id": "s7",
+        "type": "talk",
+        "freq": "124.9",
+        "to": "Boston Approach",
+        "situation": "Now you are IFR.",
+        "ideal": "Cleared to Albany via direct Gardner, then as filed, climb and maintain 6,000, leaving 2,500, {cs}.",
+        "elements": [
+          {
+            "kind": "callsign",
+            "label": "Callsign",
+            "weight": "critical",
+            "why": "The controller has to know which aircraft answered."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "albany"
+            ],
+            "label": "Cleared to Albany",
+            "weight": "standard"
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "gardner",
+              "gardener"
+            ],
+            "label": "Direct Gardner",
+            "weight": "critical",
+            "why": "It is the first place you will turn to."
+          },
+          {
+            "kind": "altitude",
+            "value": 6000,
+            "label": "Climb and maintain 6,000",
+            "weight": "critical",
+            "why": "The controller can only catch a misheard altitude if you say it back."
+          },
+          {
+            "kind": "altitude",
+            "value": 2500,
+            "label": "Leaving 2,500",
+            "weight": "nice"
+          }
+        ],
+        "allowShortCallsign": true,
+        "hint": "Limit, route, altitude.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-4-7",
+            "title": "Pilot Responsibility upon Clearance Issuance",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+          }
+        ]
+      }
+    ],
+    "debrief": [
+      {
+        "point": "Squawk codes and radar contact are not a clearance. You are VFR until you hear cleared to.",
+        "ref": {
+          "src": "AIM",
+          "para": "4-4-9",
+          "title": "VFR/IFR Flights",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+        }
+      },
+      {
+        "point": "Below the minimum IFR altitude, terrain and obstacles are yours even after the clearance.",
+        "ref": {
+          "src": "AIM",
+          "para": "4-4-9",
+          "title": "VFR/IFR Flights",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+        }
+      },
+      {
+        "point": "Call early, while you still have good VFR to wait in.",
+        "ref": {
+          "src": "AIM",
+          "para": "5-2-6",
+          "title": "Abbreviated IFR Departure Clearance (Cleared...as Filed) Procedures",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_2.html"
+        }
+      }
+    ],
+    "refs": [
+      {
+        "src": "AIM",
+        "para": "4-4-9",
+        "title": "VFR/IFR Flights",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+      },
+      {
+        "src": "AIM",
+        "para": "5-2-6",
+        "title": "Abbreviated IFR Departure Clearance (Cleared...as Filed) Procedures",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_2.html"
+      }
+    ]
+  },
+  {
+    "id": "ifr-clearance-hold-for-release",
+    "title": "Hold for release at a nontowered airport",
+    "level": "instrument",
+    "category": "clearance",
+    "difficulty": 2,
+    "minutes": 5,
+    "summary": "Madison has your clearance but not your slot. Copy a hold for release, then the release and void time.",
+    "skills": [
+      "hold for release",
+      "released for departure",
+      "void time",
+      "nontowered"
+    ],
+    "aircraft": {
+      "callsign": "Warrior 2817F",
+      "short": "Warrior 17F",
+      "type": "Piper PA-28-161",
+      "icon": "single",
+      "customisable": true
+    },
+    "place": {
+      "airport": "KRYV",
+      "name": "Watertown Municipal Airport",
+      "chart": "ifr-low",
+      "zoom": 9
+    },
+    "route": [
+      {
+        "lat": 43.1696,
+        "lon": -88.7232
+      },
+      {
+        "lat": 41.9078,
+        "lon": -88.2486
+      }
+    ],
+    "asOf": "2026-12",
+    "brief": "You can hear Madison Approach on the ground at Watertown on 119.15. You filed to DuPage at 5,000.",
+    "steps": [
+      {
+        "id": "s1",
+        "type": "talk",
+        "state": {
+          "lat": 43.1702,
+          "lon": -88.7215,
+          "altFt": 833,
+          "hdg": 230,
+          "phase": "ramp"
+        },
+        "freq": "119.15",
+        "to": "Madison Approach",
+        "situation": "You are at the ramp and expect to use runway 23. You want to pick up your clearance.",
+        "ideal": "Madison Approach, {CS}, on the ground at Watertown, IFR to DuPage, runway 23, request clearance.",
+        "elements": [
+          {
+            "kind": "facility",
+            "value": "Madison Approach",
+            "label": "Madison Approach",
+            "weight": "standard",
+            "why": "Naming the facility tells everyone who the call is for."
+          },
+          {
+            "kind": "callsign",
+            "label": "Callsign",
+            "weight": "critical",
+            "why": "It says who is calling."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "watertown"
+            ],
+            "label": "On the ground at Watertown",
+            "weight": "critical",
+            "why": "Approach needs to know you are not airborne."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "ifr",
+              "instrument",
+              "instrument flight rules"
+            ],
+            "label": "IFR",
+            "weight": "standard"
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "dupage",
+              "du page"
+            ],
+            "label": "Destination",
+            "weight": "critical",
+            "why": "It lets the controller find the right flight plan."
+          },
+          {
+            "kind": "runway",
+            "value": "23",
+            "label": "Runway 23",
+            "weight": "nice",
+            "why": "Helps the controller plan your first heading."
+          }
+        ],
+        "hint": "IFR, where you are sitting and where you are going.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "5-2-3",
+            "title": "IFR Clearances Off Uncontrolled Airports",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_2.html"
+          }
+        ]
+      },
+      {
+        "id": "s2",
+        "type": "hear",
+        "freq": "119.15",
+        "role": "approach",
+        "station": "Madison Approach",
+        "text": "{CS}, Madison Approach, cleared to DuPage Airport as filed. Climb and maintain 3,000, expect 5,000 10 minutes after departure. Departure frequency 119.15, squawk 4502. Hold for release, expect 10 minute departure delay."
+      },
+      {
+        "id": "s3",
+        "type": "talk",
+        "freq": "119.15",
+        "to": "Madison Approach",
+        "situation": "One part of this limits everything else.",
+        "ideal": "{CS}, cleared to DuPage as filed, climb and maintain 3,000, expect 5,000 10 minutes after departure, 119.15, squawk 4502, hold for release.",
+        "elements": [
+          {
+            "kind": "callsign",
+            "label": "Callsign",
+            "weight": "critical",
+            "why": "The controller has to know which aircraft answered."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "dupage",
+              "du page"
+            ],
+            "label": "DuPage as filed",
+            "weight": "standard"
+          },
+          {
+            "kind": "altitude",
+            "value": 3000,
+            "label": "Maintain 3,000",
+            "weight": "critical",
+            "why": "The controller can only catch a misheard altitude if you say it back."
+          },
+          {
+            "kind": "altitude",
+            "value": 5000,
+            "label": "Expect 5,000",
+            "weight": "standard"
+          },
+          {
+            "kind": "frequency",
+            "value": "119.15",
+            "label": "119.15",
+            "weight": "standard",
+            "why": "Reading the frequency back catches a wrong digit before you leave this controller."
+          },
+          {
+            "kind": "squawk",
+            "value": "4502",
+            "label": "Squawk 4502",
+            "weight": "critical",
+            "why": "The wrong code tags you as someone else."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "hold for release",
+              "holding for release",
+              "hold release",
+              "waiting for release",
+              "standing by for release"
+            ],
+            "label": "Hold for release",
+            "weight": "critical",
+            "why": "Until you are released you may not depart on this clearance."
+          }
+        ],
+        "hint": "Give it all back, and do not leave off the last item.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-4-7",
+            "title": "Pilot Responsibility upon Clearance Issuance",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+          },
+          {
+            "src": "AIM",
+            "para": "5-2-7",
+            "title": "Departure Restrictions, Clearance Void Times, Hold for Release, and Release Times",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_2.html"
+          }
+        ]
+      },
+      {
+        "id": "s4",
+        "type": "hear",
+        "freq": "119.15",
+        "role": "approach",
+        "station": "Madison Approach",
+        "text": "{CS}, readback correct. Report number one at the runway."
+      },
+      {
+        "id": "s5",
+        "type": "decide",
+        "state": {
+          "lat": 43.1737,
+          "lon": -88.7163,
+          "altFt": 825,
+          "hdg": 230,
+          "phase": "taxi"
+        },
+        "freq": "119.15",
+        "situation": "You are at the hold short line, still not released. The weather is good VFR and you would like to get going.",
+        "question": "Which of these is allowed?",
+        "options": [
+          {
+            "text": "Take off IFR, since you have a clearance and a squawk code",
+            "correct": false,
+            "why": "Hold for release means the clearance is not valid for departure yet."
+          },
+          {
+            "text": "Tell Madison you are canceling IFR and going VFR, set the VFR code, then depart",
+            "correct": true,
+            "why": "Hold for release does not stop a VFR departure, but cancel the IFR plan and set the right code first."
+          },
+          {
+            "text": "Depart VFR on the IFR code and sort it out in the air",
+            "correct": false,
+            "why": "The code belongs to the IFR clearance you have not been released on."
+          }
+        ],
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "5-2-7",
+            "title": "Departure Restrictions, Clearance Void Times, Hold for Release, and Release Times",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_2.html"
+          }
+        ]
+      },
+      {
+        "id": "s6",
+        "type": "talk",
+        "freq": "119.15",
+        "to": "Madison Approach",
+        "situation": "You decide to wait for the IFR release. You are first in line at runway 23.",
+        "ideal": "Madison Approach, {CS}, number one runway 23 at Watertown, ready for departure.",
+        "elements": [
+          {
+            "kind": "facility",
+            "value": "Madison Approach",
+            "label": "Madison Approach",
+            "weight": "nice",
+            "why": "Naming the facility tells everyone who the call is for."
+          },
+          {
+            "kind": "callsign",
+            "label": "Callsign",
+            "weight": "critical",
+            "why": "The controller has to know which aircraft answered."
+          },
+          {
+            "kind": "runway",
+            "value": "23",
+            "label": "Runway 23",
+            "weight": "standard",
+            "why": "Naming the runway leaves no doubt which one you mean."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "ready",
+              "number one",
+              "holding short",
+              "first in line",
+              "at the end of the runway"
+            ],
+            "label": "Ready",
+            "weight": "critical",
+            "why": "It starts the release."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "watertown"
+            ],
+            "label": "At Watertown",
+            "weight": "nice"
+          }
+        ],
+        "hint": "Position and readiness.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-2-3",
+            "title": "Contact Procedures",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+          },
+          {
+            "src": "AIM",
+            "para": "5-2-7",
+            "title": "Departure Restrictions, Clearance Void Times, Hold for Release, and Release Times",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_2.html"
+          }
+        ]
+      },
+      {
+        "id": "s7",
+        "type": "hear",
+        "freq": "119.15",
+        "role": "approach",
+        "station": "Madison Approach",
+        "text": "{cs}, released for departure. Clearance void if not off by 1922, if not off by 1922 advise Madison Approach not later than 1952 of intentions. Time 1916."
+      },
+      {
+        "id": "s8",
+        "type": "talk",
+        "freq": "119.15",
+        "to": "Madison Approach",
+        "situation": "You have six minutes.",
+        "ideal": "Released, void 1922, advise by 1952, {cs}.",
+        "elements": [
+          {
+            "kind": "callsign",
+            "label": "Callsign",
+            "weight": "critical",
+            "why": "The controller has to know which aircraft answered."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "released",
+              "release",
+              "released for departure",
+              "void time",
+              "void"
+            ],
+            "label": "Released",
+            "weight": "standard",
+            "why": "This is the word you were waiting for."
+          },
+          {
+            "kind": "time",
+            "value": "1922",
+            "label": "Void time 1922",
+            "weight": "critical",
+            "why": "After this time you may not depart IFR."
+          },
+          {
+            "kind": "time",
+            "value": "1952",
+            "label": "Advise by 1952",
+            "weight": "standard"
+          }
+        ],
+        "allowShortCallsign": true,
+        "hint": "The release and both times.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "5-2-7",
+            "title": "Departure Restrictions, Clearance Void Times, Hold for Release, and Release Times",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_2.html"
+          },
+          {
+            "src": "7110.65",
+            "para": "4-3-4",
+            "title": "Departure Release, Hold for Release, Release Times, Departure Restrictions, and Clearance Void Times",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap4_section_3.html"
+          }
+        ]
+      }
+    ],
+    "debrief": [
+      {
+        "point": "Hold for release makes a complete clearance unusable for departure until you hear released.",
+        "ref": {
+          "src": "AIM",
+          "para": "5-2-7",
+          "title": "Departure Restrictions, Clearance Void Times, Hold for Release, and Release Times",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_2.html"
+        }
+      },
+      {
+        "point": "Separation at an airport with no tower is one IFR aircraft at a time, so expect to wait."
+      },
+      {
+        "point": "Before you switch to the local frequency, be sure you have the void time written down."
+      }
+    ],
+    "refs": [
+      {
+        "src": "AIM",
+        "para": "5-2-7",
+        "title": "Departure Restrictions, Clearance Void Times, Hold for Release, and Release Times",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_2.html"
+      },
+      {
+        "src": "7110.65",
+        "para": "4-3-4",
+        "title": "Departure Release, Hold for Release, Release Times, Departure Restrictions, and Clearance Void Times",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap4_section_3.html"
+      },
+      {
+        "src": "AIM",
+        "para": "5-2-3",
+        "title": "IFR Clearances Off Uncontrolled Airports",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_2.html"
+      }
+    ]
+  },
+  {
+    "id": "ifr-clearance-through-flight-service",
+    "title": "Get your clearance through flight service",
+    "level": "instrument",
+    "category": "clearance",
+    "difficulty": 2,
+    "minutes": 5,
+    "summary": "Miles City has a remote outlet to Great Falls Radio. Copy a relayed clearance and check in with center.",
+    "skills": [
+      "fss",
+      "rco",
+      "relayed clearance",
+      "atc clears",
+      "void time"
+    ],
+    "aircraft": {
+      "callsign": "Dakota 8173N",
+      "short": "Dakota 73N",
+      "type": "Piper PA-28-236",
+      "icon": "single",
+      "customisable": true
+    },
+    "place": {
+      "airport": "KMLS",
+      "name": "Miles City Airport, Frank Wiley Field",
+      "chart": "ifr-low",
+      "zoom": 8
+    },
+    "route": [
+      {
+        "lat": 46.4273,
+        "lon": -105.8854
+      },
+      {
+        "lat": 45.8089,
+        "lon": -108.5412
+      }
+    ],
+    "asOf": "2026-12",
+    "brief": "There is no tower here. Great Falls Radio answers on 122.2 through an outlet at the field and can relay clearances from Salt Lake Center.",
+    "steps": [
+      {
+        "id": "s1",
+        "type": "talk",
+        "state": {
+          "lat": 46.4255,
+          "lon": -105.89,
+          "altFt": 2630,
+          "hdg": 310,
+          "phase": "ramp"
+        },
+        "freq": "122.2",
+        "to": "Great Falls Radio",
+        "situation": "You are parked and want your clearance to Billings. The specialist works many outlets, so help them find you.",
+        "ideal": "Great Falls Radio, {CS}, on 122.2 at Miles City, IFR to Billings, request clearance.",
+        "elements": [
+          {
+            "kind": "facility",
+            "value": "Great Falls Radio",
+            "label": "Great Falls Radio",
+            "weight": "standard",
+            "why": "Naming the facility tells everyone who the call is for."
+          },
+          {
+            "kind": "callsign",
+            "label": "Callsign",
+            "weight": "critical",
+            "why": "It says who is calling."
+          },
+          {
+            "kind": "frequency",
+            "value": "122.2",
+            "label": "122.2",
+            "weight": "standard",
+            "why": "One specialist listens to many outlets. The frequency tells them which one to answer on."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "miles city"
+            ],
+            "label": "Where you are",
+            "weight": "critical",
+            "why": "Tells them which outlet and which airport."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "billings"
+            ],
+            "label": "Destination",
+            "weight": "critical",
+            "why": "It lets the controller find the right flight plan."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "clearance"
+            ],
+            "label": "Request clearance",
+            "weight": "standard"
+          }
+        ],
+        "hint": "Who, which frequency, where, and what you want.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "5-2-3",
+            "title": "IFR Clearances Off Uncontrolled Airports",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_2.html"
+          },
+          {
+            "src": "AIM",
+            "para": "4-2-3",
+            "title": "Contact Procedures",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+          },
+          {
+            "src": "AIM",
+            "para": "4-1-3",
+            "title": "Flight Service Stations",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_1.html"
+          }
+        ]
+      },
+      {
+        "id": "s2",
+        "type": "hear",
+        "freq": "122.2",
+        "role": "fss",
+        "station": "Great Falls Radio",
+        "text": "{CS}, Great Falls Radio, stand by for clearance. Miles City altimeter 30.17."
+      },
+      {
+        "id": "s3",
+        "type": "hear",
+        "freq": "122.2",
+        "role": "fss",
+        "station": "Great Falls Radio",
+        "text": "{CS}, Great Falls Radio. ATC clears {CS} from Miles City Airport to Billings Logan Airport as filed. Climb and maintain 8,000. After departure contact Salt Lake Center 126.85, squawk 2456. Clearance void if not off by 1640, if not off by 1640 advise Great Falls Radio not later than 1710 of intentions. Time 1628."
+      },
+      {
+        "id": "s4",
+        "type": "talk",
+        "freq": "122.2",
+        "to": "Great Falls Radio",
+        "situation": "You copied it all. The specialist will pass your readback to center.",
+        "ideal": "{CS}, cleared from Miles City to Billings as filed, climb and maintain 8,000, Salt Lake Center 126.85, squawk 2456, void 1640, advise by 1710.",
+        "elements": [
+          {
+            "kind": "callsign",
+            "label": "Callsign",
+            "weight": "critical",
+            "why": "The controller has to know which aircraft answered."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "billings"
+            ],
+            "label": "Billings as filed",
+            "weight": "standard"
+          },
+          {
+            "kind": "altitude",
+            "value": 8000,
+            "label": "Maintain 8,000",
+            "weight": "critical",
+            "why": "The controller can only catch a misheard altitude if you say it back."
+          },
+          {
+            "kind": "frequency",
+            "value": "126.85",
+            "label": "126.85",
+            "weight": "standard",
+            "why": "Reading the frequency back catches a wrong digit before you leave this controller."
+          },
+          {
+            "kind": "squawk",
+            "value": "2456",
+            "label": "Squawk 2456",
+            "weight": "critical",
+            "why": "The wrong code tags you as someone else."
+          },
+          {
+            "kind": "time",
+            "value": "1640",
+            "label": "Void time 1640",
+            "weight": "critical",
+            "why": "Your release ends here."
+          },
+          {
+            "kind": "time",
+            "value": "1710",
+            "label": "Advise by 1710",
+            "weight": "standard"
+          }
+        ],
+        "hint": "Treat it just like a clearance from center.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-4-7",
+            "title": "Pilot Responsibility upon Clearance Issuance",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+          },
+          {
+            "src": "7110.65",
+            "para": "4-2-2",
+            "title": "Clearance Prefix",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap4_section_2.html"
+          },
+          {
+            "src": "7110.65",
+            "para": "4-3-4",
+            "title": "Departure Release, Hold for Release, Release Times, Departure Restrictions, and Clearance Void Times",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap4_section_3.html"
+          }
+        ]
+      },
+      {
+        "id": "s5",
+        "type": "hear",
+        "freq": "122.2",
+        "role": "fss",
+        "station": "Great Falls Radio",
+        "text": "{CS}, readback correct."
+      },
+      {
+        "id": "s6",
+        "type": "talk",
+        "state": {
+          "lat": 46.3964,
+          "lon": -106.0182,
+          "altFt": 3900,
+          "hdg": 240,
+          "ktas": 110,
+          "phase": "climb"
+        },
+        "freq": "126.85",
+        "to": "Salt Lake Center",
+        "situation": "You were off at 1634. You are through 3,900 in the climb and have just switched to center.",
+        "ideal": "Salt Lake Center, {CS}, off Miles City at 1634, leaving 3,900, climbing 8,000.",
+        "elements": [
+          {
+            "kind": "facility",
+            "value": "Salt Lake Center",
+            "label": "Salt Lake Center",
+            "weight": "standard",
+            "why": "Naming the facility tells everyone who the call is for."
+          },
+          {
+            "kind": "callsign",
+            "label": "Callsign",
+            "weight": "critical",
+            "why": "The controller has to know which aircraft answered."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "miles city"
+            ],
+            "label": "Off Miles City",
+            "weight": "standard",
+            "why": "Center has not seen you yet and knows you only by a strip."
+          },
+          {
+            "kind": "time",
+            "value": "1634",
+            "label": "Off at 1634",
+            "weight": "nice"
+          },
+          {
+            "kind": "altitude",
+            "value": 3900,
+            "label": "Leaving 3,900",
+            "weight": "critical",
+            "why": "Exact altitude, to the nearest hundred feet."
+          },
+          {
+            "kind": "altitude",
+            "value": 8000,
+            "label": "Climbing 8,000",
+            "weight": "critical",
+            "why": "It tells the controller your altitude, or the one you want or are cleared to, so a mismatch shows at once."
+          }
+        ],
+        "hint": "Where you came from, the altitude you are passing, and the one you are climbing to.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "5-3-1",
+            "title": "ARTCC Communications",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_3.html"
+          }
+        ]
+      },
+      {
+        "id": "s7",
+        "type": "hear",
+        "freq": "126.85",
+        "role": "center",
+        "station": "Salt Lake Center",
+        "text": "{CS}, Salt Lake Center, radar contact 6 miles west of Miles City. Miles City altimeter 30.17."
+      }
+    ],
+    "debrief": [
+      {
+        "point": "ATC clears means someone is relaying. The clearance comes from the controller, not from flight service.",
+        "ref": {
+          "src": "7110.65",
+          "para": "4-2-2",
+          "title": "Clearance Prefix",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap4_section_2.html"
+        }
+      },
+      {
+        "point": "Say the frequency and location on the first call to flight service.",
+        "ref": {
+          "src": "AIM",
+          "para": "4-2-3",
+          "title": "Contact Procedures",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+        }
+      },
+      {
+        "point": "A relayed clearance has the same void time rules as any other.",
+        "ref": {
+          "src": "AIM",
+          "para": "5-2-7",
+          "title": "Departure Restrictions, Clearance Void Times, Hold for Release, and Release Times",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_2.html"
+        }
+      }
+    ],
+    "refs": [
+      {
+        "src": "AIM",
+        "para": "5-2-3",
+        "title": "IFR Clearances Off Uncontrolled Airports",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_2.html"
+      },
+      {
+        "src": "7110.65",
+        "para": "4-2-2",
+        "title": "Clearance Prefix",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap4_section_2.html"
+      },
+      {
+        "src": "AIM",
+        "para": "4-1-3",
+        "title": "Flight Service Stations",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_1.html"
+      }
+    ]
+  },
+  {
+    "id": "ifr-clearance-vfr-on-top",
+    "title": "Climb through the stratus to VFR-on-top",
+    "level": "instrument",
+    "category": "clearance",
+    "difficulty": 2,
+    "minutes": 6,
+    "summary": "Coastal stratus sits over Monterey with blue sky above. Request, copy and report VFR-on-top.",
+    "skills": [
+      "vfr on top",
+      "tops",
+      "cancel ifr",
+      "marine layer"
+    ],
+    "aircraft": {
+      "callsign": "Skyhawk 5187E",
+      "short": "Skyhawk 87E",
+      "type": "Cessna 172R",
+      "icon": "single",
+      "customisable": true
+    },
+    "place": {
+      "airport": "KMRY",
+      "name": "Monterey Regional Airport",
+      "chart": "ifr-low",
+      "zoom": 9
+    },
+    "route": [
+      {
+        "lat": 36.5868,
+        "lon": -121.8482
+      },
+      {
+        "lat": 36.6638,
+        "lon": -121.6032
+      }
+    ],
+    "asOf": "2026-12",
+    "brief": "The ceiling is 600 overcast and pilots report the tops at 1,900 with clear skies above. You only need an IFR clearance to get through the layer, then you will go VFR to Paso Robles.",
+    "steps": [
+      {
+        "id": "s1",
+        "type": "talk",
+        "state": {
+          "lat": 36.5868,
+          "lon": -121.8482,
+          "altFt": 257,
+          "hdg": 280,
+          "phase": "ramp"
+        },
+        "freq": "135.45",
+        "to": "Monterey Clearance",
+        "situation": "You are on the ramp with information D. You want an IFR climb through the layer toward Salinas, and nothing more.",
+        "ideal": "Monterey Clearance, {CS}, at the ramp with information D, request IFR climb to VFR-on-top at Salinas.",
+        "elements": [
+          {
+            "kind": "facility",
+            "value": "Monterey Clearance",
+            "label": "Monterey Clearance",
+            "weight": "standard",
+            "why": "Naming the facility tells everyone who the call is for."
+          },
+          {
+            "kind": "callsign",
+            "label": "Callsign",
+            "weight": "critical",
+            "why": "It says who is calling."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "vfr on top",
+              "v f r on top",
+              "on top"
+            ],
+            "label": "VFR-on-top",
+            "weight": "critical",
+            "why": "ATC gives this only when the pilot asks for it."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "salinas"
+            ],
+            "label": "Toward Salinas",
+            "weight": "standard",
+            "why": "They need a clearance limit."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "ifr",
+              "instrument",
+              "instrument flight rules"
+            ],
+            "label": "IFR",
+            "weight": "standard"
+          },
+          {
+            "kind": "atis",
+            "value": "D",
+            "label": "Information D",
+            "weight": "nice",
+            "why": "Saves the controller asking whether you have the weather."
+          }
+        ],
+        "hint": "Name the kind of clearance and the fix you want to go toward.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-4-8",
+            "title": "IFR Clearance VFR-on-top",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+          },
+          {
+            "src": "AIM",
+            "para": "5-5-13",
+            "title": "VFR-on-top",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_5.html"
+          }
+        ]
+      },
+      {
+        "id": "s2",
+        "type": "hear",
+        "freq": "135.45",
+        "role": "clearance",
+        "station": "Monterey Clearance",
+        "text": "{CS}, Monterey Clearance, cleared to the Salinas VORTAC via radar vectors. Climb to and report reaching VFR-on-top. Tops reported 1,900. If not on top at 4,000, maintain 4,000 and advise. Departure frequency 133.0, squawk 4562."
+      },
+      {
+        "id": "s3",
+        "type": "talk",
+        "freq": "135.45",
+        "to": "Monterey Clearance",
+        "situation": "There is no single assigned altitude here, but there is one that stops you.",
+        "ideal": "{CS}, cleared to the Salinas VORTAC via radar vectors, climb to and report reaching VFR-on-top, if not on top at 4,000 maintain 4,000 and advise, 133.0, squawk 4562.",
+        "elements": [
+          {
+            "kind": "callsign",
+            "label": "Callsign",
+            "weight": "critical",
+            "why": "The controller has to know which aircraft answered."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "salinas"
+            ],
+            "label": "Limit Salinas",
+            "weight": "standard"
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "on top",
+              "clear on top",
+              "above the layer"
+            ],
+            "label": "Report VFR-on-top",
+            "weight": "critical",
+            "why": "The report is part of the clearance."
+          },
+          {
+            "kind": "altitude",
+            "value": 4000,
+            "label": "If not on top, maintain 4,000",
+            "weight": "critical",
+            "why": "This is your ceiling if the tops are higher than reported."
+          },
+          {
+            "kind": "frequency",
+            "value": "133.0",
+            "label": "133.0",
+            "weight": "standard",
+            "why": "Reading the frequency back catches a wrong digit before you leave this controller."
+          },
+          {
+            "kind": "squawk",
+            "value": "4562",
+            "label": "Squawk 4562",
+            "weight": "critical",
+            "why": "The wrong code tags you as someone else."
+          }
+        ],
+        "hint": "Limit, what to report, and the backstop altitude.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-4-7",
+            "title": "Pilot Responsibility upon Clearance Issuance",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+          },
+          {
+            "src": "7110.65",
+            "para": "7-3-1",
+            "title": "VFR-on-Top",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap7_section_3.html"
+          }
+        ]
+      },
+      {
+        "id": "s4",
+        "type": "hear",
+        "freq": "135.45",
+        "role": "clearance",
+        "station": "Monterey Clearance",
+        "text": "{CS}, readback correct."
+      },
+      {
+        "id": "s5",
+        "type": "talk",
+        "state": {
+          "lat": 36.6214,
+          "lon": -121.7379,
+          "altFt": 3000,
+          "hdg": 55,
+          "ktas": 90,
+          "phase": "climb"
+        },
+        "freq": "133.0",
+        "to": "NorCal Departure",
+        "situation": "You are talking to NorCal on 133.0. You broke out at 1,950 and are now passing 3,000 with good visibility and nothing above.",
+        "ideal": "NorCal Departure, {CS}, reached VFR-on-top, 3,000.",
+        "alternates": [
+          "{CS}, VFR-on-top at 3,000."
+        ],
+        "elements": [
+          {
+            "kind": "callsign",
+            "label": "Callsign",
+            "weight": "critical",
+            "why": "The controller has to know which aircraft answered."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "on top",
+              "clear on top",
+              "above the layer"
+            ],
+            "label": "On top",
+            "weight": "critical",
+            "why": "This is the report they asked for."
+          },
+          {
+            "kind": "altitude",
+            "value": 3000,
+            "label": "Altitude 3,000",
+            "weight": "standard",
+            "why": "They have no assigned altitude to check you against."
+          }
+        ],
+        "hint": "You were told to report one thing.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-4-8",
+            "title": "IFR Clearance VFR-on-top",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+          },
+          {
+            "src": "AIM",
+            "para": "5-3-3",
+            "title": "Additional Reports",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_3.html"
+          }
+        ]
+      },
+      {
+        "id": "s6",
+        "type": "hear",
+        "freq": "133.0",
+        "role": "departure",
+        "station": "NorCal Departure",
+        "text": "{cs}, roger, maintain VFR-on-top."
+      },
+      {
+        "id": "s7",
+        "type": "decide",
+        "freq": "133.0",
+        "situation": "You are still on an IFR clearance, now VFR-on-top, in good VFR.",
+        "question": "Which statement is right?",
+        "options": [
+          {
+            "text": "You are VFR now, so you may turn on course and change altitude without a word",
+            "correct": false,
+            "why": "You still have an IFR clearance and must follow it. Altitude changes are reported."
+          },
+          {
+            "text": "You pick a VFR altitude at or above the minimum IFR altitude, keep VFR cloud clearance, look out for traffic, and tell ATC before changing altitude",
+            "correct": true,
+            "why": "Both sets of rules apply until you cancel."
+          },
+          {
+            "text": "ATC separates you from all traffic, as with any IFR flight",
+            "correct": false,
+            "why": "See and avoid is on you."
+          }
+        ],
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-4-8",
+            "title": "IFR Clearance VFR-on-top",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+          },
+          {
+            "src": "AIM",
+            "para": "5-5-13",
+            "title": "VFR-on-top",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_5.html"
+          },
+          {
+            "src": "PCG",
+            "para": "VFR-ON-TOP",
+            "title": "VFR-ON-TOP",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-v.html"
+          }
+        ]
+      },
+      {
+        "id": "s8",
+        "type": "talk",
+        "state": {
+          "lat": 36.6484,
+          "lon": -121.6522,
+          "altFt": 5500,
+          "hdg": 55,
+          "ktas": 110,
+          "phase": "cruise"
+        },
+        "freq": "133.0",
+        "to": "NorCal Departure",
+        "situation": "The weather ahead is clear all the way. You no longer need the IFR clearance.",
+        "ideal": "{cs}, cancel my IFR flight plan.",
+        "elements": [
+          {
+            "kind": "callsign",
+            "label": "Callsign",
+            "weight": "critical",
+            "why": "The controller has to know which aircraft answered."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "cancel my ifr",
+              "cancel ifr",
+              "canceling ifr",
+              "canceling ifr",
+              "cancel our ifr",
+              "cancel instrument"
+            ],
+            "label": "Cancel IFR",
+            "weight": "critical",
+            "why": "Nothing else ends an IFR clearance in the air."
+          }
+        ],
+        "allowShortCallsign": true,
+        "hint": "One plain sentence.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "5-1-15",
+            "title": "Canceling IFR Flight Plan",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_1.html"
+          }
+        ]
+      },
+      {
+        "id": "s9",
+        "type": "hear",
+        "freq": "133.0",
+        "role": "departure",
+        "station": "NorCal Departure",
+        "text": "{cs}, IFR cancellation received. Squawk VFR, frequency change approved."
+      }
+    ],
+    "debrief": [
+      {
+        "point": "VFR-on-top is something you request. ATC does not offer it first.",
+        "ref": {
+          "src": "AIM",
+          "para": "4-4-8",
+          "title": "IFR Clearance VFR-on-top",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+        }
+      },
+      {
+        "point": "It does not cancel IFR. You hold VFR cloud clearance and an IFR clearance together.",
+        "ref": {
+          "src": "AIM",
+          "para": "4-4-8",
+          "title": "IFR Clearance VFR-on-top",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+        }
+      },
+      {
+        "point": "It is never available in Class A airspace.",
+        "ref": {
+          "src": "AIM",
+          "para": "4-4-8",
+          "title": "IFR Clearance VFR-on-top",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+        }
+      }
+    ],
+    "refs": [
+      {
+        "src": "AIM",
+        "para": "4-4-8",
+        "title": "IFR Clearance VFR-on-top",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+      },
+      {
+        "src": "7110.65",
+        "para": "7-3-1",
+        "title": "VFR-on-Top",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap7_section_3.html"
+      },
+      {
+        "src": "AIM",
+        "para": "5-5-13",
+        "title": "VFR-on-top",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_5.html"
+      }
+    ]
+  },
+  {
+    "id": "ifr-clearance-ground-stop-edct",
+    "title": "Sit out a ground stop and meet an EDCT",
+    "level": "instrument",
+    "category": "clearance",
+    "difficulty": 2,
+    "minutes": 6,
+    "summary": "Teterboro is not accepting traffic. Wait, copy a vector SID with an EDCT, and taxi to make it.",
+    "skills": [
+      "edct",
+      "ground stop",
+      "clearance on request",
+      "hanscom",
+      "radar vector sid",
+      "maintain"
+    ],
+    "aircraft": {
+      "callsign": "Baron 58PG",
+      "short": "Baron 8PG",
+      "type": "Beechcraft Baron 58",
+      "icon": "twin",
+      "customisable": true
+    },
+    "place": {
+      "airport": "KBED",
+      "name": "Laurence G. Hanscom Field",
+      "chart": "ifr-low",
+      "zoom": 10
+    },
+    "route": [
+      {
+        "lat": 42.4672,
+        "lon": -71.2935
+      },
+      {
+        "lat": 40.8501,
+        "lon": -74.0608
+      }
+    ],
+    "asOf": "2026-12",
+    "brief": "You filed Hanscom to Teterboro at 8,000. Low ceilings in New York have slowed arrivals. It is 1522 Zulu.",
+    "steps": [
+      {
+        "id": "s1",
+        "type": "talk",
+        "state": {
+          "lat": 42.4672,
+          "lon": -71.2935,
+          "altFt": 133,
+          "hdg": 290,
+          "phase": "ramp"
+        },
+        "freq": "121.85",
+        "to": "Hanscom Clearance",
+        "situation": "You are on the west ramp with information K and you are ready for your clearance to Teterboro.",
+        "ideal": "Hanscom Clearance, {CS}, west ramp with information K, IFR to Teterboro, request clearance.",
+        "elements": [
+          {
+            "kind": "facility",
+            "value": "Hanscom Clearance",
+            "label": "Hanscom Clearance",
+            "weight": "standard",
+            "why": "Naming the facility tells everyone who the call is for."
+          },
+          {
+            "kind": "callsign",
+            "label": "Callsign",
+            "weight": "critical",
+            "why": "It says who is calling."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "ifr",
+              "instrument",
+              "instrument flight rules"
+            ],
+            "label": "IFR",
+            "weight": "standard"
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "teterboro"
+            ],
+            "label": "Destination",
+            "weight": "critical",
+            "why": "It is the destination that decides whether you are delayed."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "clearance",
+              "ready to copy",
+              "request",
+              "pick up"
+            ],
+            "label": "Request clearance",
+            "weight": "standard"
+          },
+          {
+            "kind": "atis",
+            "value": "K",
+            "label": "Information K",
+            "weight": "nice",
+            "why": "Saves the controller asking whether you have the weather."
+          }
+        ],
+        "hint": "Callsign, place, IFR, destination.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "5-2-6",
+            "title": "Abbreviated IFR Departure Clearance (Cleared...as Filed) Procedures",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_2.html"
+          }
+        ]
+      },
+      {
+        "id": "s2",
+        "type": "hear",
+        "freq": "121.85",
+        "role": "clearance",
+        "station": "Hanscom Clearance",
+        "text": "{CS}, Hanscom Clearance, clearance on request. Teterboro is ground stopped for low ceilings, next update at 1545 Zulu. Advise if you change your departure time."
+      },
+      {
+        "id": "s3",
+        "type": "talk",
+        "freq": "121.85",
+        "to": "Hanscom Clearance",
+        "situation": "There is nothing to copy yet. Let the controller know you heard the delay and that you will stay on this frequency.",
+        "ideal": "{CS}, roger, ground stop, update at 1545, standing by on this frequency.",
+        "elements": [
+          {
+            "kind": "callsign",
+            "label": "Callsign",
+            "weight": "critical",
+            "why": "The controller has to know which aircraft answered."
+          },
+          {
+            "kind": "time",
+            "value": "1545",
+            "label": "Update at 1545",
+            "weight": "standard",
+            "why": "You both leave the call with the same time in mind."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "standing by",
+              "standby",
+              "stand by",
+              "monitoring",
+              "will wait",
+              "waiting",
+              "roger"
+            ],
+            "label": "Standing by",
+            "weight": "standard"
+          }
+        ],
+        "hint": "Acknowledge, repeat the time, say what you will do.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-2-3",
+            "title": "Contact Procedures",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+          },
+          {
+            "src": "7110.65",
+            "para": "4-3-5",
+            "title": "Ground Stop",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap4_section_3.html"
+          }
+        ]
+      },
+      {
+        "id": "s4",
+        "type": "hear",
+        "situation": "It is now 1548 Zulu.",
+        "freq": "121.85",
+        "role": "clearance",
+        "station": "Hanscom Clearance",
+        "text": "{CS}, clearance. Cleared to Teterboro Airport, Hanscom Five departure, then as filed. Maintain 2,000, expect 8,000 10 minutes after departure. Departure frequency 124.4, squawk 1734. Expect departure clearance time 1612 Zulu."
+      },
+      {
+        "id": "s5",
+        "type": "talk",
+        "freq": "121.85",
+        "to": "Hanscom Clearance",
+        "situation": "The Hanscom Five is a radar vector departure. You have a time to meet as well.",
+        "ideal": "{CS}, cleared to Teterboro, Hanscom Five departure, then as filed, maintain 2,000, expect 8,000 10 minutes after departure, 124.4, squawk 1734, EDCT 1612.",
+        "alternates": [
+          "{CS}, cleared to Teterboro, Hanscom Five, as filed, maintain 2,000, expect 8,000 in 10 minutes, 124.4, squawk 1734, departure time 1612."
+        ],
+        "elements": [
+          {
+            "kind": "callsign",
+            "label": "Callsign",
+            "weight": "critical",
+            "why": "The controller has to know which aircraft answered."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "teterboro"
+            ],
+            "label": "Clearance limit",
+            "weight": "standard"
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "hanscom five",
+              "hanscom departure"
+            ],
+            "label": "Hanscom Five departure",
+            "weight": "standard"
+          },
+          {
+            "kind": "altitude",
+            "value": 2000,
+            "label": "Maintain 2,000",
+            "weight": "critical",
+            "why": "A vector SID with no crossing altitudes comes with a plain maintain altitude."
+          },
+          {
+            "kind": "altitude",
+            "value": 8000,
+            "label": "Expect 8,000",
+            "weight": "standard"
+          },
+          {
+            "kind": "frequency",
+            "value": "124.4",
+            "label": "124.4",
+            "weight": "standard",
+            "why": "Reading the frequency back catches a wrong digit before you leave this controller."
+          },
+          {
+            "kind": "squawk",
+            "value": "1734",
+            "label": "Squawk 1734",
+            "weight": "critical",
+            "why": "The wrong code tags you as someone else."
+          },
+          {
+            "kind": "time",
+            "value": "1612",
+            "label": "Departure time 1612",
+            "weight": "critical",
+            "why": "Miss it and you go back in the queue."
+          }
+        ],
+        "hint": "The usual five parts, then the time.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-4-7",
+            "title": "Pilot Responsibility upon Clearance Issuance",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+          },
+          {
+            "src": "AIM",
+            "para": "5-2-7",
+            "title": "Departure Restrictions, Clearance Void Times, Hold for Release, and Release Times",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_2.html"
+          },
+          {
+            "src": "AIM",
+            "para": "5-2-9",
+            "title": "Instrument Departure Procedures (DP): ODP, SID, and DVA",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_2.html"
+          }
+        ]
+      },
+      {
+        "id": "s6",
+        "type": "hear",
+        "freq": "121.85",
+        "role": "clearance",
+        "station": "Hanscom Clearance",
+        "text": "{CS}, readback correct. Contact ground 121.7 for taxi."
+      },
+      {
+        "id": "s7",
+        "type": "decide",
+        "freq": "121.7",
+        "situation": "Your EDCT is 1612 Zulu and taxi usually takes about ten minutes.",
+        "question": "When may your wheels leave the runway?",
+        "options": [
+          {
+            "text": "Any time after 1612",
+            "correct": false,
+            "why": "Ten minutes late is outside the window."
+          },
+          {
+            "text": "From 1607 to 1617",
+            "correct": true,
+            "why": "The window is five minutes either side of the EDCT."
+          },
+          {
+            "text": "Only at 1612 exactly",
+            "correct": false,
+            "why": "You have some room on both sides."
+          },
+          {
+            "text": "Any time before 1612",
+            "correct": false,
+            "why": "Too early is also a miss."
+          }
+        ],
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "5-2-7",
+            "title": "Departure Restrictions, Clearance Void Times, Hold for Release, and Release Times",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_2.html"
+          },
+          {
+            "src": "7110.65",
+            "para": "4-3-4",
+            "title": "Departure Release, Hold for Release, Release Times, Departure Restrictions, and Clearance Void Times",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap4_section_3.html"
+          }
+        ]
+      },
+      {
+        "id": "s8",
+        "type": "talk",
+        "freq": "121.7",
+        "to": "Hanscom Ground",
+        "situation": "It is 1558 Zulu and you are ready to move with the new ATIS, information L. Make sure ground plans around your time.",
+        "ideal": "Hanscom Ground, {CS}, west ramp, ready to taxi, IFR to Teterboro, information L, EDCT 1612.",
+        "elements": [
+          {
+            "kind": "facility",
+            "value": "Hanscom Ground",
+            "label": "Hanscom Ground",
+            "weight": "standard",
+            "why": "Naming the facility tells everyone who the call is for."
+          },
+          {
+            "kind": "callsign",
+            "label": "Callsign",
+            "weight": "critical",
+            "why": "The controller has to know which aircraft answered."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "taxi",
+              "ready to taxi",
+              "request taxi"
+            ],
+            "label": "Ready to taxi",
+            "weight": "critical",
+            "why": "This is what you want from ground."
+          },
+          {
+            "kind": "time",
+            "value": "1612",
+            "label": "EDCT 1612",
+            "weight": "critical",
+            "why": "Ground needs the time to put you in the right place in line."
+          },
+          {
+            "kind": "atis",
+            "value": "L",
+            "label": "Information L",
+            "weight": "nice",
+            "why": "Saves the controller asking whether you have the weather."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "teterboro"
+            ],
+            "label": "Destination",
+            "weight": "nice",
+            "why": "It lets the controller find the right flight plan."
+          }
+        ],
+        "hint": "A normal taxi call with one time added.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-2-3",
+            "title": "Contact Procedures",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+          },
+          {
+            "src": "AIM",
+            "para": "5-2-7",
+            "title": "Departure Restrictions, Clearance Void Times, Hold for Release, and Release Times",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_2.html"
+          }
+        ]
+      }
+    ],
+    "debrief": [
+      {
+        "point": "An EDCT is a runway time. The window is five minutes early to five minutes late.",
+        "ref": {
+          "src": "AIM",
+          "para": "5-2-7",
+          "title": "Departure Restrictions, Clearance Void Times, Hold for Release, and Release Times",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_2.html"
+        }
+      },
+      {
+        "point": "On request means the controller has asked for your clearance and does not have it yet."
+      },
+      {
+        "point": "A SID with no published crossing altitudes gets a maintain altitude, not climb via.",
+        "ref": {
+          "src": "7110.65",
+          "para": "4-3-2",
+          "title": "Departure Clearances",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap4_section_3.html"
+        }
+      }
+    ],
+    "refs": [
+      {
+        "src": "AIM",
+        "para": "5-2-7",
+        "title": "Departure Restrictions, Clearance Void Times, Hold for Release, and Release Times",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_2.html"
+      },
+      {
+        "src": "7110.65",
+        "para": "4-3-5",
+        "title": "Ground Stop",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap4_section_3.html"
+      },
+      {
+        "src": "7110.65",
+        "para": "4-3-4",
+        "title": "Departure Release, Hold for Release, Release Times, Departure Restrictions, and Clearance Void Times",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap4_section_3.html"
+      }
+    ]
+  },
+  {
+    "id": "ifr-clearance-void-time-by-phone",
+    "title": "Get a clearance with a void time by phone, then miss it",
+    "level": "instrument",
+    "category": "clearance",
+    "difficulty": 3,
+    "minutes": 7,
+    "summary": "No tower at Wenatchee. Copy a phone clearance, miss the void time, and make the call that stops a search.",
+    "skills": [
+      "void time",
+      "nontowered",
+      "clearance by phone",
+      "release",
+      "obstacle departure"
+    ],
+    "aircraft": {
+      "callsign": "Skylane 9482M",
+      "short": "Skylane 82M",
+      "type": "Cessna 182T",
+      "icon": "single",
+      "customisable": true
+    },
+    "place": {
+      "airport": "KEAT",
+      "name": "Pangborn Memorial Airport",
+      "chart": "ifr-low",
+      "zoom": 9
+    },
+    "route": [
+      {
+        "lat": 47.4075,
+        "lon": -120.215
+      },
+      {
+        "lat": 47.9063,
+        "lon": -122.282
+      }
+    ],
+    "asOf": "2026-12",
+    "brief": "Wenatchee has no tower and no clearance frequency. The Chart Supplement gives a Seattle Center phone number for clearances. Terrain is all around, and you plan the Wenatchee Two obstacle departure from runway 30.",
+    "steps": [
+      {
+        "id": "s1",
+        "type": "talk",
+        "state": {
+          "lat": 47.4028,
+          "lon": -120.2085,
+          "altFt": 1249,
+          "hdg": 300,
+          "phase": "ramp"
+        },
+        "freq": "phone",
+        "to": "Seattle Center",
+        "situation": "You are on the phone, parked, and can be airborne in ten minutes. You filed to Paine Field in Everett.",
+        "ideal": "{CS}, on the ground at Wenatchee, IFR to Paine Field, runway 30, ready to go in 10 minutes, request clearance.",
+        "alternates": [
+          "Good morning, {CS} at Pangborn, IFR to Paine Field, departing runway 30 in 10 minutes, request clearance and release."
+        ],
+        "elements": [
+          {
+            "kind": "callsign",
+            "label": "Callsign",
+            "weight": "critical",
+            "why": "It says who is calling."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "wenatchee",
+              "pangborn"
+            ],
+            "label": "Where you are",
+            "weight": "critical",
+            "why": "On the phone nobody can see which airport you are calling from."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "ifr",
+              "instrument",
+              "instrument flight rules"
+            ],
+            "label": "IFR",
+            "weight": "standard"
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "paine",
+              "everett"
+            ],
+            "label": "Destination",
+            "weight": "critical",
+            "why": "It lets the controller find the right flight plan."
+          },
+          {
+            "kind": "runway",
+            "value": "30",
+            "label": "Runway 30",
+            "weight": "standard",
+            "why": "The runway lets the controller protect the right airspace."
+          },
+          {
+            "kind": "number",
+            "value": 10,
+            "label": "Ready in 10 minutes",
+            "weight": "standard",
+            "why": "It sets a release you can meet."
+          }
+        ],
+        "hint": "First contact off a field with no tower: IFR, departure airport and destination.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "5-2-3",
+            "title": "IFR Clearances Off Uncontrolled Airports",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_2.html"
+          }
+        ]
+      },
+      {
+        "id": "s2",
+        "type": "hear",
+        "freq": "phone",
+        "role": "center",
+        "station": "Seattle Center",
+        "text": "{CS}, cleared to Paine Field Airport, Wenatchee Two departure, then as filed. Climb and maintain 12,000. Departure frequency 126.1, squawk 5234. Released for departure. Clearance void if not off by 1725, if not off by 1725 advise Seattle Center not later than 1755 of intentions. Time 1712 and one quarter."
+      },
+      {
+        "id": "s3",
+        "type": "talk",
+        "freq": "phone",
+        "to": "Seattle Center",
+        "situation": "There are two times in this one and both belong to you.",
+        "ideal": "{CS}, cleared to Paine Field, Wenatchee Two departure, then as filed, climb and maintain 12,000, 126.1, squawk 5234, void 1725, advise by 1755.",
+        "elements": [
+          {
+            "kind": "callsign",
+            "label": "Callsign",
+            "weight": "critical",
+            "why": "The controller has to know which aircraft answered."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "paine"
+            ],
+            "label": "Clearance limit",
+            "weight": "standard"
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "wenatchee two",
+              "wenatchee departure"
+            ],
+            "label": "Wenatchee Two departure",
+            "weight": "standard"
+          },
+          {
+            "kind": "altitude",
+            "value": 12000,
+            "label": "Maintain 12,000",
+            "weight": "critical",
+            "why": "The controller can only catch a misheard altitude if you say it back."
+          },
+          {
+            "kind": "frequency",
+            "value": "126.1",
+            "label": "126.1",
+            "weight": "standard",
+            "why": "Reading the frequency back catches a wrong digit before you leave this controller."
+          },
+          {
+            "kind": "squawk",
+            "value": "5234",
+            "label": "Squawk 5234",
+            "weight": "critical",
+            "why": "The wrong code tags you as someone else."
+          },
+          {
+            "kind": "time",
+            "value": "1725",
+            "label": "Void time 1725",
+            "weight": "critical",
+            "why": "After this time you have no authority to depart IFR."
+          },
+          {
+            "kind": "time",
+            "value": "1755",
+            "label": "Advise by 1755",
+            "weight": "standard",
+            "why": "Past this, a search can begin."
+          }
+        ],
+        "hint": "Five normal parts, then the time to be off and the time to call.",
+        "tip": "Set your watch to the time check, not to the panel clock.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-4-7",
+            "title": "Pilot Responsibility upon Clearance Issuance",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+          },
+          {
+            "src": "AIM",
+            "para": "5-2-7",
+            "title": "Departure Restrictions, Clearance Void Times, Hold for Release, and Release Times",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_2.html"
+          },
+          {
+            "src": "7110.65",
+            "para": "4-3-4",
+            "title": "Departure Release, Hold for Release, Release Times, Departure Restrictions, and Clearance Void Times",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap4_section_3.html"
+          }
+        ]
+      },
+      {
+        "id": "s4",
+        "type": "hear",
+        "freq": "phone",
+        "role": "center",
+        "station": "Seattle Center",
+        "text": "{CS}, readback correct."
+      },
+      {
+        "id": "s5",
+        "type": "decide",
+        "state": {
+          "lat": 47.393,
+          "lon": -120.1965,
+          "altFt": 1249,
+          "hdg": 300,
+          "phase": "taxi"
+        },
+        "freq": "phone",
+        "situation": "A door warning sends you back to the ramp. It is 1727 Zulu, you are fixed and at the hold short line, and the sky overhead is overcast.",
+        "question": "What is your status?",
+        "options": [
+          {
+            "text": "The clearance is still good, because you are only two minutes late",
+            "correct": false,
+            "why": "The authority to depart ended at 1725."
+          },
+          {
+            "text": "Your flight plan is canceled and must be filed again",
+            "correct": false,
+            "why": "Only the release has gone. The clearance and flight plan remain."
+          },
+          {
+            "text": "You may not depart IFR until you get a new release, and you must call by 1755",
+            "correct": true,
+            "why": "The airspace is being held for you until they hear from you."
+          }
+        ],
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "5-2-7",
+            "title": "Departure Restrictions, Clearance Void Times, Hold for Release, and Release Times",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_2.html"
+          },
+          {
+            "src": "PCG",
+            "para": "CLEARANCE VOID IF NOT OFF BY (TIME)",
+            "title": "CLEARANCE VOID IF NOT OFF BY (TIME)",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-c.html"
+          }
+        ]
+      },
+      {
+        "id": "s6",
+        "type": "talk",
+        "freq": "phone",
+        "to": "Seattle Center",
+        "situation": "You call the same number from the cockpit. You are ready to go now.",
+        "ideal": "{CS}, on the ground at Wenatchee, did not depart by the void time, ready for departure runway 30, request a new release.",
+        "alternates": [
+          "{CS}, still at Wenatchee, we missed our void time, request another release, ready now runway 30."
+        ],
+        "elements": [
+          {
+            "kind": "callsign",
+            "label": "Callsign",
+            "weight": "critical",
+            "why": "The controller has to know which aircraft answered."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "on the ground",
+              "still at wenatchee",
+              "at wenatchee",
+              "at pangborn",
+              "not airborne"
+            ],
+            "label": "Still on the ground",
+            "weight": "critical",
+            "why": "This is what ends the worry about an overdue aircraft."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "void time",
+              "not depart",
+              "missed",
+              "void"
+            ],
+            "label": "Void time missed",
+            "weight": "critical",
+            "why": "After this time you may not depart IFR."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "new release",
+              "release",
+              "new void time",
+              "new clearance"
+            ],
+            "label": "New release",
+            "weight": "critical",
+            "why": "Say what you want next."
+          }
+        ],
+        "hint": "Where you are, what you missed, what you need.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "5-2-7",
+            "title": "Departure Restrictions, Clearance Void Times, Hold for Release, and Release Times",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_2.html"
+          }
+        ]
+      },
+      {
+        "id": "s7",
+        "type": "hear",
+        "freq": "phone",
+        "role": "center",
+        "station": "Seattle Center",
+        "text": "{CS}, roger. Released for departure, clearance void if not off by 1741, if not off by 1741 advise Seattle Center not later than 1811 of intentions. Time 1729 and one half."
+      },
+      {
+        "id": "s8",
+        "type": "talk",
+        "freq": "phone",
+        "to": "Seattle Center",
+        "situation": "Same clearance, new times.",
+        "ideal": "{CS}, released, void 1741, advise by 1811.",
+        "elements": [
+          {
+            "kind": "callsign",
+            "label": "Callsign",
+            "weight": "critical",
+            "why": "The controller has to know which aircraft answered."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "released",
+              "release",
+              "released for departure"
+            ],
+            "label": "Released",
+            "weight": "standard"
+          },
+          {
+            "kind": "time",
+            "value": "1741",
+            "label": "Void time 1741",
+            "weight": "critical",
+            "why": "A new release means new times. The old ones are dead."
+          },
+          {
+            "kind": "time",
+            "value": "1811",
+            "label": "Advise by 1811",
+            "weight": "standard"
+          }
+        ],
+        "hint": "Only the times have changed.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "5-2-7",
+            "title": "Departure Restrictions, Clearance Void Times, Hold for Release, and Release Times",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_2.html"
+          }
+        ]
+      }
+    ],
+    "debrief": [
+      {
+        "point": "A missed void time takes away the release. The clearance and flight plan are still there.",
+        "ref": {
+          "src": "PCG",
+          "para": "CLEARANCE VOID IF NOT OFF BY (TIME)",
+          "title": "CLEARANCE VOID IF NOT OFF BY (TIME)",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-c.html"
+        }
+      },
+      {
+        "point": "Call by the advise time even if you have given up on the flight. Other IFR traffic waits until you do.",
+        "ref": {
+          "src": "AIM",
+          "para": "5-2-7",
+          "title": "Departure Restrictions, Clearance Void Times, Hold for Release, and Release Times",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_2.html"
+        }
+      },
+      {
+        "point": "Off an airport with no tower, obstacle clearance is yours. Name the obstacle departure you will fly.",
+        "ref": {
+          "src": "AIM",
+          "para": "5-2-9",
+          "title": "Instrument Departure Procedures (DP): ODP, SID, and DVA",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_2.html"
+        }
+      }
+    ],
+    "refs": [
+      {
+        "src": "AIM",
+        "para": "5-2-3",
+        "title": "IFR Clearances Off Uncontrolled Airports",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_2.html"
+      },
+      {
+        "src": "AIM",
+        "para": "5-2-7",
+        "title": "Departure Restrictions, Clearance Void Times, Hold for Release, and Release Times",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_2.html"
+      },
+      {
+        "src": "7110.65",
+        "para": "4-3-4",
+        "title": "Departure Release, Hold for Release, Release Times, Departure Restrictions, and Clearance Void Times",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap4_section_3.html"
+      }
+    ]
+  },
+  {
+    "id": "ifr-clearance-unable-route",
+    "title": "Turn down a route you cannot accept",
+    "level": "instrument",
+    "category": "clearance",
+    "difficulty": 3,
+    "minutes": 6,
+    "summary": "Milwaukee clears you straight across Lake Michigan in a single. Say unable, then copy a route with a strange fix.",
+    "skills": [
+      "unable",
+      "reroute",
+      "overwater",
+      "spell the fix",
+      "amended route"
+    ],
+    "aircraft": {
+      "callsign": "Saratoga 8206T",
+      "short": "Saratoga 06T",
+      "type": "Piper PA-32R-301",
+      "icon": "single",
+      "customisable": true
+    },
+    "place": {
+      "airport": "KMKE",
+      "name": "General Mitchell International Airport",
+      "chart": "ifr-low",
+      "zoom": 7
+    },
+    "route": [
+      {
+        "lat": 42.9445,
+        "lon": -87.906
+      },
+      {
+        "lat": 41.5464,
+        "lon": -88.3184
+      },
+      {
+        "lat": 41.7686,
+        "lon": -86.3184
+      },
+      {
+        "lat": 42.8808,
+        "lon": -85.5228
+      }
+    ],
+    "asOf": "2026-12",
+    "brief": "You filed around the south end of the lake to Grand Rapids. You carry no life vests or raft and you do not cross the lake in a single in December.",
+    "steps": [
+      {
+        "id": "s1",
+        "type": "hear",
+        "state": {
+          "lat": 42.9445,
+          "lon": -87.906,
+          "altFt": 723,
+          "hdg": 190,
+          "phase": "ramp"
+        },
+        "freq": "120.8",
+        "role": "clearance",
+        "station": "Milwaukee Clearance",
+        "text": "{CS}, Milwaukee Clearance, cleared to Gerald Ford Airport, Mitchell Nine departure, radar vectors Muskegon, direct. Climb and maintain 3,000, expect 7,000 10 minutes after departure. Departure frequency 135.875, squawk 2163."
+      },
+      {
+        "id": "s2",
+        "type": "talk",
+        "freq": "120.8",
+        "to": "Milwaukee Clearance",
+        "situation": "Muskegon is 80 miles east, on the far shore. Refuse the route and say what you want instead.",
+        "ideal": "{CS}, unable Muskegon, no overwater equipment. Request routing around the south end of Lake Michigan.",
+        "alternates": [
+          "{CS}, unable the route over the lake, single engine with no raft, request a route around the lake to the south."
+        ],
+        "elements": [
+          {
+            "kind": "callsign",
+            "label": "Callsign",
+            "weight": "critical",
+            "why": "The controller has to know which aircraft answered."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "unable",
+              "cannot accept",
+              "not accept"
+            ],
+            "label": "Unable",
+            "weight": "critical",
+            "why": "One standard word tells the controller the clearance has not been accepted."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "overwater",
+              "over water",
+              "over the lake",
+              "equipment",
+              "single engine",
+              "life vests",
+              "raft",
+              "water"
+            ],
+            "label": "Reason",
+            "weight": "standard",
+            "why": "A short reason lets them find a route that will work."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "south end",
+              "around the lake",
+              "south of the lake",
+              "around the south",
+              "south shore",
+              "southern"
+            ],
+            "label": "What you want",
+            "weight": "critical",
+            "why": "Offer the fix along with the problem."
+          }
+        ],
+        "hint": "Unable, why, and an alternative.",
+        "tip": "Refuse it on the ramp. It is much harder to argue with a route from ten miles offshore.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-4-7",
+            "title": "Pilot Responsibility upon Clearance Issuance",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+          },
+          {
+            "src": "AIM",
+            "para": "5-5-2",
+            "title": "Air Traffic Clearance",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_5.html"
+          },
+          {
+            "src": "14CFR",
+            "para": "91.123",
+            "title": "Compliance with ATC clearances and instructions",
+            "url": "https://www.ecfr.gov/current/title-14/section-91.123"
+          }
+        ]
+      },
+      {
+        "id": "s3",
+        "type": "hear",
+        "freq": "120.8",
+        "role": "clearance",
+        "station": "Milwaukee Clearance",
+        "text": "{CS}, roger, stand by for a new route."
+      },
+      {
+        "id": "s4",
+        "type": "hear",
+        "situation": "You have flown past Joliet before. You have never heard of the next fix.",
+        "freq": "120.8",
+        "role": "clearance",
+        "station": "Milwaukee Clearance",
+        "text": "{CS}, cleared to Gerald Ford Airport, Mitchell Nine departure, radar vectors Joliet, direct Gipper, direct. Climb and maintain 3,000, expect 7,000 10 minutes after departure. Departure frequency 135.875, squawk 2163."
+      },
+      {
+        "id": "s5",
+        "type": "talk",
+        "freq": "120.8",
+        "to": "Milwaukee Clearance",
+        "situation": "You caught the first fix but not the one after it. You have no idea how to enter it.",
+        "ideal": "{CS}, spell the fix after Joliet.",
+        "elements": [
+          {
+            "kind": "callsign",
+            "label": "Callsign",
+            "weight": "critical",
+            "why": "The controller has to know which aircraft answered."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "spell",
+              "say identifier",
+              "identifier",
+              "spelling",
+              "phonetically",
+              "say again"
+            ],
+            "label": "Spell the fix",
+            "weight": "critical",
+            "why": "A guess here puts you on the wrong route."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "after joliet",
+              "following joliet",
+              "joliet",
+              "after juliet"
+            ],
+            "label": "After Joliet",
+            "weight": "standard",
+            "why": "Pointing to the exact spot saves reading the whole route again."
+          }
+        ],
+        "hint": "Ask only for the piece you missed.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "5-2-6",
+            "title": "Abbreviated IFR Departure Clearance (Cleared...as Filed) Procedures",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_2.html"
+          },
+          {
+            "src": "14CFR",
+            "para": "91.123",
+            "title": "Compliance with ATC clearances and instructions",
+            "url": "https://www.ecfr.gov/current/title-14/section-91.123"
+          }
+        ]
+      },
+      {
+        "id": "s6",
+        "type": "hear",
+        "freq": "120.8",
+        "role": "clearance",
+        "station": "Milwaukee Clearance",
+        "text": "{CS}, fix after Joliet is the Gipper VORTAC, G I J, golf india juliet.",
+        "say": "{CS}, fix after Joliet is the Gipper vortack, golf india juliet."
+      },
+      {
+        "id": "s7",
+        "type": "talk",
+        "freq": "120.8",
+        "to": "Milwaukee Clearance",
+        "situation": "GIJ is near Niles, Michigan, on the far side of the lake but over land all the way. The route works for you.",
+        "ideal": "{CS}, cleared to Gerald Ford Airport, Mitchell Nine departure, radar vectors Joliet, direct Gipper, direct. Climb and maintain 3,000, expect 7,000 10 minutes after departure, 135.875, squawk 2163.",
+        "elements": [
+          {
+            "kind": "callsign",
+            "label": "Callsign",
+            "weight": "critical",
+            "why": "The controller has to know which aircraft answered."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "mitchell nine",
+              "mitchell departure"
+            ],
+            "label": "Mitchell Nine departure",
+            "weight": "standard"
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "joliet",
+              "juliet",
+              "jolliet"
+            ],
+            "label": "Vectors Joliet",
+            "weight": "critical",
+            "why": "It replaces the fix you turned down."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "gipper",
+              "kipper",
+              "golf india juliet"
+            ],
+            "label": "Direct Gipper",
+            "weight": "critical",
+            "why": "This is the fix you asked about. Prove you have it."
+          },
+          {
+            "kind": "altitude",
+            "value": 3000,
+            "label": "Maintain 3,000",
+            "weight": "critical",
+            "why": "It tells the controller your altitude, or the one you want or are cleared to, so a mismatch shows at once."
+          },
+          {
+            "kind": "altitude",
+            "value": 7000,
+            "label": "Expect 7,000",
+            "weight": "standard"
+          },
+          {
+            "kind": "frequency",
+            "value": "135.875",
+            "label": "135.875",
+            "weight": "standard",
+            "why": "Reading the frequency back catches a wrong digit before you leave this controller."
+          },
+          {
+            "kind": "squawk",
+            "value": "2163",
+            "label": "Squawk 2163",
+            "weight": "critical",
+            "why": "The wrong code tags you as someone else."
+          }
+        ],
+        "hint": "A new clearance needs a full readback.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-4-7",
+            "title": "Pilot Responsibility upon Clearance Issuance",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+          }
+        ]
+      },
+      {
+        "id": "s8",
+        "type": "hear",
+        "freq": "120.8",
+        "role": "clearance",
+        "station": "Milwaukee Clearance",
+        "text": "{CS}, readback correct."
+      }
+    ],
+    "debrief": [
+      {
+        "point": "Accepting or refusing a clearance is the pilot's decision. Unable is a complete answer.",
+        "ref": {
+          "src": "AIM",
+          "para": "4-4-7",
+          "title": "Pilot Responsibility upon Clearance Issuance",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+        }
+      },
+      {
+        "point": "If you are not sure of any part of a clearance, ask at once.",
+        "ref": {
+          "src": "14CFR",
+          "para": "91.123",
+          "title": "Compliance with ATC clearances and instructions",
+          "url": "https://www.ecfr.gov/current/title-14/section-91.123"
+        }
+      },
+      {
+        "point": "Ask for the spelling. The identifier is what the GPS wants anyway."
+      }
+    ],
+    "refs": [
+      {
+        "src": "AIM",
+        "para": "4-4-7",
+        "title": "Pilot Responsibility upon Clearance Issuance",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+      },
+      {
+        "src": "AIM",
+        "para": "5-5-2",
+        "title": "Air Traffic Clearance",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_5.html"
+      },
+      {
+        "src": "14CFR",
+        "para": "91.123",
+        "title": "Compliance with ATC clearances and instructions",
+        "url": "https://www.ecfr.gov/current/title-14/section-91.123"
+      }
+    ]
+  },
+  {
+    "id": "ifr-clearance-cruise",
+    "title": "Use a cruise clearance into a remote airport",
+    "level": "instrument",
+    "category": "clearance",
+    "difficulty": 3,
+    "minutes": 5,
+    "summary": "Salt Lake Center clears you to Lewistown with the word cruise. Know what it gives you and what it takes away.",
+    "skills": [
+      "cruise clearance",
+      "remote airport",
+      "vacating altitude",
+      "cancel ifr"
+    ],
+    "aircraft": {
+      "callsign": "Skylane 236QP",
+      "short": "Skylane 6QP",
+      "type": "Cessna 182T",
+      "icon": "single",
+      "customisable": true
+    },
+    "place": {
+      "airport": "KLWT",
+      "name": "Lewistown Municipal Airport",
+      "chart": "ifr-low",
+      "zoom": 9
+    },
+    "route": [
+      {
+        "lat": 47.45,
+        "lon": -111.412
+      },
+      {
+        "lat": 47.053,
+        "lon": -109.606
+      },
+      {
+        "lat": 47.0484,
+        "lon": -109.4661
+      }
+    ],
+    "asOf": "2026-12",
+    "brief": "You are eastbound on V120 from Great Falls, level at 9,000, about 14 miles from the Lewistown VOR. The airway minimum here is 8,600. There is no tower or approach control ahead.",
+    "steps": [
+      {
+        "id": "s1",
+        "type": "hear",
+        "state": {
+          "lat": 47.1319,
+          "lon": -109.9533,
+          "altFt": 9000,
+          "hdg": 92,
+          "ktas": 135,
+          "phase": "cruise"
+        },
+        "freq": "133.4",
+        "role": "center",
+        "station": "Salt Lake Center",
+        "text": "{CS}, Salt Lake Center, cleared to Lewistown Airport, cruise 9,000. Lewistown altimeter 30.11."
+      },
+      {
+        "id": "s2",
+        "type": "talk",
+        "freq": "133.4",
+        "to": "Salt Lake Center",
+        "situation": "The altitude is the one you are at, but the verb is different.",
+        "ideal": "{CS}, cleared to Lewistown Airport, cruise 9,000, altimeter 30.11.",
+        "elements": [
+          {
+            "kind": "callsign",
+            "label": "Callsign",
+            "weight": "critical",
+            "why": "The controller has to know which aircraft answered."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "lewistown",
+              "lewis town"
+            ],
+            "label": "Cleared to Lewistown",
+            "weight": "standard"
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "cruise"
+            ],
+            "label": "Cruise",
+            "weight": "critical",
+            "why": "Cruise and maintain are not the same clearance. Say the word you were given."
+          },
+          {
+            "kind": "altitude",
+            "value": 9000,
+            "label": "9,000",
+            "weight": "critical",
+            "why": "The controller can only catch a misheard altitude if you say it back."
+          },
+          {
+            "kind": "altimeter",
+            "value": "30.11",
+            "label": "Altimeter 30.11",
+            "weight": "nice",
+            "why": "A wrong setting puts you at the wrong altitude."
+          }
+        ],
+        "hint": "Use the exact verb the controller used.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-4-3",
+            "title": "Clearance Items",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+          },
+          {
+            "src": "AIM",
+            "para": "4-4-7",
+            "title": "Pilot Responsibility upon Clearance Issuance",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+          },
+          {
+            "src": "7110.65",
+            "para": "4-5-7",
+            "title": "Altitude Information",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap4_section_5.html"
+          }
+        ]
+      },
+      {
+        "id": "s3",
+        "type": "decide",
+        "freq": "133.4",
+        "situation": "You are at 9,000, still on the airway and in cloud.",
+        "question": "What does this clearance allow?",
+        "options": [
+          {
+            "text": "Any altitude from the minimum IFR altitude up to 9,000, and an approach at Lewistown, with no further clearance",
+            "correct": true,
+            "why": "You may climb and descend in that block at your discretion, and the approach is included."
+          },
+          {
+            "text": "9,000 only, until you are told to descend",
+            "correct": false,
+            "why": "That would be maintain."
+          },
+          {
+            "text": "Any altitude down to the ground, since there is no tower",
+            "correct": false,
+            "why": "The floor is the minimum IFR altitude for where you are."
+          }
+        ],
+        "refs": [
+          {
+            "src": "PCG",
+            "para": "CRUISE",
+            "title": "CRUISE",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-c.html"
+          },
+          {
+            "src": "AIM",
+            "para": "4-4-3",
+            "title": "Clearance Items",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+          }
+        ]
+      },
+      {
+        "id": "s4",
+        "type": "talk",
+        "state": {
+          "lat": 47.053,
+          "lon": -109.606,
+          "altFt": 9000,
+          "hdg": 92,
+          "ktas": 125,
+          "phase": "descent"
+        },
+        "freq": "133.4",
+        "to": "Salt Lake Center",
+        "situation": "You are over the Lewistown VOR and starting down for the RNAV approach to runway 8. You have decided you will not want 9,000 back.",
+        "ideal": "{CS}, leaving 9,000, descending for the RNAV runway 8 approach at Lewistown.",
+        "elements": [
+          {
+            "kind": "callsign",
+            "label": "Callsign",
+            "weight": "critical",
+            "why": "It says who is calling."
+          },
+          {
+            "kind": "altitude",
+            "value": 9000,
+            "label": "Leaving 9,000",
+            "weight": "critical",
+            "why": "Once you report leaving, center can use the altitude. You cannot climb back without a new clearance."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "approach"
+            ],
+            "label": "Approach in use",
+            "weight": "standard",
+            "why": "Tells center what you will do next, out of their sight."
+          },
+          {
+            "kind": "runway",
+            "value": "8",
+            "label": "Runway 8",
+            "weight": "standard",
+            "why": "Names which approach."
+          }
+        ],
+        "hint": "Report the altitude you are giving up and what you are descending for.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "5-3-3",
+            "title": "Additional Reports",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_3.html"
+          },
+          {
+            "src": "PCG",
+            "para": "CRUISE",
+            "title": "CRUISE",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-c.html"
+          }
+        ]
+      },
+      {
+        "id": "s5",
+        "type": "hear",
+        "freq": "133.4",
+        "role": "center",
+        "station": "Salt Lake Center",
+        "text": "{CS}, roger, change to advisory frequency approved. Report your IFR cancellation or down time on this frequency or through flight service."
+      },
+      {
+        "id": "s6",
+        "type": "talk",
+        "state": {
+          "lat": 47.053,
+          "lon": -109.6549,
+          "altFt": 6800,
+          "hdg": 92,
+          "ktas": 110,
+          "phase": "approach"
+        },
+        "freq": "133.4",
+        "to": "Salt Lake Center",
+        "situation": "You break out at 6,800 with the whole valley in view and the airport ahead. You are clear of clouds and staying that way.",
+        "ideal": "Salt Lake Center, {CS}, Lewistown in sight, cancel my IFR flight plan.",
+        "elements": [
+          {
+            "kind": "callsign",
+            "label": "Callsign",
+            "weight": "critical",
+            "why": "The controller has to know which aircraft answered."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "cancel my ifr",
+              "cancel ifr",
+              "canceling ifr",
+              "canceling ifr",
+              "cancel our ifr"
+            ],
+            "label": "Cancel IFR",
+            "weight": "critical",
+            "why": "Until you do, nobody else can fly IFR into Lewistown."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "in sight",
+              "visual",
+              "clear of clouds"
+            ],
+            "label": "Airport in sight",
+            "weight": "nice"
+          }
+        ],
+        "hint": "Free the airspace for the next aircraft.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "5-1-15",
+            "title": "Canceling IFR Flight Plan",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_1.html"
+          }
+        ]
+      },
+      {
+        "id": "s7",
+        "type": "hear",
+        "freq": "133.4",
+        "role": "center",
+        "station": "Salt Lake Center",
+        "text": "{CS}, IFR cancellation received, squawk VFR."
+      }
+    ],
+    "debrief": [
+      {
+        "point": "Cruise gives a block: minimum IFR altitude up to the altitude stated.",
+        "ref": {
+          "src": "PCG",
+          "para": "CRUISE",
+          "title": "CRUISE",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-c.html"
+        }
+      },
+      {
+        "point": "Leave a level and report it, and you may not go back up to it.",
+        "ref": {
+          "src": "AIM",
+          "para": "4-4-3",
+          "title": "Clearance Items",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+        }
+      },
+      {
+        "point": "A cruise clearance to an airport includes the approach.",
+        "ref": {
+          "src": "PCG",
+          "para": "CRUISE",
+          "title": "CRUISE",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-c.html"
+        }
+      }
+    ],
+    "refs": [
+      {
+        "src": "AIM",
+        "para": "4-4-3",
+        "title": "Clearance Items",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+      },
+      {
+        "src": "PCG",
+        "para": "CRUISE",
+        "title": "CRUISE",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-c.html"
+      },
+      {
+        "src": "7110.65",
+        "para": "4-5-7",
+        "title": "Altitude Information",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap4_section_5.html"
+      }
+    ]
+  },
+  {
+    "id": "ifr-clearance-readback-mismatch",
+    "title": "Catch a mismatch after a correct readback",
+    "level": "instrument",
+    "category": "clearance",
+    "difficulty": 3,
+    "minutes": 5,
+    "summary": "The controller says readback correct, then repeats a different code. Sort it out before taxi.",
+    "skills": [
+      "readback error",
+      "verify",
+      "similar callsign",
+      "squawk",
+      "climb via"
+    ],
+    "aircraft": {
+      "callsign": "Skylane 417RB",
+      "short": "Skylane 7RB",
+      "type": "Cessna 182T",
+      "icon": "single",
+      "customisable": true
+    },
+    "place": {
+      "airport": "KBFI",
+      "name": "Boeing Field/King County International",
+      "chart": "ifr-low",
+      "zoom": 10
+    },
+    "route": [
+      {
+        "lat": 47.527,
+        "lon": -122.2975
+      },
+      {
+        "lat": 47.3332,
+        "lon": -122.1361
+      },
+      {
+        "lat": 47.3649,
+        "lon": -121.9803
+      },
+      {
+        "lat": 47.2584,
+        "lon": -121.4923
+      },
+      {
+        "lat": 47.0243,
+        "lon": -120.4584
+      },
+      {
+        "lat": 46.5682,
+        "lon": -120.544
+      }
+    ],
+    "asOf": "2026-12",
+    "brief": "You are on the ramp at Boeing Field, filed to Yakima at 9,000. The Kent One departure crosses ZIGED at 2,000, which is also its top altitude. Skylane 471RB is on the same frequency.",
+    "steps": [
+      {
+        "id": "s1",
+        "type": "hear",
+        "state": {
+          "lat": 47.527,
+          "lon": -122.2975,
+          "altFt": 21,
+          "hdg": 140,
+          "phase": "ramp"
+        },
+        "freq": "132.4",
+        "role": "clearance",
+        "station": "Boeing Clearance",
+        "text": "{CS}, Boeing Clearance, cleared to Yakima Airport, Kent One departure, then as filed. Climb via SID. Expect 9,000 3 minutes after departure. Departure frequency 119.2, squawk 4135. Use caution, Skylane 471RB is also on frequency."
+      },
+      {
+        "id": "s2",
+        "type": "talk",
+        "freq": "132.4",
+        "to": "Boeing Clearance",
+        "situation": "You wrote it all down. Say the callsign with care.",
+        "ideal": "{CS}, cleared to Yakima, Kent One departure, then as filed, climb via SID, expect 9,000 3 minutes after departure, 119.2, squawk 4135.",
+        "elements": [
+          {
+            "kind": "callsign",
+            "label": "Callsign",
+            "weight": "critical",
+            "why": "Another Skylane here differs by two digits in a different order."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "yakima"
+            ],
+            "label": "Yakima as filed",
+            "weight": "standard"
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "kent one",
+              "kent departure",
+              "can't one",
+              "kent won"
+            ],
+            "label": "Kent One departure",
+            "weight": "standard"
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "climb via",
+              "climbing via",
+              "climb via the sid"
+            ],
+            "label": "Climb via SID",
+            "weight": "critical",
+            "why": "It carries the 2,000 foot crossing at ZIGED."
+          },
+          {
+            "kind": "altitude",
+            "value": 9000,
+            "label": "Expect 9,000",
+            "weight": "standard"
+          },
+          {
+            "kind": "frequency",
+            "value": "119.2",
+            "label": "119.2",
+            "weight": "standard",
+            "why": "Reading the frequency back catches a wrong digit before you leave this controller."
+          },
+          {
+            "kind": "squawk",
+            "value": "4135",
+            "label": "Squawk 4135",
+            "weight": "critical",
+            "why": "The wrong code tags you as someone else."
+          }
+        ],
+        "hint": "Full callsign, then all five parts.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-4-7",
+            "title": "Pilot Responsibility upon Clearance Issuance",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+          },
+          {
+            "src": "AIM",
+            "para": "4-2-4",
+            "title": "Aircraft Call Signs",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+          }
+        ]
+      },
+      {
+        "id": "s3",
+        "type": "hear",
+        "freq": "132.4",
+        "role": "clearance",
+        "station": "Boeing Clearance",
+        "text": "{CS}, readback correct, squawk 4153. Contact ground 121.9 for taxi.",
+        "trap": "The code no longer matches. You were given and read back 4135."
+      },
+      {
+        "id": "s4",
+        "type": "talk",
+        "freq": "132.4",
+        "to": "Boeing Clearance",
+        "situation": "You look down at your notes. Something does not agree with what you just heard.",
+        "ideal": "Boeing Clearance, {CS}, verify squawk, I copied 4135.",
+        "alternates": [
+          "{CS}, confirm the squawk, I have 4135.",
+          "{CS}, verify squawk 4135 or 4153"
+        ],
+        "elements": [
+          {
+            "kind": "callsign",
+            "label": "Callsign",
+            "weight": "critical",
+            "why": "The controller has to know which aircraft answered."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "verify",
+              "confirm",
+              "say again",
+              "check"
+            ],
+            "label": "Verify",
+            "weight": "critical",
+            "why": "Verify is the standard way to ask which one is right."
+          },
+          {
+            "kind": "squawk",
+            "value": "4135",
+            "label": "Squawk 4135",
+            "weight": "critical",
+            "why": "Say what you have so the controller can compare."
+          }
+        ],
+        "hint": "Ask, and say what you have written.",
+        "refs": [
+          {
+            "src": "14CFR",
+            "para": "91.123",
+            "title": "Compliance with ATC clearances and instructions",
+            "url": "https://www.ecfr.gov/current/title-14/section-91.123"
+          },
+          {
+            "src": "AIM",
+            "para": "4-2-4",
+            "title": "Aircraft Call Signs",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+          },
+          {
+            "src": "PCG",
+            "para": "VERIFY",
+            "title": "VERIFY",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-v.html"
+          }
+        ]
+      },
+      {
+        "id": "s5",
+        "type": "hear",
+        "freq": "132.4",
+        "role": "clearance",
+        "station": "Boeing Clearance",
+        "text": "{CS}, squawk 4135 is correct. 4153 is for Skylane 471RB. Thanks for catching that.",
+        "say": "{CS}, squawk four one three five is correct. Four one five three is for Skylane four seven one romeo bravo. Thanks for catching that."
+      },
+      {
+        "id": "s6",
+        "type": "talk",
+        "freq": "132.4",
+        "to": "Boeing Clearance",
+        "situation": "Close the loop.",
+        "ideal": "Squawk 4135, {CS}.",
+        "elements": [
+          {
+            "kind": "callsign",
+            "label": "Callsign",
+            "weight": "critical",
+            "why": "The controller has to know which aircraft answered."
+          },
+          {
+            "kind": "squawk",
+            "value": "4135",
+            "label": "Squawk 4135",
+            "weight": "critical",
+            "why": "The wrong code tags you as someone else."
+          }
+        ],
+        "hint": "The confirmed code and who you are.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-4-7",
+            "title": "Pilot Responsibility upon Clearance Issuance",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+          }
+        ]
+      },
+      {
+        "id": "s7",
+        "type": "hear",
+        "freq": "132.4",
+        "role": "traffic",
+        "station": "Skylane 471RB",
+        "text": "Boeing Clearance, Skylane 471RB, squawk 4153, and we are ready for taxi."
+      }
+    ],
+    "debrief": [
+      {
+        "point": "Readback correct is the start of your own check, not the end of it.",
+        "ref": {
+          "src": "14CFR",
+          "para": "91.123",
+          "title": "Compliance with ATC clearances and instructions",
+          "url": "https://www.ecfr.gov/current/title-14/section-91.123"
+        }
+      },
+      {
+        "point": "With a similar callsign on frequency, use the full callsign every time.",
+        "ref": {
+          "src": "AIM",
+          "para": "4-2-4",
+          "title": "Aircraft Call Signs",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+        }
+      },
+      {
+        "point": "Two aircraft on one code can end up with one losing its data tag. Ten seconds on the ramp avoids it."
+      }
+    ],
+    "refs": [
+      {
+        "src": "AIM",
+        "para": "4-4-7",
+        "title": "Pilot Responsibility upon Clearance Issuance",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+      },
+      {
+        "src": "AIM",
+        "para": "4-2-4",
+        "title": "Aircraft Call Signs",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+      },
+      {
+        "src": "7110.65",
+        "para": "2-4-3",
+        "title": "Pilot Acknowledgment/Readback",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap2_section_4.html"
+      }
+    ],
+    "traffic": [
+      {
+        "id": "t1",
+        "callsign": "Skylane 471RB",
+        "type": "Cessna 182",
+        "icon": "single",
+        "role": "story",
+        "anchors": [
+          {
+            "step": "s1",
+            "lat": 47.52591,
+            "lon": -122.29863,
+            "altFt": 21,
+            "hdg": 140,
+            "ktas": 0,
+            "phase": "ramp"
+          }
+        ],
+        "then": "hold-short",
+        "speaks": [
+          "s7"
+        ]
+      }
+    ]
+  }
+]

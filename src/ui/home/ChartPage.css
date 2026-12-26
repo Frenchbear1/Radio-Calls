@@ -1,0 +1,39 @@
+/* A chart with one solid panel on it. Upright: chart above, panel below. On its side: panel right. Roomy: chart fills, panel floats right. */
+.cp { position: relative; height: 100%; container: cp / size; }
+.cp-in { height: 100%; display: grid; grid-template-rows: var(--cp-chart, 42%) minmax(0, 1fr); }
+.cp-chart { position: relative; grid-area: 1 / 1; overflow: hidden; background: var(--terrain); margin-bottom: calc(var(--r-radio) * -1); }
+.cp-panel { position: relative; grid-area: 2 / 1; z-index: 1; min-height: 0; background: var(--panel); border-radius: var(--r-radio) var(--r-radio) 0 0; display: flex; flex-direction: column; overflow: hidden; }
+.cp-scroll { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 22px 20px 28px; }
+.cp-foot { flex: none; padding: 12px 20px; border-top: 1px solid var(--line); }
+.cp-over { position: absolute; z-index: 1; left: 12px; top: calc(var(--sat) + 12px); }
+.cp-over .k-iconbtn { box-shadow: none; }
+
+@container cp (min-width: 700px) and (orientation: portrait) {
+  .cp-in { grid-template-rows: var(--cp-chart-tall, 50%) minmax(0, 1fr); }
+  .cp-scroll { padding: 30px clamp(28px, 6cqi, 56px) 36px; }
+  .cp-foot { padding-inline: clamp(28px, 6cqi, 56px); }
+}
+@container cp (min-width: 480px) and (orientation: landscape) {
+  .cp-in { grid-template: minmax(0, 1fr) / minmax(0, 1fr) minmax(300px, 54%); }
+  .cp-chart { grid-area: 1 / 1; margin: 0; }
+  .cp-panel { grid-area: 1 / 2; border-radius: 0; }
+  .cp-scroll { padding: 18px calc(20px + var(--sar)) 24px 20px; }
+}
+@container cp (min-width: 900px) and (min-height: 480px) {
+  .cp-in { display: block; }
+  .cp-chart { position: absolute; inset: 0; margin: 0; }
+  .cp-panel { position: absolute; right: 16px; top: 16px; width: 440px; max-height: calc(100% - 32px); border-radius: var(--r-radio); }
+  .cp-tall .cp-panel { bottom: 16px; }
+  .cp-scroll { padding: 28px 28px 24px; }
+  .cp-foot { padding-inline: 28px; }
+}
+
+.hm-title { font-size: clamp(1.625rem, 1.45rem + 0.9vw, 2.125rem); font-weight: 500; }
+.hm-title:focus { outline: none; }
+.hm-sum { margin-top: 8px; }
+.hm-where { margin-top: 6px; color: var(--ink-2); font-size: var(--t-note); }
+.hm-go { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 18px; }
+.hm-more { margin-top: 26px; }
+.hm-more h2 { font-size: var(--t-lead); font-weight: 500; margin-bottom: 4px; }
+.hm-wait { min-height: 220px; }
+@container cp (max-height: 479px) { .cp-foot { padding-block: 6px; } .cp-foot .k-btn-large { min-height: 46px; padding-block: 8px; } }

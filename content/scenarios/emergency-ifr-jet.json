@@ -1,0 +1,5665 @@
+[
+  {
+    "id": "emergency-ifr-jet-severe-turbulence",
+    "title": "Severe turbulence at FL370",
+    "level": "atp",
+    "category": "abnormal",
+    "difficulty": 1,
+    "minutes": 5,
+    "summary": "The airplane is thrown off altitude. Report it in the terms the next crew needs, and get out.",
+    "skills": [
+      "turbulence",
+      "pirep",
+      "unable altitude",
+      "block altitude"
+    ],
+    "aircraft": {
+      "callsign": "Citrus 482",
+      "type": "Boeing 737-800",
+      "icon": "jet",
+      "customisable": false
+    },
+    "place": {
+      "airport": "KSTL",
+      "name": "St Louis Lambert International",
+      "chart": "ifr-high",
+      "zoom": 8
+    },
+    "asOf": "2026-12",
+    "brief": "You are the pilot monitoring on Citrus 482, a 737 at FL370, 60 miles west of St Louis, with Kansas City Center. The air was smooth a minute ago.",
+    "steps": [
+      {
+        "id": "s1",
+        "type": "decide",
+        "situation": "You have just been thrown 400 feet up and 300 feet down. The airplane was briefly out of control, in clear air.",
+        "question": "How do you describe that?",
+        "options": [
+          {
+            "text": "Severe clear air turbulence",
+            "correct": true,
+            "why": "Large abrupt changes and a brief loss of control match the AIM description of severe."
+          },
+          {
+            "text": "Moderate chop",
+            "correct": false,
+            "why": "Moderate means the aircraft stayed under positive control throughout."
+          },
+          {
+            "text": "Really bad bumps",
+            "correct": false,
+            "why": "Nobody can compare that with their aircraft. Use the standard words."
+          }
+        ],
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "7-1-21",
+            "title": "PIREPs relating to turbulence",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_1.html"
+          }
+        ],
+        "state": {
+          "lat": 38.7487,
+          "lon": -91.65222,
+          "altFt": 37000,
+          "hdg": 85,
+          "phase": "cruise",
+          "ktas": 455
+        }
+      },
+      {
+        "id": "s2",
+        "type": "talk",
+        "to": "Kansas City Center",
+        "situation": "You are in a block of severe turbulence and cannot hold altitude exactly. You want FL330.",
+        "ideal": "Kansas City Center, {CS}, severe turbulence at FL370, unable to maintain altitude, request FL330",
+        "elements": [
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "It leaves no doubt about which aircraft is talking."
+          },
+          {
+            "kind": "facility",
+            "value": "Kansas City Center",
+            "label": "Kansas City Center",
+            "weight": "nice"
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "severe turbulence",
+              "severe clear air turbulence",
+              "severe cat",
+              "severe clear air",
+              "severe turb",
+              "severe chop"
+            ],
+            "label": "Severe turbulence",
+            "weight": "critical",
+            "why": "This is what the call has to get across."
+          },
+          {
+            "kind": "altitude",
+            "value": 37000,
+            "label": "FL370",
+            "weight": "standard"
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "unable to maintain",
+              "cannot maintain",
+              "unable to hold",
+              "cannot hold",
+              "unable rvsm",
+              "cannot keep",
+              "not able to hold",
+              "not able to maintain",
+              "having trouble holding"
+            ],
+            "label": "Unable to hold altitude",
+            "weight": "critical",
+            "why": "It tells the controller to protect the levels above and below you."
+          },
+          {
+            "kind": "altitude",
+            "value": 33000,
+            "label": "FL330",
+            "weight": "critical",
+            "why": "Altitude is what keeps you clear of traffic and terrain."
+          }
+        ],
+        "hint": "Intensity, level, what you cannot do, and where you want to go.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "7-1-21",
+            "title": "PIREPs relating to turbulence",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_1.html"
+          },
+          {
+            "src": "PCG",
+            "para": "UNABLE",
+            "title": "UNABLE",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-u.html"
+          }
+        ],
+        "alternates": [
+          "{CS}, severe turbulence, cannot hold FL370, need FL330"
+        ]
+      },
+      {
+        "id": "s3",
+        "type": "hear",
+        "role": "center",
+        "station": "Kansas City Center",
+        "text": "{CS}, roger, descend and maintain FL330, no traffic. Any injuries or damage?",
+        "state": {
+          "lat": 38.7487,
+          "lon": -91.54537,
+          "altFt": 36800,
+          "hdg": 85,
+          "phase": "descent",
+          "ktas": 440
+        }
+      },
+      {
+        "id": "s4",
+        "type": "talk",
+        "to": "Kansas City Center",
+        "situation": "Two flight attendants are hurt, one with a suspected broken ankle. There is no damage you can see.",
+        "ideal": "Descend and maintain FL330, two flight attendants injured, no apparent damage, will advise intentions, {CS}",
+        "elements": [
+          {
+            "kind": "altitude",
+            "value": 33000,
+            "label": "FL330",
+            "weight": "critical",
+            "why": "Altitude is what keeps you clear of traffic and terrain."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "injured",
+              "injuries",
+              "hurt",
+              "injury"
+            ],
+            "label": "Injuries",
+            "weight": "critical",
+            "why": "It may lead to a diversion and medical help."
+          },
+          {
+            "kind": "number",
+            "value": 2,
+            "label": "Two people",
+            "weight": "standard"
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "no damage",
+              "no apparent damage",
+              "no visible damage"
+            ],
+            "label": "Damage",
+            "weight": "standard"
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "will advise",
+              "stand by",
+              "checking",
+              "standby"
+            ],
+            "label": "Next step",
+            "weight": "nice"
+          },
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "It leaves no doubt about which aircraft is talking."
+          }
+        ],
+        "hint": "Altitude first, then a direct answer.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-4-7",
+            "title": "Pilot responsibility upon clearance issuance",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+          }
+        ]
+      },
+      {
+        "id": "s5",
+        "type": "hear",
+        "role": "center",
+        "station": "Kansas City Center",
+        "text": "{CS}, roger. When able, say how long it lasted and whether you were in cloud",
+        "state": {
+          "lat": 38.7487,
+          "lon": -91.22481,
+          "altFt": 33000,
+          "hdg": 85,
+          "phase": "cruise",
+          "ktas": 450
+        }
+      },
+      {
+        "id": "s6",
+        "type": "talk",
+        "to": "Kansas City Center",
+        "situation": "It lasted about 2 minutes, in clear air, 60 miles west of St Louis, between FL360 and FL370.",
+        "ideal": "{CS}, severe clear air turbulence, 60 west of St Louis, FL360 to FL370, about 2 minutes, Boeing 737, smooth at FL330",
+        "elements": [
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "standard"
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "severe"
+            ],
+            "label": "Severe",
+            "weight": "critical",
+            "why": "This is what the call has to get across."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "clear air",
+              "cat",
+              "in the clear"
+            ],
+            "label": "Clear air",
+            "weight": "standard"
+          },
+          {
+            "kind": "number",
+            "value": 60,
+            "label": "60 miles west",
+            "weight": "standard"
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "west of st louis",
+              "west of saint louis",
+              "west"
+            ],
+            "label": "West of St Louis",
+            "weight": "standard"
+          },
+          {
+            "kind": "altitude",
+            "value": 37000,
+            "label": "FL370",
+            "weight": "standard"
+          },
+          {
+            "kind": "number",
+            "value": 2,
+            "label": "2 minutes",
+            "weight": "standard"
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "boeing"
+            ],
+            "label": "Aircraft type",
+            "weight": "nice",
+            "why": "What is severe for a light jet may be moderate for a heavy."
+          }
+        ],
+        "hint": "Place, height, how bad, how long, cloud or clear, and type.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "7-1-21",
+            "title": "PIREPs relating to turbulence",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_1.html"
+          },
+          {
+            "src": "AIM",
+            "para": "5-3-3",
+            "title": "Additional reports",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_3.html"
+          }
+        ]
+      }
+    ],
+    "debrief": [
+      {
+        "point": "Severe means large abrupt changes with a momentary loss of control. Do not use it for moderate.",
+        "ref": {
+          "src": "AIM",
+          "para": "7-1-21",
+          "title": "PIREPs relating to turbulence",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_1.html"
+        }
+      },
+      {
+        "point": "A useful report has place, time, level, intensity, cloud, type and duration.",
+        "ref": {
+          "src": "AIM",
+          "para": "7-1-21",
+          "title": "PIREPs relating to turbulence",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_1.html"
+        }
+      },
+      {
+        "point": "If you cannot hold altitude, say so at once.",
+        "ref": {
+          "src": "PCG",
+          "para": "UNABLE",
+          "title": "UNABLE",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-u.html"
+        }
+      }
+    ],
+    "refs": [
+      {
+        "src": "AIM",
+        "para": "7-1-21",
+        "title": "PIREPs relating to turbulence",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_1.html"
+      },
+      {
+        "src": "PCG",
+        "para": "UNABLE",
+        "title": "UNABLE",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-u.html"
+      },
+      {
+        "src": "AIM",
+        "para": "4-4-7",
+        "title": "Pilot responsibility upon clearance issuance",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+      },
+      {
+        "src": "AIM",
+        "para": "5-3-3",
+        "title": "Additional reports",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_3.html"
+      }
+    ]
+  },
+  {
+    "id": "emergency-ifr-jet-minimum-fuel",
+    "title": "Minimum fuel, then emergency fuel",
+    "level": "instrument",
+    "category": "emergency",
+    "difficulty": 2,
+    "minutes": 7,
+    "summary": "Delays stack up into Nashville. Say minimum fuel at the right time, and know what it does not get you.",
+    "skills": [
+      "minimum fuel",
+      "emergency fuel",
+      "holding",
+      "efc"
+    ],
+    "aircraft": {
+      "callsign": "Bonanza 655G",
+      "short": "Bonanza 55G",
+      "type": "Beechcraft G36",
+      "icon": "single",
+      "customisable": true
+    },
+    "place": {
+      "airport": "KBNA",
+      "name": "Nashville International",
+      "chart": "ifr-low",
+      "zoom": 9
+    },
+    "asOf": "2026-12",
+    "brief": "You are IFR to Nashville in a Bonanza at 5,000 feet, east of the airport, 1 passenger. After two delays you will land with your reserve only if there are no more.",
+    "steps": [
+      {
+        "id": "s1",
+        "type": "hear",
+        "role": "approach",
+        "station": "Nashville Approach",
+        "text": "{CS}, reduce speed to 120, expect a 10 minute delay for spacing",
+        "state": {
+          "lat": 36.19685,
+          "lon": -86.17019,
+          "altFt": 5000,
+          "hdg": 265,
+          "phase": "cruise",
+          "ktas": 150
+        },
+        "freq": "118.4"
+      },
+      {
+        "id": "s2",
+        "type": "decide",
+        "situation": "You can take this 10 minutes and still land with your reserve. Any more than that and you cannot.",
+        "question": "What do you tell ATC?",
+        "options": [
+          {
+            "text": "Mayday fuel",
+            "correct": false,
+            "why": "You are not there yet. If nothing else changes you land with your reserve."
+          },
+          {
+            "text": "Nothing until the needles are near empty",
+            "correct": false,
+            "why": "ATC cannot plan around a problem that it has not been told about."
+          },
+          {
+            "text": "Minimum fuel",
+            "correct": true,
+            "why": "It says that you can accept little or no further delay. It is an advisory, not an emergency."
+          }
+        ],
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "5-5-15",
+            "title": "Minimum fuel advisory",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_5.html"
+          },
+          {
+            "src": "PCG",
+            "para": "MINIMUM FUEL",
+            "title": "MINIMUM FUEL",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-m.html"
+          }
+        ],
+        "freq": "118.4"
+      },
+      {
+        "id": "s3",
+        "type": "talk",
+        "to": "Nashville Approach",
+        "situation": "Comply with the speed and give your fuel status.",
+        "ideal": "Speed 120, minimum fuel, {CS}",
+        "elements": [
+          {
+            "kind": "speed",
+            "value": 120,
+            "label": "Speed 120",
+            "weight": "critical",
+            "why": "Spacing behind and ahead of you depends on it."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "minimum fuel"
+            ],
+            "label": "Minimum fuel",
+            "weight": "critical",
+            "why": "Use these exact words. \"Getting low\" has no agreed meaning."
+          },
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "It leaves no doubt about which aircraft is talking."
+          }
+        ],
+        "hint": "Read back the speed, then the standard two words.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "5-5-15",
+            "title": "Minimum fuel advisory",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_5.html"
+          },
+          {
+            "src": "PCG",
+            "para": "MINIMUM FUEL",
+            "title": "MINIMUM FUEL",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-m.html"
+          }
+        ],
+        "freq": "118.4",
+        "alternates": [
+          "Reducing to 120, {CS}, minimum fuel"
+        ]
+      },
+      {
+        "id": "s4",
+        "type": "hear",
+        "role": "approach",
+        "station": "Nashville Approach",
+        "text": "{CS}, roger, minimum fuel. No further delay expected at this time",
+        "freq": "118.4"
+      },
+      {
+        "id": "s5",
+        "type": "hear",
+        "role": "approach",
+        "station": "Nashville Approach",
+        "text": "{CS}, disabled aircraft on the runway. Cleared to the Nashville VORTAC, hold east on the 090 radial, maintain 5,000, expect further clearance 1600, time now 1520",
+        "state": {
+          "lat": 36.17081,
+          "lon": -86.35308,
+          "altFt": 5000,
+          "hdg": 265,
+          "phase": "cruise",
+          "ktas": 120
+        },
+        "freq": "118.4"
+      },
+      {
+        "id": "s6",
+        "type": "decide",
+        "situation": "You have 55 minutes of fuel. Holding until 1600 would put you on the ground with almost nothing.",
+        "question": "Is \"minimum fuel\" still enough?",
+        "options": [
+          {
+            "text": "Accept the hold and see whether it gets shorter",
+            "correct": false,
+            "why": "Each minute in the hold removes a choice."
+          },
+          {
+            "text": "No. Declare an emergency and give fuel in minutes",
+            "correct": true,
+            "why": "Minimum fuel does not bring priority. Once you need priority to land safely, only an emergency does that."
+          },
+          {
+            "text": "Yes, repeat it more firmly",
+            "correct": false,
+            "why": "The controller has already been told, and the words still mean the same thing."
+          }
+        ],
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "5-5-15",
+            "title": "Minimum fuel advisory",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_5.html"
+          },
+          {
+            "src": "14CFR",
+            "para": "91.3",
+            "title": "Responsibility and authority of the pilot in command",
+            "url": "https://www.ecfr.gov/current/title-14/section-91.3"
+          }
+        ],
+        "freq": "118.4"
+      },
+      {
+        "id": "s7",
+        "type": "talk",
+        "to": "Nashville Approach",
+        "situation": "You need to land without the hold, on any runway. 55 minutes of fuel remain and there are 2 on board.",
+        "ideal": "Nashville Approach, {CS}, unable to hold, declaring an emergency for fuel, 55 minutes remaining, 2 on board, request immediate approach to any runway",
+        "elements": [
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "It leaves no doubt about which aircraft is talking."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "unable"
+            ],
+            "label": "Unable the hold",
+            "weight": "standard"
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "declaring an emergency",
+              "declare an emergency",
+              "emergency fuel",
+              "mayday",
+              "declaring emergency",
+              "declare emergency",
+              "this is an emergency",
+              "we are an emergency",
+              "need to declare"
+            ],
+            "label": "Declare the emergency",
+            "weight": "critical",
+            "why": "Without this word you stay in the same queue."
+          },
+          {
+            "kind": "number",
+            "value": 55,
+            "label": "55 minutes remaining",
+            "weight": "critical",
+            "why": "Minutes of fuel is what the controller plans with."
+          },
+          {
+            "kind": "number",
+            "value": 2,
+            "label": "2 on board",
+            "weight": "nice"
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "immediate approach",
+              "any runway",
+              "immediate landing",
+              "direct",
+              "land immediately",
+              "priority",
+              "straight in",
+              "immediate vectors",
+              "nearest runway",
+              "first available runway",
+              "need to land",
+              "land now",
+              "shortest vectors",
+              "direct the airport",
+              "nearest suitable",
+              "closest field",
+              "nearest field"
+            ],
+            "label": "What you want",
+            "weight": "critical",
+            "why": "A controller can only act on what you ask for."
+          }
+        ],
+        "hint": "Refuse, declare, minutes, request.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "5-5-15",
+            "title": "Minimum fuel advisory",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_5.html"
+          },
+          {
+            "src": "PCG",
+            "para": "UNABLE",
+            "title": "UNABLE",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-u.html"
+          },
+          {
+            "src": "AIM",
+            "para": "6-3-2",
+            "title": "Obtaining emergency assistance",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap6_section_3.html"
+          }
+        ],
+        "freq": "118.4",
+        "alternates": [
+          "Mayday, Mayday, Mayday, {CS}, fuel emergency, unable to hold, 55 minutes of fuel, 2 on board, need an immediate approach"
+        ]
+      },
+      {
+        "id": "s8",
+        "type": "hear",
+        "role": "approach",
+        "station": "Nashville Approach",
+        "text": "{CS}, roger, hold canceled, fly heading 250, vector for the ILS runway 31, descend and maintain 3,000",
+        "freq": "118.4"
+      },
+      {
+        "id": "s9",
+        "type": "talk",
+        "to": "Nashville Approach",
+        "situation": "Read it back.",
+        "ideal": "Heading 250, ILS runway 31, descend and maintain 3,000, {CS}",
+        "elements": [
+          {
+            "kind": "heading",
+            "value": 250,
+            "label": "Heading 250",
+            "weight": "critical",
+            "why": "A misheard heading can point you at other traffic."
+          },
+          {
+            "kind": "runway",
+            "value": "31",
+            "label": "Runway 31",
+            "weight": "critical",
+            "why": "Both sides of the radio have to be certain of the runway."
+          },
+          {
+            "kind": "altitude",
+            "value": 3000,
+            "label": "3,000 feet",
+            "weight": "critical",
+            "why": "Altitude is what keeps you clear of traffic and terrain."
+          },
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "It leaves no doubt about which aircraft is talking."
+          }
+        ],
+        "hint": "Heading, runway, altitude.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-4-7",
+            "title": "Pilot responsibility upon clearance issuance",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+          }
+        ],
+        "state": {
+          "lat": 36.14629,
+          "lon": -86.36987,
+          "altFt": 5000,
+          "hdg": 250,
+          "phase": "descent",
+          "ktas": 150
+        },
+        "freq": "118.4"
+      }
+    ],
+    "debrief": [
+      {
+        "point": "Minimum fuel: little or no delay is acceptable. It brings no priority.",
+        "ref": {
+          "src": "AIM",
+          "para": "5-5-15",
+          "title": "Minimum fuel advisory",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_5.html"
+        }
+      },
+      {
+        "point": "If you need priority to land safely, declare an emergency and give minutes remaining.",
+        "ref": {
+          "src": "AIM",
+          "para": "5-5-15",
+          "title": "Minimum fuel advisory",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_5.html"
+        }
+      },
+      {
+        "point": "Each new controller should hear it from you or be told by the last one.",
+        "ref": {
+          "src": "7110.65",
+          "para": "2-1-8",
+          "title": "Minimum fuel",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap2_section_1.html"
+        }
+      }
+    ],
+    "refs": [
+      {
+        "src": "AIM",
+        "para": "5-5-15",
+        "title": "Minimum fuel advisory",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_5.html"
+      },
+      {
+        "src": "PCG",
+        "para": "MINIMUM FUEL",
+        "title": "MINIMUM FUEL",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-m.html"
+      },
+      {
+        "src": "14CFR",
+        "para": "91.3",
+        "title": "Responsibility and authority of the pilot in command",
+        "url": "https://www.ecfr.gov/current/title-14/section-91.3"
+      },
+      {
+        "src": "PCG",
+        "para": "UNABLE",
+        "title": "UNABLE",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-u.html"
+      },
+      {
+        "src": "AIM",
+        "para": "6-3-2",
+        "title": "Obtaining emergency assistance",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap6_section_3.html"
+      },
+      {
+        "src": "AIM",
+        "para": "4-4-7",
+        "title": "Pilot responsibility upon clearance issuance",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+      },
+      {
+        "src": "7110.65",
+        "para": "2-1-8",
+        "title": "Minimum fuel",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap2_section_1.html"
+      }
+    ]
+  },
+  {
+    "id": "emergency-ifr-jet-attitude-failure",
+    "title": "Attitude indicator fails in cloud",
+    "level": "instrument",
+    "category": "emergency",
+    "difficulty": 2,
+    "minutes": 6,
+    "summary": "The vacuum pump quits in cloud. Tell ATC what failed, how it limits you, and ask for no-gyro vectors.",
+    "skills": [
+      "partial panel",
+      "no-gyro",
+      "91.187",
+      "vacuum failure"
+    ],
+    "aircraft": {
+      "callsign": "Cherokee 4417R",
+      "short": "Cherokee 17R",
+      "type": "Piper PA-28-161",
+      "icon": "single",
+      "customisable": true
+    },
+    "place": {
+      "airport": "KGRR",
+      "name": "Gerald R. Ford International",
+      "chart": "ifr-low",
+      "zoom": 10
+    },
+    "asOf": "2026-12",
+    "brief": "You are IFR in a Cherokee at 4,000 feet in solid cloud, 18 miles southeast of Grand Rapids, on 128.4. Suction reads zero. The attitude and heading indicators are drifting.",
+    "steps": [
+      {
+        "id": "s1",
+        "type": "decide",
+        "situation": "The attitude indicator shows a bank while the turn coordinator is level.",
+        "question": "What is the first job?",
+        "options": [
+          {
+            "text": "Cover the failed instruments and fly on turn coordinator, airspeed and altimeter",
+            "correct": true,
+            "why": "A false horizon in view is worse than none at all."
+          },
+          {
+            "text": "Follow the attitude indicator until it stops moving",
+            "correct": false,
+            "why": "It will quietly roll you into a spiral."
+          },
+          {
+            "text": "Report it to ATC before cross-checking",
+            "correct": false,
+            "why": "Control first. The report is due as soon as practical, which means once you are stable."
+          }
+        ],
+        "refs": [
+          {
+            "src": "14CFR",
+            "para": "91.187",
+            "title": "IFR malfunction reports",
+            "url": "https://www.ecfr.gov/current/title-14/section-91.187"
+          },
+          {
+            "src": "AIM",
+            "para": "5-4-11",
+            "title": "Radar Approaches",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_4.html"
+          }
+        ],
+        "state": {
+          "lat": 42.66867,
+          "lon": -85.2333,
+          "altFt": 4000,
+          "hdg": 310,
+          "phase": "cruise",
+          "ktas": 115
+        },
+        "freq": "128.4"
+      },
+      {
+        "id": "s2",
+        "type": "talk",
+        "to": "Great Lakes Approach",
+        "situation": "You are stable on partial panel. You want an approach at Grand Rapids and turns that do not need a heading indicator.",
+        "ideal": "Pan-pan, Pan-pan, Pan-pan, Great Lakes Approach, {CS}, vacuum failure, lost attitude and heading indicators, in IMC, request no-gyro vectors for the ILS runway 26L",
+        "elements": [
+          {
+            "kind": "phrase",
+            "any": [
+              "pan-pan",
+              "pan pan",
+              "mayday",
+              "declaring an emergency",
+              "declare an emergency",
+              "declaring emergency"
+            ],
+            "label": "Pan-pan, or stronger",
+            "weight": "critical",
+            "why": "It marks an urgent message before anyone has to interpret the details. Mayday or \"declaring an emergency\" is never wrong if you are in doubt."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "pan-pan pan-pan pan-pan",
+              "pan pan pan pan pan pan",
+              "mayday mayday mayday",
+              "declaring an emergency",
+              "declare an emergency",
+              "declaring emergency"
+            ],
+            "label": "Said three times",
+            "weight": "nice",
+            "why": "Three times is the preferred form, because it cannot be mistaken for talk about an emergency. Once is still a valid call."
+          },
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "It leaves no doubt about which aircraft is talking."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "vacuum failure",
+              "attitude indicator",
+              "attitude and heading",
+              "lost the vacuum",
+              "gyro failure",
+              "vacuum pump",
+              "lost vacuum",
+              "vacuum is out",
+              "lost the gyros",
+              "lost our gyros",
+              "gyros failed",
+              "vacuum",
+              "attitude failure",
+              "lost attitude"
+            ],
+            "label": "What failed",
+            "weight": "critical",
+            "why": "91.187 asks for the equipment affected."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "imc",
+              "in cloud",
+              "in the clouds",
+              "partial panel",
+              "entered cloud",
+              "entered clouds",
+              "in the soup",
+              "in instrument conditions",
+              "cannot see the ground",
+              "lost the horizon",
+              "inadvertent imc"
+            ],
+            "label": "In cloud",
+            "weight": "standard",
+            "why": "It tells the controller how much this limits you."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "no-gyro",
+              "no gyro",
+              "nogyro",
+              "without gyros",
+              "no gyros"
+            ],
+            "label": "No-gyro vectors",
+            "weight": "critical",
+            "why": "A controller can only act on what you ask for."
+          },
+          {
+            "kind": "runway",
+            "value": "26L",
+            "label": "Runway 26L",
+            "weight": "standard"
+          }
+        ],
+        "hint": "What failed, how it limits you, and the help you want.",
+        "refs": [
+          {
+            "src": "14CFR",
+            "para": "91.187",
+            "title": "IFR malfunction reports",
+            "url": "https://www.ecfr.gov/current/title-14/section-91.187"
+          },
+          {
+            "src": "7110.65",
+            "para": "5-6-2",
+            "title": "Methods of vectoring",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap5_section_6.html"
+          },
+          {
+            "src": "AIM",
+            "para": "5-4-11",
+            "title": "Radar approaches and no-gyro procedures",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_4.html"
+          }
+        ],
+        "freq": "128.4",
+        "alternates": [
+          "Pan-pan, Pan-pan, Pan-pan, {CS}, vacuum pump failure, partial panel in the clouds, need no-gyro vectors to the ILS runway 26L"
+        ]
+      },
+      {
+        "id": "s3",
+        "type": "hear",
+        "role": "approach",
+        "station": "Great Lakes Approach",
+        "text": "{CS}, roger. This will be a no-gyro vector for the ILS runway 26L. Make all turns at standard rate. Descend and maintain 3,000. Turn right",
+        "freq": "128.4"
+      },
+      {
+        "id": "s4",
+        "type": "talk",
+        "to": "Great Lakes Approach",
+        "situation": "Begin a standard rate right turn as you reply.",
+        "ideal": "Turning right, descend and maintain 3,000, {CS}",
+        "elements": [
+          {
+            "kind": "phrase",
+            "any": [
+              "turning right",
+              "turn right",
+              "right turn"
+            ],
+            "label": "Right turn",
+            "weight": "critical",
+            "why": "This is what the call has to get across."
+          },
+          {
+            "kind": "altitude",
+            "value": 3000,
+            "label": "3,000 feet",
+            "weight": "critical",
+            "why": "Altitude is what keeps you clear of traffic and terrain."
+          },
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "standard"
+          }
+        ],
+        "hint": "Direction of turn and the altitude. There is no heading to read back.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-4-7",
+            "title": "Pilot responsibility upon clearance issuance",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+          },
+          {
+            "src": "7110.65",
+            "para": "5-6-2",
+            "title": "Methods of vectoring",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap5_section_6.html"
+          }
+        ],
+        "state": {
+          "lat": 42.70939,
+          "lon": -85.24402,
+          "altFt": 4000,
+          "hdg": 320,
+          "phase": "descent",
+          "ktas": 110
+        },
+        "freq": "128.4"
+      },
+      {
+        "id": "s5",
+        "type": "hear",
+        "role": "approach",
+        "station": "Great Lakes Approach",
+        "text": "{CS}, stop turn",
+        "state": {
+          "lat": 42.78219,
+          "lon": -85.23421,
+          "altFt": 3400,
+          "hdg": 360,
+          "phase": "descent",
+          "ktas": 110
+        },
+        "freq": "128.4"
+      },
+      {
+        "id": "s6",
+        "type": "talk",
+        "to": "Great Lakes Approach",
+        "situation": "Roll wings level.",
+        "ideal": "Stop turn, {CS}",
+        "elements": [
+          {
+            "kind": "phrase",
+            "any": [
+              "stop turn",
+              "stopping turn",
+              "stopping the turn",
+              "turn stopped"
+            ],
+            "label": "Stop turn",
+            "weight": "critical",
+            "why": "This is what the call has to get across."
+          },
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "standard"
+          }
+        ],
+        "hint": "Two words and your callsign.",
+        "refs": [
+          {
+            "src": "7110.65",
+            "para": "5-6-2",
+            "title": "Methods of vectoring",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap5_section_6.html"
+          }
+        ],
+        "freq": "128.4"
+      },
+      {
+        "id": "s7",
+        "type": "decide",
+        "situation": "On final, the controller says turns will now be made at half standard rate.",
+        "question": "Why?",
+        "options": [
+          {
+            "text": "Small corrections near the runway need gentler turns",
+            "correct": true,
+            "why": "The AIM no-gyro procedure uses half standard rate once you are on final."
+          },
+          {
+            "text": "Because radar is failing",
+            "correct": false,
+            "why": "It is a normal part of the procedure."
+          }
+        ],
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "5-4-11",
+            "title": "Radar approaches and no-gyro procedures",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_4.html"
+          }
+        ],
+        "state": {
+          "lat": 42.8808,
+          "lon": -85.34084,
+          "altFt": 2700,
+          "hdg": 262,
+          "phase": "final",
+          "ktas": 95
+        },
+        "freq": "128.4"
+      }
+    ],
+    "debrief": [
+      {
+        "point": "IFR in controlled airspace, a navigation, approach or communication equipment failure must be reported. Include equipment, effect, and help wanted.",
+        "ref": {
+          "src": "14CFR",
+          "para": "91.187",
+          "title": "IFR malfunction reports",
+          "url": "https://www.ecfr.gov/current/title-14/section-91.187"
+        }
+      },
+      {
+        "point": "No-gyro: you start and stop standard rate turns on command, with half rate on final.",
+        "ref": {
+          "src": "AIM",
+          "para": "5-4-11",
+          "title": "Radar approaches and no-gyro procedures",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_4.html"
+        }
+      },
+      {
+        "point": "Losing attitude in cloud is a good reason to declare."
+      }
+    ],
+    "refs": [
+      {
+        "src": "14CFR",
+        "para": "91.187",
+        "title": "IFR malfunction reports",
+        "url": "https://www.ecfr.gov/current/title-14/section-91.187"
+      },
+      {
+        "src": "AIM",
+        "para": "5-4-11",
+        "title": "Radar Approaches",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_4.html"
+      },
+      {
+        "src": "7110.65",
+        "para": "5-6-2",
+        "title": "Methods of vectoring",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap5_section_6.html"
+      },
+      {
+        "src": "AIM",
+        "para": "5-4-11",
+        "title": "Radar approaches and no-gyro procedures",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_4.html"
+      },
+      {
+        "src": "AIM",
+        "para": "4-4-7",
+        "title": "Pilot responsibility upon clearance issuance",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+      }
+    ]
+  },
+  {
+    "id": "emergency-ifr-jet-icing",
+    "title": "Icing you cannot stay in",
+    "level": "instrument",
+    "category": "emergency",
+    "difficulty": 2,
+    "minutes": 6,
+    "summary": "Ice is building in an airplane that is not approved for it. ATC cannot descend you yet, so you decide.",
+    "skills": [
+      "icing",
+      "unable",
+      "pirep",
+      "emergency authority"
+    ],
+    "aircraft": {
+      "callsign": "Bonanza 655G",
+      "short": "Bonanza 55G",
+      "type": "Beechcraft G36",
+      "icon": "single",
+      "customisable": true
+    },
+    "place": {
+      "airport": "KGRR",
+      "name": "Gerald R. Ford International",
+      "chart": "ifr-low",
+      "zoom": 10
+    },
+    "asOf": "2026-12",
+    "brief": "You are IFR in a Bonanza with no ice protection beyond pitot heat, 7,000 feet in cloud, 25 miles southeast of Grand Rapids. It was above freezing at 5,000 feet when you climbed.",
+    "steps": [
+      {
+        "id": "s1",
+        "type": "talk",
+        "to": "Great Lakes Approach",
+        "situation": "Rime is building fast and you have lost 15 knots. You want 5,000 feet, where it is warm, now.",
+        "ideal": "Great Lakes Approach, {CS}, moderate rime icing at 7,000, request immediate descent to 5,000",
+        "elements": [
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "It leaves no doubt about which aircraft is talking."
+          },
+          {
+            "kind": "facility",
+            "value": "Great Lakes Approach",
+            "label": "Great Lakes Approach",
+            "weight": "nice"
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "icing",
+              "picking up ice",
+              "ice",
+              "iced up",
+              "rime",
+              "ice buildup",
+              "accumulating ice"
+            ],
+            "label": "Icing",
+            "weight": "critical",
+            "why": "This is what the call has to get across."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "moderate",
+              "severe",
+              "building fast",
+              "heavy"
+            ],
+            "label": "How bad",
+            "weight": "standard",
+            "why": "Intensity tells the controller how long you have."
+          },
+          {
+            "kind": "altitude",
+            "value": 7000,
+            "label": "7,000 feet",
+            "weight": "nice"
+          },
+          {
+            "kind": "altitude",
+            "value": 5000,
+            "label": "5,000 feet",
+            "weight": "critical",
+            "why": "Altitude is what keeps you clear of traffic and terrain."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "immediate",
+              "right away",
+              "now",
+              "immediately"
+            ],
+            "label": "Urgency",
+            "weight": "standard"
+          }
+        ],
+        "hint": "What, how bad, and which altitude gets you out.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "7-1-19",
+            "title": "PIREPs relating to airframe icing",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_1.html"
+          },
+          {
+            "src": "AIM",
+            "para": "5-5-2",
+            "title": "Air traffic clearance responsibilities",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_5.html"
+          }
+        ],
+        "state": {
+          "lat": 42.61297,
+          "lon": -85.08721,
+          "altFt": 7000,
+          "hdg": 310,
+          "phase": "cruise",
+          "ktas": 150
+        },
+        "freq": "128.4",
+        "alternates": [
+          "{CS}, picking up moderate ice at 7,000, need 5,000 right away"
+        ]
+      },
+      {
+        "id": "s2",
+        "type": "hear",
+        "role": "approach",
+        "station": "Great Lakes Approach",
+        "text": "{CS}, unable lower, traffic below you at 6,000. Expect lower in 10 miles",
+        "freq": "128.4"
+      },
+      {
+        "id": "s3",
+        "type": "decide",
+        "situation": "Airspeed is still falling and you are at full power. Ten miles is four minutes.",
+        "question": "What is your move?",
+        "options": [
+          {
+            "text": "Descend without saying anything",
+            "correct": false,
+            "why": "You have the authority to deviate in an emergency, but there is an airplane below. Tell them first if there is time."
+          },
+          {
+            "text": "Declare an emergency and say what you need",
+            "correct": true,
+            "why": "You cannot hold altitude for four more minutes. Declaring moves the traffic, not you."
+          },
+          {
+            "text": "Accept it and wait the 10 miles",
+            "correct": false,
+            "why": "The controller cannot see the wing. Only you know that you are running out of speed."
+          }
+        ],
+        "refs": [
+          {
+            "src": "14CFR",
+            "para": "91.3",
+            "title": "Responsibility and authority of the pilot in command",
+            "url": "https://www.ecfr.gov/current/title-14/section-91.3"
+          },
+          {
+            "src": "14CFR",
+            "para": "91.123",
+            "title": "Compliance with ATC clearances and instructions",
+            "url": "https://www.ecfr.gov/current/title-14/section-91.123"
+          }
+        ],
+        "state": {
+          "lat": 42.6344,
+          "lon": -85.12206,
+          "altFt": 7000,
+          "hdg": 310,
+          "phase": "cruise",
+          "ktas": 138
+        },
+        "freq": "128.4"
+      },
+      {
+        "id": "s4",
+        "type": "talk",
+        "to": "Great Lakes Approach",
+        "situation": "You cannot hold 7,000 feet. You need a descent to 5,000 and a turn if that helps with the traffic.",
+        "ideal": "{CS}, unable to maintain 7,000, declaring an emergency due to icing, need descent to 5,000 now, will accept a turn",
+        "elements": [
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "It leaves no doubt about which aircraft is talking."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "unable to maintain",
+              "cannot maintain",
+              "unable to hold",
+              "cannot hold",
+              "unable",
+              "unable rvsm",
+              "cannot keep",
+              "not able to hold",
+              "not able to maintain",
+              "having trouble holding"
+            ],
+            "label": "Unable to hold altitude",
+            "weight": "critical",
+            "why": "This is what the call has to get across."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "declaring an emergency",
+              "declare an emergency",
+              "mayday",
+              "declaring emergency",
+              "declare emergency",
+              "this is an emergency",
+              "we are an emergency",
+              "need to declare"
+            ],
+            "label": "Declare",
+            "weight": "critical",
+            "why": "This is what the call has to get across."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "icing",
+              "ice",
+              "iced up",
+              "rime",
+              "ice buildup",
+              "accumulating ice"
+            ],
+            "label": "Icing",
+            "weight": "standard"
+          },
+          {
+            "kind": "altitude",
+            "value": 5000,
+            "label": "5,000 feet",
+            "weight": "critical",
+            "why": "Altitude is what keeps you clear of traffic and terrain."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "a turn",
+              "any heading",
+              "vectors",
+              "turn"
+            ],
+            "label": "Offer a turn",
+            "weight": "nice",
+            "why": "It gives the controller a way to clear the traffic."
+          }
+        ],
+        "hint": "Say what the airplane can no longer do. Then declare and state the altitude.",
+        "refs": [
+          {
+            "src": "14CFR",
+            "para": "91.3",
+            "title": "Responsibility and authority of the pilot in command",
+            "url": "https://www.ecfr.gov/current/title-14/section-91.3"
+          },
+          {
+            "src": "PCG",
+            "para": "UNABLE",
+            "title": "UNABLE",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-u.html"
+          },
+          {
+            "src": "AIM",
+            "para": "6-3-2",
+            "title": "Obtaining emergency assistance",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap6_section_3.html"
+          }
+        ],
+        "freq": "128.4",
+        "alternates": [
+          "Mayday, Mayday, Mayday, {CS}, severe ice, cannot hold 7,000, need 5,000 immediately, any heading is fine"
+        ]
+      },
+      {
+        "id": "s5",
+        "type": "hear",
+        "role": "approach",
+        "station": "Great Lakes Approach",
+        "text": "{CS}, roger, turn left heading 220, descend and maintain 5,000. Say souls on board and fuel remaining",
+        "freq": "128.4"
+      },
+      {
+        "id": "s6",
+        "type": "talk",
+        "to": "Great Lakes Approach",
+        "situation": "There are 3 aboard and 150 minutes of fuel.",
+        "ideal": "Left heading 220, descend and maintain 5,000, 3 on board, 150 minutes fuel, {CS}",
+        "elements": [
+          {
+            "kind": "phrase",
+            "any": [
+              "left"
+            ],
+            "label": "Left",
+            "weight": "nice"
+          },
+          {
+            "kind": "heading",
+            "value": 220,
+            "label": "Heading 220",
+            "weight": "critical",
+            "why": "A misheard heading can point you at other traffic."
+          },
+          {
+            "kind": "altitude",
+            "value": 5000,
+            "label": "5,000 feet",
+            "weight": "critical",
+            "why": "Altitude is what keeps you clear of traffic and terrain."
+          },
+          {
+            "kind": "number",
+            "value": 3,
+            "label": "3 on board",
+            "weight": "standard"
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "one five zero minutes",
+              "one hundred fifty minutes",
+              "two and a half hours",
+              "two hours thirty"
+            ],
+            "label": "Fuel: 150 minutes",
+            "weight": "standard",
+            "why": "The AIM asks for fuel in minutes, because it means the same in any airplane. Hours are understood too."
+          },
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "It leaves no doubt about which aircraft is talking."
+          }
+        ],
+        "hint": "Clearance first.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-4-7",
+            "title": "Pilot responsibility upon clearance issuance",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+          }
+        ],
+        "state": {
+          "lat": 42.63545,
+          "lon": -85.15094,
+          "altFt": 6800,
+          "hdg": 220,
+          "phase": "descent",
+          "ktas": 145
+        },
+        "freq": "128.4"
+      },
+      {
+        "id": "s7",
+        "type": "talk",
+        "to": "Great Lakes Approach",
+        "situation": "You are level at 5,000 feet. The temperature is plus 3 and the ice is sliding off. You no longer need priority.",
+        "ideal": "{CS}, level at 5,000, ice is shedding, temperature plus 3, cancel the emergency, request on course",
+        "elements": [
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "It leaves no doubt about which aircraft is talking."
+          },
+          {
+            "kind": "altitude",
+            "value": 5000,
+            "label": "5,000 feet",
+            "weight": "standard"
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "shedding",
+              "ice is coming off",
+              "ice is melting",
+              "clear of ice",
+              "no longer icing",
+              "ice is gone",
+              "ice free",
+              "coming off",
+              "melting",
+              "out of the ice",
+              "out of icing",
+              "sliding off",
+              "falling off",
+              "shed the ice"
+            ],
+            "label": "Ice is going",
+            "weight": "standard",
+            "why": "This is what the call has to get across."
+          },
+          {
+            "kind": "number",
+            "value": 3,
+            "label": "Temperature plus 3",
+            "weight": "nice"
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "cancel the emergency",
+              "cancel emergency",
+              "no longer an emergency",
+              "emergency is over",
+              "cancel our emergency",
+              "cancel my emergency",
+              "cancel the pan pan",
+              "cancel urgency",
+              "cancel the urgency",
+              "no longer need priority",
+              "no emergency now"
+            ],
+            "label": "Cancel the emergency",
+            "weight": "critical",
+            "why": "ATC keeps traffic and equipment committed to you until you give the priority back."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "on course",
+              "direct",
+              "resume",
+              "own navigation",
+              "on our way",
+              "back on route",
+              "continue to grand rapids"
+            ],
+            "label": "Request",
+            "weight": "standard"
+          }
+        ],
+        "hint": "Close the loop: status, then what you want now. The next pilot can use the temperature.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "7-1-19",
+            "title": "PIREPs relating to airframe icing",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_1.html"
+          },
+          {
+            "src": "AIM",
+            "para": "6-1-1",
+            "title": "Pilot responsibility and authority",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap6_section_1.html"
+          }
+        ],
+        "state": {
+          "lat": 42.58715,
+          "lon": -85.18654,
+          "altFt": 5000,
+          "hdg": 220,
+          "phase": "cruise",
+          "ktas": 155
+        },
+        "freq": "128.4"
+      }
+    ],
+    "debrief": [
+      {
+        "point": "Ask early, in plain words, for the altitude that gets you out.",
+        "ref": {
+          "src": "AIM",
+          "para": "7-1-19",
+          "title": "PIREPs relating to airframe icing",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_1.html"
+        }
+      },
+      {
+        "point": "\"Unable\" from ATC is not the end. If you need it for safety, declare.",
+        "ref": {
+          "src": "14CFR",
+          "para": "91.3",
+          "title": "Responsibility and authority of the pilot in command",
+          "url": "https://www.ecfr.gov/current/title-14/section-91.3"
+        }
+      },
+      {
+        "point": "If you use emergency authority to leave a clearance, tell ATC as soon as you can.",
+        "ref": {
+          "src": "AIM",
+          "para": "6-1-1",
+          "title": "Pilot responsibility and authority",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap6_section_1.html"
+        }
+      }
+    ],
+    "refs": [
+      {
+        "src": "AIM",
+        "para": "7-1-19",
+        "title": "PIREPs relating to airframe icing",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_1.html"
+      },
+      {
+        "src": "AIM",
+        "para": "5-5-2",
+        "title": "Air traffic clearance responsibilities",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_5.html"
+      },
+      {
+        "src": "14CFR",
+        "para": "91.3",
+        "title": "Responsibility and authority of the pilot in command",
+        "url": "https://www.ecfr.gov/current/title-14/section-91.3"
+      },
+      {
+        "src": "14CFR",
+        "para": "91.123",
+        "title": "Compliance with ATC clearances and instructions",
+        "url": "https://www.ecfr.gov/current/title-14/section-91.123"
+      },
+      {
+        "src": "PCG",
+        "para": "UNABLE",
+        "title": "UNABLE",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-u.html"
+      },
+      {
+        "src": "AIM",
+        "para": "6-3-2",
+        "title": "Obtaining emergency assistance",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap6_section_3.html"
+      },
+      {
+        "src": "AIM",
+        "para": "4-4-7",
+        "title": "Pilot responsibility upon clearance issuance",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+      },
+      {
+        "src": "AIM",
+        "para": "6-1-1",
+        "title": "Pilot responsibility and authority",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap6_section_1.html"
+      }
+    ],
+    "traffic": [
+      {
+        "id": "t1",
+        "callsign": "Baron 24P",
+        "type": "Beechcraft Baron",
+        "icon": "twin",
+        "role": "story",
+        "anchors": [
+          {
+            "step": "s2",
+            "lat": 42.64063,
+            "lon": -85.06199,
+            "altFt": 6000,
+            "hdg": 310,
+            "ktas": 170,
+            "phase": "cruise"
+          }
+        ],
+        "then": "enroute"
+      }
+    ]
+  },
+  {
+    "id": "emergency-ifr-jet-gps-loss",
+    "title": "GPS drops out on an RNAV approach",
+    "level": "instrument",
+    "category": "abnormal",
+    "difficulty": 2,
+    "minutes": 6,
+    "summary": "The GPS flags just outside the final fix. Do not press on. Ask for the ILS.",
+    "skills": [
+      "gps interference",
+      "unable rnav",
+      "ils",
+      "anomaly report"
+    ],
+    "aircraft": {
+      "callsign": "Bonanza 655G",
+      "short": "Bonanza 55G",
+      "type": "Beechcraft G36",
+      "icon": "single",
+      "customisable": true
+    },
+    "place": {
+      "airport": "KGRR",
+      "name": "Gerald R. Ford International",
+      "chart": "ifr-low",
+      "zoom": 10
+    },
+    "asOf": "2026-12",
+    "brief": "You are IFR in a Bonanza, vectored for the RNAV (GPS) approach to runway 26L at Grand Rapids. You are in cloud at 3,000 feet, 10 miles east. The localizer is available for the same runway.",
+    "steps": [
+      {
+        "id": "s1",
+        "type": "hear",
+        "role": "approach",
+        "station": "Great Lakes Approach",
+        "text": "{CS}, 6 miles from the final approach fix, turn left heading 280, maintain 3,000 until established on the final approach course, cleared RNAV runway 26L approach",
+        "state": {
+          "lat": 42.89678,
+          "lon": -85.27356,
+          "altFt": 3000,
+          "hdg": 350,
+          "phase": "approach",
+          "ktas": 120
+        },
+        "freq": "128.4"
+      },
+      {
+        "id": "s2",
+        "type": "talk",
+        "to": "Great Lakes Approach",
+        "situation": "Read back the approach clearance.",
+        "ideal": "Left heading 280, maintain 3,000 until established, cleared RNAV runway 26L approach, {CS}",
+        "elements": [
+          {
+            "kind": "heading",
+            "value": 280,
+            "label": "Heading 280",
+            "weight": "critical",
+            "why": "A misheard heading can point you at other traffic."
+          },
+          {
+            "kind": "altitude",
+            "value": 3000,
+            "label": "3,000 feet",
+            "weight": "critical",
+            "why": "Altitude is what keeps you clear of traffic and terrain."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "until established"
+            ],
+            "label": "Until established",
+            "weight": "standard"
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "cleared rnav",
+              "cleared for the rnav",
+              "cleared for the approach",
+              "cleared approach"
+            ],
+            "label": "Cleared RNAV approach",
+            "weight": "critical",
+            "why": "Reading the clearance back lets the controller catch a mistake."
+          },
+          {
+            "kind": "runway",
+            "value": "26L",
+            "label": "Runway 26L",
+            "weight": "critical",
+            "why": "Both sides of the radio have to be certain of the runway."
+          },
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "It leaves no doubt about which aircraft is talking."
+          }
+        ],
+        "hint": "Heading, altitude, clearance, runway.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-4-7",
+            "title": "Pilot responsibility upon clearance issuance",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+          }
+        ],
+        "freq": "128.4"
+      },
+      {
+        "id": "s3",
+        "type": "decide",
+        "situation": "Just before the final approach fix, both GPS units lose position and show a loss of integrity message. The moving map is frozen.",
+        "question": "What now?",
+        "options": [
+          {
+            "text": "Continue on the last known track using the heading",
+            "correct": false,
+            "why": "You would be flying dead reckoning toward the ground in cloud."
+          },
+          {
+            "text": "Wait silently for it to come back",
+            "correct": false,
+            "why": "ATC believes that you are established on a course you can no longer see."
+          },
+          {
+            "text": "Do not start down. Tell ATC you have lost GPS and ask for another way in",
+            "correct": true,
+            "why": "Without guidance you have no idea where the obstacles are. An ILS does not need GPS."
+          }
+        ],
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "5-5-16",
+            "title": "RNAV and RNP operations",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_5.html"
+          },
+          {
+            "src": "AIM",
+            "para": "1-1-13",
+            "title": "GPS disruption and user reports",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap1_section_1.html"
+          },
+          {
+            "src": "AIM",
+            "para": "5-3-3",
+            "title": "Additional reports",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_3.html"
+          }
+        ],
+        "state": {
+          "lat": 42.89935,
+          "lon": -85.34261,
+          "altFt": 3000,
+          "hdg": 262,
+          "phase": "approach",
+          "ktas": 115
+        },
+        "freq": "128.4"
+      },
+      {
+        "id": "s4",
+        "type": "talk",
+        "to": "Great Lakes Approach",
+        "situation": "You are at 3,000 feet, not established, with VOR and ILS receivers working. You want the ILS to the same runway.",
+        "ideal": "Great Lakes Approach, {CS}, unable RNAV, lost GPS on both receivers, maintaining 3,000, request vectors ILS runway 26L",
+        "elements": [
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "It leaves no doubt about which aircraft is talking."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "unable rnav",
+              "unable the rnav",
+              "cannot continue the rnav",
+              "breaking off the approach",
+              "unable approach",
+              "unable to continue the approach",
+              "unable gps",
+              "unable the gps",
+              "unable to continue",
+              "unable the approach",
+              "discontinuing the approach",
+              "discontinue the approach",
+              "abandoning the approach",
+              "cannot fly the rnav",
+              "cannot continue the approach",
+              "unable to complete the approach"
+            ],
+            "label": "Unable RNAV",
+            "weight": "critical",
+            "why": "This is what the call has to get across."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "lost gps",
+              "gps failure",
+              "loss of gps",
+              "gps is out",
+              "no gps",
+              "gps unreliable",
+              "lost the gps",
+              "gps failed",
+              "gps has failed",
+              "failure of gps",
+              "gps loss",
+              "lost integrity",
+              "loss of integrity",
+              "lost our gps",
+              "no gps signal",
+              "gps jamming",
+              "gps is unreliable",
+              "raim"
+            ],
+            "label": "GPS lost",
+            "weight": "critical",
+            "why": "Other aircraft on the same approach need to know."
+          },
+          {
+            "kind": "altitude",
+            "value": 3000,
+            "label": "3,000 feet",
+            "weight": "standard"
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "ils",
+              "vectors",
+              "i l s",
+              "amended clearance",
+              "another approach"
+            ],
+            "label": "Vectors or ILS",
+            "weight": "critical",
+            "why": "A controller can only act on what you ask for."
+          },
+          {
+            "kind": "runway",
+            "value": "26L",
+            "label": "Runway 26L",
+            "weight": "standard"
+          }
+        ],
+        "hint": "What you cannot do, why, what you are doing right now, and the alternative.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "5-5-16",
+            "title": "RNAV and RNP operations",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_5.html"
+          },
+          {
+            "src": "14CFR",
+            "para": "91.187",
+            "title": "IFR malfunction reports",
+            "url": "https://www.ecfr.gov/current/title-14/section-91.187"
+          },
+          {
+            "src": "7110.65",
+            "para": "4-8-1",
+            "title": "Approach clearance",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap4_section_8.html"
+          }
+        ],
+        "freq": "128.4",
+        "alternates": [
+          "{CS}, GPS failure, unable the RNAV approach, level at 3,000, request the ILS runway 26L"
+        ]
+      },
+      {
+        "id": "s5",
+        "type": "hear",
+        "role": "approach",
+        "station": "Great Lakes Approach",
+        "text": "{CS}, roger, cancel approach clearance, turn right heading 360, climb and maintain 4,000, vectors ILS runway 26L. Is this one receiver or both, and when did it start?",
+        "freq": "128.4"
+      },
+      {
+        "id": "s6",
+        "type": "talk",
+        "to": "Great Lakes Approach",
+        "situation": "Both failed together about 1 minute ago.",
+        "ideal": "Right heading 360, climb and maintain 4,000, both receivers, about 1 minute ago, {CS}",
+        "elements": [
+          {
+            "kind": "phrase",
+            "any": [
+              "right"
+            ],
+            "label": "Right",
+            "weight": "nice"
+          },
+          {
+            "kind": "heading",
+            "value": 360,
+            "label": "Heading 360",
+            "weight": "critical",
+            "why": "A misheard heading can point you at other traffic."
+          },
+          {
+            "kind": "altitude",
+            "value": 4000,
+            "label": "4,000 feet",
+            "weight": "critical",
+            "why": "Altitude is what keeps you clear of traffic and terrain."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "both"
+            ],
+            "label": "Both receivers",
+            "weight": "standard",
+            "why": "Two at once suggests interference rather than a broken box."
+          },
+          {
+            "kind": "number",
+            "value": 1,
+            "label": "1 minute ago",
+            "weight": "nice"
+          },
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "It leaves no doubt about which aircraft is talking."
+          }
+        ],
+        "hint": "Clearance first, then the answer.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "1-1-13",
+            "title": "GPS disruption and user reports",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap1_section_1.html"
+          },
+          {
+            "src": "AIM",
+            "para": "4-4-7",
+            "title": "Pilot responsibility upon clearance issuance",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+          }
+        ],
+        "state": {
+          "lat": 42.9025,
+          "lon": -85.3548,
+          "altFt": 3000,
+          "hdg": 360,
+          "phase": "climb",
+          "ktas": 125
+        },
+        "freq": "128.4"
+      },
+      {
+        "id": "s7",
+        "type": "decide",
+        "situation": "You land from the ILS.",
+        "question": "What else helps?",
+        "options": [
+          {
+            "text": "File a GPS anomaly report with the time, place, altitude and what was affected",
+            "correct": true,
+            "why": "The FAA uses these to find interference. The radio report covers the immediate need only."
+          },
+          {
+            "text": "Nothing, the radio report is enough",
+            "correct": false,
+            "why": "The AIM asks for a detailed report after the flight as well."
+          }
+        ],
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "1-1-13",
+            "title": "GPS disruption and user reports",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap1_section_1.html"
+          }
+        ],
+        "state": {
+          "lat": 42.8779,
+          "lon": -85.53,
+          "altFt": 790,
+          "hdg": 262,
+          "phase": "taxi",
+          "ktas": 10
+        }
+      }
+    ],
+    "debrief": [
+      {
+        "point": "Say \"unable RNAV\" as soon as you know. ATC may not see that anything is wrong.",
+        "ref": {
+          "src": "AIM",
+          "para": "5-5-16",
+          "title": "RNAV and RNP operations",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_5.html"
+        }
+      },
+      {
+        "point": "A spoofed signal can look normal. Cross-check against a VOR, DME or ATC radar.",
+        "ref": {
+          "src": "AIM",
+          "para": "1-1-13",
+          "title": "GPS disruption and user reports",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap1_section_1.html"
+        }
+      },
+      {
+        "point": "Loss of navigation capability is a required report under IFR.",
+        "ref": {
+          "src": "14CFR",
+          "para": "91.187",
+          "title": "IFR malfunction reports",
+          "url": "https://www.ecfr.gov/current/title-14/section-91.187"
+        }
+      }
+    ],
+    "refs": [
+      {
+        "src": "AIM",
+        "para": "4-4-7",
+        "title": "Pilot responsibility upon clearance issuance",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+      },
+      {
+        "src": "AIM",
+        "para": "5-5-16",
+        "title": "RNAV and RNP operations",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_5.html"
+      },
+      {
+        "src": "AIM",
+        "para": "1-1-13",
+        "title": "GPS disruption and user reports",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap1_section_1.html"
+      },
+      {
+        "src": "AIM",
+        "para": "5-3-3",
+        "title": "Additional reports",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_3.html"
+      },
+      {
+        "src": "14CFR",
+        "para": "91.187",
+        "title": "IFR malfunction reports",
+        "url": "https://www.ecfr.gov/current/title-14/section-91.187"
+      },
+      {
+        "src": "7110.65",
+        "para": "4-8-1",
+        "title": "Approach clearance",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap4_section_8.html"
+      }
+    ]
+  },
+  {
+    "id": "emergency-ifr-jet-low-altitude-alert",
+    "title": "Low altitude alert on the approach",
+    "level": "instrument",
+    "category": "emergency",
+    "difficulty": 2,
+    "minutes": 4,
+    "summary": "Boise Approach says to check your altitude immediately. Climb first, discuss it afterwards.",
+    "skills": [
+      "msaw",
+      "altimeter",
+      "low altitude alert",
+      "ils"
+    ],
+    "aircraft": {
+      "callsign": "Bonanza 655G",
+      "short": "Bonanza 55G",
+      "type": "Beechcraft G36",
+      "icon": "single",
+      "customisable": true
+    },
+    "place": {
+      "airport": "KBOI",
+      "name": "Boise Air Terminal",
+      "chart": "ifr-low",
+      "zoom": 10
+    },
+    "asOf": "2026-12",
+    "brief": "You are IFR at night in a Bonanza, 13 miles east of Boise, being vectored to the ILS for runway 28R. Your altimeter says 6,000 feet. You set it from an old ATIS an hour ago.",
+    "steps": [
+      {
+        "id": "s1",
+        "type": "hear",
+        "role": "approach",
+        "station": "Big Sky Approach",
+        "text": "Low altitude alert, {CS}, check your altitude immediately. The Boise altimeter is 29.12",
+        "state": {
+          "lat": 43.52678,
+          "lon": -115.92853,
+          "altFt": 5000,
+          "hdg": 275,
+          "phase": "approach",
+          "ktas": 130
+        },
+        "freq": "126.9"
+      },
+      {
+        "id": "s2",
+        "type": "decide",
+        "situation": "Your altimeter is set to 30.12 and reads 6,000. You see no lights ahead.",
+        "question": "What do you do first?",
+        "options": [
+          {
+            "text": "Climb now, then reset the altimeter",
+            "correct": true,
+            "why": "The controller sees you too low. Hills are close here. A minute spent above glidepath costs nothing."
+          },
+          {
+            "text": "Reset the altimeter and compare before moving",
+            "correct": false,
+            "why": "While you compare, you are still flying toward the ground."
+          },
+          {
+            "text": "Tell ATC the altimeter reads 6,000 and carry on",
+            "correct": false,
+            "why": "That number is exactly what is wrong. One inch is about 1,000 feet."
+          }
+        ],
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "5-5-7",
+            "title": "Safety alert",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_5.html"
+          },
+          {
+            "src": "7110.65",
+            "para": "2-1-6",
+            "title": "Safety alert",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap2_section_1.html"
+          }
+        ],
+        "freq": "126.9"
+      },
+      {
+        "id": "s3",
+        "type": "talk",
+        "to": "Big Sky Approach",
+        "situation": "You have pitched up and are climbing. You have now set 29.12 and it shows 5,100 feet.",
+        "ideal": "{CS}, climbing, altimeter 29.12, had the wrong setting, passing 5,100 for 6,000",
+        "elements": [
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "It leaves no doubt about which aircraft is talking."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "climbing",
+              "in the climb",
+              "climb",
+              "on the way up",
+              "going up",
+              "pulling up"
+            ],
+            "label": "Climbing",
+            "weight": "critical",
+            "why": "The controller stops worrying once you say what you are doing."
+          },
+          {
+            "kind": "altimeter",
+            "value": "29.12",
+            "label": "Altimeter 29.12",
+            "weight": "standard",
+            "why": "A wrong setting puts you at the wrong height."
+          },
+          {
+            "kind": "altitude",
+            "value": 6000,
+            "label": "6,000 feet",
+            "weight": "standard"
+          },
+          {
+            "kind": "altitude",
+            "value": 5100,
+            "label": "5,100 feet",
+            "weight": "nice"
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "wrong setting",
+              "wrong altimeter",
+              "incorrect altimeter",
+              "altimeter was wrong",
+              "altimeter was set wrong"
+            ],
+            "label": "Say what went wrong",
+            "weight": "nice"
+          }
+        ],
+        "hint": "Action first, then the setting.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "5-5-7",
+            "title": "Safety alert",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_5.html"
+          },
+          {
+            "src": "AIM",
+            "para": "4-4-7",
+            "title": "Pilot responsibility upon clearance issuance",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+          }
+        ],
+        "state": {
+          "lat": 43.52967,
+          "lon": -115.95118,
+          "altFt": 5100,
+          "hdg": 275,
+          "phase": "climb",
+          "ktas": 110
+        },
+        "freq": "126.9",
+        "alternates": [
+          "Climbing to 6,000, altimeter 29.12, we had the wrong setting, {CS}"
+        ]
+      },
+      {
+        "id": "s4",
+        "type": "hear",
+        "role": "approach",
+        "station": "Big Sky Approach",
+        "text": "{CS}, roger, climb and maintain 6,000, turn left heading 190, vectors to rejoin the ILS runway 28R",
+        "freq": "126.9"
+      },
+      {
+        "id": "s5",
+        "type": "talk",
+        "to": "Big Sky Approach",
+        "situation": "Read it back.",
+        "ideal": "Climb and maintain 6,000, left heading 190, ILS runway 28R, {CS}",
+        "elements": [
+          {
+            "kind": "altitude",
+            "value": 6000,
+            "label": "6,000 feet",
+            "weight": "critical",
+            "why": "Altitude is what keeps you clear of traffic and terrain."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "left"
+            ],
+            "label": "Left",
+            "weight": "nice"
+          },
+          {
+            "kind": "heading",
+            "value": 190,
+            "label": "Heading 190",
+            "weight": "critical",
+            "why": "A misheard heading can point you at other traffic."
+          },
+          {
+            "kind": "runway",
+            "value": "28R",
+            "label": "Runway 28R",
+            "weight": "standard"
+          },
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "It leaves no doubt about which aircraft is talking."
+          }
+        ],
+        "hint": "Altitude, heading, runway.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-4-7",
+            "title": "Pilot responsibility upon clearance issuance",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+          }
+        ],
+        "state": {
+          "lat": 43.53112,
+          "lon": -115.9625,
+          "altFt": 5400,
+          "hdg": 275,
+          "phase": "climb",
+          "ktas": 110
+        },
+        "freq": "126.9"
+      }
+    ],
+    "debrief": [
+      {
+        "point": "On a low altitude alert, climb, then talk.",
+        "ref": {
+          "src": "AIM",
+          "para": "5-5-7",
+          "title": "Safety alert",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_5.html"
+        }
+      },
+      {
+        "point": "One inch of altimeter error is about 1,000 feet. From high to low, look out below."
+      },
+      {
+        "point": "The alert depends on radar and workload. It is a backstop, not a service you can plan on.",
+        "ref": {
+          "src": "AIM",
+          "para": "5-5-7",
+          "title": "Safety alert",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_5.html"
+        }
+      }
+    ],
+    "refs": [
+      {
+        "src": "AIM",
+        "para": "5-5-7",
+        "title": "Safety alert",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_5.html"
+      },
+      {
+        "src": "7110.65",
+        "para": "2-1-6",
+        "title": "Safety alert",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap2_section_1.html"
+      },
+      {
+        "src": "AIM",
+        "para": "4-4-7",
+        "title": "Pilot responsibility upon clearance issuance",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+      }
+    ]
+  },
+  {
+    "id": "emergency-ifr-jet-hydraulic",
+    "title": "Hydraulic failure and a hold to work the checklist",
+    "level": "atp",
+    "category": "abnormal",
+    "difficulty": 2,
+    "minutes": 6,
+    "summary": "You have lost a hydraulic system on the arrival. Buy time, then ask for length and equipment.",
+    "skills": [
+      "hydraulic failure",
+      "pan-pan",
+      "delay vectors",
+      "long runway"
+    ],
+    "aircraft": {
+      "callsign": "Citrus 482",
+      "type": "Boeing 737-800",
+      "icon": "jet",
+      "customisable": false
+    },
+    "place": {
+      "airport": "KSTL",
+      "name": "St Louis Lambert International",
+      "chart": "ifr-low",
+      "zoom": 8
+    },
+    "asOf": "2026-12",
+    "brief": "You are the pilot monitoring on Citrus 482, a 737 at 10,000 feet inbound to St Louis Lambert with St Louis Approach, frequency 123.7. System A hydraulic pressure is zero.",
+    "steps": [
+      {
+        "id": "s1",
+        "type": "talk",
+        "to": "St Louis Approach",
+        "situation": "You need about 15 minutes for checklists and want to stay at 10,000 feet close to the airport. The airplane is under control.",
+        "ideal": "Pan-pan, Pan-pan, Pan-pan, St Louis Approach, {CS}, hydraulic failure, request holding or delay vectors at 10,000 for 15 minutes to run checklists",
+        "elements": [
+          {
+            "kind": "phrase",
+            "any": [
+              "pan-pan",
+              "pan pan",
+              "mayday",
+              "declaring an emergency",
+              "declare an emergency",
+              "declaring emergency"
+            ],
+            "label": "Pan-pan, or stronger",
+            "weight": "critical",
+            "why": "It marks an urgent message before anyone has to interpret the details. Mayday or \"declaring an emergency\" is never wrong if you are in doubt."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "pan-pan pan-pan pan-pan",
+              "pan pan pan pan pan pan",
+              "mayday mayday mayday",
+              "declaring an emergency",
+              "declare an emergency",
+              "declaring emergency"
+            ],
+            "label": "Said three times",
+            "weight": "nice",
+            "why": "Three times is the preferred form, because it cannot be mistaken for talk about an emergency. Once is still a valid call."
+          },
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "It leaves no doubt about which aircraft is talking."
+          },
+          {
+            "kind": "facility",
+            "value": "St Louis Approach",
+            "label": "St Louis Approach",
+            "weight": "nice"
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "hydraulic failure",
+              "hydraulic problem",
+              "lost a hydraulic system",
+              "lost hydraulics",
+              "loss of hydraulics",
+              "hydraulic system failure",
+              "hydraulics failure",
+              "hydraulics problem",
+              "lost hydraulic pressure",
+              "lost system a",
+              "no hydraulic pressure",
+              "hydraulic issue",
+              "loss of a hydraulic system"
+            ],
+            "label": "Hydraulic failure",
+            "weight": "critical",
+            "why": "This is what the call has to get across."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "delay vectors",
+              "holding",
+              "hold",
+              "vectors",
+              "delay",
+              "time to run",
+              "some time",
+              "extra time",
+              "hold somewhere"
+            ],
+            "label": "Time to run checklists",
+            "weight": "critical",
+            "why": "Without this the controller will keep feeding you to the runway."
+          },
+          {
+            "kind": "altitude",
+            "value": 10000,
+            "label": "10,000 feet",
+            "weight": "standard"
+          },
+          {
+            "kind": "number",
+            "value": 15,
+            "label": "15 minutes",
+            "weight": "standard"
+          }
+        ],
+        "hint": "Signal, problem, and how much time and airspace you want.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "6-3-2",
+            "title": "Obtaining emergency assistance",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap6_section_3.html"
+          },
+          {
+            "src": "PCG",
+            "para": "PAN-PAN",
+            "title": "PAN-PAN",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-p.html"
+          },
+          {
+            "src": "14CFR",
+            "para": "91.187",
+            "title": "IFR malfunction reports",
+            "url": "https://www.ecfr.gov/current/title-14/section-91.187"
+          }
+        ],
+        "state": {
+          "lat": 38.33912,
+          "lon": -90.73773,
+          "altFt": 10000,
+          "hdg": 40,
+          "phase": "descent",
+          "ktas": 300
+        },
+        "freq": "123.7",
+        "alternates": [
+          "Pan-pan, Pan-pan, Pan-pan, {CS}, we have lost a hydraulic system, need delay vectors at 10,000 for about 15 minutes"
+        ]
+      },
+      {
+        "id": "s2",
+        "type": "hear",
+        "role": "approach",
+        "station": "St Louis Approach",
+        "text": "{CS}, roger, turn left heading 310, maintain 10,000, delay vectors. Advise when ready for the approach. Do you want to declare an emergency?",
+        "freq": "123.7"
+      },
+      {
+        "id": "s3",
+        "type": "talk",
+        "to": "St Louis Approach",
+        "situation": "You expect to extend the landing gear by hand, to land without ground spoilers, and to have no normal nosewheel steering. The captain says yes.",
+        "ideal": "Left heading 310, maintain 10,000, affirmative, declaring an emergency, {CS}",
+        "elements": [
+          {
+            "kind": "phrase",
+            "any": [
+              "left"
+            ],
+            "label": "Left",
+            "weight": "nice"
+          },
+          {
+            "kind": "heading",
+            "value": 310,
+            "label": "Heading 310",
+            "weight": "critical",
+            "why": "A misheard heading can point you at other traffic."
+          },
+          {
+            "kind": "altitude",
+            "value": 10000,
+            "label": "10,000 feet",
+            "weight": "critical",
+            "why": "Altitude is what keeps you clear of traffic and terrain."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "declaring an emergency",
+              "declare an emergency",
+              "affirmative",
+              "affirm",
+              "declaring emergency",
+              "declare emergency",
+              "this is an emergency",
+              "we are an emergency",
+              "need to declare"
+            ],
+            "label": "Yes, declaring",
+            "weight": "critical",
+            "why": "This is what the call has to get across."
+          },
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "It leaves no doubt about which aircraft is talking."
+          }
+        ],
+        "hint": "Read back, then answer directly.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-4-7",
+            "title": "Pilot responsibility upon clearance issuance",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+          },
+          {
+            "src": "7110.65",
+            "para": "10-1-1",
+            "title": "Emergency determinations",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap10_section_1.html"
+          }
+        ],
+        "state": {
+          "lat": 38.36643,
+          "lon": -90.71321,
+          "altFt": 10000,
+          "hdg": 310,
+          "phase": "cruise",
+          "ktas": 290
+        },
+        "freq": "123.7"
+      },
+      {
+        "id": "s4",
+        "type": "hear",
+        "role": "approach",
+        "station": "St Louis Approach",
+        "text": "{CS}, roger, emergency. Say souls on board, fuel remaining, and any special handling",
+        "state": {
+          "lat": 38.46191,
+          "lon": -90.89517,
+          "altFt": 10000,
+          "hdg": 310,
+          "phase": "cruise",
+          "ktas": 290
+        },
+        "freq": "123.7"
+      },
+      {
+        "id": "s5",
+        "type": "talk",
+        "to": "St Louis Approach",
+        "situation": "You have 144 on board and 100 minutes of fuel. You want the longest runway, 30L, a long straight in final, and the fire crew there. You will stop on the runway.",
+        "ideal": "{CS}, 144 on board, 100 minutes fuel, request runway 30L, long final, emergency equipment standing by, will stop on the runway",
+        "elements": [
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "It leaves no doubt about which aircraft is talking."
+          },
+          {
+            "kind": "number",
+            "value": 144,
+            "label": "144 on board",
+            "weight": "critical",
+            "why": "Rescuers need to know how many people to account for."
+          },
+          {
+            "kind": "number",
+            "value": 100,
+            "label": "100 minutes fuel",
+            "weight": "standard",
+            "why": "Fuel in minutes tells everyone how much time you have."
+          },
+          {
+            "kind": "runway",
+            "value": "30L",
+            "label": "Runway 30L",
+            "weight": "critical",
+            "why": "Both sides of the radio have to be certain of the runway."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "long final",
+              "long straight in",
+              "extended final"
+            ],
+            "label": "Long final",
+            "weight": "nice"
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "emergency equipment",
+              "fire trucks",
+              "equipment standing by",
+              "crash equipment",
+              "rescue equipment",
+              "fire and rescue",
+              "crash trucks",
+              "arff",
+              "fire crew",
+              "fire crews",
+              "emergency vehicles",
+              "rescue trucks",
+              "fire rescue"
+            ],
+            "label": "Equipment",
+            "weight": "critical",
+            "why": "This is what the call has to get across."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "stop on the runway",
+              "stopping on the runway",
+              "unable to clear the runway",
+              "may not clear the runway",
+              "will need a tow",
+              "unable to taxi",
+              "will be stopping",
+              "stopping straight ahead",
+              "stop straight ahead",
+              "staying on the runway",
+              "will not be able to clear",
+              "unable to exit"
+            ],
+            "label": "You will stop on the runway",
+            "weight": "standard",
+            "why": "The tower must plan for a closed runway after you."
+          }
+        ],
+        "hint": "Numbers, runway, spacing, equipment, and what happens after touchdown.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "6-3-2",
+            "title": "Obtaining emergency assistance",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap6_section_3.html"
+          },
+          {
+            "src": "AIM",
+            "para": "6-5-1",
+            "title": "ARFF discrete emergency frequency",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap6_section_5.html"
+          },
+          {
+            "src": "7110.65",
+            "para": "10-2-15",
+            "title": "Emergency airport recommendation",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap10_section_2.html"
+          }
+        ],
+        "freq": "123.7"
+      },
+      {
+        "id": "s6",
+        "type": "hear",
+        "role": "approach",
+        "station": "St Louis Approach",
+        "text": "{CS}, all approved. When ready, turn right heading 090, descend and maintain 4,000, vectors ILS runway 30L",
+        "state": {
+          "lat": 38.62791,
+          "lon": -90.94798,
+          "altFt": 10000,
+          "hdg": 360,
+          "phase": "cruise",
+          "ktas": 280
+        },
+        "freq": "123.7"
+      },
+      {
+        "id": "s7",
+        "type": "talk",
+        "to": "St Louis Approach",
+        "situation": "The checklists are done and you are ready.",
+        "ideal": "Right heading 090, descend and maintain 4,000, ILS runway 30L, {CS}",
+        "elements": [
+          {
+            "kind": "phrase",
+            "any": [
+              "right"
+            ],
+            "label": "Right",
+            "weight": "nice"
+          },
+          {
+            "kind": "heading",
+            "value": 90,
+            "label": "Heading 090",
+            "weight": "critical",
+            "why": "A misheard heading can point you at other traffic."
+          },
+          {
+            "kind": "altitude",
+            "value": 4000,
+            "label": "4,000 feet",
+            "weight": "critical",
+            "why": "Altitude is what keeps you clear of traffic and terrain."
+          },
+          {
+            "kind": "runway",
+            "value": "30L",
+            "label": "Runway 30L",
+            "weight": "critical",
+            "why": "Both sides of the radio have to be certain of the runway."
+          },
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "It leaves no doubt about which aircraft is talking."
+          }
+        ],
+        "hint": "Heading, altitude, runway.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-4-7",
+            "title": "Pilot responsibility upon clearance issuance",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+          }
+        ],
+        "freq": "123.7"
+      }
+    ],
+    "debrief": [
+      {
+        "point": "Ask for time before you ask for a runway."
+      },
+      {
+        "point": "Tell ATC that you will stop on the runway. It changes the sequence behind you."
+      },
+      {
+        "point": "At many airports, the crew can talk straight to the fire commander on a discrete frequency.",
+        "ref": {
+          "src": "AIM",
+          "para": "6-5-1",
+          "title": "ARFF discrete emergency frequency",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap6_section_5.html"
+        }
+      }
+    ],
+    "refs": [
+      {
+        "src": "AIM",
+        "para": "6-3-2",
+        "title": "Obtaining emergency assistance",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap6_section_3.html"
+      },
+      {
+        "src": "PCG",
+        "para": "PAN-PAN",
+        "title": "PAN-PAN",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-p.html"
+      },
+      {
+        "src": "14CFR",
+        "para": "91.187",
+        "title": "IFR malfunction reports",
+        "url": "https://www.ecfr.gov/current/title-14/section-91.187"
+      },
+      {
+        "src": "AIM",
+        "para": "4-4-7",
+        "title": "Pilot responsibility upon clearance issuance",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+      },
+      {
+        "src": "7110.65",
+        "para": "10-1-1",
+        "title": "Emergency determinations",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap10_section_1.html"
+      },
+      {
+        "src": "AIM",
+        "para": "6-5-1",
+        "title": "ARFF discrete emergency frequency",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap6_section_5.html"
+      },
+      {
+        "src": "7110.65",
+        "para": "10-2-15",
+        "title": "Emergency airport recommendation",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap10_section_2.html"
+      }
+    ]
+  },
+  {
+    "id": "emergency-ifr-jet-windshear",
+    "title": "Windshear on short final",
+    "level": "atp",
+    "category": "abnormal",
+    "difficulty": 2,
+    "minutes": 6,
+    "summary": "You lose 25 knots at 400 feet. Fly the escape, then give a report the next crew can use.",
+    "skills": [
+      "windshear",
+      "escape maneuver",
+      "pirep",
+      "go around"
+    ],
+    "aircraft": {
+      "callsign": "Citrus 482",
+      "type": "Boeing 737-800",
+      "icon": "jet",
+      "customisable": false
+    },
+    "place": {
+      "airport": "KRDU",
+      "name": "Raleigh-Durham International",
+      "chart": "sectional",
+      "zoom": 11
+    },
+    "asOf": "2026-12",
+    "brief": "You are the pilot monitoring on Citrus 482, on final for runway 23R at Raleigh-Durham, tower frequency 127.45. There are thunderstorms to the south.",
+    "steps": [
+      {
+        "id": "s1",
+        "type": "hear",
+        "role": "tower",
+        "station": "Raleigh Tower",
+        "text": "{CS}, Raleigh Tower, low level wind shear advisories in effect, wind 260 at 14 gust 27, runway 23R, cleared to land",
+        "state": {
+          "lat": 35.93758,
+          "lon": -78.71458,
+          "altFt": 2000,
+          "hdg": 232,
+          "phase": "final",
+          "ktas": 145
+        },
+        "freq": "127.45"
+      },
+      {
+        "id": "s2",
+        "type": "talk",
+        "to": "Raleigh Tower",
+        "situation": "You are stable on final and will continue.",
+        "ideal": "Runway 23R, cleared to land, {CS}",
+        "elements": [
+          {
+            "kind": "runway",
+            "value": "23R",
+            "label": "Runway 23R",
+            "weight": "critical",
+            "why": "Both sides of the radio have to be certain of the runway."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "cleared to land",
+              "clear to land",
+              "cleared land"
+            ],
+            "label": "Cleared to land",
+            "weight": "critical",
+            "why": "Reading the clearance back lets the controller catch a mistake."
+          },
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "It leaves no doubt about which aircraft is talking."
+          }
+        ],
+        "hint": "Runway, clearance, callsign.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-4-7",
+            "title": "Pilot responsibility upon clearance issuance",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+          }
+        ],
+        "freq": "127.45"
+      },
+      {
+        "id": "s3",
+        "type": "decide",
+        "situation": "At 400 feet the airspeed drops 25 knots and the \"windshear\" warning sounds.",
+        "question": "What gets said on the radio right now?",
+        "options": [
+          {
+            "text": "\"Going around\", then add power",
+            "correct": false,
+            "why": "Power and pitch come first. The words can follow by several seconds."
+          },
+          {
+            "text": "Ask the tower for the wind",
+            "correct": false,
+            "why": "The wind is no longer useful. You are leaving."
+          },
+          {
+            "text": "Nothing yet. Fly the escape maneuver",
+            "correct": true,
+            "why": "The AIM expects the report once safety and control are assured."
+          }
+        ],
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "7-1-22",
+            "title": "Wind shear PIREPs",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_1.html"
+          }
+        ],
+        "state": {
+          "lat": 35.89516,
+          "lon": -78.76694,
+          "altFt": 840,
+          "hdg": 232,
+          "phase": "climb",
+          "ktas": 135
+        },
+        "freq": "127.45"
+      },
+      {
+        "id": "s4",
+        "type": "talk",
+        "to": "Raleigh Tower",
+        "situation": "You are climbing through 1,200 feet, still in the escape and not following the published missed approach yet.",
+        "ideal": "Raleigh Tower, {CS}, windshear escape",
+        "elements": [
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "It leaves no doubt about which aircraft is talking."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "windshear escape",
+              "wind shear escape",
+              "windshear go-around",
+              "windshear go around",
+              "wind shear go around",
+              "escape maneuver",
+              "windshear going around",
+              "going around windshear",
+              "wind shear going around"
+            ],
+            "label": "Windshear escape",
+            "weight": "critical",
+            "why": "It tells the tower not to give you turns or altitudes yet."
+          },
+          {
+            "kind": "facility",
+            "value": "Raleigh Tower",
+            "label": "Raleigh Tower",
+            "weight": "nice"
+          }
+        ],
+        "hint": "Very short. Say what maneuver you are flying.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "7-1-22",
+            "title": "Wind shear PIREPs",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_1.html"
+          },
+          {
+            "src": "14CFR",
+            "para": "91.123",
+            "title": "Compliance with ATC clearances and instructions",
+            "url": "https://www.ecfr.gov/current/title-14/section-91.123"
+          }
+        ],
+        "state": {
+          "lat": 35.86687,
+          "lon": -78.80184,
+          "altFt": 1200,
+          "hdg": 232,
+          "phase": "climb",
+          "ktas": 150
+        },
+        "freq": "127.45"
+      },
+      {
+        "id": "s5",
+        "type": "hear",
+        "role": "tower",
+        "station": "Raleigh Tower",
+        "text": "{CS}, roger, advise when able to accept instructions",
+        "freq": "127.45"
+      },
+      {
+        "id": "s6",
+        "type": "talk",
+        "to": "Raleigh Tower",
+        "situation": "You are out of the shear and climbing normally through 2,500 feet. Give the tower what you met, then your state.",
+        "ideal": "{CS}, windshear escape complete, encountered loss of 25 knots at 400 feet on final runway 23R, ready for instructions",
+        "elements": [
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "It leaves no doubt about which aircraft is talking."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "escape complete",
+              "escape is complete",
+              "clear of the windshear",
+              "clear of the wind shear",
+              "out of the windshear"
+            ],
+            "label": "Escape complete",
+            "weight": "standard"
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "loss of",
+              "lost",
+              "loss",
+              "airspeed loss",
+              "dropped"
+            ],
+            "label": "Loss",
+            "weight": "critical",
+            "why": "Say loss or gain. \"Negative windshear\" can be heard two ways."
+          },
+          {
+            "kind": "number",
+            "value": 25,
+            "label": "25 knots",
+            "weight": "critical",
+            "why": "The number is what makes the report usable."
+          },
+          {
+            "kind": "altitude",
+            "value": 400,
+            "label": "400 feet",
+            "weight": "critical",
+            "why": "The height tells the next crew where to expect it."
+          },
+          {
+            "kind": "runway",
+            "value": "23R",
+            "label": "Runway 23R",
+            "weight": "standard"
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "ready for instructions",
+              "able to accept instructions",
+              "ready to copy",
+              "request vectors",
+              "ready for vectors",
+              "able instructions"
+            ],
+            "label": "Ready for instructions",
+            "weight": "standard"
+          }
+        ],
+        "hint": "Loss or gain, how much, at what height, and where.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "7-1-22",
+            "title": "Wind shear PIREPs",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_1.html"
+          }
+        ],
+        "state": {
+          "lat": 35.8433,
+          "lon": -78.83093,
+          "altFt": 2500,
+          "hdg": 232,
+          "phase": "climb",
+          "ktas": 200
+        },
+        "freq": "127.45",
+        "alternates": [
+          "{CS}, out of the windshear, lost 25 knots at 400 on final runway 23R, request vectors"
+        ]
+      },
+      {
+        "id": "s7",
+        "type": "hear",
+        "role": "tower",
+        "station": "Raleigh Tower",
+        "text": "{CS}, roger, thank you. Fly heading 280, climb and maintain 4,000, contact Raleigh Departure 132.35",
+        "freq": "127.45"
+      },
+      {
+        "id": "s8",
+        "type": "talk",
+        "to": "Raleigh Tower",
+        "situation": "Read it back.",
+        "ideal": "Heading 280, climb and maintain 4,000, 132.35, {CS}",
+        "elements": [
+          {
+            "kind": "heading",
+            "value": 280,
+            "label": "Heading 280",
+            "weight": "critical",
+            "why": "A misheard heading can point you at other traffic."
+          },
+          {
+            "kind": "altitude",
+            "value": 4000,
+            "label": "4,000 feet",
+            "weight": "critical",
+            "why": "Altitude is what keeps you clear of traffic and terrain."
+          },
+          {
+            "kind": "frequency",
+            "value": "132.35",
+            "label": "132.35",
+            "weight": "critical",
+            "why": "One wrong digit and you are talking to nobody."
+          },
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "It leaves no doubt about which aircraft is talking."
+          }
+        ],
+        "hint": "Heading, altitude, frequency.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-4-7",
+            "title": "Pilot responsibility upon clearance issuance",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+          }
+        ],
+        "freq": "127.45"
+      }
+    ],
+    "debrief": [
+      {
+        "point": "Fly first. Say \"windshear escape\" when you have a hand free.",
+        "ref": {
+          "src": "AIM",
+          "para": "7-1-22",
+          "title": "Wind shear PIREPs",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_1.html"
+        }
+      },
+      {
+        "point": "Report loss or gain, knots, height, and runway.",
+        "ref": {
+          "src": "AIM",
+          "para": "7-1-22",
+          "title": "Wind shear PIREPs",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_1.html"
+        }
+      },
+      {
+        "point": "Avoid \"positive\" and \"negative\" windshear.",
+        "ref": {
+          "src": "AIM",
+          "para": "7-1-22",
+          "title": "Wind shear PIREPs",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_1.html"
+        }
+      }
+    ],
+    "refs": [
+      {
+        "src": "AIM",
+        "para": "4-4-7",
+        "title": "Pilot responsibility upon clearance issuance",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+      },
+      {
+        "src": "AIM",
+        "para": "7-1-22",
+        "title": "Wind shear PIREPs",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_1.html"
+      },
+      {
+        "src": "14CFR",
+        "para": "91.123",
+        "title": "Compliance with ATC clearances and instructions",
+        "url": "https://www.ecfr.gov/current/title-14/section-91.123"
+      }
+    ]
+  },
+  {
+    "id": "emergency-ifr-jet-medical-divert",
+    "title": "Diverting for a sick passenger",
+    "level": "atp",
+    "category": "emergency",
+    "difficulty": 2,
+    "minutes": 6,
+    "summary": "A doctor on board says land soon. Turn that into a clean request to Center.",
+    "skills": [
+      "diversion",
+      "medical",
+      "center",
+      "priority"
+    ],
+    "aircraft": {
+      "callsign": "Citrus 482",
+      "type": "Boeing 737-800",
+      "icon": "jet",
+      "customisable": false
+    },
+    "place": {
+      "airport": "KBNA",
+      "name": "Nashville International",
+      "chart": "ifr-high",
+      "zoom": 8
+    },
+    "asOf": "2026-12",
+    "brief": "You are the pilot monitoring on Citrus 482, a 737 at FL370, 90 miles west of Nashville, with Memphis Center. A passenger has had a cardiac arrest and has been revived.",
+    "steps": [
+      {
+        "id": "s1",
+        "type": "hear",
+        "role": "crew",
+        "station": "Lead flight attendant",
+        "text": "He is breathing now but the doctor wants him in a hospital within half an hour. He is 58. We used the defibrillator",
+        "say": "He is breathing now but the doctor wants him in a hospital within half an hour. He is fifty-eight. We used the defibrillator",
+        "state": {
+          "lat": 36.1245,
+          "lon": -88.53524,
+          "altFt": 37000,
+          "hdg": 92,
+          "phase": "cruise",
+          "ktas": 455
+        }
+      },
+      {
+        "id": "s2",
+        "type": "decide",
+        "situation": "Dispatch agrees on Nashville by ACARS. You need to turn and start down soon.",
+        "question": "How do you make the request?",
+        "options": [
+          {
+            "text": "Change your callsign to Medevac",
+            "correct": false,
+            "why": "You are an airline flight with a sick passenger. Declare instead."
+          },
+          {
+            "text": "State a medical emergency and ask for direct Nashville and lower",
+            "correct": true,
+            "why": "Those words give you priority and explain it."
+          },
+          {
+            "text": "Ask for a routine change of destination",
+            "correct": false,
+            "why": "You would wait in the same queue as everyone else."
+          }
+        ],
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "6-1-2",
+            "title": "Request assistance immediately",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap6_section_1.html"
+          },
+          {
+            "src": "AIM",
+            "para": "4-2-4",
+            "title": "Aircraft call signs",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+          }
+        ]
+      },
+      {
+        "id": "s3",
+        "type": "talk",
+        "to": "Memphis Center",
+        "situation": "You want to go straight to Nashville and descend. There are 146 on board.",
+        "ideal": "Memphis Center, {CS}, declaring a medical emergency, request direct Nashville and lower, 146 on board, request paramedics meet the aircraft",
+        "elements": [
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "It leaves no doubt about which aircraft is talking."
+          },
+          {
+            "kind": "facility",
+            "value": "Memphis Center",
+            "label": "Memphis Center",
+            "weight": "nice"
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "medical emergency",
+              "sick passenger",
+              "passenger medical",
+              "medical situation",
+              "medical divert",
+              "medical diversion"
+            ],
+            "label": "Medical emergency",
+            "weight": "critical",
+            "why": "This is what the call has to get across."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "nashville"
+            ],
+            "label": "Direct Nashville",
+            "weight": "critical",
+            "why": "A controller can only act on what you ask for."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "lower",
+              "descent",
+              "descend"
+            ],
+            "label": "Lower",
+            "weight": "standard"
+          },
+          {
+            "kind": "number",
+            "value": 146,
+            "label": "146 on board",
+            "weight": "nice"
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "paramedics",
+              "medical personnel",
+              "ambulance",
+              "ems",
+              "medical assistance",
+              "medics",
+              "emts",
+              "medical help",
+              "medical team"
+            ],
+            "label": "Paramedics",
+            "weight": "standard",
+            "why": "This is what the call has to get across."
+          }
+        ],
+        "hint": "Priority word, new destination, descent, help on arrival.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "6-1-2",
+            "title": "Request assistance immediately",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap6_section_1.html"
+          },
+          {
+            "src": "7110.65",
+            "para": "10-2-19",
+            "title": "Reporting death or illness on board",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap10_section_2.html"
+          },
+          {
+            "src": "AIM",
+            "para": "6-3-2",
+            "title": "Obtaining emergency assistance",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap6_section_3.html"
+          }
+        ],
+        "alternates": [
+          "Pan-pan, Pan-pan, Pan-pan, Memphis Center, {CS}, medical emergency, need to divert to Nashville, request lower and paramedics on arrival"
+        ]
+      },
+      {
+        "id": "s4",
+        "type": "hear",
+        "role": "center",
+        "station": "Memphis Center",
+        "text": "{CS}, roger, cleared to Nashville airport via direct, descend and maintain FL240. Say the nature of the illness, and fuel remaining"
+      },
+      {
+        "id": "s5",
+        "type": "talk",
+        "to": "Memphis Center",
+        "situation": "The passenger is 58 with a cardiac arrest, now breathing. You have 160 minutes of fuel.",
+        "ideal": "Cleared direct Nashville, descend and maintain FL240, passenger is 58 years old, cardiac arrest, now breathing, 160 minutes fuel, {CS}",
+        "elements": [
+          {
+            "kind": "phrase",
+            "any": [
+              "nashville"
+            ],
+            "label": "Direct Nashville",
+            "weight": "critical",
+            "why": "A controller can only act on what you ask for."
+          },
+          {
+            "kind": "altitude",
+            "value": 24000,
+            "label": "FL240",
+            "weight": "critical",
+            "why": "Altitude is what keeps you clear of traffic and terrain."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "cardiac arrest",
+              "heart attack",
+              "cardiac"
+            ],
+            "label": "Nature of illness",
+            "weight": "critical",
+            "why": "This is what the call has to get across."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "breathing",
+              "conscious",
+              "revived"
+            ],
+            "label": "Condition now",
+            "weight": "nice"
+          },
+          {
+            "kind": "number",
+            "value": 160,
+            "label": "160 minutes fuel",
+            "weight": "standard"
+          },
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "It leaves no doubt about which aircraft is talking."
+          }
+        ],
+        "hint": "Clearance back first, then what a paramedic would ask.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-4-7",
+            "title": "Pilot responsibility upon clearance issuance",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+          },
+          {
+            "src": "7110.65",
+            "para": "10-2-19",
+            "title": "Reporting death or illness on board",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap10_section_2.html"
+          }
+        ],
+        "state": {
+          "lat": 36.1245,
+          "lon": -88.43207,
+          "altFt": 34000,
+          "hdg": 92,
+          "phase": "descent",
+          "ktas": 440
+        }
+      },
+      {
+        "id": "s6",
+        "type": "hear",
+        "role": "center",
+        "station": "Memphis Center",
+        "text": "{CS}, paramedics will be at the gate. Contact Nashville Approach 119.35",
+        "state": {
+          "lat": 36.1245,
+          "lon": -87.54482,
+          "altFt": 12000,
+          "hdg": 92,
+          "phase": "descent",
+          "ktas": 310
+        }
+      },
+      {
+        "id": "s7",
+        "type": "talk",
+        "to": "Memphis Center",
+        "situation": "Acknowledge.",
+        "ideal": "Nashville Approach, 119.35, {CS}",
+        "elements": [
+          {
+            "kind": "frequency",
+            "value": "119.35",
+            "label": "119.35",
+            "weight": "critical",
+            "why": "One wrong digit and you are talking to nobody."
+          },
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "It leaves no doubt about which aircraft is talking."
+          }
+        ],
+        "hint": "Frequency and callsign.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-2-3",
+            "title": "Contact procedures",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+          }
+        ]
+      },
+      {
+        "id": "s8",
+        "type": "talk",
+        "to": "Nashville Approach",
+        "situation": "You are now on 119.35 and Center has since cleared you to 11,000. You are descending through 11,500 and want a short approach.",
+        "ideal": "Nashville Approach, {CS}, medical emergency, 11,500 descending 11,000, request the shortest approach",
+        "elements": [
+          {
+            "kind": "facility",
+            "value": "Nashville Approach",
+            "label": "Nashville Approach",
+            "weight": "standard"
+          },
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "It leaves no doubt about which aircraft is talking."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "medical emergency",
+              "medical",
+              "sick passenger",
+              "passenger medical",
+              "medical situation",
+              "medical divert",
+              "medical diversion"
+            ],
+            "label": "Say it again: medical emergency",
+            "weight": "critical",
+            "why": "It should have been passed on. Do not depend on that."
+          },
+          {
+            "kind": "altitude",
+            "value": 11000,
+            "label": "11,000 feet",
+            "weight": "standard"
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "shortest approach",
+              "closest runway",
+              "short approach",
+              "minimum vectors",
+              "straight in",
+              "priority"
+            ],
+            "label": "Shortest approach",
+            "weight": "standard"
+          }
+        ],
+        "hint": "Check in as normal, and repeat the reason for your priority.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-2-3",
+            "title": "Contact procedures",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+          },
+          {
+            "src": "AIM",
+            "para": "6-1-2",
+            "title": "Request assistance immediately",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap6_section_1.html"
+          }
+        ],
+        "state": {
+          "lat": 36.1245,
+          "lon": -87.46228,
+          "altFt": 11500,
+          "hdg": 92,
+          "phase": "descent",
+          "ktas": 300
+        },
+        "freq": "119.35"
+      }
+    ],
+    "debrief": [
+      {
+        "point": "Say \"medical emergency\" clearly and repeat it with each new controller.",
+        "ref": {
+          "src": "AIM",
+          "para": "6-1-2",
+          "title": "Request assistance immediately",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap6_section_1.html"
+        }
+      },
+      {
+        "point": "Age, problem, conscious or not, breathing or not: that is what helps the paramedics.",
+        "ref": {
+          "src": "7110.65",
+          "para": "10-2-19",
+          "title": "Reporting death or illness on board",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap10_section_2.html"
+        }
+      }
+    ],
+    "refs": [
+      {
+        "src": "AIM",
+        "para": "6-1-2",
+        "title": "Request assistance immediately",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap6_section_1.html"
+      },
+      {
+        "src": "AIM",
+        "para": "4-2-4",
+        "title": "Aircraft call signs",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+      },
+      {
+        "src": "7110.65",
+        "para": "10-2-19",
+        "title": "Reporting death or illness on board",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap10_section_2.html"
+      },
+      {
+        "src": "AIM",
+        "para": "6-3-2",
+        "title": "Obtaining emergency assistance",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap6_section_3.html"
+      },
+      {
+        "src": "AIM",
+        "para": "4-4-7",
+        "title": "Pilot responsibility upon clearance issuance",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+      },
+      {
+        "src": "AIM",
+        "para": "4-2-3",
+        "title": "Contact procedures",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+      }
+    ]
+  },
+  {
+    "id": "emergency-ifr-jet-partial-power-imc",
+    "title": "Partial power in cloud",
+    "level": "instrument",
+    "category": "emergency",
+    "difficulty": 3,
+    "minutes": 5,
+    "summary": "You are losing altitude in cloud with a sick engine. Ask for short vectors and say what you can hold.",
+    "skills": [
+      "partial power",
+      "imc",
+      "unable to maintain altitude",
+      "vectors"
+    ],
+    "aircraft": {
+      "callsign": "Bonanza 655G",
+      "short": "Bonanza 55G",
+      "type": "Beechcraft G36",
+      "icon": "single",
+      "customisable": true
+    },
+    "place": {
+      "airport": "KRDU",
+      "name": "Raleigh-Durham International",
+      "chart": "ifr-low",
+      "zoom": 10
+    },
+    "asOf": "2026-12",
+    "brief": "You are IFR in a Bonanza at 6,000 feet in cloud, 14 miles southwest of Raleigh-Durham with 2 passengers. Raleigh-Durham reports 900 overcast. You are on 124.95.",
+    "steps": [
+      {
+        "id": "s1",
+        "type": "talk",
+        "to": "Raleigh Approach",
+        "situation": "One cylinder has let go. You have about half power and are descending 300 feet a minute at best glide. You want the shortest way to a runway.",
+        "ideal": "Mayday, Mayday, Mayday, Raleigh Approach, {CS}, partial engine failure, unable to maintain 6,000, request vectors to the nearest runway",
+        "elements": [
+          {
+            "kind": "phrase",
+            "any": [
+              "mayday",
+              "declaring an emergency",
+              "declare an emergency",
+              "declaring emergency"
+            ],
+            "label": "Mayday",
+            "weight": "critical",
+            "why": "It tells everyone this is distress. \"Declaring an emergency\" does the same job in the US."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "mayday mayday mayday",
+              "declaring an emergency",
+              "declare an emergency",
+              "declaring emergency"
+            ],
+            "label": "Said three times",
+            "weight": "nice",
+            "why": "Three times is the preferred form, because it cannot be mistaken for talk about an emergency. Once is still a valid call."
+          },
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "It leaves no doubt about which aircraft is talking."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "partial engine failure",
+              "partial power",
+              "partial power loss",
+              "losing power",
+              "engine problem",
+              "half power",
+              "partial engine",
+              "lost partial power",
+              "loss of power",
+              "lost power",
+              "engine trouble",
+              "engine failure",
+              "rough engine",
+              "half our power"
+            ],
+            "label": "Partial power",
+            "weight": "critical",
+            "why": "This is what the call has to get across."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "unable to maintain",
+              "cannot maintain",
+              "unable to hold",
+              "cannot hold",
+              "losing altitude",
+              "descending",
+              "unable rvsm",
+              "cannot keep",
+              "not able to hold",
+              "not able to maintain",
+              "having trouble holding"
+            ],
+            "label": "Cannot hold altitude",
+            "weight": "critical",
+            "why": "This changes everything the controller can offer you."
+          },
+          {
+            "kind": "altitude",
+            "value": 6000,
+            "label": "6,000 feet",
+            "weight": "standard"
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "nearest runway",
+              "nearest airport",
+              "closest runway",
+              "shortest",
+              "closest airport",
+              "direct",
+              "nearest suitable",
+              "shortest vectors",
+              "closest field",
+              "nearest field"
+            ],
+            "label": "Nearest runway",
+            "weight": "critical",
+            "why": "This is what the call has to get across."
+          }
+        ],
+        "hint": "The key fact is not the engine. It is what the airplane can no longer do.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "6-3-2",
+            "title": "Obtaining emergency assistance",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap6_section_3.html"
+          },
+          {
+            "src": "14CFR",
+            "para": "91.3",
+            "title": "Responsibility and authority of the pilot in command",
+            "url": "https://www.ecfr.gov/current/title-14/section-91.3"
+          }
+        ],
+        "state": {
+          "lat": 35.71367,
+          "lon": -78.99093,
+          "altFt": 6000,
+          "hdg": 50,
+          "phase": "cruise",
+          "ktas": 110
+        },
+        "freq": "124.95",
+        "alternates": [
+          "Mayday, Mayday, Mayday, {CS}, losing power, cannot hold 6,000, need the closest runway"
+        ]
+      },
+      {
+        "id": "s2",
+        "type": "hear",
+        "role": "approach",
+        "station": "Raleigh Approach",
+        "text": "{CS}, roger, Raleigh-Durham is 12 o'clock, 14 miles, weather 900 overcast, 4 miles. Fly heading 045, vector for the ILS runway 5L. Descend at your discretion, minimum vectoring altitude in your area is 2,200. Raleigh Exec is 6 o'clock, 9 miles, if you want it instead",
+        "freq": "124.95"
+      },
+      {
+        "id": "s3",
+        "type": "decide",
+        "situation": "You are sinking 300 feet a minute at 100 knots. It is 14 miles to the runway.",
+        "question": "Can you make it?",
+        "options": [
+          {
+            "text": "Yes, about 8 minutes costs about 2,500 feet, which leaves you near 3,500",
+            "correct": true,
+            "why": "There is margin, and a long runway with an ILS and rescue crews is worth it. Keep updating the sum."
+          },
+          {
+            "text": "No, turn round for Raleigh Exec, 9 miles behind you",
+            "correct": false,
+            "why": "It is a fair choice and closer on paper. But the turn costs height, and you are already lined up with a longer runway, an ILS and rescue crews that the numbers say you can reach. If the numbers change, take it."
+          },
+          {
+            "text": "It does not matter. Accept whatever is said",
+            "correct": false,
+            "why": "The controller has radar. Only you have the descent rate."
+          }
+        ],
+        "refs": [
+          {
+            "src": "7110.65",
+            "para": "10-2-15",
+            "title": "Emergency airport recommendation",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap10_section_2.html"
+          },
+          {
+            "src": "AIM",
+            "para": "6-1-1",
+            "title": "Pilot responsibility and authority",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap6_section_1.html"
+          }
+        ],
+        "state": {
+          "lat": 35.72545,
+          "lon": -78.97638,
+          "altFt": 5700,
+          "hdg": 45,
+          "phase": "descent",
+          "ktas": 100
+        },
+        "freq": "124.95"
+      },
+      {
+        "id": "s4",
+        "type": "talk",
+        "to": "Raleigh Approach",
+        "situation": "Accept the ILS, and say you want to stay high for as long as possible.",
+        "ideal": "Heading 045, ILS runway 5L, request to stay as high as possible, {CS}",
+        "elements": [
+          {
+            "kind": "heading",
+            "value": 45,
+            "label": "Heading 045",
+            "weight": "critical",
+            "why": "A misheard heading can point you at other traffic."
+          },
+          {
+            "kind": "runway",
+            "value": "5L",
+            "label": "Runway 5L",
+            "weight": "critical",
+            "why": "Both sides of the radio have to be certain of the runway."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "stay as high as possible",
+              "stay high",
+              "keep my altitude",
+              "remain high",
+              "stay as high",
+              "keep us high",
+              "delay the descent",
+              "hold off the descent",
+              "stay up",
+              "keep my height"
+            ],
+            "label": "Stay high",
+            "weight": "critical",
+            "why": "A normal step-down to the glideslope would throw away the height that is saving you."
+          },
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "It leaves no doubt about which aircraft is talking."
+          }
+        ],
+        "hint": "Read back the vector, then tell them what you need to protect.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-4-7",
+            "title": "Pilot responsibility upon clearance issuance",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+          },
+          {
+            "src": "AIM",
+            "para": "6-3-2",
+            "title": "Obtaining emergency assistance",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap6_section_3.html"
+          }
+        ],
+        "freq": "124.95"
+      },
+      {
+        "id": "s5",
+        "type": "hear",
+        "role": "approach",
+        "station": "Raleigh Approach",
+        "text": "{CS}, roger, 8 miles from the runway, maintain at or above 2,200 until established on the localizer, cleared ILS runway 5L approach. When able, say fuel and souls",
+        "state": {
+          "lat": 35.78438,
+          "lon": -78.90366,
+          "altFt": 4300,
+          "hdg": 45,
+          "phase": "approach",
+          "ktas": 100
+        },
+        "freq": "124.95"
+      },
+      {
+        "id": "s6",
+        "type": "talk",
+        "to": "Raleigh Approach",
+        "situation": "There are 3 aboard and 120 minutes of fuel.",
+        "ideal": "At or above 2,200 until established, cleared ILS runway 5L approach, 3 on board, 120 minutes, {CS}",
+        "elements": [
+          {
+            "kind": "altitude",
+            "value": 2200,
+            "label": "2,200 feet",
+            "weight": "critical",
+            "why": "Altitude is what keeps you clear of traffic and terrain."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "until established"
+            ],
+            "label": "Until established",
+            "weight": "standard"
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "cleared ils",
+              "cleared for the ils",
+              "cleared for the approach",
+              "cleared approach"
+            ],
+            "label": "Cleared approach",
+            "weight": "critical",
+            "why": "Reading the clearance back lets the controller catch a mistake."
+          },
+          {
+            "kind": "runway",
+            "value": "5L",
+            "label": "Runway 5L",
+            "weight": "critical",
+            "why": "Both sides of the radio have to be certain of the runway."
+          },
+          {
+            "kind": "number",
+            "value": 3,
+            "label": "3 on board",
+            "weight": "standard"
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "one two zero minutes",
+              "one hundred twenty minutes",
+              "two hours"
+            ],
+            "label": "Fuel: 120 minutes",
+            "weight": "standard",
+            "why": "The AIM asks for fuel in minutes, because it means the same in any airplane. Hours are understood too."
+          },
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "It leaves no doubt about which aircraft is talking."
+          }
+        ],
+        "hint": "Restriction, clearance, then the two numbers.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-4-7",
+            "title": "Pilot responsibility upon clearance issuance",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+          }
+        ],
+        "freq": "124.95"
+      }
+    ],
+    "debrief": [
+      {
+        "point": "Say \"unable to maintain\" with a number. It is the fact that ATC needs most.",
+        "ref": {
+          "src": "PCG",
+          "para": "UNABLE",
+          "title": "UNABLE",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-u.html"
+        }
+      },
+      {
+        "point": "Height is fuel for a glide. Ask to keep it."
+      },
+      {
+        "point": "Work out if you make the runway. The controller can suggest airports, but you know the performance.",
+        "ref": {
+          "src": "7110.65",
+          "para": "10-2-15",
+          "title": "Emergency airport recommendation",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap10_section_2.html"
+        }
+      }
+    ],
+    "refs": [
+      {
+        "src": "AIM",
+        "para": "6-3-2",
+        "title": "Obtaining emergency assistance",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap6_section_3.html"
+      },
+      {
+        "src": "14CFR",
+        "para": "91.3",
+        "title": "Responsibility and authority of the pilot in command",
+        "url": "https://www.ecfr.gov/current/title-14/section-91.3"
+      },
+      {
+        "src": "7110.65",
+        "para": "10-2-15",
+        "title": "Emergency airport recommendation",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap10_section_2.html"
+      },
+      {
+        "src": "AIM",
+        "para": "6-1-1",
+        "title": "Pilot responsibility and authority",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap6_section_1.html"
+      },
+      {
+        "src": "AIM",
+        "para": "4-4-7",
+        "title": "Pilot responsibility upon clearance issuance",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+      },
+      {
+        "src": "PCG",
+        "para": "UNABLE",
+        "title": "UNABLE",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-u.html"
+      }
+    ]
+  },
+  {
+    "id": "emergency-ifr-jet-twin-engine-failure",
+    "title": "Engine failure after takeoff in a Baron",
+    "level": "commercial",
+    "category": "emergency",
+    "difficulty": 3,
+    "minutes": 5,
+    "summary": "The left engine quits at 700 feet out of Grand Rapids. Fly, feather, then ask for exactly what you need.",
+    "skills": [
+      "engine out",
+      "multiengine",
+      "return to land",
+      "mayday"
+    ],
+    "aircraft": {
+      "callsign": "Baron 318CE",
+      "short": "Baron 8CE",
+      "type": "Beechcraft G58",
+      "icon": "twin",
+      "customisable": true
+    },
+    "place": {
+      "airport": "KGRR",
+      "name": "Gerald R. Ford International",
+      "chart": "sectional",
+      "zoom": 10
+    },
+    "asOf": "2026-12",
+    "brief": "You are IFR out of runway 26L at Grand Rapids in a Baron with 3 passengers. The ceiling is 1,500 feet. You are on tower frequency 135.65.",
+    "steps": [
+      {
+        "id": "s1",
+        "type": "hear",
+        "role": "tower",
+        "station": "Grand Rapids Tower",
+        "text": "{CS}, fly runway heading, climb and maintain 4,000, contact Great Lakes Departure 128.4",
+        "state": {
+          "lat": 42.87862,
+          "lon": -85.55678,
+          "altFt": 1450,
+          "hdg": 262,
+          "phase": "climb",
+          "ktas": 105
+        },
+        "freq": "135.65"
+      },
+      {
+        "id": "s2",
+        "type": "decide",
+        "situation": "As you reach for the radio, the left engine quits and the nose swings left.",
+        "question": "What do you do with the frequency change?",
+        "options": [
+          {
+            "text": "Change to 128.4 first, then deal with the engine",
+            "correct": false,
+            "why": "It takes your eyes and a hand away in the ten seconds that matter most."
+          },
+          {
+            "text": "Answer the tower in full, then feather",
+            "correct": false,
+            "why": "A windmilling propeller is costing you climb while you talk."
+          },
+          {
+            "text": "Ignore it. Control, power up, clean up, identify, verify, feather, blue line speed",
+            "correct": true,
+            "why": "The tower knows where you are. Nothing on the radio beats keeping directional control."
+          }
+        ],
+        "refs": [
+          {
+            "src": "AFH",
+            "para": "13",
+            "title": "Transition to multiengine airplanes",
+            "url": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/airplane_handbook/14_afh_ch13.pdf"
+          },
+          {
+            "src": "7110.65",
+            "para": "10-2-2",
+            "title": "Frequency changes",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap10_section_2.html"
+          }
+        ],
+        "freq": "135.65"
+      },
+      {
+        "id": "s3",
+        "type": "talk",
+        "to": "Grand Rapids Tower",
+        "situation": "The engine is feathered. You are climbing slowly through 1,900 feet MSL, below the clouds. You want to stay visual and land on 26L.",
+        "ideal": "Mayday, Mayday, Mayday, Grand Rapids Tower, {CS}, left engine failure, request left traffic for immediate landing runway 26L, remaining this frequency",
+        "elements": [
+          {
+            "kind": "phrase",
+            "any": [
+              "mayday",
+              "declaring an emergency",
+              "declare an emergency",
+              "declaring emergency"
+            ],
+            "label": "Mayday",
+            "weight": "critical",
+            "why": "It tells everyone this is distress. \"Declaring an emergency\" does the same job in the US."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "mayday mayday mayday",
+              "declaring an emergency",
+              "declare an emergency",
+              "declaring emergency"
+            ],
+            "label": "Said three times",
+            "weight": "nice",
+            "why": "Three times is the preferred form, because it cannot be mistaken for talk about an emergency. Once is still a valid call."
+          },
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "It leaves no doubt about which aircraft is talking."
+          },
+          {
+            "kind": "facility",
+            "value": "Grand Rapids Tower",
+            "label": "Grand Rapids Tower",
+            "weight": "nice"
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "engine failure",
+              "lost an engine",
+              "lost the left engine",
+              "engine out",
+              "engine has failed",
+              "single engine",
+              "engine failed",
+              "lost our engine",
+              "lost my engine",
+              "engine is out",
+              "engine stopped",
+              "engine died",
+              "no engine",
+              "loss of power",
+              "dead engine",
+              "lost the right engine",
+              "engine quit",
+              "one engine out"
+            ],
+            "label": "Engine failure",
+            "weight": "critical",
+            "why": "This is what the call has to get across."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "left traffic",
+              "left downwind",
+              "return",
+              "come back",
+              "immediate landing",
+              "left hand traffic",
+              "left hand downwind",
+              "left hand pattern",
+              "returning",
+              "land immediately",
+              "back around"
+            ],
+            "label": "Pattern or return",
+            "weight": "critical",
+            "why": "This is what the call has to get across."
+          },
+          {
+            "kind": "runway",
+            "value": "26L",
+            "label": "Runway 26L",
+            "weight": "critical",
+            "why": "Both sides of the radio have to be certain of the runway."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "remaining this frequency",
+              "staying with you",
+              "staying on this frequency",
+              "remaining with you",
+              "stay on this frequency"
+            ],
+            "label": "Staying on tower",
+            "weight": "nice",
+            "why": "You never switched, so departure is wondering where you are."
+          }
+        ],
+        "hint": "The tower expects you to have gone. Say what failed and what you need.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "6-3-2",
+            "title": "Obtaining emergency assistance",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap6_section_3.html"
+          },
+          {
+            "src": "PCG",
+            "para": "MAYDAY",
+            "title": "MAYDAY",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-m.html"
+          }
+        ],
+        "state": {
+          "lat": 42.87644,
+          "lon": -85.59077,
+          "altFt": 1900,
+          "hdg": 262,
+          "phase": "climb",
+          "ktas": 105
+        },
+        "freq": "135.65",
+        "alternates": [
+          "Mayday, Mayday, Mayday, {CS}, lost the left engine, need to return for runway 26L, left traffic, staying on this frequency"
+        ]
+      },
+      {
+        "id": "s4",
+        "type": "hear",
+        "role": "tower",
+        "station": "Grand Rapids Tower",
+        "text": "{CS}, roger, climb clearance canceled, left traffic runway 26L approved, wind 250 at 10, runway 26L, cleared to land. Say souls and fuel when able",
+        "freq": "135.65"
+      },
+      {
+        "id": "s5",
+        "type": "talk",
+        "to": "Grand Rapids Tower",
+        "situation": "You are on downwind and stable. There are 4 aboard and 240 minutes of fuel.",
+        "ideal": "Runway 26L, cleared to land, 4 on board, 240 minutes fuel, {CS}",
+        "elements": [
+          {
+            "kind": "runway",
+            "value": "26L",
+            "label": "Runway 26L",
+            "weight": "critical",
+            "why": "Both sides of the radio have to be certain of the runway."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "cleared to land",
+              "clear to land",
+              "cleared land"
+            ],
+            "label": "Cleared to land",
+            "weight": "critical",
+            "why": "Reading the clearance back lets the controller catch a mistake."
+          },
+          {
+            "kind": "number",
+            "value": 4,
+            "label": "4 on board",
+            "weight": "standard",
+            "why": "Count yourself."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "two four zero minutes",
+              "two hundred forty minutes",
+              "four hours"
+            ],
+            "label": "Fuel: 240 minutes",
+            "weight": "standard",
+            "why": "The AIM asks for fuel in minutes, because it means the same in any airplane. Hours are understood too."
+          },
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "It leaves no doubt about which aircraft is talking."
+          }
+        ],
+        "hint": "Clearance first. Then the numbers.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-4-7",
+            "title": "Pilot responsibility upon clearance issuance",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+          },
+          {
+            "src": "AIM",
+            "para": "6-3-2",
+            "title": "Obtaining emergency assistance",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap6_section_3.html"
+          }
+        ],
+        "state": {
+          "lat": 42.85731,
+          "lon": -85.53447,
+          "altFt": 1900,
+          "hdg": 82,
+          "phase": "pattern",
+          "ktas": 115
+        },
+        "freq": "135.65"
+      },
+      {
+        "id": "s6",
+        "type": "decide",
+        "situation": "You land safely and roll clear. The left engine is stopped and the right one is running.",
+        "question": "What do you tell the tower?",
+        "options": [
+          {
+            "text": "Nothing, just taxi in",
+            "correct": false,
+            "why": "They are waiting to hear that the emergency is over."
+          },
+          {
+            "text": "Whether you can taxi, and whether you need the fire crew to look at you",
+            "correct": true,
+            "why": "The crew is already beside you. On one engine, taxiing may be hard, so a tow is normal."
+          }
+        ],
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "6-5-1",
+            "title": "ARFF discrete emergency frequency",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap6_section_5.html"
+          }
+        ],
+        "state": {
+          "lat": 42.8781,
+          "lon": -85.53,
+          "altFt": 790,
+          "hdg": 262,
+          "phase": "taxi",
+          "ktas": 8
+        }
+      }
+    ],
+    "debrief": [
+      {
+        "point": "No radio call is worth losing control for. The first call can wait."
+      },
+      {
+        "point": "Say which frequency you are on and staying on.",
+        "ref": {
+          "src": "7110.65",
+          "para": "10-2-2",
+          "title": "Frequency changes",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap10_section_2.html"
+        }
+      },
+      {
+        "point": "Ask for the runway and pattern you want instead of waiting to be offered one.",
+        "ref": {
+          "src": "7110.65",
+          "para": "10-2-1",
+          "title": "Information requirements",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap10_section_2.html"
+        }
+      }
+    ],
+    "refs": [
+      {
+        "src": "AFH",
+        "para": "13",
+        "title": "Transition to multiengine airplanes",
+        "url": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/airplane_handbook/14_afh_ch13.pdf"
+      },
+      {
+        "src": "7110.65",
+        "para": "10-2-2",
+        "title": "Frequency changes",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap10_section_2.html"
+      },
+      {
+        "src": "AIM",
+        "para": "6-3-2",
+        "title": "Obtaining emergency assistance",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap6_section_3.html"
+      },
+      {
+        "src": "PCG",
+        "para": "MAYDAY",
+        "title": "MAYDAY",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-m.html"
+      },
+      {
+        "src": "AIM",
+        "para": "4-4-7",
+        "title": "Pilot responsibility upon clearance issuance",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+      },
+      {
+        "src": "AIM",
+        "para": "6-5-1",
+        "title": "ARFF discrete emergency frequency",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap6_section_5.html"
+      },
+      {
+        "src": "7110.65",
+        "para": "10-2-1",
+        "title": "Information requirements",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap10_section_2.html"
+      }
+    ]
+  },
+  {
+    "id": "emergency-ifr-jet-decompression",
+    "title": "Cabin altitude climbing at FL350",
+    "level": "atp",
+    "category": "emergency",
+    "difficulty": 3,
+    "minutes": 6,
+    "summary": "The cabin altitude warning sounds at FL350. Masks on, descend, and tell Center in one breath.",
+    "skills": [
+      "emergency descent",
+      "decompression",
+      "masks",
+      "7700"
+    ],
+    "aircraft": {
+      "callsign": "Citrus 482",
+      "type": "Boeing 737-800",
+      "icon": "jet",
+      "customisable": false
+    },
+    "place": {
+      "airport": "KBNA",
+      "name": "Nashville International",
+      "chart": "ifr-high",
+      "zoom": 8
+    },
+    "asOf": "2026-12",
+    "brief": "You are the pilot monitoring on Citrus 482, a 737 at FL350 west of Nashville, with Memphis Center. There are 138 people on board.",
+    "steps": [
+      {
+        "id": "s1",
+        "type": "decide",
+        "situation": "The cabin altitude horn sounds and the cabin is climbing quickly.",
+        "question": "What comes before the radio?",
+        "options": [
+          {
+            "text": "Oxygen masks on and crew communication set, then start down",
+            "correct": true,
+            "why": "At this height you have well under a minute of useful thinking."
+          },
+          {
+            "text": "Ask Center for a lower altitude and wait",
+            "correct": false,
+            "why": "You may not be able to understand the answer."
+          },
+          {
+            "text": "Work out the cause from the checklist first",
+            "correct": false,
+            "why": "The mask is the only thing that keeps you able to read a checklist."
+          }
+        ],
+        "refs": [
+          {
+            "src": "14CFR",
+            "para": "91.3",
+            "title": "Responsibility and authority of the pilot in command",
+            "url": "https://www.ecfr.gov/current/title-14/section-91.3"
+          },
+          {
+            "src": "AIM",
+            "para": "6-1-1",
+            "title": "Pilot responsibility and authority",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap6_section_1.html"
+          }
+        ],
+        "state": {
+          "lat": 36.1245,
+          "lon": -88.12256,
+          "altFt": 35000,
+          "hdg": 92,
+          "phase": "cruise",
+          "ktas": 450
+        }
+      },
+      {
+        "id": "s2",
+        "type": "talk",
+        "to": "Memphis Center",
+        "situation": "Masks are on and the captain has started an emergency descent to 10,000 feet. You are 70 miles west of Nashville.",
+        "ideal": "Mayday, Mayday, Mayday, Memphis Center, {CS}, emergency descent, loss of pressurization, leaving FL350 for 10,000",
+        "elements": [
+          {
+            "kind": "phrase",
+            "any": [
+              "mayday",
+              "declaring an emergency",
+              "declare an emergency",
+              "declaring emergency"
+            ],
+            "label": "Mayday",
+            "weight": "critical",
+            "why": "It tells everyone this is distress. \"Declaring an emergency\" does the same job in the US."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "mayday mayday mayday",
+              "declaring an emergency",
+              "declare an emergency",
+              "declaring emergency"
+            ],
+            "label": "Said three times",
+            "weight": "nice",
+            "why": "Three times is the preferred form, because it cannot be mistaken for talk about an emergency. Once is still a valid call."
+          },
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "It leaves no doubt about which aircraft is talking."
+          },
+          {
+            "kind": "facility",
+            "value": "Memphis Center",
+            "label": "Memphis Center",
+            "weight": "nice"
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "emergency descent",
+              "emergency descend",
+              "descending emergency",
+              "in an emergency descent",
+              "rapid descent",
+              "descending in an emergency"
+            ],
+            "label": "Emergency descent",
+            "weight": "critical",
+            "why": "It tells the controller to clear everything beneath you at once."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "pressurization",
+              "decompression",
+              "cabin pressure",
+              "depressurization",
+              "pressurization"
+            ],
+            "label": "Pressurization",
+            "weight": "standard"
+          },
+          {
+            "kind": "altitude",
+            "value": 10000,
+            "label": "10,000 feet",
+            "weight": "critical",
+            "why": "They need to know where you will stop."
+          },
+          {
+            "kind": "altitude",
+            "value": 35000,
+            "label": "FL350",
+            "weight": "nice"
+          }
+        ],
+        "hint": "Two words tell the controller what is happening to your altitude. Then the level you are going to.",
+        "refs": [
+          {
+            "src": "14CFR",
+            "para": "91.3",
+            "title": "Responsibility and authority of the pilot in command",
+            "url": "https://www.ecfr.gov/current/title-14/section-91.3"
+          },
+          {
+            "src": "AIM",
+            "para": "6-3-2",
+            "title": "Obtaining emergency assistance",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap6_section_3.html"
+          },
+          {
+            "src": "14CFR",
+            "para": "91.123",
+            "title": "Compliance with ATC clearances and instructions",
+            "url": "https://www.ecfr.gov/current/title-14/section-91.123"
+          }
+        ],
+        "state": {
+          "lat": 36.1245,
+          "lon": -88.0813,
+          "altFt": 33000,
+          "hdg": 92,
+          "phase": "descent",
+          "ktas": 440
+        },
+        "alternates": [
+          "Mayday, Mayday, Mayday, Memphis Center, {CS}, emergency descent, cabin pressure, FL350 for 10,000"
+        ]
+      },
+      {
+        "id": "s3",
+        "type": "hear",
+        "role": "center",
+        "station": "Memphis Center",
+        "text": "{CS}, roger Mayday, descend and maintain 10,000, the altimeter at Nashville is 29.98. Traffic is being moved. Say intentions when able",
+        "state": {
+          "lat": 36.1245,
+          "lon": -87.91623,
+          "altFt": 24000,
+          "hdg": 92,
+          "phase": "descent",
+          "ktas": 420
+        }
+      },
+      {
+        "id": "s4",
+        "type": "talk",
+        "to": "Memphis Center",
+        "situation": "The mask makes your voice muffled, so talk slowly.",
+        "ideal": "Descend and maintain 10,000, 29.98, {CS}",
+        "elements": [
+          {
+            "kind": "altitude",
+            "value": 10000,
+            "label": "10,000 feet",
+            "weight": "critical",
+            "why": "Altitude is what keeps you clear of traffic and terrain."
+          },
+          {
+            "kind": "altimeter",
+            "value": "29.98",
+            "label": "Altimeter 29.98",
+            "weight": "critical",
+            "why": "A wrong setting puts you at the wrong height."
+          },
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "It leaves no doubt about which aircraft is talking."
+          }
+        ],
+        "hint": "Clear and slow: altitude, altimeter, callsign.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-4-7",
+            "title": "Pilot responsibility upon clearance issuance",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+          }
+        ]
+      },
+      {
+        "id": "s5",
+        "type": "hear",
+        "role": "center",
+        "station": "Memphis Center",
+        "text": "{CS}, say intentions, souls on board and fuel remaining",
+        "state": {
+          "lat": 36.1245,
+          "lon": -87.60672,
+          "altFt": 10000,
+          "hdg": 92,
+          "phase": "cruise",
+          "ktas": 310
+        }
+      },
+      {
+        "id": "s6",
+        "type": "talk",
+        "to": "Memphis Center",
+        "situation": "Level at 10,000 feet. You want to divert to Nashville. There are 138 on board, 190 minutes of fuel and two passengers with ear pain.",
+        "ideal": "{CS}, request divert to Nashville, 138 on board, 190 minutes fuel, request medical personnel to meet the aircraft",
+        "elements": [
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "It leaves no doubt about which aircraft is talking."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "nashville"
+            ],
+            "label": "Divert to Nashville",
+            "weight": "critical",
+            "why": "This is what the call has to get across."
+          },
+          {
+            "kind": "number",
+            "value": 138,
+            "label": "138 on board",
+            "weight": "critical",
+            "why": "Rescuers need to know how many people to account for."
+          },
+          {
+            "kind": "number",
+            "value": 190,
+            "label": "190 minutes fuel",
+            "weight": "standard",
+            "why": "Fuel in minutes tells everyone how much time you have."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "medical",
+              "paramedics",
+              "ambulance",
+              "ems",
+              "medics",
+              "emts",
+              "medical help",
+              "medical personnel",
+              "medical team"
+            ],
+            "label": "Medical help",
+            "weight": "standard"
+          }
+        ],
+        "hint": "Where, how many, how much, and what help.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "6-3-2",
+            "title": "Obtaining emergency assistance",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap6_section_3.html"
+          },
+          {
+            "src": "7110.65",
+            "para": "10-2-1",
+            "title": "Information requirements",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap10_section_2.html"
+          }
+        ]
+      },
+      {
+        "id": "s7",
+        "type": "hear",
+        "role": "center",
+        "station": "Memphis Center",
+        "text": "{CS}, roger, cleared direct Nashville, maintain 10,000. I will notify the airport"
+      },
+      {
+        "id": "s8",
+        "type": "talk",
+        "to": "Memphis Center",
+        "situation": "Read back the clearance.",
+        "ideal": "Direct Nashville, maintain 10,000, {CS}",
+        "elements": [
+          {
+            "kind": "phrase",
+            "any": [
+              "nashville"
+            ],
+            "label": "Direct Nashville",
+            "weight": "critical",
+            "why": "A controller can only act on what you ask for."
+          },
+          {
+            "kind": "altitude",
+            "value": 10000,
+            "label": "10,000 feet",
+            "weight": "critical",
+            "why": "Altitude is what keeps you clear of traffic and terrain."
+          },
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "It leaves no doubt about which aircraft is talking."
+          }
+        ],
+        "hint": "Route, altitude, callsign.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-4-7",
+            "title": "Pilot responsibility upon clearance issuance",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+          }
+        ]
+      }
+    ],
+    "debrief": [
+      {
+        "point": "Mask first. Everything after depends on it."
+      },
+      {
+        "point": "You may leave your altitude under 91.3 without a clearance. Tell ATC as soon as you can.",
+        "ref": {
+          "src": "AIM",
+          "para": "6-1-1",
+          "title": "Pilot responsibility and authority",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap6_section_1.html"
+        }
+      },
+      {
+        "point": "\"Emergency descent\" plus the level you are going to is the core of the call."
+      }
+    ],
+    "refs": [
+      {
+        "src": "14CFR",
+        "para": "91.3",
+        "title": "Responsibility and authority of the pilot in command",
+        "url": "https://www.ecfr.gov/current/title-14/section-91.3"
+      },
+      {
+        "src": "AIM",
+        "para": "6-1-1",
+        "title": "Pilot responsibility and authority",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap6_section_1.html"
+      },
+      {
+        "src": "AIM",
+        "para": "6-3-2",
+        "title": "Obtaining emergency assistance",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap6_section_3.html"
+      },
+      {
+        "src": "14CFR",
+        "para": "91.123",
+        "title": "Compliance with ATC clearances and instructions",
+        "url": "https://www.ecfr.gov/current/title-14/section-91.123"
+      },
+      {
+        "src": "AIM",
+        "para": "4-4-7",
+        "title": "Pilot responsibility upon clearance issuance",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+      },
+      {
+        "src": "7110.65",
+        "para": "10-2-1",
+        "title": "Information requirements",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap10_section_2.html"
+      }
+    ]
+  },
+  {
+    "id": "emergency-ifr-jet-smoke-jet",
+    "title": "Smoke on the flight deck",
+    "level": "atp",
+    "category": "emergency",
+    "difficulty": 3,
+    "minutes": 6,
+    "summary": "Smoke in the cockpit at 12,000 feet. Get on the ground with as few words as possible.",
+    "skills": [
+      "smoke",
+      "diversion",
+      "mayday",
+      "evacuation"
+    ],
+    "aircraft": {
+      "callsign": "Citrus 482",
+      "type": "Boeing 737-800",
+      "icon": "jet",
+      "customisable": false
+    },
+    "place": {
+      "airport": "KBNA",
+      "name": "Nashville International",
+      "chart": "ifr-low",
+      "zoom": 8
+    },
+    "asOf": "2026-12",
+    "brief": "You are the pilot monitoring on Citrus 482, a 737 at 12,000 feet, 30 miles east of Nashville, with Nashville Approach on 118.4. You were passing through toward another airport.",
+    "steps": [
+      {
+        "id": "s1",
+        "type": "talk",
+        "to": "Nashville Approach",
+        "situation": "There is acrid smoke on the flight deck. Your mask is on. You want Nashville now.",
+        "ideal": "Mayday, Mayday, Mayday, Nashville Approach, {CS}, smoke in the cockpit, diverting to Nashville, request immediate vectors to the nearest runway",
+        "elements": [
+          {
+            "kind": "phrase",
+            "any": [
+              "mayday",
+              "declaring an emergency",
+              "declare an emergency",
+              "declaring emergency"
+            ],
+            "label": "Mayday",
+            "weight": "critical",
+            "why": "It tells everyone this is distress. \"Declaring an emergency\" does the same job in the US."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "mayday mayday mayday",
+              "declaring an emergency",
+              "declare an emergency",
+              "declaring emergency"
+            ],
+            "label": "Said three times",
+            "weight": "nice",
+            "why": "Three times is the preferred form, because it cannot be mistaken for talk about an emergency. Once is still a valid call."
+          },
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "It leaves no doubt about which aircraft is talking."
+          },
+          {
+            "kind": "facility",
+            "value": "Nashville Approach",
+            "label": "Nashville Approach",
+            "weight": "nice"
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "smoke in the cockpit",
+              "smoke on the flight deck",
+              "cockpit smoke",
+              "smoke",
+              "fire on board"
+            ],
+            "label": "Smoke",
+            "weight": "critical",
+            "why": "This is what the call has to get across."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "nashville"
+            ],
+            "label": "Diverting to Nashville",
+            "weight": "critical",
+            "why": "This is what the call has to get across."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "immediate vectors",
+              "nearest runway",
+              "vectors",
+              "closest runway",
+              "immediate landing",
+              "nearest suitable",
+              "shortest vectors",
+              "closest field",
+              "nearest field"
+            ],
+            "label": "Vectors now",
+            "weight": "standard",
+            "why": "A controller can only act on what you ask for."
+          }
+        ],
+        "hint": "Signal, who, what, where to. Leave the rest for later.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "6-3-2",
+            "title": "Obtaining emergency assistance",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap6_section_3.html"
+          },
+          {
+            "src": "PCG",
+            "para": "MAYDAY",
+            "title": "MAYDAY",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-m.html"
+          }
+        ],
+        "state": {
+          "lat": 36.14195,
+          "lon": -86.05956,
+          "altFt": 12000,
+          "hdg": 275,
+          "phase": "descent",
+          "ktas": 320
+        },
+        "freq": "118.4",
+        "alternates": [
+          "Mayday, Mayday, Mayday, {CS}, smoke on the flight deck, need to land at Nashville, closest runway"
+        ]
+      },
+      {
+        "id": "s2",
+        "type": "hear",
+        "role": "approach",
+        "station": "Nashville Approach",
+        "text": "{CS}, roger Mayday, turn left heading 260, descend and maintain 3,000, no speed restriction, expect ILS runway 31, altimeter 29.94",
+        "freq": "118.4"
+      },
+      {
+        "id": "s3",
+        "type": "talk",
+        "to": "Nashville Approach",
+        "situation": "Talk slowly through the mask.",
+        "ideal": "Left heading 260, 3,000, runway 31, 29.94, {CS}",
+        "elements": [
+          {
+            "kind": "phrase",
+            "any": [
+              "left"
+            ],
+            "label": "Left",
+            "weight": "nice"
+          },
+          {
+            "kind": "heading",
+            "value": 260,
+            "label": "Heading 260",
+            "weight": "critical",
+            "why": "A misheard heading can point you at other traffic."
+          },
+          {
+            "kind": "altitude",
+            "value": 3000,
+            "label": "3,000 feet",
+            "weight": "critical",
+            "why": "Altitude is what keeps you clear of traffic and terrain."
+          },
+          {
+            "kind": "runway",
+            "value": "31",
+            "label": "Runway 31",
+            "weight": "critical",
+            "why": "Both sides of the radio have to be certain of the runway."
+          },
+          {
+            "kind": "altimeter",
+            "value": "29.94",
+            "label": "Altimeter 29.94",
+            "weight": "standard"
+          },
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "It leaves no doubt about which aircraft is talking."
+          }
+        ],
+        "hint": "Heading, altitude, runway, altimeter.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-4-7",
+            "title": "Pilot responsibility upon clearance issuance",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+          }
+        ],
+        "state": {
+          "lat": 36.1245,
+          "lon": -86.12109,
+          "altFt": 10500,
+          "hdg": 260,
+          "phase": "descent",
+          "ktas": 330
+        },
+        "freq": "118.4"
+      },
+      {
+        "id": "s4",
+        "type": "hear",
+        "role": "traffic",
+        "station": "Delta 1482",
+        "text": "Nashville Approach, Delta 1482, information K, 11,000",
+        "freq": "118.4"
+      },
+      {
+        "id": "s5",
+        "type": "hear",
+        "role": "approach",
+        "station": "Nashville Approach",
+        "text": "All aircraft this frequency, emergency in progress, stand by unless I call you. {CS}, when able, souls and fuel",
+        "freq": "118.4"
+      },
+      {
+        "id": "s6",
+        "type": "talk",
+        "to": "Nashville Approach",
+        "situation": "You have 151 on board and 85 minutes of fuel. You plan to stop on the runway and evacuate.",
+        "ideal": "{CS}, 151 on board, 85 minutes fuel, stopping on the runway, possible evacuation",
+        "elements": [
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "standard"
+          },
+          {
+            "kind": "number",
+            "value": 151,
+            "label": "151 on board",
+            "weight": "critical",
+            "why": "Rescuers need to know how many people to account for."
+          },
+          {
+            "kind": "number",
+            "value": 85,
+            "label": "85 minutes fuel",
+            "weight": "standard",
+            "why": "Fuel in minutes tells everyone how much time you have."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "stopping on the runway",
+              "stop on the runway",
+              "will stop on the runway",
+              "remain on the runway",
+              "will be stopping",
+              "stopping straight ahead",
+              "stop straight ahead",
+              "staying on the runway",
+              "will not be able to clear",
+              "unable to exit"
+            ],
+            "label": "Stopping on the runway",
+            "weight": "critical",
+            "why": "This is what the call has to get across."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "evacuation",
+              "evacuate",
+              "evacuating"
+            ],
+            "label": "Evacuation",
+            "weight": "standard",
+            "why": "The fire commander places trucks away from the slides."
+          }
+        ],
+        "hint": "Two numbers and what you will do after landing.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "6-3-2",
+            "title": "Obtaining emergency assistance",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap6_section_3.html"
+          },
+          {
+            "src": "AIM",
+            "para": "6-5-1",
+            "title": "ARFF discrete emergency frequency",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap6_section_5.html"
+          }
+        ],
+        "state": {
+          "lat": 36.09981,
+          "lon": -86.32876,
+          "altFt": 6000,
+          "hdg": 265,
+          "phase": "descent",
+          "ktas": 290
+        },
+        "freq": "118.4"
+      },
+      {
+        "id": "s7",
+        "type": "hear",
+        "role": "approach",
+        "station": "Nashville Approach",
+        "text": "{CS}, 6 miles from the runway, cleared ILS runway 31 approach, runway 31, cleared to land, wind 300 at 7. Remain this frequency",
+        "state": {
+          "lat": 36.05,
+          "lon": -86.58,
+          "altFt": 3000,
+          "hdg": 313,
+          "phase": "final",
+          "ktas": 180
+        },
+        "freq": "118.4"
+      },
+      {
+        "id": "s8",
+        "type": "talk",
+        "to": "Nashville Approach",
+        "situation": "You will not have to change frequency.",
+        "ideal": "Cleared ILS runway 31, cleared to land runway 31, {CS}",
+        "elements": [
+          {
+            "kind": "phrase",
+            "any": [
+              "cleared ils",
+              "cleared for the ils",
+              "cleared approach",
+              "cleared for the approach"
+            ],
+            "label": "Cleared for the approach",
+            "weight": "standard"
+          },
+          {
+            "kind": "runway",
+            "value": "31",
+            "label": "Runway 31",
+            "weight": "critical",
+            "why": "Both sides of the radio have to be certain of the runway."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "cleared to land",
+              "clear to land",
+              "cleared land"
+            ],
+            "label": "Cleared to land",
+            "weight": "critical",
+            "why": "Reading the clearance back lets the controller catch a mistake."
+          },
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "It leaves no doubt about which aircraft is talking."
+          }
+        ],
+        "hint": "Approach, landing, callsign.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-4-7",
+            "title": "Pilot responsibility upon clearance issuance",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+          }
+        ],
+        "freq": "118.4"
+      }
+    ],
+    "debrief": [
+      {
+        "point": "With smoke, time to landing matters more than anything else. Pick the nearest suitable runway."
+      },
+      {
+        "point": "A controller can keep you on one frequency to the ground. You can ask for that.",
+        "ref": {
+          "src": "7110.65",
+          "para": "10-2-2",
+          "title": "Frequency changes",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap10_section_2.html"
+        }
+      },
+      {
+        "point": "Say if you may evacuate. It changes how rescue crews park.",
+        "ref": {
+          "src": "AIM",
+          "para": "6-5-1",
+          "title": "ARFF discrete emergency frequency",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap6_section_5.html"
+        }
+      }
+    ],
+    "refs": [
+      {
+        "src": "AIM",
+        "para": "6-3-2",
+        "title": "Obtaining emergency assistance",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap6_section_3.html"
+      },
+      {
+        "src": "PCG",
+        "para": "MAYDAY",
+        "title": "MAYDAY",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-m.html"
+      },
+      {
+        "src": "AIM",
+        "para": "4-4-7",
+        "title": "Pilot responsibility upon clearance issuance",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+      },
+      {
+        "src": "AIM",
+        "para": "6-5-1",
+        "title": "ARFF discrete emergency frequency",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap6_section_5.html"
+      },
+      {
+        "src": "7110.65",
+        "para": "10-2-2",
+        "title": "Frequency changes",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap10_section_2.html"
+      }
+    ],
+    "traffic": [
+      {
+        "id": "t1",
+        "callsign": "Delta 1482",
+        "type": "Boeing 737",
+        "icon": "jet",
+        "role": "story",
+        "anchors": [
+          {
+            "step": "s4",
+            "lat": 36.50905,
+            "lon": -87.00563,
+            "altFt": 11000,
+            "hdg": 150,
+            "ktas": 230,
+            "phase": "hold"
+          }
+        ],
+        "then": "orbit",
+        "speaks": [
+          "s4"
+        ]
+      }
+    ]
+  }
+]

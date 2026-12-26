@@ -1,0 +1,3785 @@
+[
+  {
+    "id": "ifr-missed-with-intentions",
+    "title": "Missed approach: tell them, then say what you want",
+    "level": "instrument",
+    "category": "approach",
+    "difficulty": 1,
+    "minutes": 5,
+    "summary": "Nothing at minimums on the ILS. Climb, make the call, and have the next request ready.",
+    "skills": [
+      "missed approach",
+      "intentions",
+      "ils",
+      "go missed"
+    ],
+    "aircraft": {
+      "callsign": "Skyhawk 738VT",
+      "type": "Cessna 172S",
+      "icon": "single",
+      "customisable": true,
+      "short": "Skyhawk 8VT"
+    },
+    "place": {
+      "airport": "KSAV",
+      "name": "Savannah/Hilton Head International",
+      "chart": "ifr-low",
+      "zoom": 11
+    },
+    "asOf": "2026-12",
+    "brief": "You are on the ILS runway 10 at Savannah. The ceiling was reported at 300 feet and is getting worse. You have fuel for one more try and your alternate.",
+    "steps": [
+      {
+        "id": "s1",
+        "type": "talk",
+        "to": "Savannah Tower",
+        "situation": "At decision altitude there are no lights and no runway. You are climbing on the published missed approach.",
+        "ideal": "{CS}, missed approach.",
+        "elements": [
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "It says who is calling."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "missed approach",
+              "going missed",
+              "missed",
+              "go around",
+              "going around"
+            ],
+            "label": "Missed approach",
+            "weight": "critical",
+            "why": "The controller has to protect a climb instead of a landing.",
+            "ref": {
+              "src": "AIM",
+              "para": "5-4-21",
+              "title": "Missed approach",
+              "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_4.html"
+            }
+          }
+        ],
+        "hint": "Fly first. When the climb is steady, two words are enough.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "5-4-21",
+            "title": "Missed approach",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_4.html"
+          },
+          {
+            "src": "AIM",
+            "para": "5-3-3",
+            "title": "Additional reports",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_3.html"
+          }
+        ],
+        "freq": "125.975",
+        "state": {
+          "lat": 32.1289,
+          "lon": -81.2267,
+          "altFt": 350,
+          "hdg": 97,
+          "phase": "climb",
+          "ktas": 80
+        },
+        "alternates": [
+          "Savannah Tower, {CS}, going missed."
+        ],
+        "tip": "Power, pitch, clean up, then talk."
+      },
+      {
+        "id": "s2",
+        "type": "hear",
+        "role": "tower",
+        "station": "Savannah Tower",
+        "text": "{CS}, roger, fly published missed approach. Contact Savannah Approach 125.3."
+      },
+      {
+        "id": "s3",
+        "type": "talk",
+        "to": "Savannah Tower",
+        "situation": "You have the climb under control.",
+        "ideal": "Published missed, Approach 125.3, {CS}.",
+        "elements": [
+          {
+            "kind": "frequency",
+            "value": "125.3",
+            "label": "125.3",
+            "weight": "critical",
+            "why": "A wrong frequency leaves you talking to nobody."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "published",
+              "published missed",
+              "published procedure"
+            ],
+            "label": "Published missed",
+            "weight": "standard",
+            "why": "Confirms which way you will turn."
+          },
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "The controller needs to know the right aircraft has the instruction."
+          }
+        ],
+        "hint": "What you will fly, and where you will call.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-4-7",
+            "title": "Pilot responsibility upon clearance issuance",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+          },
+          {
+            "src": "AIM",
+            "para": "4-2-3",
+            "title": "Contact procedures",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+          }
+        ],
+        "alternates": [
+          "Fly the published missed, 125.3, {CS}."
+        ]
+      },
+      {
+        "id": "s4",
+        "type": "talk",
+        "to": "Savannah Approach",
+        "situation": "You are passing 1,200 in the left turn for 4,000. You want to try the ILS once more.",
+        "ideal": "Savannah Approach, {CS}, missed approach runway 10, 1,200 climbing 4,000, request another ILS runway 10.",
+        "elements": [
+          {
+            "kind": "facility",
+            "value": "Savannah Approach",
+            "label": "Savannah Approach",
+            "weight": "standard",
+            "why": "Name the facility first so the right controller listens."
+          },
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "It says who is calling."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "missed approach",
+              "going missed",
+              "missed",
+              "go around",
+              "going around"
+            ],
+            "label": "Missed approach",
+            "weight": "critical",
+            "why": "The controller has to protect a climb instead of a landing.",
+            "ref": {
+              "src": "AIM",
+              "para": "5-4-21",
+              "title": "Missed approach",
+              "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_4.html"
+            }
+          },
+          {
+            "kind": "altitude",
+            "value": 1200,
+            "label": "Passing 1,200",
+            "weight": "nice",
+            "why": "It tells the controller your altitude, or the one you want or are cleared to, so a mismatch shows at once."
+          },
+          {
+            "kind": "altitude",
+            "value": 4000,
+            "label": "Climbing 4,000",
+            "weight": "critical",
+            "why": "The controller needs to know where you will level."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "another",
+              "request",
+              "again",
+              "try",
+              "like",
+              "back around",
+              "one more"
+            ],
+            "label": "Request another approach",
+            "weight": "critical",
+            "why": "The report includes what you want next.",
+            "ref": {
+              "src": "AIM",
+              "para": "5-3-3",
+              "title": "Additional reports",
+              "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_3.html"
+            }
+          }
+        ],
+        "hint": "Who, what happened, altitude, and what you want next.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "5-3-3",
+            "title": "Additional reports",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_3.html"
+          },
+          {
+            "src": "AIM",
+            "para": "4-2-3",
+            "title": "Contact procedures",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+          }
+        ],
+        "freq": "125.3",
+        "state": {
+          "lat": 32.1281,
+          "lon": -81.1591,
+          "altFt": 1200,
+          "hdg": 20,
+          "phase": "climb",
+          "ktas": 85
+        },
+        "alternates": [
+          "Savannah Approach, {CS}, going missed at Savannah, 1,200 for 4,000, request the ILS runway 10 again."
+        ],
+        "tip": "Offer your plan before you are asked. It saves a transmission while you are busy."
+      },
+      {
+        "id": "s5",
+        "type": "hear",
+        "role": "approach",
+        "station": "Savannah Approach",
+        "text": "{CS}, Savannah Approach, radar contact. Fly heading 270, climb and maintain 3,000, vector for ILS runway 10."
+      },
+      {
+        "id": "s6",
+        "type": "talk",
+        "to": "Savannah Approach",
+        "situation": "Radar vectors replace the published missed approach.",
+        "ideal": "Heading 270, climb and maintain 3,000, {CS}.",
+        "elements": [
+          {
+            "kind": "heading",
+            "value": 270,
+            "label": "Heading 270",
+            "weight": "critical",
+            "why": "Headings are read back so the controller can catch a mishearing."
+          },
+          {
+            "kind": "altitude",
+            "value": 3000,
+            "label": "3,000",
+            "weight": "critical",
+            "why": "It replaces the 4,000 on the chart."
+          },
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "The controller needs to know the right aircraft has the instruction."
+          }
+        ],
+        "hint": "Heading and the new altitude.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-4-7",
+            "title": "Pilot responsibility upon clearance issuance",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+          },
+          {
+            "src": "AIM",
+            "para": "5-4-21",
+            "title": "Missed approach",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_4.html"
+          }
+        ],
+        "alternates": [
+          "Fly heading 270, 3,000, {CS}."
+        ]
+      }
+    ],
+    "debrief": [
+      {
+        "point": "Aviate, then navigate, then say \"missed approach\".",
+        "ref": {
+          "src": "AIM",
+          "para": "5-4-21",
+          "title": "Missed approach",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_4.html"
+        }
+      },
+      {
+        "point": "The report to ATC includes a request: another try, a hold or somewhere else.",
+        "ref": {
+          "src": "AIM",
+          "para": "5-3-3",
+          "title": "Additional reports",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_3.html"
+        }
+      },
+      {
+        "point": "Vectors from ATC take over from the published missed approach.",
+        "ref": {
+          "src": "AIM",
+          "para": "5-4-21",
+          "title": "Missed approach",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_4.html"
+        }
+      }
+    ],
+    "refs": [
+      {
+        "src": "AIM",
+        "para": "5-4-21",
+        "title": "Missed approach",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_4.html"
+      },
+      {
+        "src": "AIM",
+        "para": "5-3-3",
+        "title": "Additional reports",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_3.html"
+      },
+      {
+        "src": "AIM",
+        "para": "4-4-7",
+        "title": "Pilot responsibility upon clearance issuance",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+      },
+      {
+        "src": "TPP",
+        "para": "KSAV ILS OR LOC RWY 10",
+        "title": "FAA chart",
+        "url": "https://aeronav.faa.gov/d-tpp/2613/00380IL10.PDF"
+      }
+    ]
+  },
+  {
+    "id": "ifr-missed-go-around-from-tower",
+    "title": "Tower sends you around",
+    "level": "instrument",
+    "category": "approach",
+    "difficulty": 1,
+    "minutes": 4,
+    "summary": "An aircraft is slow to clear the runway. Take the go-around instruction and read back the climb-out.",
+    "skills": [
+      "go around",
+      "climb out",
+      "tower",
+      "readback"
+    ],
+    "aircraft": {
+      "callsign": "Baron 563GT",
+      "type": "Beechcraft Baron 58",
+      "icon": "twin",
+      "customisable": true,
+      "short": "Baron 3GT"
+    },
+    "place": {
+      "airport": "KTPA",
+      "name": "Tampa International",
+      "chart": "tac",
+      "zoom": 11
+    },
+    "asOf": "2026-12",
+    "brief": "You are a Baron on a short final for runway 19L at Tampa, IFR, runway in sight at 500 feet. A regional jet has landed ahead.",
+    "steps": [
+      {
+        "id": "s1",
+        "type": "hear",
+        "role": "tower",
+        "station": "Tampa Tower",
+        "text": "{CS}, go around. Traffic is still on the runway. Fly runway heading, climb and maintain 1,600.",
+        "freq": "119.5",
+        "state": {
+          "lat": 28.0121,
+          "lon": -82.5272,
+          "altFt": 500,
+          "hdg": 187,
+          "phase": "final",
+          "ktas": 105
+        }
+      },
+      {
+        "id": "s2",
+        "type": "talk",
+        "to": "Tampa Tower",
+        "situation": "You have added power and the climb is established.",
+        "ideal": "Going around, runway heading, climb and maintain 1,600, {CS}.",
+        "elements": [
+          {
+            "kind": "phrase",
+            "any": [
+              "going around",
+              "go around",
+              "go-around"
+            ],
+            "label": "Going around",
+            "weight": "critical",
+            "why": "The tower needs to hear that you are not landing.",
+            "ref": {
+              "src": "PCG",
+              "para": "GO AROUND",
+              "title": "GO AROUND",
+              "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-g.html"
+            }
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "runway heading",
+              "runway hdg",
+              "straight ahead on runway heading"
+            ],
+            "label": "Runway heading",
+            "weight": "critical",
+            "why": "This is the point of the call."
+          },
+          {
+            "kind": "altitude",
+            "value": 1600,
+            "label": "1,600 feet",
+            "weight": "critical",
+            "why": "An altitude read back wrong is the error most likely to cost separation."
+          },
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "The controller needs to know the right aircraft has the instruction."
+          }
+        ],
+        "hint": "Say you are doing it, then the climb-out.",
+        "refs": [
+          {
+            "src": "PCG",
+            "para": "GO AROUND",
+            "title": "GO AROUND",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-g.html"
+          },
+          {
+            "src": "AIM",
+            "para": "4-4-7",
+            "title": "Pilot responsibility upon clearance issuance",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+          }
+        ],
+        "state": {
+          "lat": 28.0004,
+          "lon": -82.5277,
+          "altFt": 600,
+          "hdg": 187,
+          "phase": "climb",
+          "ktas": 95
+        },
+        "alternates": [
+          "{CS}, going around, runway heading, climbing 1,600."
+        ],
+        "tip": "Start the climb before you press the button."
+      },
+      {
+        "id": "s3",
+        "type": "decide",
+        "situation": "You were on the ILS, which has its own published missed approach.",
+        "question": "Which do you fly?",
+        "options": [
+          {
+            "text": "The published missed approach",
+            "correct": false,
+            "why": "It is what you would fly if the tower had said only \"go around\"."
+          },
+          {
+            "text": "Runway heading and 1,600",
+            "correct": true,
+            "why": "The tower's instructions replace the published procedure."
+          }
+        ],
+        "refs": [
+          {
+            "src": "PCG",
+            "para": "GO AROUND",
+            "title": "GO AROUND",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-g.html"
+          },
+          {
+            "src": "AIM",
+            "para": "5-4-21",
+            "title": "Missed approach",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_4.html"
+          }
+        ]
+      },
+      {
+        "id": "s4",
+        "type": "hear",
+        "role": "tower",
+        "station": "Tampa Tower",
+        "text": "{CS}, contact Tampa Approach 118.5."
+      },
+      {
+        "id": "s5",
+        "type": "talk",
+        "to": "Tampa Approach",
+        "situation": "You have changed frequency, level at 1,600 on runway heading. You would like to come straight back.",
+        "ideal": "Tampa Approach, {CS}, 1,600, runway heading, went around at Tampa, request another approach.",
+        "elements": [
+          {
+            "kind": "facility",
+            "value": "Tampa Approach",
+            "label": "Tampa Approach",
+            "weight": "standard",
+            "why": "Name the facility first so the right controller listens."
+          },
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "The controller needs to know the right aircraft has the instruction."
+          },
+          {
+            "kind": "altitude",
+            "value": 1600,
+            "label": "1,600 feet",
+            "weight": "critical",
+            "why": "It tells the controller your altitude, or the one you want or are cleared to, so a mismatch shows at once."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "runway heading",
+              "runway hdg",
+              "straight ahead on runway heading"
+            ],
+            "label": "Runway heading",
+            "weight": "standard"
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "went around",
+              "go around",
+              "going around",
+              "missed"
+            ],
+            "label": "Went around",
+            "weight": "standard",
+            "why": "It explains why you are there."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "request",
+              "requesting",
+              "would like",
+              "like to"
+            ],
+            "label": "Request",
+            "weight": "standard"
+          }
+        ],
+        "hint": "Altitude, heading, what happened, what you want.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-2-3",
+            "title": "Contact procedures",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+          },
+          {
+            "src": "AIM",
+            "para": "5-3-3",
+            "title": "Additional reports",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_3.html"
+          }
+        ],
+        "freq": "118.5",
+        "state": {
+          "lat": 27.9295,
+          "lon": -82.5286,
+          "altFt": 1600,
+          "hdg": 187,
+          "phase": "climb",
+          "ktas": 130
+        },
+        "alternates": [
+          "Tampa Approach, {CS}, level 1,600, runway heading, going around, request vectors for runway 19L."
+        ]
+      },
+      {
+        "id": "s6",
+        "type": "hear",
+        "role": "approach",
+        "station": "Tampa Approach",
+        "text": "{CS}, Tampa Approach, radar contact, turn left heading 090, climb and maintain 2,000, vector for visual approach runway 19L."
+      },
+      {
+        "id": "s7",
+        "type": "talk",
+        "to": "Tampa Approach",
+        "situation": "The weather is good.",
+        "ideal": "Left heading 090, climb and maintain 2,000, {CS}.",
+        "elements": [
+          {
+            "kind": "heading",
+            "value": 90,
+            "label": "Heading 090",
+            "weight": "critical",
+            "why": "Headings are read back so the controller can catch a mishearing."
+          },
+          {
+            "kind": "altitude",
+            "value": 2000,
+            "label": "2,000 feet",
+            "weight": "critical",
+            "why": "An altitude read back wrong is the error most likely to cost separation."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "left",
+              "turning left",
+              "left turn"
+            ],
+            "label": "Left turn",
+            "weight": "nice"
+          },
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "The controller needs to know the right aircraft has the instruction."
+          }
+        ],
+        "hint": "Turn and altitude.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-4-7",
+            "title": "Pilot responsibility upon clearance issuance",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+          }
+        ],
+        "alternates": [
+          "Heading 090, 2,000, vectors for the visual 19L, {CS}."
+        ]
+      }
+    ],
+    "debrief": [
+      {
+        "point": "\"Go around\" with no other words on an instrument approach means the published missed approach.",
+        "ref": {
+          "src": "PCG",
+          "para": "GO AROUND",
+          "title": "GO AROUND",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-g.html"
+        }
+      },
+      {
+        "point": "Extra instructions from the tower replace the published ones.",
+        "ref": {
+          "src": "PCG",
+          "para": "GO AROUND",
+          "title": "GO AROUND",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-g.html"
+        }
+      },
+      {
+        "point": "Say \"going around\" so nobody has to wonder."
+      }
+    ],
+    "refs": [
+      {
+        "src": "PCG",
+        "para": "GO AROUND",
+        "title": "GO AROUND",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-g.html"
+      },
+      {
+        "src": "AIM",
+        "para": "5-4-21",
+        "title": "Missed approach",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_4.html"
+      },
+      {
+        "src": "AIM",
+        "para": "4-4-7",
+        "title": "Pilot responsibility upon clearance issuance",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+      }
+    ],
+    "traffic": [
+      {
+        "id": "t1",
+        "callsign": "SkyWest 3417",
+        "type": "CRJ 700",
+        "icon": "jet",
+        "role": "story",
+        "anchors": [
+          {
+            "step": "s1",
+            "lat": 27.9757,
+            "lon": -82.5286,
+            "altFt": 26,
+            "hdg": 188,
+            "ktas": 40,
+            "phase": "runway"
+          },
+          {
+            "step": "s2",
+            "lat": 27.97296,
+            "lon": -82.5287,
+            "altFt": 26,
+            "hdg": 188,
+            "ktas": 20,
+            "phase": "runway"
+          }
+        ],
+        "then": "taxi-clear",
+        "runway": "19L"
+      }
+    ]
+  },
+  {
+    "id": "ifr-missed-alternate-instructions",
+    "title": "Missed approach instructions issued with the approach",
+    "level": "instrument",
+    "category": "approach",
+    "difficulty": 2,
+    "minutes": 5,
+    "summary": "The clearance includes a missed approach that is not the one on the chart. Copy it now, fly it later.",
+    "skills": [
+      "alternate missed approach",
+      "missed approach instructions",
+      "rnav approach",
+      "training"
+    ],
+    "aircraft": {
+      "callsign": "Cirrus 524SR",
+      "type": "Cirrus SR22",
+      "icon": "single",
+      "customisable": true,
+      "short": "Cirrus 4SR"
+    },
+    "place": {
+      "airport": "KSAV",
+      "name": "Savannah/Hilton Head International",
+      "chart": "ifr-low",
+      "zoom": 10
+    },
+    "asOf": "2026-12",
+    "brief": "You are IFR for training at Savannah, planning a missed approach off the RNAV runway 10 and then another approach. You are south of the final approach course.",
+    "steps": [
+      {
+        "id": "s1",
+        "type": "hear",
+        "role": "approach",
+        "station": "Savannah Approach",
+        "text": "{CS}, 5 miles from SOVIE, turn right heading 070, maintain 2,000 until established on the final approach course, cleared RNAV runway 10 approach.",
+        "freq": "125.3",
+        "state": {
+          "lat": 32.1104,
+          "lon": -81.4416,
+          "altFt": 2000,
+          "hdg": 7,
+          "phase": "approach",
+          "ktas": 120
+        }
+      },
+      {
+        "id": "s2",
+        "type": "talk",
+        "to": "Savannah Approach",
+        "situation": "You are ready to turn.",
+        "ideal": "Right heading 070, maintain 2,000 until established, cleared RNAV runway 10 approach, {CS}.",
+        "elements": [
+          {
+            "kind": "heading",
+            "value": 70,
+            "label": "Heading 070",
+            "weight": "critical",
+            "why": "Headings are read back so the controller can catch a mishearing."
+          },
+          {
+            "kind": "altitude",
+            "value": 2000,
+            "label": "2,000 feet",
+            "weight": "critical",
+            "why": "An altitude read back wrong is the error most likely to cost separation."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "until established",
+              "til established",
+              "till established"
+            ],
+            "label": "Until established",
+            "weight": "standard",
+            "why": "The altitude is good only until you are on a published part of the approach."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "cleared",
+              "clear for the",
+              "clearance for"
+            ],
+            "label": "Cleared approach",
+            "weight": "critical",
+            "why": "Confirms you heard an approach clearance, not just a vector."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "rnav",
+              "r nav",
+              "area navigation",
+              "gps"
+            ],
+            "label": "RNAV approach",
+            "weight": "standard",
+            "why": "Say which approach you are flying."
+          },
+          {
+            "kind": "runway",
+            "value": "10",
+            "label": "Runway 10",
+            "weight": "critical",
+            "why": "Read the runway back every time, so a wrong one is caught."
+          },
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "The controller needs to know the right aircraft has the instruction."
+          }
+        ],
+        "hint": "Turn, altitude, clearance.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "5-4-6",
+            "title": "Approach clearance",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_4.html"
+          },
+          {
+            "src": "AIM",
+            "para": "4-4-7",
+            "title": "Pilot responsibility upon clearance issuance",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+          }
+        ],
+        "alternates": [
+          "Heading 070, 2,000 until established, cleared RNAV 10, {CS}."
+        ]
+      },
+      {
+        "id": "s3",
+        "type": "hear",
+        "role": "approach",
+        "station": "Savannah Approach",
+        "text": "{cs}, in the event of missed approach, turn left heading 360, climb and maintain 3,000."
+      },
+      {
+        "id": "s4",
+        "type": "talk",
+        "to": "Savannah Approach",
+        "situation": "Write it down before you answer.",
+        "ideal": "In the event of missed approach, left heading 360, climb and maintain 3,000, {cs}.",
+        "elements": [
+          {
+            "kind": "phrase",
+            "any": [
+              "missed approach",
+              "missed",
+              "on the go"
+            ],
+            "label": "For the missed",
+            "weight": "standard",
+            "why": "Makes clear this is for later, not now."
+          },
+          {
+            "kind": "heading",
+            "value": 360,
+            "label": "Heading 360",
+            "weight": "critical",
+            "why": "Headings are read back so the controller can catch a mishearing."
+          },
+          {
+            "kind": "altitude",
+            "value": 3000,
+            "label": "3,000 feet",
+            "weight": "critical",
+            "why": "An altitude read back wrong is the error most likely to cost separation."
+          },
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "The controller needs to know the right aircraft has the instruction."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "left",
+              "turning left",
+              "left turn"
+            ],
+            "label": "Left turn",
+            "weight": "standard"
+          }
+        ],
+        "hint": "Start with when it applies.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-4-7",
+            "title": "Pilot responsibility upon clearance issuance",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+          },
+          {
+            "src": "7110.65",
+            "para": "4-8-9",
+            "title": "Missed approach",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap4_section_8.html"
+          }
+        ],
+        "alternates": [
+          "On the missed, left heading 360, 3,000, {cs}."
+        ],
+        "tip": "Set the heading bug and altitude only when you are clear of using them for the approach.",
+        "allowShortCallsign": true
+      },
+      {
+        "id": "s5",
+        "type": "decide",
+        "situation": "The published missed approach goes straight ahead to TELOE at 2,500.",
+        "question": "What will you fly after the missed approach point?",
+        "options": [
+          {
+            "text": "Direct TELOE at 2,500, because it is in the box",
+            "correct": false,
+            "why": "You were given different instructions and read them back."
+          },
+          {
+            "text": "Heading 360 and 3,000",
+            "correct": true,
+            "why": "ATC instructions replace the published procedure. Be ready to override the GPS."
+          },
+          {
+            "text": "Direct TELOE at 3,000",
+            "correct": false,
+            "why": "Mixing the two gives nobody what they expect."
+          }
+        ],
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "5-4-21",
+            "title": "Missed approach",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_4.html"
+          },
+          {
+            "src": "7110.65",
+            "para": "4-8-9",
+            "title": "Missed approach",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap4_section_8.html"
+          }
+        ],
+        "state": {
+          "lat": 32.1304,
+          "lon": -81.327,
+          "altFt": 1850,
+          "hdg": 97,
+          "phase": "approach",
+          "ktas": 100
+        }
+      },
+      {
+        "id": "s6",
+        "type": "talk",
+        "to": "Savannah Tower",
+        "situation": "You are on the tower frequency. You have reached the missed approach point and started the turn.",
+        "ideal": "{CS}, missed approach, left heading 360, climbing 3,000.",
+        "elements": [
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "It says who is calling."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "missed approach",
+              "going missed",
+              "missed",
+              "go around",
+              "going around"
+            ],
+            "label": "Missed approach",
+            "weight": "critical",
+            "why": "The controller has to protect a climb instead of a landing.",
+            "ref": {
+              "src": "AIM",
+              "para": "5-4-21",
+              "title": "Missed approach",
+              "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_4.html"
+            }
+          },
+          {
+            "kind": "heading",
+            "value": 360,
+            "label": "Heading 360",
+            "weight": "standard",
+            "why": "It tells the controller which way you are going."
+          },
+          {
+            "kind": "altitude",
+            "value": 3000,
+            "label": "Climbing 3,000",
+            "weight": "standard",
+            "why": "It tells the controller your altitude, or the one you want or are cleared to, so a mismatch shows at once."
+          }
+        ],
+        "hint": "What you are doing, with the numbers you were given.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "5-4-21",
+            "title": "Missed approach",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_4.html"
+          },
+          {
+            "src": "AIM",
+            "para": "5-3-3",
+            "title": "Additional reports",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_3.html"
+          }
+        ],
+        "freq": "125.975",
+        "state": {
+          "lat": 32.1283,
+          "lon": -81.1768,
+          "altFt": 900,
+          "hdg": 40,
+          "phase": "climb",
+          "ktas": 95
+        },
+        "alternates": [
+          "Savannah Tower, {CS}, going missed, heading 360 for 3,000."
+        ],
+        "tip": "Reading the instructions back again lets the tower catch a mismatch with Approach."
+      }
+    ],
+    "debrief": [
+      {
+        "point": "Missed approach instructions given by ATC replace the chart.",
+        "ref": {
+          "src": "AIM",
+          "para": "5-4-21",
+          "title": "Missed approach",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_4.html"
+        }
+      },
+      {
+        "point": "Fly to the missed approach point before you turn, unless told otherwise.",
+        "ref": {
+          "src": "AIM",
+          "para": "5-4-21",
+          "title": "Missed approach",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_4.html"
+        }
+      },
+      {
+        "point": "An approach clearance includes the published missed approach unless you get something different.",
+        "ref": {
+          "src": "7110.65",
+          "para": "4-8-9",
+          "title": "Missed approach",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap4_section_8.html"
+        }
+      }
+    ],
+    "refs": [
+      {
+        "src": "AIM",
+        "para": "5-4-21",
+        "title": "Missed approach",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_4.html"
+      },
+      {
+        "src": "7110.65",
+        "para": "4-8-9",
+        "title": "Missed approach",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap4_section_8.html"
+      },
+      {
+        "src": "AIM",
+        "para": "4-4-7",
+        "title": "Pilot responsibility upon clearance issuance",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+      },
+      {
+        "src": "TPP",
+        "para": "KSAV RNAV (GPS) RWY 10",
+        "title": "FAA chart",
+        "url": "https://aeronav.faa.gov/d-tpp/2613/00380R10.PDF"
+      }
+    ]
+  },
+  {
+    "id": "ifr-missed-wind-shift",
+    "title": "Wind shift on final",
+    "level": "instrument",
+    "category": "approach",
+    "difficulty": 2,
+    "minutes": 5,
+    "summary": "The wind swings to a strong tailwind while you are on the ILS. Say no to the landing and ask for the other end.",
+    "skills": [
+      "wind shift",
+      "tailwind",
+      "unable",
+      "change runway"
+    ],
+    "aircraft": {
+      "callsign": "Cherokee 814PW",
+      "type": "Piper Cherokee 180",
+      "icon": "single",
+      "customisable": true,
+      "short": "Cherokee 4PW"
+    },
+    "place": {
+      "airport": "KSAV",
+      "name": "Savannah/Hilton Head International",
+      "chart": "ifr-low",
+      "zoom": 11
+    },
+    "asOf": "2026-12",
+    "brief": "You are 4 miles out on the ILS runway 10 at Savannah in a Cherokee, in rain under a 1,200 foot ceiling. A line of showers is passing the field.",
+    "steps": [
+      {
+        "id": "s1",
+        "type": "hear",
+        "role": "tower",
+        "station": "Savannah Tower",
+        "text": "Attention all aircraft, wind shift. Wind now 280 at 17 gust 25.",
+        "freq": "125.975",
+        "state": {
+          "lat": 32.13,
+          "lon": -81.2975,
+          "altFt": 1350,
+          "hdg": 97,
+          "phase": "final",
+          "ktas": 90
+        }
+      },
+      {
+        "id": "s2",
+        "type": "decide",
+        "situation": "You are cleared to land on runway 10.",
+        "question": "What does that wind mean for you?",
+        "options": [
+          {
+            "text": "A direct tailwind of 17, gusting 25. Do not land on 10",
+            "correct": true,
+            "why": "It is beyond what your handbook and good sense allow. A landing clearance does not oblige you to land."
+          },
+          {
+            "text": "A small crosswind, so continue",
+            "correct": false,
+            "why": "280 is straight down runway 10 from behind."
+          },
+          {
+            "text": "Land, because you are cleared to",
+            "correct": false,
+            "why": "The decision to land is always yours."
+          }
+        ],
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "5-4-21",
+            "title": "Missed approach",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_4.html"
+          }
+        ]
+      },
+      {
+        "id": "s3",
+        "type": "talk",
+        "to": "Savannah Tower",
+        "situation": "You decide to break off.",
+        "ideal": "{CS}, unable runway 10 due to tailwind, going missed, request runway 28.",
+        "elements": [
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "The controller needs to know the right aircraft has the instruction."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "unable",
+              "going missed",
+              "missed approach",
+              "going around",
+              "go around",
+              "missed",
+              "not landing",
+              "breaking off"
+            ],
+            "label": "Unable or going missed",
+            "weight": "critical",
+            "why": "The tower must know you are not landing."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "tailwind",
+              "tail wind",
+              "wind"
+            ],
+            "label": "Tailwind",
+            "weight": "standard",
+            "why": "It gives the controller the reason, and helps the next pilot."
+          },
+          {
+            "kind": "runway",
+            "value": "28",
+            "label": "Runway 28",
+            "weight": "standard",
+            "why": "Your request shapes the vector you get."
+          }
+        ],
+        "hint": "You are not landing, why, and what you want.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "5-4-21",
+            "title": "Missed approach",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_4.html"
+          },
+          {
+            "src": "PCG",
+            "para": "UNABLE",
+            "title": "UNABLE",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-u.html"
+          }
+        ],
+        "state": {
+          "lat": 32.1297,
+          "lon": -81.2818,
+          "altFt": 1250,
+          "hdg": 97,
+          "phase": "climb",
+          "ktas": 85
+        },
+        "alternates": [
+          "{CS}, going missed, tailwind, request vectors for runway 28."
+        ]
+      },
+      {
+        "id": "s4",
+        "type": "hear",
+        "role": "tower",
+        "station": "Savannah Tower",
+        "text": "{CS}, roger. Fly runway heading, climb and maintain 2,000, contact Savannah Approach 125.3."
+      },
+      {
+        "id": "s5",
+        "type": "talk",
+        "to": "Savannah Tower",
+        "situation": "You are climbing.",
+        "ideal": "Runway heading, climb and maintain 2,000, 125.3, {CS}.",
+        "elements": [
+          {
+            "kind": "phrase",
+            "any": [
+              "runway heading",
+              "runway hdg",
+              "straight ahead on runway heading"
+            ],
+            "label": "Runway heading",
+            "weight": "critical",
+            "why": "This is the point of the call."
+          },
+          {
+            "kind": "altitude",
+            "value": 2000,
+            "label": "2,000 feet",
+            "weight": "critical",
+            "why": "An altitude read back wrong is the error most likely to cost separation."
+          },
+          {
+            "kind": "frequency",
+            "value": "125.3",
+            "label": "125.3",
+            "weight": "critical",
+            "why": "A wrong frequency leaves you talking to nobody."
+          },
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "The controller needs to know the right aircraft has the instruction."
+          }
+        ],
+        "hint": "Heading, altitude, frequency.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-4-7",
+            "title": "Pilot responsibility upon clearance issuance",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+          }
+        ],
+        "alternates": [
+          "Runway heading, climbing 2,000, Approach 125.3, {CS}."
+        ]
+      },
+      {
+        "id": "s6",
+        "type": "talk",
+        "to": "Savannah Approach",
+        "situation": "You have changed frequency and are passing 1,500. You want the RNAV approach to runway 28.",
+        "ideal": "Savannah Approach, {CS}, missed approach, 1,500 climbing 2,000, runway heading, request RNAV runway 28.",
+        "elements": [
+          {
+            "kind": "facility",
+            "value": "Savannah Approach",
+            "label": "Savannah Approach",
+            "weight": "standard",
+            "why": "Name the facility first so the right controller listens."
+          },
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "It says who is calling."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "missed approach",
+              "going missed",
+              "missed",
+              "go around",
+              "going around"
+            ],
+            "label": "Missed approach",
+            "weight": "standard",
+            "why": "The controller has to protect a climb instead of a landing.",
+            "ref": {
+              "src": "AIM",
+              "para": "5-4-21",
+              "title": "Missed approach",
+              "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_4.html"
+            }
+          },
+          {
+            "kind": "altitude",
+            "value": 1500,
+            "label": "Passing 1,500",
+            "weight": "standard",
+            "why": "It tells the controller your altitude, or the one you want or are cleared to, so a mismatch shows at once."
+          },
+          {
+            "kind": "altitude",
+            "value": 2000,
+            "label": "Climbing 2,000",
+            "weight": "critical",
+            "why": "It tells the controller your altitude, or the one you want or are cleared to, so a mismatch shows at once."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "rnav",
+              "r nav",
+              "area navigation",
+              "gps"
+            ],
+            "label": "RNAV approach",
+            "weight": "standard",
+            "why": "Say which approach you are flying."
+          },
+          {
+            "kind": "runway",
+            "value": "28",
+            "label": "Runway 28",
+            "weight": "critical",
+            "why": "Naming the runway leaves no doubt which one you mean."
+          }
+        ],
+        "hint": "Altitude, heading, and the approach you want.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-2-3",
+            "title": "Contact procedures",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+          },
+          {
+            "src": "AIM",
+            "para": "5-3-3",
+            "title": "Additional reports",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_3.html"
+          }
+        ],
+        "freq": "125.3",
+        "state": {
+          "lat": 32.1292,
+          "lon": -81.2483,
+          "altFt": 1500,
+          "hdg": 97,
+          "phase": "climb",
+          "ktas": 85
+        },
+        "tip": "Ask for the approach by name. The other end may have only one."
+      },
+      {
+        "id": "s7",
+        "type": "hear",
+        "role": "approach",
+        "station": "Savannah Approach",
+        "text": "{CS}, Savannah Approach, radar contact, expect RNAV runway 28 approach. Turn right heading 150, climb and maintain 3,000."
+      },
+      {
+        "id": "s8",
+        "type": "talk",
+        "to": "Savannah Approach",
+        "situation": "You will be taken around to the east side.",
+        "ideal": "Right heading 150, climb and maintain 3,000, expect RNAV runway 28, {CS}.",
+        "elements": [
+          {
+            "kind": "heading",
+            "value": 150,
+            "label": "Heading 150",
+            "weight": "critical",
+            "why": "Headings are read back so the controller can catch a mishearing."
+          },
+          {
+            "kind": "altitude",
+            "value": 3000,
+            "label": "3,000 feet",
+            "weight": "critical",
+            "why": "An altitude read back wrong is the error most likely to cost separation."
+          },
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "The controller needs to know the right aircraft has the instruction."
+          },
+          {
+            "kind": "runway",
+            "value": "28",
+            "label": "Runway 28",
+            "weight": "nice",
+            "why": "Read the runway back every time, so a wrong one is caught."
+          }
+        ],
+        "hint": "Turn and altitude first.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-4-7",
+            "title": "Pilot responsibility upon clearance issuance",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+          }
+        ],
+        "alternates": [
+          "Heading 150, 3,000, {CS}."
+        ]
+      }
+    ],
+    "debrief": [
+      {
+        "point": "A landing clearance permits a landing. It does not require one.",
+        "ref": {
+          "src": "AIM",
+          "para": "5-4-21",
+          "title": "Missed approach",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_4.html"
+        }
+      },
+      {
+        "point": "Say why you are going around. The wind you met is news to the tower.",
+        "ref": {
+          "src": "AIM",
+          "para": "7-1-18",
+          "title": "Pilot weather reports",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_1.html"
+        }
+      },
+      {
+        "point": "Have the next request ready before you change frequency.",
+        "ref": {
+          "src": "AIM",
+          "para": "5-3-3",
+          "title": "Additional reports",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_3.html"
+        }
+      }
+    ],
+    "refs": [
+      {
+        "src": "AIM",
+        "para": "5-4-21",
+        "title": "Missed approach",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_4.html"
+      },
+      {
+        "src": "AIM",
+        "para": "5-3-3",
+        "title": "Additional reports",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_3.html"
+      },
+      {
+        "src": "AIM",
+        "para": "4-4-7",
+        "title": "Pilot responsibility upon clearance issuance",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+      },
+      {
+        "src": "PCG",
+        "para": "UNABLE",
+        "title": "UNABLE",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-u.html"
+      }
+    ]
+  },
+  {
+    "id": "ifr-missed-nontowered",
+    "title": "Missed approach with no tower to help",
+    "level": "instrument",
+    "category": "approach",
+    "difficulty": 2,
+    "minutes": 5,
+    "summary": "At Danville nobody hears your missed approach except the pattern. Make two calls to two audiences.",
+    "skills": [
+      "missed approach",
+      "nontowered",
+      "ctaf",
+      "center",
+      "divert"
+    ],
+    "aircraft": {
+      "callsign": "Bonanza 35LK",
+      "type": "Beechcraft A36 Bonanza",
+      "icon": "single",
+      "customisable": true,
+      "short": "Bonanza 5LK"
+    },
+    "place": {
+      "airport": "KDAN",
+      "name": "Danville Regional",
+      "chart": "ifr-low",
+      "zoom": 9
+    },
+    "route": [
+      {
+        "lat": 36.5785,
+        "lon": -79.3358
+      },
+      {
+        "lat": 36.3762,
+        "lon": -79.409
+      }
+    ],
+    "asOf": "2026-12",
+    "brief": "You are on the RNAV runway 20 at Danville in a Bonanza, on the CTAF, still IFR. The published missed approach climbs to 2,500 direct LANTA to hold.",
+    "steps": [
+      {
+        "id": "s1",
+        "type": "talk",
+        "to": "Danville traffic",
+        "situation": "You reach minimums in solid cloud and start the climb.",
+        "ideal": "Danville traffic, {CS}, missed approach runway 20, climbing southbound to 2,500, Danville.",
+        "elements": [
+          {
+            "kind": "phrase",
+            "any": [
+              "danville traffic"
+            ],
+            "label": "Danville traffic",
+            "weight": "critical",
+            "why": "Others share this frequency, so name the airport first."
+          },
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "It says who is calling."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "missed approach",
+              "going missed",
+              "missed",
+              "go around",
+              "going around"
+            ],
+            "label": "Missed approach",
+            "weight": "critical",
+            "why": "Anyone about to take off needs to know you are climbing out, not landing.",
+            "ref": {
+              "src": "AIM",
+              "para": "5-4-21",
+              "title": "Missed approach",
+              "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_4.html"
+            }
+          },
+          {
+            "kind": "runway",
+            "value": "20",
+            "label": "Runway 20",
+            "weight": "critical",
+            "why": "Naming the runway leaves no doubt which one you mean."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "southbound",
+              "south bound",
+              "to the south",
+              "south"
+            ],
+            "label": "Direction",
+            "weight": "standard",
+            "why": "Local pilots know south, not LANTA.",
+            "ref": {
+              "src": "AC90-66",
+              "para": "9.11.5",
+              "title": "Non-instrument-rated pilots may not understand",
+              "url": "https://www.faasafety.gov/files/events/SO/SO13/2024/SO13127917/AC_90-66C.pdf"
+            }
+          },
+          {
+            "kind": "altitude",
+            "value": 2500,
+            "label": "Climbing 2,500",
+            "weight": "standard",
+            "why": "It tells the controller your altitude, or the one you want or are cleared to, so a mismatch shows at once."
+          }
+        ],
+        "hint": "Say it in words a VFR pilot on the ground would follow.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-1-9",
+            "title": "Traffic advisory practices without operating towers",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_1.html"
+          },
+          {
+            "src": "AC90-66",
+            "para": "9.11.5",
+            "title": "Non-instrument-rated pilots may not understand",
+            "url": "https://www.faasafety.gov/files/events/SO/SO13/2024/SO13127917/AC_90-66C.pdf"
+          }
+        ],
+        "freq": "123.05",
+        "state": {
+          "lat": 36.5881,
+          "lon": -79.3324,
+          "altFt": 850,
+          "hdg": 205,
+          "phase": "climb",
+          "ktas": 95
+        },
+        "alternates": [
+          "Danville traffic, {CS}, going missed runway 20, climbing to the south, 2,500, Danville."
+        ],
+        "tip": "Announce a missed approach on the CTAF. Someone may be about to take off."
+      },
+      {
+        "id": "s2",
+        "type": "talk",
+        "to": "Washington Center",
+        "situation": "You are back on Center, passing 1,700 toward LANTA. You would like to go to Greensboro, your alternate, for its ILS.",
+        "ideal": "Washington Center, {CS}, missed approach at Danville, 1,700 climbing 2,500, request clearance to Greensboro.",
+        "elements": [
+          {
+            "kind": "facility",
+            "value": "Washington Center",
+            "label": "Washington Center",
+            "weight": "standard",
+            "why": "Name the facility first so the right controller listens."
+          },
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "It says who is calling."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "missed approach",
+              "going missed",
+              "missed",
+              "go around",
+              "going around"
+            ],
+            "label": "Missed approach",
+            "weight": "critical",
+            "why": "The controller has to protect a climb instead of a landing.",
+            "ref": {
+              "src": "AIM",
+              "para": "5-4-21",
+              "title": "Missed approach",
+              "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_4.html"
+            }
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "danville"
+            ],
+            "label": "Danville",
+            "weight": "standard",
+            "why": "Center covers many airports."
+          },
+          {
+            "kind": "altitude",
+            "value": 1700,
+            "label": "Passing 1,700",
+            "weight": "standard",
+            "why": "It tells the controller your altitude, or the one you want or are cleared to, so a mismatch shows at once."
+          },
+          {
+            "kind": "altitude",
+            "value": 2500,
+            "label": "Climbing 2,500",
+            "weight": "critical",
+            "why": "It tells the controller your altitude, or the one you want or are cleared to, so a mismatch shows at once."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "greensboro",
+              "greens boro"
+            ],
+            "label": "Request clearance to Greensboro",
+            "weight": "critical",
+            "why": "Your clearance ended at Danville, so you need a new one.",
+            "ref": {
+              "src": "AIM",
+              "para": "5-3-3",
+              "title": "Additional reports",
+              "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_3.html"
+            }
+          }
+        ],
+        "hint": "Who, what, where, altitude, and the new destination.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "5-3-3",
+            "title": "Additional reports",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_3.html"
+          },
+          {
+            "src": "AIM",
+            "para": "4-2-3",
+            "title": "Contact procedures",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+          }
+        ],
+        "freq": "124.05",
+        "state": {
+          "lat": 36.5196,
+          "lon": -79.3545,
+          "altFt": 1700,
+          "hdg": 195,
+          "phase": "climb",
+          "ktas": 110
+        },
+        "alternates": [
+          "Washington Center, {CS}, going missed Danville, 1,700 for 2,500, direct LANTA, request direct Greensboro."
+        ]
+      },
+      {
+        "id": "s3",
+        "type": "hear",
+        "role": "center",
+        "station": "Washington Center",
+        "text": "{CS}, Washington Center, radar contact. Cleared to Greensboro Airport via radar vectors. Turn right heading 220, climb and maintain 4,000."
+      },
+      {
+        "id": "s4",
+        "type": "talk",
+        "to": "Washington Center",
+        "situation": "You accept.",
+        "ideal": "Cleared to Greensboro via radar vectors, right heading 220, climb and maintain 4,000, {CS}.",
+        "elements": [
+          {
+            "kind": "phrase",
+            "any": [
+              "greensboro",
+              "greens boro"
+            ],
+            "label": "Greensboro",
+            "weight": "critical",
+            "why": "It is your new clearance limit."
+          },
+          {
+            "kind": "heading",
+            "value": 220,
+            "label": "Heading 220",
+            "weight": "critical",
+            "why": "Headings are read back so the controller can catch a mishearing."
+          },
+          {
+            "kind": "altitude",
+            "value": 4000,
+            "label": "4,000 feet",
+            "weight": "critical",
+            "why": "An altitude read back wrong is the error most likely to cost separation."
+          },
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "The controller needs to know the right aircraft has the instruction."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "radar vectors",
+              "vectors"
+            ],
+            "label": "Radar vectors",
+            "weight": "nice"
+          }
+        ],
+        "hint": "Limit, heading, altitude.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-4-7",
+            "title": "Pilot responsibility upon clearance issuance",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+          }
+        ],
+        "alternates": [
+          "Cleared Greensboro, heading 220, 4,000, {CS}."
+        ]
+      },
+      {
+        "id": "s5",
+        "type": "decide",
+        "situation": "Suppose you had been unable to reach Center at low altitude after the missed approach.",
+        "question": "What would you fly?",
+        "options": [
+          {
+            "text": "Turn toward Greensboro and keep calling",
+            "correct": false,
+            "why": "You have no clearance to go there yet."
+          },
+          {
+            "text": "The published missed approach to LANTA and hold, calling as you climb",
+            "correct": true,
+            "why": "It is part of your approach clearance and keeps you clear of terrain until you are heard."
+          },
+          {
+            "text": "Go back for another approach",
+            "correct": false,
+            "why": "You are cleared for one approach. Another needs a new clearance."
+          }
+        ],
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "5-4-21",
+            "title": "Missed approach",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_4.html"
+          },
+          {
+            "src": "7110.65",
+            "para": "4-8-9",
+            "title": "Missed approach",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap4_section_8.html"
+          }
+        ]
+      }
+    ],
+    "debrief": [
+      {
+        "point": "On the CTAF, describe the missed approach by direction and altitude.",
+        "ref": {
+          "src": "AC90-66",
+          "para": "9.11.5",
+          "title": "Non-instrument-rated pilots may not understand",
+          "url": "https://www.faasafety.gov/files/events/SO/SO13/2024/SO13127917/AC_90-66C.pdf"
+        }
+      },
+      {
+        "point": "Center needs to hear the airport, the altitude and your request.",
+        "ref": {
+          "src": "AIM",
+          "para": "5-3-3",
+          "title": "Additional reports",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_3.html"
+        }
+      },
+      {
+        "point": "Until you get a new clearance, fly the published missed approach.",
+        "ref": {
+          "src": "7110.65",
+          "para": "4-8-9",
+          "title": "Missed approach",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap4_section_8.html"
+        }
+      }
+    ],
+    "refs": [
+      {
+        "src": "AIM",
+        "para": "5-4-21",
+        "title": "Missed approach",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_4.html"
+      },
+      {
+        "src": "AIM",
+        "para": "5-3-3",
+        "title": "Additional reports",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_3.html"
+      },
+      {
+        "src": "AIM",
+        "para": "4-1-9",
+        "title": "Traffic advisory practices without operating towers",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_1.html"
+      },
+      {
+        "src": "AC90-66",
+        "para": "9.11.5",
+        "title": "Non-instrument-rated pilots may not understand",
+        "url": "https://www.faasafety.gov/files/events/SO/SO13/2024/SO13127917/AC_90-66C.pdf"
+      },
+      {
+        "src": "TPP",
+        "para": "KDAN RNAV (GPS) RWY 20",
+        "title": "FAA chart",
+        "url": "https://aeronav.faa.gov/d-tpp/2613/00599r20.pdf"
+      }
+    ]
+  },
+  {
+    "id": "ifr-missed-gps-integrity",
+    "title": "Loss of integrity inside the final approach fix",
+    "level": "instrument",
+    "category": "approach",
+    "difficulty": 3,
+    "minutes": 5,
+    "summary": "The GPS stops trusting itself on an LPV approach. Climb, report the equipment, ask for something that does not need it.",
+    "skills": [
+      "gps failure",
+      "raim",
+      "lpv",
+      "malfunction report",
+      "missed approach"
+    ],
+    "aircraft": {
+      "callsign": "Cirrus 524SR",
+      "type": "Cirrus SR22",
+      "icon": "single",
+      "customisable": true,
+      "short": "Cirrus 4SR"
+    },
+    "place": {
+      "airport": "KSAV",
+      "name": "Savannah/Hilton Head International",
+      "chart": "ifr-low",
+      "zoom": 10
+    },
+    "asOf": "2026-12",
+    "brief": "You are on the RNAV runway 10 at Savannah, LPV, in cloud, 2 miles past SOVIE. The tower has cleared you to land.",
+    "steps": [
+      {
+        "id": "s1",
+        "type": "decide",
+        "situation": "A loss of integrity message appears and the deviation needles flag.",
+        "question": "What do you do?",
+        "options": [
+          {
+            "text": "Continue on the last good heading to minimums",
+            "correct": false,
+            "why": "You have no guidance you can trust, close to the ground."
+          },
+          {
+            "text": "Climb and fly the missed approach",
+            "correct": true,
+            "why": "After the final approach waypoint a loss of integrity means climb and go missed."
+          },
+          {
+            "text": "Switch to LNAV minimums and carry on",
+            "correct": false,
+            "why": "The unit does not step down to a lower level once the approach is active, and here the lateral guidance has gone too."
+          }
+        ],
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "1-1-17",
+            "title": "GPS",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap1_section_1.html"
+          },
+          {
+            "src": "AIM",
+            "para": "1-1-18",
+            "title": "WAAS",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap1_section_1.html"
+          }
+        ],
+        "freq": "125.975",
+        "state": {
+          "lat": 32.13,
+          "lon": -81.2975,
+          "altFt": 1330,
+          "hdg": 97,
+          "phase": "final",
+          "ktas": 100
+        }
+      },
+      {
+        "id": "s2",
+        "type": "talk",
+        "to": "Savannah Tower",
+        "situation": "You are climbing on heading 097.",
+        "ideal": "{CS}, missed approach, lost GPS.",
+        "elements": [
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "It says who is calling."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "missed approach",
+              "going missed",
+              "missed",
+              "go around",
+              "going around"
+            ],
+            "label": "Missed approach",
+            "weight": "critical",
+            "why": "The controller has to protect a climb instead of a landing.",
+            "ref": {
+              "src": "AIM",
+              "para": "5-4-21",
+              "title": "Missed approach",
+              "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_4.html"
+            }
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "gps",
+              "integrity",
+              "raim",
+              "navigation"
+            ],
+            "label": "GPS problem",
+            "weight": "critical",
+            "why": "The published missed is a GPS route you may not be able to fly, so the controller must know.",
+            "ref": {
+              "src": "14CFR",
+              "para": "91.187",
+              "title": "Malfunction reports under IFR in controlled airspace",
+              "url": "https://www.ecfr.gov/current/title-14/section-91.187"
+            }
+          }
+        ],
+        "hint": "Missed approach, and the reason in two words.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "5-4-21",
+            "title": "Missed approach",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_4.html"
+          },
+          {
+            "src": "14CFR",
+            "para": "91.187",
+            "title": "Malfunction reports under IFR in controlled airspace",
+            "url": "https://www.ecfr.gov/current/title-14/section-91.187"
+          }
+        ],
+        "state": {
+          "lat": 32.1298,
+          "lon": -81.2837,
+          "altFt": 1500,
+          "hdg": 97,
+          "phase": "climb",
+          "ktas": 95
+        },
+        "alternates": [
+          "Savannah Tower, {CS}, going missed, GPS integrity failure."
+        ]
+      },
+      {
+        "id": "s3",
+        "type": "hear",
+        "role": "tower",
+        "station": "Savannah Tower",
+        "text": "{CS}, roger, fly heading 100, climb and maintain 3,000, contact Savannah Approach 125.3."
+      },
+      {
+        "id": "s4",
+        "type": "talk",
+        "to": "Savannah Tower",
+        "situation": "A heading needs no GPS.",
+        "ideal": "Heading 100, climb and maintain 3,000, 125.3, {CS}.",
+        "elements": [
+          {
+            "kind": "heading",
+            "value": 100,
+            "label": "Heading 100",
+            "weight": "critical",
+            "why": "Headings are read back so the controller can catch a mishearing."
+          },
+          {
+            "kind": "altitude",
+            "value": 3000,
+            "label": "3,000 feet",
+            "weight": "critical",
+            "why": "An altitude read back wrong is the error most likely to cost separation."
+          },
+          {
+            "kind": "frequency",
+            "value": "125.3",
+            "label": "125.3",
+            "weight": "critical",
+            "why": "A wrong frequency leaves you talking to nobody."
+          },
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "The controller needs to know the right aircraft has the instruction."
+          }
+        ],
+        "hint": "Three numbers.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-4-7",
+            "title": "Pilot responsibility upon clearance issuance",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+          }
+        ],
+        "alternates": [
+          "Fly heading 100, 3,000, Approach 125.3, {CS}."
+        ]
+      },
+      {
+        "id": "s5",
+        "type": "talk",
+        "to": "Savannah Approach",
+        "situation": "You have changed frequency, passing 2,000. Both VOR and ILS receivers work. You want vectors for the ILS.",
+        "ideal": "Savannah Approach, {CS}, 2,000 climbing 3,000, heading 100, GPS inoperative, request vectors ILS runway 10.",
+        "elements": [
+          {
+            "kind": "facility",
+            "value": "Savannah Approach",
+            "label": "Savannah Approach",
+            "weight": "standard",
+            "why": "Name the facility first so the right controller listens."
+          },
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "It says who is calling."
+          },
+          {
+            "kind": "altitude",
+            "value": 3000,
+            "label": "Climbing 3,000",
+            "weight": "standard",
+            "why": "It tells the controller your altitude, or the one you want or are cleared to, so a mismatch shows at once."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "gps inoperative",
+              "gps failure",
+              "gps failed",
+              "lost gps",
+              "gps out",
+              "without gps",
+              "no gps",
+              "gps"
+            ],
+            "label": "GPS inoperative",
+            "weight": "critical",
+            "why": "You must report failed navigation equipment under IFR.",
+            "ref": {
+              "src": "14CFR",
+              "para": "91.187",
+              "title": "Malfunction reports under IFR in controlled airspace",
+              "url": "https://www.ecfr.gov/current/title-14/section-91.187"
+            }
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "vectors",
+              "vector",
+              "radar vectors"
+            ],
+            "label": "Vectors",
+            "weight": "critical",
+            "why": "It tells the controller you cannot navigate direct to a fix."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "ils",
+              "i l s",
+              "instrument landing system"
+            ],
+            "label": "ILS",
+            "weight": "critical",
+            "why": "Say which approach you are flying."
+          },
+          {
+            "kind": "runway",
+            "value": "10",
+            "label": "Runway 10",
+            "weight": "standard",
+            "why": "Naming the runway leaves no doubt which one you mean."
+          }
+        ],
+        "hint": "Altitude, what has failed, and what help you need.",
+        "refs": [
+          {
+            "src": "14CFR",
+            "para": "91.187",
+            "title": "Malfunction reports under IFR in controlled airspace",
+            "url": "https://www.ecfr.gov/current/title-14/section-91.187"
+          },
+          {
+            "src": "AIM",
+            "para": "5-3-3",
+            "title": "Additional reports",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_3.html"
+          }
+        ],
+        "freq": "125.3",
+        "state": {
+          "lat": 32.1324,
+          "lon": -81.2384,
+          "altFt": 2000,
+          "hdg": 100,
+          "phase": "climb",
+          "ktas": 95
+        },
+        "alternates": [
+          "Savannah Approach, {CS}, 2,000 for 3,000, we have lost GPS, request radar vectors for the ILS runway 10."
+        ],
+        "tip": "Say what still works as well as what does not."
+      },
+      {
+        "id": "s6",
+        "type": "hear",
+        "role": "approach",
+        "station": "Savannah Approach",
+        "text": "{CS}, Savannah Approach, radar contact, roger. Turn left heading 360. Can you accept direct TILEE?"
+      },
+      {
+        "id": "s7",
+        "type": "talk",
+        "to": "Savannah Approach",
+        "situation": "You have no working GPS, so you cannot navigate direct to a waypoint.",
+        "ideal": "Left heading 360, unable direct TILEE, negative GPS, {CS}.",
+        "elements": [
+          {
+            "kind": "heading",
+            "value": 360,
+            "label": "Heading 360",
+            "weight": "critical",
+            "why": "Headings are read back so the controller can catch a mishearing."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "unable",
+              "negative",
+              "unable to"
+            ],
+            "label": "Unable",
+            "weight": "critical",
+            "why": "You cannot fly direct to a waypoint without GPS."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "tilee",
+              "unable tilee",
+              "unable direct tilee",
+              "unable direct tilly",
+              "unable direct tilley",
+              "unable direct tillie"
+            ],
+            "label": "TILEE",
+            "weight": "standard"
+          },
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "The controller needs to know the right aircraft has the instruction."
+          }
+        ],
+        "hint": "Take the heading. Decline what you cannot do.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-4-7",
+            "title": "Pilot responsibility upon clearance issuance",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+          },
+          {
+            "src": "PCG",
+            "para": "UNABLE",
+            "title": "UNABLE",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-u.html"
+          }
+        ],
+        "alternates": [
+          "Heading 360, unable TILEE, request vectors, {CS}."
+        ]
+      }
+    ],
+    "debrief": [
+      {
+        "point": "Integrity lost after the final approach waypoint means climb and go missed.",
+        "ref": {
+          "src": "AIM",
+          "para": "1-1-17",
+          "title": "GPS",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap1_section_1.html"
+        }
+      },
+      {
+        "point": "Report the equipment, how it affects you, and the help you need.",
+        "ref": {
+          "src": "14CFR",
+          "para": "91.187",
+          "title": "Malfunction reports under IFR in controlled airspace",
+          "url": "https://www.ecfr.gov/current/title-14/section-91.187"
+        }
+      },
+      {
+        "point": "Decline any \"direct\" you cannot navigate.",
+        "ref": {
+          "src": "PCG",
+          "para": "UNABLE",
+          "title": "UNABLE",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-u.html"
+        }
+      }
+    ],
+    "refs": [
+      {
+        "src": "AIM",
+        "para": "1-1-17",
+        "title": "GPS",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap1_section_1.html"
+      },
+      {
+        "src": "AIM",
+        "para": "1-1-18",
+        "title": "WAAS",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap1_section_1.html"
+      },
+      {
+        "src": "14CFR",
+        "para": "91.187",
+        "title": "Malfunction reports under IFR in controlled airspace",
+        "url": "https://www.ecfr.gov/current/title-14/section-91.187"
+      },
+      {
+        "src": "AIM",
+        "para": "5-4-21",
+        "title": "Missed approach",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_4.html"
+      },
+      {
+        "src": "TPP",
+        "para": "KSAV RNAV (GPS) RWY 10",
+        "title": "FAA chart",
+        "url": "https://aeronav.faa.gov/d-tpp/2613/00380R10.PDF"
+      }
+    ]
+  },
+  {
+    "id": "ifr-missed-circling-lost-sight",
+    "title": "Lost the runway in the circle",
+    "level": "instrument",
+    "category": "approach",
+    "difficulty": 3,
+    "minutes": 4,
+    "summary": "A shower hides the runway on downwind while you are circling low. Turn the right way, then talk.",
+    "skills": [
+      "circling",
+      "lost sight",
+      "missed approach",
+      "climbing turn"
+    ],
+    "aircraft": {
+      "callsign": "Cherokee 814PW",
+      "type": "Piper Cherokee 180",
+      "icon": "single",
+      "customisable": true,
+      "short": "Cherokee 4PW"
+    },
+    "place": {
+      "airport": "KSBP",
+      "name": "San Luis Obispo County Regional",
+      "chart": "sectional",
+      "zoom": 12
+    },
+    "asOf": "2026-12",
+    "brief": "You are circling to runway 29 at San Luis Obispo after the VOR-A approach, on a left downwind south of the field at circling minimums. Rain is moving in from the coast.",
+    "steps": [
+      {
+        "id": "s1",
+        "type": "decide",
+        "situation": "The runway disappears in rain off your left wing.",
+        "question": "What is your first move?",
+        "options": [
+          {
+            "text": "Continue the downwind for a few seconds, it may clear",
+            "correct": false,
+            "why": "At circling height you must go missed when you lose sight of the airport, unless it is only the bank angle hiding it."
+          },
+          {
+            "text": "A climbing turn to the right, away from the airport",
+            "correct": false,
+            "why": "Away from the airport there is terrain and no protected airspace."
+          },
+          {
+            "text": "A climbing turn to the left, toward the landing runway",
+            "correct": true,
+            "why": "Turning toward the runway keeps you in protected airspace until you join the missed approach course."
+          }
+        ],
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "5-4-21",
+            "title": "Missed approach",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_4.html"
+          },
+          {
+            "src": "14CFR",
+            "para": "91.175",
+            "title": "Takeoff and landing under IFR",
+            "url": "https://www.law.cornell.edu/cfr/text/14/91.175"
+          }
+        ],
+        "freq": "124.0",
+        "state": {
+          "lat": 35.223,
+          "lon": -120.6534,
+          "altFt": 1700,
+          "hdg": 110,
+          "phase": "pattern",
+          "ktas": 90
+        }
+      },
+      {
+        "id": "s2",
+        "type": "talk",
+        "to": "San Luis Tower",
+        "situation": "You are in the climbing left turn.",
+        "ideal": "{CS}, lost sight of the runway, missed approach, climbing left turn.",
+        "elements": [
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "It says who is calling."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "missed approach",
+              "going missed",
+              "missed",
+              "go around",
+              "going around"
+            ],
+            "label": "Missed approach",
+            "weight": "critical",
+            "why": "The controller has to protect a climb instead of a landing.",
+            "ref": {
+              "src": "AIM",
+              "para": "5-4-21",
+              "title": "Missed approach",
+              "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_4.html"
+            }
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "climbing left",
+              "left turn",
+              "turning left"
+            ],
+            "label": "Climbing left turn",
+            "weight": "critical",
+            "why": "The tower must know which way you are going."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "lost sight",
+              "lost the runway",
+              "lost the airport",
+              "lost visual"
+            ],
+            "label": "Why",
+            "weight": "standard"
+          }
+        ],
+        "hint": "What happened, what you are doing, which way.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "5-4-21",
+            "title": "Missed approach",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_4.html"
+          }
+        ],
+        "state": {
+          "lat": 35.2237,
+          "lon": -120.6448,
+          "altFt": 1900,
+          "hdg": 60,
+          "phase": "climb",
+          "ktas": 85
+        },
+        "alternates": [
+          "San Luis Tower, {CS}, lost the runway, going missed from the circle, climbing left turn."
+        ]
+      },
+      {
+        "id": "s3",
+        "type": "hear",
+        "role": "tower",
+        "station": "San Luis Tower",
+        "text": "{CS}, roger, fly the published missed approach, contact Santa Barbara Approach 127.725."
+      },
+      {
+        "id": "s4",
+        "type": "talk",
+        "to": "San Luis Tower",
+        "situation": "You are over the airport, turning to join the published missed.",
+        "ideal": "Published missed approach, 127.725, {CS}.",
+        "elements": [
+          {
+            "kind": "phrase",
+            "any": [
+              "published",
+              "published missed",
+              "published procedure"
+            ],
+            "label": "Published missed",
+            "weight": "critical",
+            "why": "This is the point of the call."
+          },
+          {
+            "kind": "frequency",
+            "value": "127.725",
+            "label": "127.725",
+            "weight": "critical",
+            "why": "A wrong frequency leaves you talking to nobody."
+          },
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "The controller needs to know the right aircraft has the instruction."
+          }
+        ],
+        "hint": "What you will fly, and the frequency.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-4-7",
+            "title": "Pilot responsibility upon clearance issuance",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+          }
+        ],
+        "alternates": [
+          "Fly published missed, Santa Barbara 127.725, {CS}."
+        ]
+      },
+      {
+        "id": "s5",
+        "type": "talk",
+        "to": "Santa Barbara Approach",
+        "situation": "You are on the missed approach, passing 2,500 for 3,100. You would rather not circle again and want the ILS to runway 11.",
+        "ideal": "Santa Barbara Approach, {CS}, missed approach at San Luis, 2,500 climbing 3,100, request ILS runway 11.",
+        "elements": [
+          {
+            "kind": "phrase",
+            "any": [
+              "santa barbara approach",
+              "santa barbara"
+            ],
+            "label": "Santa Barbara Approach",
+            "weight": "standard"
+          },
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "It says who is calling."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "missed approach",
+              "going missed",
+              "missed",
+              "go around",
+              "going around"
+            ],
+            "label": "Missed approach",
+            "weight": "critical",
+            "why": "The controller has to protect a climb instead of a landing.",
+            "ref": {
+              "src": "AIM",
+              "para": "5-4-21",
+              "title": "Missed approach",
+              "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_4.html"
+            }
+          },
+          {
+            "kind": "altitude",
+            "value": 2500,
+            "label": "Passing 2,500",
+            "weight": "standard",
+            "why": "It tells the controller your altitude, or the one you want or are cleared to, so a mismatch shows at once."
+          },
+          {
+            "kind": "altitude",
+            "value": 3100,
+            "label": "Climbing 3,100",
+            "weight": "critical",
+            "why": "It tells the controller your altitude, or the one you want or are cleared to, so a mismatch shows at once."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "ils",
+              "i l s",
+              "instrument landing system"
+            ],
+            "label": "ILS",
+            "weight": "standard",
+            "why": "Say which approach you are flying."
+          },
+          {
+            "kind": "runway",
+            "value": "11",
+            "label": "Runway 11",
+            "weight": "standard",
+            "why": "Naming the runway leaves no doubt which one you mean."
+          }
+        ],
+        "hint": "Who, what, altitude, next request.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "5-3-3",
+            "title": "Additional reports",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_3.html"
+          },
+          {
+            "src": "AIM",
+            "para": "4-2-3",
+            "title": "Contact procedures",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+          }
+        ],
+        "freq": "127.725",
+        "state": {
+          "lat": 35.204,
+          "lon": -120.6491,
+          "altFt": 2500,
+          "hdg": 175,
+          "phase": "climb",
+          "ktas": 90
+        },
+        "tip": "After a scare in the circle, asking for a straight-in approach is good judgment, wind permitting."
+      },
+      {
+        "id": "s6",
+        "type": "hear",
+        "role": "approach",
+        "station": "Santa Barbara Approach",
+        "text": "{CS}, Santa Barbara Approach, radar contact, climb and maintain 4,000, fly heading 240, vector for ILS runway 11. San Luis wind 290 at 14."
+      },
+      {
+        "id": "s7",
+        "type": "talk",
+        "to": "Santa Barbara Approach",
+        "situation": "Fourteen knots of tailwind is too much for a wet runway in your Cherokee.",
+        "ideal": "Heading 240, climb and maintain 4,000, {CS}. Unable tailwind on runway 11, request hold for the shower to pass.",
+        "elements": [
+          {
+            "kind": "heading",
+            "value": 240,
+            "label": "Heading 240",
+            "weight": "critical",
+            "why": "Headings are read back so the controller can catch a mishearing."
+          },
+          {
+            "kind": "altitude",
+            "value": 4000,
+            "label": "4,000 feet",
+            "weight": "critical",
+            "why": "An altitude read back wrong is the error most likely to cost separation."
+          },
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "The controller needs to know the right aircraft has the instruction."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "unable",
+              "too much tailwind",
+              "tailwind"
+            ],
+            "label": "Unable the tailwind",
+            "weight": "standard",
+            "why": "Say it before you are vectored for an approach you cannot finish."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "hold",
+              "holding",
+              "wait",
+              "delay vectors"
+            ],
+            "label": "Request a hold",
+            "weight": "standard",
+            "why": "It gives the controller something to plan."
+          }
+        ],
+        "hint": "Comply with the vector, then change your request.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-4-7",
+            "title": "Pilot responsibility upon clearance issuance",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+          },
+          {
+            "src": "AIM",
+            "para": "5-3-8",
+            "title": "Holding",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_3.html"
+          }
+        ],
+        "alternates": [
+          "Heading 240, climbing 4,000, {CS}, too much tailwind, request to hold instead."
+        ]
+      }
+    ],
+    "debrief": [
+      {
+        "point": "Lose sight while circling: climb and turn toward the landing runway.",
+        "ref": {
+          "src": "AIM",
+          "para": "5-4-21",
+          "title": "Missed approach",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_4.html"
+        }
+      },
+      {
+        "point": "A bank that briefly hides the airport is not lost sight. Rain is.",
+        "ref": {
+          "src": "14CFR",
+          "para": "91.175",
+          "title": "Takeoff and landing under IFR",
+          "url": "https://www.law.cornell.edu/cfr/text/14/91.175"
+        }
+      },
+      {
+        "point": "You may change your request when the wind changes the picture."
+      }
+    ],
+    "refs": [
+      {
+        "src": "AIM",
+        "para": "5-4-21",
+        "title": "Missed approach",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_4.html"
+      },
+      {
+        "src": "14CFR",
+        "para": "91.175",
+        "title": "Takeoff and landing under IFR",
+        "url": "https://www.law.cornell.edu/cfr/text/14/91.175"
+      },
+      {
+        "src": "AIM",
+        "para": "5-4-20",
+        "title": "Approach and landing minimums",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_4.html"
+      },
+      {
+        "src": "TPP",
+        "para": "KSBP VOR or TACAN-A",
+        "title": "FAA chart",
+        "url": "https://aeronav.faa.gov/d-tpp/2613/00989vta.pdf"
+      }
+    ]
+  },
+  {
+    "id": "ifr-missed-unable-runway-heading",
+    "title": "Balked landing, and a heading toward the hills",
+    "level": "instrument",
+    "category": "approach",
+    "difficulty": 3,
+    "minutes": 4,
+    "summary": "A go-around from below minimums at Monterey, with a climb-out you cannot accept.",
+    "skills": [
+      "balked landing",
+      "go around",
+      "unable",
+      "terrain",
+      "trap"
+    ],
+    "aircraft": {
+      "callsign": "Bonanza 35LK",
+      "type": "Beechcraft A36 Bonanza",
+      "icon": "single",
+      "customisable": true,
+      "short": "Bonanza 5LK"
+    },
+    "place": {
+      "airport": "KMRY",
+      "name": "Monterey Regional",
+      "chart": "sectional",
+      "zoom": 11
+    },
+    "asOf": "2026-12",
+    "brief": "You are landing on runway 10R at Monterey off the ILS under a 700 foot ceiling. High ground lies east and south. The published missed approach is an early climbing left turn to heading 030.",
+    "steps": [
+      {
+        "id": "s1",
+        "type": "talk",
+        "to": "Monterey Tower",
+        "situation": "You are at 50 feet when a deer runs onto the runway. You are climbing away.",
+        "ideal": "{CS}, going around, deer on the runway.",
+        "elements": [
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "It says who is calling."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "going around",
+              "go around",
+              "missed approach",
+              "going missed",
+              "go-around"
+            ],
+            "label": "Going around",
+            "weight": "critical",
+            "why": "The tower did not order this one, so it needs to hear it from you."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "deer",
+              "animal",
+              "wildlife"
+            ],
+            "label": "Deer on the runway",
+            "weight": "standard",
+            "why": "The next arrival needs to know."
+          }
+        ],
+        "hint": "What you are doing, then why.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "5-4-21",
+            "title": "Missed approach",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_4.html"
+          },
+          {
+            "src": "PCG",
+            "para": "GO AROUND",
+            "title": "GO AROUND",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-g.html"
+          }
+        ],
+        "freq": "118.4",
+        "state": {
+          "lat": 36.5885,
+          "lon": -121.848,
+          "altFt": 330,
+          "hdg": 98,
+          "phase": "climb",
+          "ktas": 80
+        },
+        "alternates": [
+          "Monterey Tower, {CS}, going around for a deer on the runway."
+        ]
+      },
+      {
+        "id": "s2",
+        "type": "hear",
+        "role": "tower",
+        "station": "Monterey Tower",
+        "text": "{CS}, roger, fly runway heading, climb and maintain 3,000.",
+        "trap": "Runway heading takes you toward rising ground instead of the published left turn."
+      },
+      {
+        "id": "s3",
+        "type": "decide",
+        "situation": "Runway heading is 098. The hills ahead are in cloud. You are low, slow and already past the missed approach point.",
+        "question": "Do you accept runway heading?",
+        "options": [
+          {
+            "text": "Yes, ATC instructions always replace the published missed",
+            "correct": false,
+            "why": "They do, if you accept them. Obstacle clearance at this height is not something to assume."
+          },
+          {
+            "text": "No. Say unable and turn left on the published procedure",
+            "correct": true,
+            "why": "You may refuse a clearance that is unsafe. Say so at once and say what you are doing."
+          },
+          {
+            "text": "Accept, and turn left later if it looks bad",
+            "correct": false,
+            "why": "In cloud you will not see it look bad."
+          }
+        ],
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "5-4-21",
+            "title": "Missed approach",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_4.html"
+          },
+          {
+            "src": "AIM",
+            "para": "4-4-7",
+            "title": "Pilot responsibility upon clearance issuance",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+          }
+        ]
+      },
+      {
+        "id": "s4",
+        "type": "talk",
+        "to": "Monterey Tower",
+        "situation": "Tell the tower what you will do instead.",
+        "ideal": "{CS}, unable runway heading due to terrain, turning left heading 030, climbing 5,000, published missed approach.",
+        "elements": [
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "The controller needs to know the right aircraft has the instruction."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "unable",
+              "unable to",
+              "cannot accept",
+              "negative"
+            ],
+            "label": "Unable",
+            "weight": "critical",
+            "why": "There must be no doubt that you are not flying the instruction.",
+            "ref": {
+              "src": "PCG",
+              "para": "UNABLE",
+              "title": "UNABLE",
+              "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-u.html"
+            }
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "terrain",
+              "hills",
+              "high ground",
+              "mountains",
+              "unable terrain",
+              "unable due to terrain"
+            ],
+            "label": "Why: terrain",
+            "weight": "standard"
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "published",
+              "published missed",
+              "turning left",
+              "left turn",
+              "missed approach"
+            ],
+            "label": "What you will fly instead",
+            "weight": "critical",
+            "why": "Unable is half the message. The tower has to know where you are going."
+          },
+          {
+            "kind": "heading",
+            "value": 30,
+            "label": "Heading 030",
+            "weight": "standard",
+            "why": "It tells the controller which way you are going."
+          },
+          {
+            "kind": "altitude",
+            "value": 5000,
+            "label": "Climbing 5,000",
+            "weight": "standard",
+            "why": "It tells the controller your altitude, or the one you want or are cleared to, so a mismatch shows at once."
+          }
+        ],
+        "hint": "\"Unable\", the reason, then what you are doing.",
+        "refs": [
+          {
+            "src": "PCG",
+            "para": "UNABLE",
+            "title": "UNABLE",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-u.html"
+          },
+          {
+            "src": "AIM",
+            "para": "5-4-21",
+            "title": "Missed approach",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_4.html"
+          },
+          {
+            "src": "AIM",
+            "para": "4-4-7",
+            "title": "Pilot responsibility upon clearance issuance",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+          }
+        ],
+        "state": {
+          "lat": 36.5875,
+          "lon": -121.842,
+          "altFt": 650,
+          "hdg": 80,
+          "phase": "climb",
+          "ktas": 90
+        },
+        "alternates": [
+          "Unable runway heading, terrain, {CS} is flying the published missed, left turn heading 030, climbing 5,000."
+        ],
+        "tip": "Turn as you talk. Permission is not needed to avoid the ground."
+      },
+      {
+        "id": "s5",
+        "type": "hear",
+        "role": "tower",
+        "station": "Monterey Tower",
+        "text": "{CS}, roger, fly published missed approach, contact NorCal Approach 133.0."
+      },
+      {
+        "id": "s6",
+        "type": "talk",
+        "to": "Monterey Tower",
+        "situation": "You are climbing on heading 030.",
+        "ideal": "Published missed approach, 133.0, {CS}.",
+        "elements": [
+          {
+            "kind": "phrase",
+            "any": [
+              "published",
+              "published missed",
+              "published procedure"
+            ],
+            "label": "Published missed",
+            "weight": "critical",
+            "why": "This is the point of the call."
+          },
+          {
+            "kind": "frequency",
+            "value": "133.0",
+            "label": "133.0",
+            "weight": "critical",
+            "why": "A wrong frequency leaves you talking to nobody."
+          },
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "The controller needs to know the right aircraft has the instruction."
+          }
+        ],
+        "hint": "Procedure and frequency.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-4-7",
+            "title": "Pilot responsibility upon clearance issuance",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+          }
+        ],
+        "state": {
+          "lat": 36.603,
+          "lon": -121.831,
+          "altFt": 1500,
+          "hdg": 30,
+          "phase": "climb",
+          "ktas": 95
+        },
+        "alternates": [
+          "Fly published missed, NorCal 133.0, {CS}."
+        ]
+      },
+      {
+        "id": "s7",
+        "type": "decide",
+        "situation": "Later you think about that go-around, begun at 50 feet and well past the decision altitude.",
+        "question": "Did the published missed approach protect you from obstacles?",
+        "options": [
+          {
+            "text": "Yes, once you were on heading 030",
+            "correct": false,
+            "why": "The protection assumes you start at the missed approach point, at or above minimums."
+          },
+          {
+            "text": "Not for certain",
+            "correct": true,
+            "why": "Below minimums, or past the missed approach point, it is not assured. Plan your way out before you land."
+          }
+        ],
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "5-4-21",
+            "title": "Missed approach",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_4.html"
+          }
+        ]
+      }
+    ],
+    "debrief": [
+      {
+        "point": "\"Unable\" is right when an instruction is unsafe.",
+        "ref": {
+          "src": "PCG",
+          "para": "UNABLE",
+          "title": "UNABLE",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-u.html"
+        }
+      },
+      {
+        "point": "Published missed approach protection assumes you start at or above minimums.",
+        "ref": {
+          "src": "AIM",
+          "para": "5-4-21",
+          "title": "Missed approach",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_4.html"
+        }
+      },
+      {
+        "point": "At a mountain airport, brief the balked landing as well as the missed approach.",
+        "ref": {
+          "src": "AIM",
+          "para": "5-4-21",
+          "title": "Missed approach",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_4.html"
+        }
+      }
+    ],
+    "refs": [
+      {
+        "src": "AIM",
+        "para": "5-4-21",
+        "title": "Missed approach",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_4.html"
+      },
+      {
+        "src": "PCG",
+        "para": "UNABLE",
+        "title": "UNABLE",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-u.html"
+      },
+      {
+        "src": "PCG",
+        "para": "GO AROUND",
+        "title": "GO AROUND",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-g.html"
+      },
+      {
+        "src": "AIM",
+        "para": "4-4-7",
+        "title": "Pilot responsibility upon clearance issuance",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+      },
+      {
+        "src": "TPP",
+        "para": "KMRY ILS OR LOC RWY 10R",
+        "title": "FAA chart",
+        "url": "https://aeronav.faa.gov/d-tpp/2613/00271IL10R.PDF"
+      }
+    ]
+  },
+  {
+    "id": "ifr-missed-hold-then-divert",
+    "title": "Hold for weather, then divert with minimum fuel",
+    "level": "instrument",
+    "category": "holding",
+    "difficulty": 3,
+    "minutes": 6,
+    "summary": "Fog at San Luis Obispo. Ask to wait, know when to stop waiting, and use the right words about fuel.",
+    "skills": [
+      "hold for weather",
+      "divert",
+      "minimum fuel",
+      "expect further clearance",
+      "alternate"
+    ],
+    "aircraft": {
+      "callsign": "Bonanza 35LK",
+      "type": "Beechcraft A36 Bonanza",
+      "icon": "single",
+      "customisable": true,
+      "short": "Bonanza 5LK"
+    },
+    "place": {
+      "airport": "KSBP",
+      "name": "San Luis Obispo County Regional",
+      "chart": "ifr-low",
+      "zoom": 9
+    },
+    "asOf": "2026-12",
+    "brief": "You have missed the ILS runway 11 at San Luis Obispo. The fog is thinning. You can hold until about 1535 and still reach Paso Robles, which is clear, with your reserve.",
+    "steps": [
+      {
+        "id": "s1",
+        "type": "talk",
+        "to": "Santa Barbara Approach",
+        "situation": "You are climbing through 2,500 for 3,300 on the published missed with Santa Barbara Approach. You want to wait a while and see.",
+        "ideal": "{CS}, missed approach at San Luis, request hold at Morro Bay for weather.",
+        "elements": [
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "It says who is calling."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "missed approach",
+              "going missed",
+              "missed",
+              "go around",
+              "going around"
+            ],
+            "label": "Missed approach",
+            "weight": "standard",
+            "why": "The controller has to protect a climb instead of a landing.",
+            "ref": {
+              "src": "AIM",
+              "para": "5-4-21",
+              "title": "Missed approach",
+              "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_4.html"
+            }
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "hold",
+              "holding"
+            ],
+            "label": "Request a hold",
+            "weight": "critical",
+            "why": "It is one of three choices after a miss: try again, hold or leave.",
+            "ref": {
+              "src": "AIM",
+              "para": "5-3-3",
+              "title": "Additional reports",
+              "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_3.html"
+            }
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "morro bay",
+              "moro bay",
+              "morrow bay"
+            ],
+            "label": "Morro Bay",
+            "weight": "standard"
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "weather",
+              "fog",
+              "improve",
+              "improvement"
+            ],
+            "label": "Why",
+            "weight": "standard"
+          }
+        ],
+        "hint": "What happened, what you want, where, and why.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "5-3-3",
+            "title": "Additional reports",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_3.html"
+          },
+          {
+            "src": "AIM",
+            "para": "5-3-8",
+            "title": "Holding",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_3.html"
+          }
+        ],
+        "freq": "127.725",
+        "state": {
+          "lat": 35.1876,
+          "lon": -120.6526,
+          "altFt": 2500,
+          "hdg": 215,
+          "phase": "climb",
+          "ktas": 120
+        },
+        "alternates": [
+          "{CS}, going missed, we would like to hold at Morro Bay for the fog to improve."
+        ]
+      },
+      {
+        "id": "s2",
+        "type": "hear",
+        "role": "approach",
+        "station": "Santa Barbara Approach",
+        "text": "{CS}, cleared to the Morro Bay VORTAC, hold northwest on the 292 radial, climb and maintain 4,000. Expect further clearance 1525, time now 1458."
+      },
+      {
+        "id": "s3",
+        "type": "talk",
+        "to": "Santa Barbara Approach",
+        "situation": "Nothing was said about left turns, so they are right turns.",
+        "ideal": "Cleared to the Morro Bay VORTAC, hold northwest on the 292 radial, maintain 4,000, expect further clearance 1525, {CS}.",
+        "elements": [
+          {
+            "kind": "phrase",
+            "any": [
+              "morro bay",
+              "moro bay",
+              "morrow bay"
+            ],
+            "label": "Morro Bay",
+            "weight": "standard"
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "northwest",
+              "north west"
+            ],
+            "label": "Hold northwest",
+            "weight": "critical",
+            "why": "This is the point of the call."
+          },
+          {
+            "kind": "number",
+            "value": 292,
+            "label": "292 radial",
+            "weight": "critical",
+            "why": "The radial is the holding course."
+          },
+          {
+            "kind": "altitude",
+            "value": 4000,
+            "label": "4,000 feet",
+            "weight": "critical",
+            "why": "An altitude read back wrong is the error most likely to cost separation."
+          },
+          {
+            "kind": "time",
+            "value": "1525",
+            "label": "Expect further clearance 1525",
+            "weight": "critical",
+            "why": "It is your departure time if the radio fails."
+          },
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "The controller needs to know the right aircraft has the instruction."
+          }
+        ],
+        "hint": "Fix, direction, radial, altitude, time.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "5-3-8",
+            "title": "Holding",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_3.html"
+          },
+          {
+            "src": "7110.65",
+            "para": "4-6-4",
+            "title": "Holding instructions",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap4_section_6.html"
+          },
+          {
+            "src": "AIM",
+            "para": "4-4-7",
+            "title": "Pilot responsibility upon clearance issuance",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+          }
+        ]
+      },
+      {
+        "id": "s4",
+        "type": "hear",
+        "role": "approach",
+        "station": "Santa Barbara Approach",
+        "text": "{cs}, San Luis is still one quarter mile in fog. Expect further clearance now 1555, time 1524.",
+        "state": {
+          "lat": 35.2905,
+          "lon": -120.8269,
+          "altFt": 4000,
+          "hdg": 112,
+          "phase": "hold",
+          "ktas": 120
+        }
+      },
+      {
+        "id": "s5",
+        "type": "decide",
+        "situation": "Your limit was 1535.",
+        "question": "What do you do?",
+        "options": [
+          {
+            "text": "Accept 1555 and hope",
+            "correct": false,
+            "why": "You would be burning the fuel that gets you to Paso Robles with a reserve."
+          },
+          {
+            "text": "Leave now for Paso Robles and tell ATC your fuel state",
+            "correct": true,
+            "why": "You set the limit when you were calm. Keep to it."
+          },
+          {
+            "text": "Declare an emergency",
+            "correct": false,
+            "why": "Not yet. You can still land with your reserve if there is no long delay."
+          }
+        ],
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "5-5-15",
+            "title": "Minimum fuel advisory",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_5.html"
+          }
+        ]
+      },
+      {
+        "id": "s6",
+        "type": "talk",
+        "to": "Santa Barbara Approach",
+        "situation": "You want to go to Paso Robles now. If you get there without long delays you will land with your reserve, and no more than that.",
+        "ideal": "{cs}, minimum fuel, unable 1555, request clearance to Paso Robles.",
+        "elements": [
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "The controller needs to know the right aircraft has the instruction."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "minimum fuel",
+              "min fuel",
+              "minimum fuel state"
+            ],
+            "label": "Minimum fuel",
+            "weight": "critical",
+            "why": "It means you can accept little or no delay. It is an advisory, not an emergency.",
+            "ref": {
+              "src": "PCG",
+              "para": "MINIMUM FUEL",
+              "title": "MINIMUM FUEL",
+              "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-m.html"
+            }
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "paso robles",
+              "paso"
+            ],
+            "label": "Request clearance to Paso Robles",
+            "weight": "critical",
+            "why": "This is the point of the call."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "unable",
+              "cannot",
+              "not accept"
+            ],
+            "label": "Cannot accept the delay",
+            "weight": "standard"
+          }
+        ],
+        "hint": "Use the exact two words for your fuel state, then your request.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "5-5-15",
+            "title": "Minimum fuel advisory",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_5.html"
+          },
+          {
+            "src": "PCG",
+            "para": "MINIMUM FUEL",
+            "title": "MINIMUM FUEL",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-m.html"
+          }
+        ],
+        "forbidden": [
+          {
+            "any": [
+              "low on fuel",
+              "getting low",
+              "low fuel"
+            ],
+            "why": "It has no defined meaning. Say \"minimum fuel\", or declare an emergency.",
+            "ref": {
+              "src": "AIM",
+              "para": "5-5-15",
+              "title": "Minimum fuel advisory",
+              "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_5.html"
+            }
+          }
+        ],
+        "alternates": [
+          "{cs}, minimum fuel, cannot accept the delay, request direct Paso Robles."
+        ],
+        "tip": "\"Low on fuel\" has no defined meaning. \"Minimum fuel\" does.",
+        "allowShortCallsign": true
+      },
+      {
+        "id": "s7",
+        "type": "hear",
+        "role": "approach",
+        "station": "Santa Barbara Approach",
+        "text": "{cs}, roger, minimum fuel. Cleared to Paso Robles Airport via direct, climb and maintain 6,000."
+      },
+      {
+        "id": "s8",
+        "type": "talk",
+        "to": "Santa Barbara Approach",
+        "situation": "Terrain lies between you and Paso Robles.",
+        "ideal": "Cleared to Paso Robles via direct, climb and maintain 6,000, {cs}.",
+        "elements": [
+          {
+            "kind": "phrase",
+            "any": [
+              "paso robles",
+              "paso"
+            ],
+            "label": "Paso Robles",
+            "weight": "critical",
+            "why": "It is your new clearance limit."
+          },
+          {
+            "kind": "altitude",
+            "value": 6000,
+            "label": "6,000",
+            "weight": "critical",
+            "why": "It keeps you above the ridge."
+          },
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "The controller needs to know the right aircraft has the instruction."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "direct"
+            ],
+            "label": "Direct",
+            "weight": "standard"
+          }
+        ],
+        "hint": "Limit, route, altitude.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-4-7",
+            "title": "Pilot responsibility upon clearance issuance",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+          }
+        ],
+        "state": {
+          "lat": 35.2773,
+          "lon": -120.707,
+          "altFt": 4500,
+          "hdg": 40,
+          "phase": "climb",
+          "ktas": 130
+        },
+        "alternates": [
+          "Cleared direct Paso Robles, 6,000, {cs}."
+        ],
+        "allowShortCallsign": true
+      },
+      {
+        "id": "s9",
+        "type": "decide",
+        "situation": "Halfway there, you are told to expect a 20 minute delay for a disabled aircraft on the runway.",
+        "question": "What now?",
+        "options": [
+          {
+            "text": "Say \"minimum fuel\" again",
+            "correct": false,
+            "why": "It gives you no priority, and you cannot take the delay."
+          },
+          {
+            "text": "Declare an emergency for fuel, and say how many minutes you have left",
+            "correct": true,
+            "why": "If you need priority to land safely, say so plainly."
+          },
+          {
+            "text": "Say nothing and slow down",
+            "correct": false,
+            "why": "The controller cannot help with a problem you keep to yourself."
+          }
+        ],
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "5-5-15",
+            "title": "Minimum fuel advisory",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_5.html"
+          },
+          {
+            "src": "7110.65",
+            "para": "2-1-8",
+            "title": "Minimum fuel",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap2_section_1.html"
+          }
+        ],
+        "state": {
+          "lat": 35.45,
+          "lon": -120.67,
+          "altFt": 6000,
+          "hdg": 20,
+          "phase": "cruise",
+          "ktas": 150
+        }
+      }
+    ],
+    "debrief": [
+      {
+        "point": "Set the time you will leave before you start holding."
+      },
+      {
+        "point": "\"Minimum fuel\" warns that you can accept little or no delay. It does not give priority.",
+        "ref": {
+          "src": "AIM",
+          "para": "5-5-15",
+          "title": "Minimum fuel advisory",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_5.html"
+        }
+      },
+      {
+        "point": "If you need priority, declare an emergency.",
+        "ref": {
+          "src": "7110.65",
+          "para": "2-1-8",
+          "title": "Minimum fuel",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap2_section_1.html"
+        }
+      }
+    ],
+    "refs": [
+      {
+        "src": "AIM",
+        "para": "5-3-8",
+        "title": "Holding",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_3.html"
+      },
+      {
+        "src": "7110.65",
+        "para": "4-6-4",
+        "title": "Holding instructions",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap4_section_6.html"
+      },
+      {
+        "src": "AIM",
+        "para": "5-3-3",
+        "title": "Additional reports",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_3.html"
+      },
+      {
+        "src": "AIM",
+        "para": "5-5-15",
+        "title": "Minimum fuel advisory",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_5.html"
+      },
+      {
+        "src": "7110.65",
+        "para": "2-1-8",
+        "title": "Minimum fuel",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap2_section_1.html"
+      },
+      {
+        "src": "PCG",
+        "para": "MINIMUM FUEL",
+        "title": "MINIMUM FUEL",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-m.html"
+      }
+    ]
+  }
+]

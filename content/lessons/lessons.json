@@ -1,0 +1,3507 @@
+[
+ {
+  "id": "key",
+  "title": "Before you press the key",
+  "summary": "Listen, plan, press, pause, talk.",
+  "level": "private",
+  "aircraft": {
+   "callsign": "Skyhawk 738VT",
+   "short": "Skyhawk 8VT",
+   "type": "Cessna 172S",
+   "icon": "single",
+   "customisable": true
+  },
+  "place": {
+   "airport": "KAPF",
+   "name": "Naples Municipal",
+   "zoom": 13,
+   "chart": "sectional",
+   "state": {
+    "lat": 26.1525,
+    "lon": -81.7797,
+    "altFt": 8,
+    "hdg": 50,
+    "phase": "ramp"
+   }
+  },
+  "cards": [
+   {
+    "type": "idea",
+    "title": "Listen first",
+    "body": "Someone may be mid-conversation. Wait until their exchange is finished, not just until it goes quiet: a question on the air is waiting for its answer.",
+    "hook": "If you just changed frequency, listen for a few seconds before you do anything else.",
+    "ref": {
+     "src": "AIM",
+     "para": "4-2-2",
+     "title": "Radio Technique",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+    }
+   },
+   {
+    "type": "idea",
+    "title": "Know your first words",
+    "body": "Decide what you’re going to say before you press. For a long call, jot it down and read it. Nobody can see the note.",
+    "hook": "Think, then key. Never the other way round.",
+    "ref": {
+     "src": "AIM",
+     "para": "4-2-2",
+     "title": "Radio Technique",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+    }
+   },
+   {
+    "type": "idea",
+    "title": "Press, pause, talk",
+    "body": "The radio needs a moment after you press. Start talking straight away and your callsign loses its front half. Press, take a beat, then speak in your normal voice with the mic close.",
+    "ref": {
+     "src": "AIM",
+     "para": "4-2-2",
+     "title": "Radio Technique",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+    }
+   },
+   {
+    "type": "pick",
+    "title": "You press the key and your mind goes blank. What now?",
+    "options": [
+     {
+      "text": "Let go of the key and start again when you’re ready",
+      "correct": true,
+      "why": "Nothing bad has happened. A held key blocks everyone else, so let go first."
+     },
+     {
+      "text": "Keep holding it while you think",
+      "correct": false,
+      "why": "Nobody else can talk while your key is down."
+     },
+     {
+      "text": "Apologize and explain",
+      "correct": false,
+      "why": "Short is kinder to everyone. Let go, plan it, call again."
+     }
+    ],
+    "ref": {
+     "src": "AIM",
+     "para": "4-2-2",
+     "title": "Radio Technique",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+    }
+   }
+  ],
+  "say": [
+   {
+    "type": "talk",
+    "id": "s1",
+    "to": "Naples Ground",
+    "situation": "You’re parked at Naples and want to know that your radio works. The frequency is quiet.",
+    "ideal": "Naples Ground, {CS}, radio check.",
+    "elements": [
+     {
+      "kind": "facility",
+      "label": "Naples Ground",
+      "weight": "standard",
+      "value": "Naples Ground",
+      "why": "They answer to their own name.",
+      "ref": {
+       "src": "AIM",
+       "para": "4-2-3",
+       "title": "Contact Procedures",
+       "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+      }
+     },
+     {
+      "kind": "callsign",
+      "label": "Your callsign",
+      "weight": "critical",
+      "why": "It tells them who is talking.",
+      "ref": {
+       "src": "AIM",
+       "para": "4-2-4",
+       "title": "Aircraft Call Signs",
+       "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+      }
+     },
+     {
+      "kind": "phrase",
+      "label": "Radio check",
+      "weight": "critical",
+      "any": [
+       "radio check",
+       "how do you hear me",
+       "how do you hear"
+      ],
+      "why": "It’s the reason you called."
+     }
+    ],
+    "hint": "Them, you, what you want.",
+    "refs": [
+     {
+      "src": "AIM",
+      "para": "4-2-3",
+      "title": "Contact Procedures",
+      "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+     }
+    ],
+    "freq": "121.6",
+    "tip": "Press, take a beat, then talk."
+   }
+  ],
+  "refs": [
+   {
+    "src": "AIM",
+    "para": "4-2-2",
+    "title": "Radio Technique",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+   },
+   {
+    "src": "AIM",
+    "para": "4-2-3",
+    "title": "Contact Procedures",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+   }
+  ]
+ },
+ {
+  "id": "shape",
+  "title": "The shape of a call",
+  "summary": "Them, you, where, what you want. Four pieces cover nearly every first call.",
+  "level": "private",
+  "aircraft": {
+   "callsign": "Skyhawk 738VT",
+   "short": "Skyhawk 8VT",
+   "type": "Cessna 172S",
+   "icon": "single",
+   "customisable": true
+  },
+  "place": {
+   "airport": "KAPF",
+   "name": "Naples Municipal",
+   "zoom": 13,
+   "chart": "sectional",
+   "state": {
+    "lat": 26.1525,
+    "lon": -81.7797,
+    "altFt": 8,
+    "hdg": 50,
+    "phase": "ramp"
+   }
+  },
+  "cards": [
+   {
+    "type": "shape",
+    "title": "Four pieces, same order",
+    "body": "Tap each piece to see what it does.",
+    "to": "Naples Ground",
+    "segments": [
+     {
+      "text": "Naples Ground,",
+      "part": "who",
+      "note": "One frequency can serve several stations, so name the one you want."
+     },
+     {
+      "text": "Skyhawk 738VT,",
+      "part": "you",
+      "note": "All of it the first time: type, then every number and letter."
+     },
+     {
+      "text": "at the general aviation ramp,",
+      "part": "where",
+      "note": "They have to find you before they can help you."
+     },
+     {
+      "text": "ready to taxi with information B",
+      "part": "want",
+      "note": "Your request, plus the ATIS letter so they don’t have to read you the weather."
+     }
+    ],
+    "ref": {
+     "src": "AIM",
+     "para": "4-2-3",
+     "title": "Contact Procedures",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+    }
+   },
+   {
+    "type": "idea",
+    "title": "Four words to hold on to",
+    "body": "Them. Me. Where. What. If you freeze, say those four to yourself and fill in the blanks.",
+    "hook": "Them, me, where, what.",
+    "ref": {
+     "src": "AIM",
+     "para": "4-2-3",
+     "title": "Contact Procedures",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+    }
+   },
+   {
+    "type": "order",
+    "title": "Put this one in order",
+    "segments": [
+     {
+      "text": "Naples Tower,",
+      "part": "who"
+     },
+     {
+      "text": "Skyhawk 738VT,",
+      "part": "you"
+     },
+     {
+      "text": "10 miles south, 2,500,",
+      "part": "where"
+     },
+     {
+      "text": "landing, information B",
+      "part": "want"
+     }
+    ],
+    "why": "Same four pieces in the air. “Where” becomes a distance, a direction and an altitude."
+   },
+   {
+    "type": "pick",
+    "title": "Which piece is missing?",
+    "hear": {
+     "station": "You",
+     "text": "Naples Ground, Skyhawk 738VT, ready to taxi with information B"
+    },
+    "options": [
+     {
+      "text": "Where you are",
+      "correct": true,
+      "why": "Ground can’t give you a route without a starting point."
+     },
+     {
+      "text": "Who you’re calling",
+      "correct": false,
+      "why": "It’s there: Naples Ground."
+     },
+     {
+      "text": "What you want",
+      "correct": false,
+      "why": "It’s there: ready to taxi."
+     }
+    ],
+    "ref": {
+     "src": "AIM",
+     "para": "4-2-3",
+     "title": "Contact Procedures",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+    }
+   }
+  ],
+  "say": [
+   {
+    "type": "talk",
+    "id": "s1",
+    "to": "Naples Ground",
+    "situation": "You’re at the general aviation ramp at Naples with information Bravo, ready to taxi.",
+    "ideal": "Naples Ground, {CS}, at the general aviation ramp, ready to taxi with information B.",
+    "elements": [
+     {
+      "kind": "facility",
+      "label": "Who: Naples Ground",
+      "weight": "standard",
+      "value": "Naples Ground",
+      "why": "They answer to their own name.",
+      "ref": {
+       "src": "AIM",
+       "para": "4-2-3",
+       "title": "Contact Procedures",
+       "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+      }
+     },
+     {
+      "kind": "callsign",
+      "label": "Your callsign",
+      "weight": "critical",
+      "why": "It tells them who is talking.",
+      "ref": {
+       "src": "AIM",
+       "para": "4-2-4",
+       "title": "Aircraft Call Signs",
+       "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+      }
+     },
+     {
+      "kind": "phrase",
+      "label": "Where: general aviation ramp",
+      "weight": "critical",
+      "any": [
+       "general aviation ramp",
+       "ramp"
+      ],
+      "why": "They need a starting point.",
+      "ref": {
+       "src": "AIM",
+       "para": "4-2-3",
+       "title": "Contact Procedures",
+       "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+      }
+     },
+     {
+      "kind": "phrase",
+      "label": "What: taxi",
+      "weight": "critical",
+      "any": [
+       "taxi",
+       "ready to taxi",
+       "request taxi"
+      ],
+      "why": "It’s the reason you called.",
+      "ref": {
+       "src": "AIM",
+       "para": "4-2-3",
+       "title": "Contact Procedures",
+       "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+      }
+     },
+     {
+      "kind": "atis",
+      "label": "Information Bravo",
+      "weight": "standard",
+      "value": "B",
+      "why": "It tells them you have the weather.",
+      "ref": {
+       "src": "AIM",
+       "para": "4-2-3",
+       "title": "Contact Procedures",
+       "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+      }
+     }
+    ],
+    "hint": "Them, me, where, what.",
+    "refs": [
+     {
+      "src": "AIM",
+      "para": "4-2-3",
+      "title": "Contact Procedures",
+      "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+     }
+    ],
+    "freq": "121.6"
+   }
+  ],
+  "refs": [
+   {
+    "src": "AIM",
+    "para": "4-2-3",
+    "title": "Contact Procedures",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+   },
+   {
+    "src": "AIM",
+    "para": "4-2-4",
+    "title": "Aircraft Call Signs",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+   }
+  ]
+ },
+ {
+  "id": "numbers",
+  "title": "Saying numbers",
+  "summary": "One digit at a time, except altitudes.",
+  "level": "private",
+  "aircraft": {
+   "callsign": "Skyhawk 738VT",
+   "short": "Skyhawk 8VT",
+   "type": "Cessna 172S",
+   "icon": "single",
+   "customisable": true
+  },
+  "place": {
+   "airport": "KAPF",
+   "name": "Naples Municipal",
+   "zoom": 10.5,
+   "chart": "sectional",
+   "state": {
+    "lat": 26.02,
+    "lon": -81.79,
+    "altFt": 2500,
+    "hdg": 10,
+    "phase": "cruise"
+   }
+  },
+  "cards": [
+   {
+    "type": "idea",
+    "title": "One digit at a time",
+    "body": "Headings, runways, frequencies, codes and altimeter settings are said digit by digit. Runway 23 is “runway two three”. Nine is “niner”, so it can’t be heard as five.",
+    "example": [
+     {
+      "by": "them",
+      "station": "Naples Tower",
+      "text": "Turn left heading 270"
+     }
+    ],
+    "ref": {
+     "src": "AIM",
+     "para": "4-2-8",
+     "title": "Figures",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+    }
+   },
+   {
+    "type": "idea",
+    "title": "Altitudes are the exception",
+    "body": "Say the thousands, then the hundreds: “two thousand five hundred”. From ten thousand up, split the thousands into digits: “one two thousand five hundred”.",
+    "hook": "From 18,000 it changes to flight levels: FL230 is “flight level two three zero”.",
+    "ref": {
+     "src": "AIM",
+     "para": "4-2-9",
+     "title": "Altitudes and Flight Levels",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+    }
+   },
+   {
+    "type": "pick",
+    "title": "How do you say 11,500 feet?",
+    "options": [
+     {
+      "text": "One one thousand five hundred",
+      "correct": true,
+      "why": "The thousands are split into digits, then the hundreds."
+     },
+     {
+      "text": "Eleven thousand five hundred",
+      "correct": false,
+      "why": "“Eleven” is easily misheard on a scratchy radio."
+     },
+     {
+      "text": "One one five hundred",
+      "correct": false,
+      "why": "It leaves out “thousand”, so it could be anything."
+     }
+    ],
+    "ref": {
+     "src": "AIM",
+     "para": "4-2-9",
+     "title": "Altitudes and Flight Levels",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+    }
+   },
+   {
+    "type": "pick",
+    "title": "How do you say heading 090?",
+    "options": [
+     {
+      "text": "Heading zero niner zero",
+      "correct": true,
+      "why": "Always three digits for a heading."
+     },
+     {
+      "text": "Heading ninety",
+      "correct": false,
+      "why": "Headings are said digit by digit."
+     },
+     {
+      "text": "Heading niner zero",
+      "correct": false,
+      "why": "Say the zero in front, or they may wait for the rest."
+     }
+    ],
+    "ref": {
+     "src": "AIM",
+     "para": "4-2-8",
+     "title": "Figures",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+    }
+   }
+  ],
+  "say": [
+   {
+    "type": "talk",
+    "id": "s1",
+    "to": "Naples Tower",
+    "situation": "You’re 10 miles south of Naples at 2,500 feet. You want to land.",
+    "ideal": "Naples Tower, {CS}, 10 miles south, 2,500, landing.",
+    "elements": [
+     {
+      "kind": "facility",
+      "label": "Naples Tower",
+      "weight": "standard",
+      "value": "Naples Tower"
+     },
+     {
+      "kind": "callsign",
+      "label": "Your callsign",
+      "weight": "critical",
+      "why": "It tells them who is talking.",
+      "ref": {
+       "src": "AIM",
+       "para": "4-2-4",
+       "title": "Aircraft Call Signs",
+       "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+      }
+     },
+     {
+      "kind": "number",
+      "label": "10 miles",
+      "weight": "standard",
+      "value": 10,
+      "why": "It tells them how soon you’ll arrive.",
+      "ref": {
+       "src": "AIM",
+       "para": "4-2-3",
+       "title": "Contact Procedures",
+       "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+      }
+     },
+     {
+      "kind": "phrase",
+      "label": "South",
+      "weight": "critical",
+      "any": [
+       "south",
+       "to the south",
+       "south of"
+      ],
+      "why": "It tells them where to look."
+     },
+     {
+      "kind": "altitude",
+      "label": "2,500 feet",
+      "weight": "critical",
+      "value": 2500,
+      "why": "Said as two thousand five hundred.",
+      "ref": {
+       "src": "AIM",
+       "para": "4-2-9",
+       "title": "Altitudes and Flight Levels",
+       "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+      }
+     },
+     {
+      "kind": "phrase",
+      "label": "Landing",
+      "weight": "critical",
+      "any": [
+       "landing",
+       "to land",
+       "full stop",
+       "inbound"
+      ],
+      "why": "It’s the reason you called."
+     }
+    ],
+    "hint": "Them, me, where, what. The altitude is part of where.",
+    "refs": [
+     {
+      "src": "AIM",
+      "para": "4-2-9",
+      "title": "Altitudes and Flight Levels",
+      "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+     }
+    ],
+    "freq": "128.5"
+   }
+  ],
+  "refs": [
+   {
+    "src": "AIM",
+    "para": "4-2-8",
+    "title": "Figures",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+   },
+   {
+    "src": "AIM",
+    "para": "4-2-9",
+    "title": "Altitudes and Flight Levels",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+   }
+  ]
+ },
+ {
+  "id": "callsign",
+  "title": "Your callsign",
+  "summary": "All of it first. Shorten it only after they do.",
+  "level": "private",
+  "aircraft": {
+   "callsign": "Skyhawk 738VT",
+   "short": "Skyhawk 8VT",
+   "type": "Cessna 172S",
+   "icon": "single",
+   "customisable": true
+  },
+  "place": {
+   "airport": "KAPF",
+   "name": "Naples Municipal",
+   "zoom": 13,
+   "chart": "sectional",
+   "state": {
+    "lat": 26.1525,
+    "lon": -81.7797,
+    "altFt": 8,
+    "hdg": 50,
+    "phase": "ramp"
+   }
+  },
+  "cards": [
+   {
+    "type": "idea",
+    "title": "Type, then every character",
+    "body": "On the radio you drop the N and lead with your aircraft: N738VT in a Skyhawk is “Skyhawk seven three eight Victor Tango”.",
+    "ref": {
+     "src": "AIM",
+     "para": "4-2-4",
+     "title": "Aircraft Call Signs",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+    }
+   },
+   {
+    "type": "idea",
+    "title": "They shorten it, then you may",
+    "body": "Once you’re talking, a controller may cut it to your type and the last three characters. After you’ve heard them do it, you can too.",
+    "hook": "They go first.",
+    "example": [
+     {
+      "by": "them",
+      "station": "Naples Ground",
+      "text": "Skyhawk 8VT, hold position"
+     },
+     {
+      "by": "you",
+      "station": "You",
+      "text": "Holding position, Skyhawk 8VT"
+     }
+    ],
+    "ref": {
+     "src": "AIM",
+     "para": "4-2-4",
+     "title": "Aircraft Call Signs",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+    }
+   },
+   {
+    "type": "idea",
+    "title": "Student pilot are magic words",
+    "body": "Add “student pilot” to your first call at each new facility. Controllers will take extra care with you. Pilots with thousands of hours were glad of it once.",
+    "ref": {
+     "src": "AIM",
+     "para": "4-2-4",
+     "title": "Aircraft Call Signs",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+    }
+   },
+   {
+    "type": "pick",
+    "title": "Another aircraft on frequency is Skyhawk 638VT. What do you use?",
+    "options": [
+     {
+      "text": "Your full callsign, every time",
+      "correct": true,
+      "why": "The last three characters are the same for both of you, so the short form fits either."
+     },
+     {
+      "text": "Your last three, once they have used it",
+      "correct": false,
+      "why": "Both aircraft end in 8VT. Someone could take the wrong clearance."
+     },
+     {
+      "text": "Just “Skyhawk”",
+      "correct": false,
+      "why": "That fits half the training fleet."
+     }
+    ],
+    "ref": {
+     "src": "AIM",
+     "para": "4-2-4",
+     "title": "Aircraft Call Signs",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+    }
+   }
+  ],
+  "say": [
+   {
+    "type": "talk",
+    "id": "s1",
+    "to": "Naples Ground",
+    "situation": "It’s your first call at Naples. You’re at the general aviation ramp with information Bravo, ready to taxi. You want them to know you’re a student.",
+    "ideal": "Naples Ground, {CS}, student pilot, at the general aviation ramp, ready to taxi with information B.",
+    "elements": [
+     {
+      "kind": "facility",
+      "label": "Naples Ground",
+      "weight": "standard",
+      "value": "Naples Ground"
+     },
+     {
+      "kind": "callsign",
+      "label": "Your callsign",
+      "weight": "critical",
+      "why": "It tells them who is talking.",
+      "ref": {
+       "src": "AIM",
+       "para": "4-2-4",
+       "title": "Aircraft Call Signs",
+       "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+      }
+     },
+     {
+      "kind": "phrase",
+      "label": "Student pilot",
+      "weight": "critical",
+      "any": [
+       "student pilot",
+       "student"
+      ],
+      "why": "They slow down for you.",
+      "ref": {
+       "src": "AIM",
+       "para": "4-2-4",
+       "title": "Aircraft Call Signs",
+       "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+      }
+     },
+     {
+      "kind": "phrase",
+      "label": "General aviation ramp",
+      "weight": "standard",
+      "any": [
+       "general aviation ramp",
+       "ramp"
+      ]
+     },
+     {
+      "kind": "phrase",
+      "label": "Taxi",
+      "weight": "critical",
+      "any": [
+       "taxi",
+       "ready to taxi"
+      ]
+     },
+     {
+      "kind": "atis",
+      "label": "Information Bravo",
+      "weight": "standard",
+      "value": "B"
+     }
+    ],
+    "hint": "After your callsign, say what you are.",
+    "refs": [
+     {
+      "src": "AIM",
+      "para": "4-2-4",
+      "title": "Aircraft Call Signs",
+      "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+     }
+    ],
+    "freq": "121.6"
+   }
+  ],
+  "refs": [
+   {
+    "src": "AIM",
+    "para": "4-2-4",
+    "title": "Aircraft Call Signs",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+   }
+  ]
+ },
+ {
+  "id": "readback",
+  "title": "What you read back",
+  "summary": "Runways, hold shorts, altitudes and headings. The rest can be short.",
+  "level": "private",
+  "aircraft": {
+   "callsign": "Skyhawk 738VT",
+   "short": "Skyhawk 8VT",
+   "type": "Cessna 172S",
+   "icon": "single",
+   "customisable": true
+  },
+  "place": {
+   "airport": "KAPF",
+   "name": "Naples Municipal",
+   "zoom": 13,
+   "chart": "sectional",
+   "state": {
+    "lat": 26.1525,
+    "lon": -81.7797,
+    "altFt": 8,
+    "hdg": 50,
+    "phase": "ramp"
+   }
+  },
+  "cards": [
+   {
+    "type": "idea",
+    "title": "Two pilots, one runway",
+    "body": "A readback is how a mix-up gets caught before anything moves. The controller listens to yours and compares it with what they said.",
+    "ref": {
+     "src": "AIM",
+     "para": "4-4-7",
+     "title": "Pilot Responsibility upon Clearance Issuance",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+    }
+   },
+   {
+    "type": "idea",
+    "title": "On the ground, four things",
+    "body": "Read back the runway you’re assigned, any clearance to enter a runway, any hold short, and line up and wait. “Roger” isn’t enough for any of them.",
+    "hook": "If it has a runway in it, say it back.",
+    "ref": {
+     "src": "AIM",
+     "para": "4-3-18",
+     "title": "Taxiing",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_3.html"
+    }
+   },
+   {
+    "type": "idea",
+    "title": "In the air, three things",
+    "body": "Altitudes, headings and runways. Give the numbers in the order you heard them, with your callsign.",
+    "example": [
+     {
+      "by": "them",
+      "station": "Naples Tower",
+      "text": "Skyhawk 8VT, turn right heading 090, maintain 2,000"
+     },
+     {
+      "by": "you",
+      "station": "You",
+      "text": "Right heading 090, maintain 2,000, Skyhawk 8VT"
+     }
+    ],
+    "ref": {
+     "src": "AIM",
+     "para": "4-4-7",
+     "title": "Pilot Responsibility upon Clearance Issuance",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+    }
+   },
+   {
+    "type": "pick",
+    "title": "Which readback is right?",
+    "hear": {
+     "station": "Naples Ground",
+     "text": "Skyhawk 738VT, runway 5, taxi via A, hold short of runway 14"
+    },
+    "options": [
+     {
+      "text": "Runway 5 via A, hold short of runway 14, Skyhawk 738VT",
+      "correct": true,
+      "why": "Runway, route, where you stop, and who you are."
+     },
+     {
+      "text": "Roger, taxi via A, Skyhawk 738VT",
+      "correct": false,
+      "why": "The hold short is missing. They will have to ask you for it."
+     },
+     {
+      "text": "Runway 5 via A, hold short of runway 14",
+      "correct": false,
+      "why": "Nearly. Without a callsign they can’t tell who said it."
+     }
+    ],
+    "ref": {
+     "src": "AIM",
+     "para": "4-3-18",
+     "title": "Taxiing",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_3.html"
+    }
+   },
+   {
+    "type": "idea",
+    "title": "A taxi route doesn’t cross runways",
+    "body": "If a runway is in the way, you stop at it until you’re told to cross. Each crossing is its own clearance.",
+    "ref": {
+     "src": "AIM",
+     "para": "4-3-18",
+     "title": "Taxiing",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_3.html"
+    }
+   }
+  ],
+  "say": [
+   {
+    "type": "talk",
+    "id": "s1",
+    "to": "Naples Ground",
+    "situation": "Ground has given you a route. Say back what matters.",
+    "ideal": "Runway 5 via A, hold short of runway 14, {CS}.",
+    "elements": [
+     {
+      "kind": "runway",
+      "label": "Runway 5",
+      "weight": "critical",
+      "value": "5",
+      "why": "It’s the runway you were assigned.",
+      "ref": {
+       "src": "AIM",
+       "para": "4-3-18",
+       "title": "Taxiing",
+       "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_3.html"
+      }
+     },
+     {
+      "kind": "taxiway",
+      "label": "Via Alpha",
+      "weight": "standard",
+      "value": "A"
+     },
+     {
+      "kind": "phrase",
+      "label": "Hold short",
+      "weight": "critical",
+      "any": [
+       "hold short",
+       "holding short",
+       "will hold short"
+      ],
+      "why": "They must hear these words from you.",
+      "ref": {
+       "src": "AIM",
+       "para": "4-3-18",
+       "title": "Taxiing",
+       "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_3.html"
+      }
+     },
+     {
+      "kind": "runway",
+      "label": "Hold short of runway 14",
+      "weight": "critical",
+      "value": "14",
+      "why": "Name the runway you’re stopping for.",
+      "ref": {
+       "src": "AIM",
+       "para": "4-3-18",
+       "title": "Taxiing",
+       "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_3.html"
+      }
+     },
+     {
+      "kind": "callsign",
+      "label": "Your callsign",
+      "weight": "critical",
+      "why": "It tells them who is talking.",
+      "ref": {
+       "src": "AIM",
+       "para": "4-2-4",
+       "title": "Aircraft Call Signs",
+       "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+      }
+     }
+    ],
+    "hint": "Runway, route, where you stop, who you are.",
+    "refs": [
+     {
+      "src": "AIM",
+      "para": "4-3-18",
+      "title": "Taxiing",
+      "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_3.html"
+     }
+    ],
+    "hear": [
+     {
+      "role": "ground",
+      "station": "Naples Ground",
+      "text": "{CS}, Naples Ground, runway 5, taxi via A, hold short of runway 14."
+     }
+    ],
+    "freq": "121.6"
+   },
+   {
+    "type": "talk",
+    "id": "s2",
+    "to": "Naples Ground",
+    "situation": "You’re stopped at the hold short line for runway 14.",
+    "ideal": "Cross runway 14, {CS}.",
+    "elements": [
+     {
+      "kind": "phrase",
+      "label": "Cross",
+      "weight": "critical",
+      "any": [
+       "cross",
+       "crossing",
+       "cleared to cross"
+      ],
+      "why": "It’s a clearance to enter a runway.",
+      "ref": {
+       "src": "AIM",
+       "para": "4-3-18",
+       "title": "Taxiing",
+       "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_3.html"
+      }
+     },
+     {
+      "kind": "runway",
+      "label": "Runway 14",
+      "weight": "critical",
+      "value": "14",
+      "why": "Say which one.",
+      "ref": {
+       "src": "AIM",
+       "para": "4-3-18",
+       "title": "Taxiing",
+       "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_3.html"
+      }
+     },
+     {
+      "kind": "callsign",
+      "label": "Your callsign",
+      "weight": "critical",
+      "why": "It tells them who is talking.",
+      "ref": {
+       "src": "AIM",
+       "para": "4-2-4",
+       "title": "Aircraft Call Signs",
+       "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+      }
+     }
+    ],
+    "hint": "What you may do, which runway, who you are.",
+    "refs": [
+     {
+      "src": "AIM",
+      "para": "4-3-18",
+      "title": "Taxiing",
+      "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_3.html"
+     }
+    ],
+    "hear": [
+     {
+      "role": "ground",
+      "station": "Naples Ground",
+      "text": "{CS}, cross runway 14."
+     }
+    ],
+    "freq": "121.6"
+   }
+  ],
+  "refs": [
+   {
+    "src": "AIM",
+    "para": "4-3-18",
+    "title": "Taxiing",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_3.html"
+   },
+   {
+    "src": "AIM",
+    "para": "4-4-7",
+    "title": "Pilot Responsibility upon Clearance Issuance",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+   }
+  ]
+ },
+ {
+  "id": "ctaf",
+  "title": "Talking when there’s no tower",
+  "summary": "You’re not asking permission. You’re telling other pilots where to look.",
+  "level": "private",
+  "aircraft": {
+   "callsign": "Skyhawk 738VT",
+   "short": "Skyhawk 8VT",
+   "type": "Cessna 172S",
+   "icon": "single",
+   "customisable": true
+  },
+  "place": {
+   "airport": "X01",
+   "name": "Everglades Airpark",
+   "zoom": 11,
+   "chart": "sectional",
+   "state": {
+    "lat": 26.0,
+    "lon": -81.35,
+    "altFt": 2500,
+    "hdg": 190,
+    "phase": "cruise"
+   }
+  },
+  "cards": [
+   {
+    "type": "idea",
+    "title": "Nobody will answer",
+    "body": "With no tower, you announce yourself to anyone listening. Silence is normal. It doesn’t mean the pattern is empty.",
+    "ref": {
+     "src": "AIM",
+     "para": "4-1-9",
+     "title": "Traffic Advisory Practices at Airports Without Operating Control Towers",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_1.html"
+    }
+   },
+   {
+    "type": "shape",
+    "title": "The airport’s name goes at both ends",
+    "body": "Tap each piece.",
+    "to": "Everglades traffic",
+    "segments": [
+     {
+      "text": "Everglades traffic,",
+      "part": "who",
+      "note": "Everyone at Everglades. Other airports may share the frequency, so the name comes first."
+     },
+     {
+      "text": "Skyhawk 738VT,",
+      "part": "you",
+      "note": "Your type also tells them what to look for."
+     },
+     {
+      "text": "10 miles north, 2,500,",
+      "part": "where",
+      "note": "Distance, direction, altitude."
+     },
+     {
+      "text": "inbound runway 15,",
+      "part": "want",
+      "note": "What you’re going to do, with the runway number."
+     },
+     {
+      "text": "Everglades",
+      "part": "who",
+      "note": "The name again, for anyone who missed the start."
+     }
+    ],
+    "ref": {
+     "src": "AIM",
+     "para": "4-1-9",
+     "title": "Traffic Advisory Practices at Airports Without Operating Control Towers",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_1.html"
+    }
+   },
+   {
+    "type": "idea",
+    "title": "When to talk",
+    "body": "Listen and announce from about 10 miles out. Then entering downwind, turning base, turning final, and once you’re clear of the runway. On the way out: before you taxi and before you take the runway.",
+    "hook": "New leg, new call.",
+    "ref": {
+     "src": "AIM",
+     "para": "4-1-9",
+     "title": "Traffic Advisory Practices at Airports Without Operating Control Towers",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_1.html"
+    }
+   },
+   {
+    "type": "pick",
+    "title": "Which one should you leave out?",
+    "options": [
+     {
+      "text": "“Any traffic in the area, please advise”",
+      "correct": true,
+      "why": "The AIM asks pilots not to use it. Listen first, then say where you are."
+     },
+     {
+      "text": "“Turning left base, runway 15”",
+      "correct": false,
+      "why": "That one is useful. It tells everyone exactly where to look."
+     },
+     {
+      "text": "“Clear of runway 15”",
+      "correct": false,
+      "why": "It tells the next pilot the runway is free."
+     }
+    ],
+    "ref": {
+     "src": "AIM",
+     "para": "4-1-9",
+     "title": "Traffic Advisory Practices at Airports Without Operating Control Towers",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_1.html"
+    }
+   }
+  ],
+  "say": [
+   {
+    "type": "talk",
+    "id": "s1",
+    "to": "Everglades Traffic",
+    "situation": "You’re 10 miles north of Everglades at 2,500 feet, inbound for runway 15.",
+    "ideal": "Everglades traffic, {CS}, 10 miles north, 2,500, inbound runway 15, Everglades.",
+    "elements": [
+     {
+      "kind": "facility",
+      "label": "Everglades traffic",
+      "weight": "critical",
+      "value": "Everglades Traffic",
+      "why": "Other airports share the frequency.",
+      "ref": {
+       "src": "AIM",
+       "para": "4-1-9",
+       "title": "Traffic Advisory Practices at Airports Without Operating Control Towers",
+       "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_1.html"
+      }
+     },
+     {
+      "kind": "callsign",
+      "label": "Your callsign",
+      "weight": "critical",
+      "why": "It tells them who is talking.",
+      "ref": {
+       "src": "AIM",
+       "para": "4-2-4",
+       "title": "Aircraft Call Signs",
+       "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+      }
+     },
+     {
+      "kind": "number",
+      "label": "10 miles",
+      "weight": "standard",
+      "value": 10
+     },
+     {
+      "kind": "phrase",
+      "label": "North",
+      "weight": "critical",
+      "any": [
+       "north",
+       "to the north",
+       "north of"
+      ],
+      "why": "It tells them where to look."
+     },
+     {
+      "kind": "altitude",
+      "label": "2,500 feet",
+      "weight": "standard",
+      "value": 2500,
+      "why": "It narrows down where to look."
+     },
+     {
+      "kind": "runway",
+      "label": "Runway 15",
+      "weight": "critical",
+      "value": "15",
+      "why": "Say the number, never “the active”.",
+      "ref": {
+       "src": "AIM",
+       "para": "4-1-9",
+       "title": "Traffic Advisory Practices at Airports Without Operating Control Towers",
+       "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_1.html"
+      }
+     }
+    ],
+    "hint": "Them, me, where, what, them again.",
+    "refs": [
+     {
+      "src": "AIM",
+      "para": "4-1-9",
+      "title": "Traffic Advisory Practices at Airports Without Operating Control Towers",
+      "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_1.html"
+     }
+    ]
+   },
+   {
+    "type": "talk",
+    "id": "s2",
+    "to": "Everglades Traffic",
+    "situation": "You’re entering the left downwind for runway 15.",
+    "ideal": "Everglades traffic, {CS}, entering left downwind runway 15, Everglades.",
+    "elements": [
+     {
+      "kind": "facility",
+      "label": "Everglades traffic",
+      "weight": "critical",
+      "value": "Everglades Traffic",
+      "ref": {
+       "src": "AIM",
+       "para": "4-1-9",
+       "title": "Traffic Advisory Practices at Airports Without Operating Control Towers",
+       "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_1.html"
+      }
+     },
+     {
+      "kind": "callsign",
+      "label": "Your callsign",
+      "weight": "critical",
+      "why": "It tells them who is talking.",
+      "ref": {
+       "src": "AIM",
+       "para": "4-2-4",
+       "title": "Aircraft Call Signs",
+       "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+      }
+     },
+     {
+      "kind": "phrase",
+      "label": "Left downwind",
+      "weight": "critical",
+      "any": [
+       "left downwind",
+       "entering left downwind",
+       "left hand downwind"
+      ],
+      "why": "It’s where to look for you.",
+      "ref": {
+       "src": "AIM",
+       "para": "4-1-9",
+       "title": "Traffic Advisory Practices at Airports Without Operating Control Towers",
+       "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_1.html"
+      }
+     },
+     {
+      "kind": "runway",
+      "label": "Runway 15",
+      "weight": "critical",
+      "value": "15",
+      "ref": {
+       "src": "AIM",
+       "para": "4-1-9",
+       "title": "Traffic Advisory Practices at Airports Without Operating Control Towers",
+       "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_1.html"
+      }
+     }
+    ],
+    "hint": "New leg, new call.",
+    "refs": [
+     {
+      "src": "AIM",
+      "para": "4-1-9",
+      "title": "Traffic Advisory Practices at Airports Without Operating Control Towers",
+      "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_1.html"
+     }
+    ]
+   }
+  ],
+  "refs": [
+   {
+    "src": "AIM",
+    "para": "4-1-9",
+    "title": "Traffic Advisory Practices at Airports Without Operating Control Towers",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_1.html"
+   }
+  ]
+ },
+ {
+  "id": "class-d",
+  "title": "Calling a tower from the air",
+  "summary": "Your callsign in their reply is what lets you in.",
+  "level": "private",
+  "aircraft": {
+   "callsign": "Skyhawk 738VT",
+   "short": "Skyhawk 8VT",
+   "type": "Cessna 172S",
+   "icon": "single",
+   "customisable": true
+  },
+  "place": {
+   "airport": "KAPF",
+   "name": "Naples Municipal",
+   "zoom": 9.8,
+   "chart": "sectional",
+   "state": {
+    "lat": 25.99,
+    "lon": -81.79,
+    "altFt": 2500,
+    "hdg": 5,
+    "phase": "cruise"
+   }
+  },
+  "cards": [
+   {
+    "type": "idea",
+    "title": "Talk before you cross the line",
+    "body": "Class D needs two-way radio contact before you enter. Call early enough that you can turn away if nobody answers.",
+    "ref": {
+     "src": "AIM",
+     "para": "3-2-5",
+     "title": "Class D Airspace",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap3_section_2.html"
+    }
+   },
+   {
+    "type": "idea",
+    "title": "Listen for your callsign",
+    "body": "If they say your callsign, you’re in contact and you may enter, even if the rest is “stand by”. If they say “aircraft calling”, stay outside.",
+    "hook": "They say your name, you’re in the game.",
+    "example": [
+     {
+      "by": "them",
+      "station": "Naples Tower",
+      "text": "Skyhawk 738VT, stand by"
+     }
+    ],
+    "ref": {
+     "src": "AIM",
+     "para": "3-2-5",
+     "title": "Class D Airspace",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap3_section_2.html"
+    }
+   },
+   {
+    "type": "pick",
+    "title": "May you enter?",
+    "situation": "You’re 5 miles from Naples and have just called.",
+    "hear": {
+     "station": "Naples Tower",
+     "text": "Aircraft calling Naples Tower, stand by"
+    },
+    "options": [
+     {
+      "text": "No. They didn’t say your callsign",
+      "correct": true,
+      "why": "Turn or circle outside until they answer you by name."
+     },
+     {
+      "text": "Yes, they answered",
+      "correct": false,
+      "why": "They answered someone. It has to be your callsign."
+     },
+     {
+      "text": "Yes, but only slowly",
+      "correct": false,
+      "why": "Speed has nothing to do with it."
+     }
+    ],
+    "ref": {
+     "src": "AIM",
+     "para": "3-2-5",
+     "title": "Class D Airspace",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap3_section_2.html"
+    }
+   },
+   {
+    "type": "pick",
+    "title": "And now?",
+    "hear": {
+     "station": "Naples Tower",
+     "text": "Skyhawk 738VT, remain outside the Class D and stand by"
+    },
+    "options": [
+     {
+      "text": "No. Remain outside always wins",
+      "correct": true,
+      "why": "Your callsign was said, but so was an instruction to stay out."
+     },
+     {
+      "text": "Yes, they said my callsign",
+      "correct": false,
+      "why": "Not when it comes with an instruction to stay out."
+     }
+    ],
+    "ref": {
+     "src": "AIM",
+     "para": "3-2-5",
+     "title": "Class D Airspace",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap3_section_2.html"
+    }
+   }
+  ],
+  "say": [
+   {
+    "type": "talk",
+    "id": "s1",
+    "to": "Naples Tower",
+    "situation": "You’re 10 miles south of Naples at 2,500 feet with information Bravo. You want to land.",
+    "ideal": "Naples Tower, {CS}, 10 miles south, 2,500, landing with information B.",
+    "elements": [
+     {
+      "kind": "facility",
+      "label": "Naples Tower",
+      "weight": "standard",
+      "value": "Naples Tower"
+     },
+     {
+      "kind": "callsign",
+      "label": "Your callsign",
+      "weight": "critical",
+      "why": "It tells them who is talking.",
+      "ref": {
+       "src": "AIM",
+       "para": "4-2-4",
+       "title": "Aircraft Call Signs",
+       "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+      }
+     },
+     {
+      "kind": "number",
+      "label": "10 miles",
+      "weight": "standard",
+      "value": 10
+     },
+     {
+      "kind": "phrase",
+      "label": "South",
+      "weight": "critical",
+      "any": [
+       "south",
+       "to the south",
+       "south of"
+      ],
+      "why": "They have to find you.",
+      "ref": {
+       "src": "AIM",
+       "para": "3-2-5",
+       "title": "Class D Airspace",
+       "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap3_section_2.html"
+      }
+     },
+     {
+      "kind": "altitude",
+      "label": "2,500 feet",
+      "weight": "standard",
+      "value": 2500
+     },
+     {
+      "kind": "phrase",
+      "label": "Landing",
+      "weight": "critical",
+      "any": [
+       "landing",
+       "to land",
+       "full stop",
+       "inbound"
+      ],
+      "why": "They need your destination.",
+      "ref": {
+       "src": "AIM",
+       "para": "3-2-5",
+       "title": "Class D Airspace",
+       "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap3_section_2.html"
+      }
+     },
+     {
+      "kind": "atis",
+      "label": "Information Bravo",
+      "weight": "standard",
+      "value": "B"
+     }
+    ],
+    "hint": "Them, me, where, what.",
+    "refs": [
+     {
+      "src": "AIM",
+      "para": "3-2-5",
+      "title": "Class D Airspace",
+      "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap3_section_2.html"
+     }
+    ],
+    "freq": "128.5"
+   },
+   {
+    "type": "talk",
+    "id": "s2",
+    "to": "Naples Tower",
+    "situation": "They’ve told you how to join.",
+    "ideal": "Left base runway 5, report 3 miles, {CS}.",
+    "elements": [
+     {
+      "kind": "phrase",
+      "label": "Left base",
+      "weight": "critical",
+      "any": [
+       "left base"
+      ],
+      "why": "It’s how you join."
+     },
+     {
+      "kind": "runway",
+      "label": "Runway 5",
+      "weight": "critical",
+      "value": "5",
+      "why": "Always say the runway back.",
+      "ref": {
+       "src": "AIM",
+       "para": "4-4-7",
+       "title": "Pilot Responsibility upon Clearance Issuance",
+       "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+      }
+     },
+     {
+      "kind": "phrase",
+      "label": "Report",
+      "weight": "standard",
+      "any": [
+       "report",
+       "will report",
+       "call you"
+      ]
+     },
+     {
+      "kind": "number",
+      "label": "3 miles",
+      "weight": "standard",
+      "value": 3
+     },
+     {
+      "kind": "callsign",
+      "label": "Your callsign",
+      "weight": "critical",
+      "why": "It tells them who is talking.",
+      "ref": {
+       "src": "AIM",
+       "para": "4-2-4",
+       "title": "Aircraft Call Signs",
+       "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+      }
+     }
+    ],
+    "hint": "How you join, the runway, what they want to hear next.",
+    "refs": [
+     {
+      "src": "AIM",
+      "para": "4-4-7",
+      "title": "Pilot Responsibility upon Clearance Issuance",
+      "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+     }
+    ],
+    "hear": [
+     {
+      "role": "tower",
+      "station": "Naples Tower",
+      "text": "{CS}, Naples Tower, make left base runway 5, report 3 miles."
+     }
+    ],
+    "freq": "128.5"
+   }
+  ],
+  "refs": [
+   {
+    "src": "AIM",
+    "para": "3-2-5",
+    "title": "Class D Airspace",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap3_section_2.html"
+   },
+   {
+    "src": "AIM",
+    "para": "4-4-7",
+    "title": "Pilot Responsibility upon Clearance Issuance",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+   }
+  ]
+ },
+ {
+  "id": "stuck",
+  "title": "When you didn’t catch it",
+  "summary": "Three ways out of trouble: say again, unable, and a plain-English question.",
+  "level": "private",
+  "aircraft": {
+   "callsign": "Skyhawk 738VT",
+   "short": "Skyhawk 8VT",
+   "type": "Cessna 172S",
+   "icon": "single",
+   "customisable": true
+  },
+  "place": {
+   "airport": "KAPF",
+   "name": "Naples Municipal",
+   "zoom": 13,
+   "chart": "sectional",
+   "state": {
+    "lat": 26.1525,
+    "lon": -81.7797,
+    "altFt": 8,
+    "hdg": 50,
+    "phase": "ramp"
+   }
+  },
+  "cards": [
+   {
+    "type": "idea",
+    "title": "Say again",
+    "body": "You missed it, or part of it. Ask for the part you need: “say again the altitude”. It’s an ordinary thing to say and controllers hear it all day.",
+    "hook": "Never read back a guess.",
+    "example": [
+     {
+      "by": "you",
+      "station": "You",
+      "text": "Say again the hold short, Skyhawk 738VT"
+     }
+    ],
+    "ref": {
+     "src": "PCG",
+     "para": "S",
+     "title": "Say again",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-s.html"
+    }
+   },
+   {
+    "type": "idea",
+    "title": "Speak slower",
+    "body": "If it came too fast to copy, those are the words. They will give it to you in pieces.",
+    "ref": {
+     "src": "PCG",
+     "para": "S",
+     "title": "Speak slower",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-s.html"
+    }
+   },
+   {
+    "type": "idea",
+    "title": "Unable",
+    "body": "You heard it and you can’t do it safely. Say so straight away and add what you can do. The decision is yours.",
+    "example": [
+     {
+      "by": "you",
+      "station": "You",
+      "text": "Unable, Skyhawk 738VT, I need the longer runway"
+     }
+    ],
+    "ref": {
+     "src": "PCG",
+     "para": "U",
+     "title": "Unable",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-u.html"
+    }
+   },
+   {
+    "type": "pick",
+    "title": "Ground gives you a long taxi route and you lost it after “Alpha”. You say",
+    "options": [
+     {
+      "text": "Say again after A, Skyhawk 738VT",
+      "correct": true,
+      "why": "You kept the part you had and asked for the rest."
+     },
+     {
+      "text": "Roger, Skyhawk 738VT",
+      "correct": false,
+      "why": "Roger says you received all of it."
+     },
+     {
+      "text": "Nothing, and follow the aircraft in front",
+      "correct": false,
+      "why": "They may be going somewhere else."
+     }
+    ],
+    "ref": {
+     "src": "PCG",
+     "para": "S",
+     "title": "Say again",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-s.html"
+    }
+   },
+   {
+    "type": "idea",
+    "title": "Lost on the ground?",
+    "body": "Ask for progressive taxi. They talk you through one turn at a time.",
+    "ref": {
+     "src": "AIM",
+     "para": "4-3-18",
+     "title": "Taxiing",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_3.html"
+    }
+   }
+  ],
+  "say": [
+   {
+    "type": "talk",
+    "id": "s1",
+    "to": "Naples Ground",
+    "situation": "You heard your callsign and the runway. The rest went by too fast.",
+    "ideal": "Say again the taxi route, {CS}.",
+    "elements": [
+     {
+      "kind": "phrase",
+      "label": "Say again",
+      "weight": "critical",
+      "any": [
+       "say again",
+       "repeat",
+       "say that again"
+      ],
+      "why": "It gets you the clearance you missed.",
+      "ref": {
+       "src": "PCG",
+       "para": "S",
+       "title": "Say again",
+       "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-s.html"
+      }
+     },
+     {
+      "kind": "callsign",
+      "label": "Your callsign",
+      "weight": "critical",
+      "why": "It tells them who is talking.",
+      "ref": {
+       "src": "AIM",
+       "para": "4-2-4",
+       "title": "Aircraft Call Signs",
+       "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+      }
+     }
+    ],
+    "hint": "Ask for the part you missed, then who you are.",
+    "refs": [
+     {
+      "src": "PCG",
+      "para": "S",
+      "title": "Say again",
+      "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-s.html"
+     }
+    ],
+    "hear": [
+     {
+      "role": "ground",
+      "station": "Naples Ground",
+      "text": "{CS}, runway 5, taxi via A, D, hold short of runway 14."
+     }
+    ],
+    "freq": "121.6",
+    "alternates": [
+     "Say again, {CS}.",
+     "{CS}, say again after runway 5."
+    ]
+   },
+   {
+    "type": "talk",
+    "id": "s2",
+    "to": "Naples Ground",
+    "situation": "You’re new here and don’t know the taxiways. You want to be talked to the runway.",
+    "ideal": "Naples Ground, {CS}, unfamiliar, request progressive taxi.",
+    "elements": [
+     {
+      "kind": "callsign",
+      "label": "Your callsign",
+      "weight": "critical",
+      "why": "It tells them who is talking.",
+      "ref": {
+       "src": "AIM",
+       "para": "4-2-4",
+       "title": "Aircraft Call Signs",
+       "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+      }
+     },
+     {
+      "kind": "phrase",
+      "label": "Progressive taxi",
+      "weight": "critical",
+      "any": [
+       "progressive",
+       "progressive taxi"
+      ],
+      "why": "These are the words for step-by-step directions.",
+      "ref": {
+       "src": "AIM",
+       "para": "4-3-18",
+       "title": "Taxiing",
+       "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_3.html"
+      }
+     },
+     {
+      "kind": "phrase",
+      "label": "Unfamiliar",
+      "weight": "nice",
+      "any": [
+       "unfamiliar",
+       "not familiar"
+      ]
+     }
+    ],
+    "hint": "Tell them you’re new, then ask for directions one turn at a time.",
+    "refs": [
+     {
+      "src": "AIM",
+      "para": "4-3-18",
+      "title": "Taxiing",
+      "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_3.html"
+     }
+    ],
+    "freq": "121.6"
+   }
+  ],
+  "refs": [
+   {
+    "src": "PCG",
+    "para": "S",
+    "title": "Say again",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-s.html"
+   },
+   {
+    "src": "PCG",
+    "para": "U",
+    "title": "Unable",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-u.html"
+   },
+   {
+    "src": "AIM",
+    "para": "4-3-18",
+    "title": "Taxiing",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_3.html"
+   }
+  ]
+ },
+ {
+  "id": "traffic",
+  "title": "Answering a traffic call",
+  "summary": "You see it, or you don’t. Two standard answers.",
+  "level": "private",
+  "aircraft": {
+   "callsign": "Skyhawk 738VT",
+   "short": "Skyhawk 8VT",
+   "type": "Cessna 172S",
+   "icon": "single",
+   "customisable": true
+  },
+  "place": {
+   "airport": "KAPF",
+   "name": "Naples Municipal",
+   "zoom": 11,
+   "chart": "sectional",
+   "state": {
+    "lat": 26.08,
+    "lon": -81.74,
+    "altFt": 1500,
+    "hdg": 330,
+    "phase": "cruise"
+   }
+  },
+  "cards": [
+   {
+    "type": "idea",
+    "title": "Read it like a clock",
+    "body": "Twelve o’clock is straight ahead, three is off your right wing. “Two o’clock, three miles” means look forward and right.",
+    "hook": "Point your hand at the clock position before you answer.",
+    "example": [
+     {
+      "by": "them",
+      "station": "Naples Tower",
+      "text": "Skyhawk 8VT, traffic, 2 o’clock, 3 miles, northbound, 1,500"
+     }
+    ]
+   },
+   {
+    "type": "idea",
+    "title": "In sight, or negative contact",
+    "body": "“Traffic in sight” means your own eyes are on it. A target on a screen doesn’t count. Otherwise: “negative contact”.",
+    "ref": {
+     "src": "PCG",
+     "para": "N",
+     "title": "Negative contact",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-n.html"
+    }
+   },
+   {
+    "type": "idea",
+    "title": "Looking is a promise",
+    "body": "“Looking for traffic” is fine to start with. Then finish it: in sight, or negative contact.",
+    "ref": {
+     "src": "AIM",
+     "para": "5-5-10",
+     "title": "Traffic Advisories (Traffic Information)",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_5.html"
+    }
+   },
+   {
+    "type": "pick",
+    "title": "You see it on your tablet but not out of the window. You say",
+    "options": [
+     {
+      "text": "Negative contact",
+      "correct": true,
+      "why": "It means you don’t see it yourself. Keep looking."
+     },
+     {
+      "text": "Traffic in sight",
+      "correct": false,
+      "why": "They may tell you to follow it or stay clear of it by eye."
+     },
+     {
+      "text": "Got him on the screen",
+      "correct": false,
+      "why": "It isn’t standard, and it doesn’t tell them what they need to know."
+     }
+    ],
+    "ref": {
+     "src": "PCG",
+     "para": "N",
+     "title": "Negative contact",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-n.html"
+    }
+   }
+  ],
+  "say": [
+   {
+    "type": "talk",
+    "id": "s1",
+    "to": "Naples Tower",
+    "situation": "You look right of the nose and see nothing yet.",
+    "ideal": "Negative contact, {cs}.",
+    "elements": [
+     {
+      "kind": "phrase",
+      "label": "Negative contact",
+      "weight": "critical",
+      "any": [
+       "negative contact",
+       "looking for traffic",
+       "looking"
+      ],
+      "why": "They need to know you don’t see it.",
+      "ref": {
+       "src": "PCG",
+       "para": "N",
+       "title": "Negative contact",
+       "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-n.html"
+      }
+     },
+     {
+      "kind": "callsign",
+      "label": "Your callsign",
+      "weight": "critical",
+      "why": "It tells them who is talking.",
+      "ref": {
+       "src": "AIM",
+       "para": "4-2-4",
+       "title": "Aircraft Call Signs",
+       "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+      }
+     }
+    ],
+    "hint": "Two words, then who you are.",
+    "refs": [
+     {
+      "src": "PCG",
+      "para": "N",
+      "title": "Negative contact",
+      "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-n.html"
+     }
+    ],
+    "hear": [
+     {
+      "role": "tower",
+      "station": "Naples Tower",
+      "text": "{cs}, traffic, 2 o’clock, 3 miles, northbound, 1,500."
+     }
+    ],
+    "freq": "128.5",
+    "allowShortCallsign": true,
+    "alternates": [
+     "Looking for traffic, {cs}."
+    ]
+   },
+   {
+    "type": "talk",
+    "id": "s2",
+    "to": "Naples Tower",
+    "situation": "There it is, a white high-wing, passing behind you.",
+    "ideal": "Traffic in sight, {cs}.",
+    "elements": [
+     {
+      "kind": "phrase",
+      "label": "Traffic in sight",
+      "weight": "critical",
+      "any": [
+       "traffic in sight",
+       "in sight",
+       "have the traffic"
+      ],
+      "why": "Now they can use it.",
+      "ref": {
+       "src": "PCG",
+       "para": "T",
+       "title": "Traffic in sight",
+       "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-t.html"
+      }
+     },
+     {
+      "kind": "callsign",
+      "label": "Your callsign",
+      "weight": "critical",
+      "why": "It tells them who is talking.",
+      "ref": {
+       "src": "AIM",
+       "para": "4-2-4",
+       "title": "Aircraft Call Signs",
+       "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+      }
+     }
+    ],
+    "hint": "You promised to follow up.",
+    "refs": [
+     {
+      "src": "PCG",
+      "para": "T",
+      "title": "Traffic in sight",
+      "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-t.html"
+     }
+    ],
+    "freq": "128.5",
+    "allowShortCallsign": true
+   }
+  ],
+  "refs": [
+   {
+    "src": "PCG",
+    "para": "N",
+    "title": "Negative contact",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-n.html"
+   },
+   {
+    "src": "PCG",
+    "para": "T",
+    "title": "Traffic in sight",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-t.html"
+   }
+  ]
+ },
+ {
+  "id": "emergency",
+  "title": "Asking for help",
+  "summary": "Say the word three times, then who, what, where. Fly first.",
+  "level": "private",
+  "aircraft": {
+   "callsign": "Skyhawk 738VT",
+   "short": "Skyhawk 8VT",
+   "type": "Cessna 172S",
+   "icon": "single",
+   "customisable": true
+  },
+  "place": {
+   "airport": "KAPF",
+   "name": "Naples Municipal",
+   "zoom": 10,
+   "chart": "sectional",
+   "state": {
+    "lat": 26.2,
+    "lon": -81.6,
+    "altFt": 3500,
+    "hdg": 250,
+    "phase": "cruise"
+   }
+  },
+  "cards": [
+   {
+    "type": "idea",
+    "title": "Two words",
+    "body": "Mayday: serious, immediate danger. Pan-pan: a real problem that isn’t that yet. Say it three times and everyone else goes quiet for you.",
+    "hook": "Not sure which? Use Mayday. You can cancel it later.",
+    "ref": {
+     "src": "AIM",
+     "para": "6-3-1",
+     "title": "Distress and Urgency Communications",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap6_section_3.html"
+    }
+   },
+   {
+    "type": "idea",
+    "title": "Fly, then talk",
+    "body": "Hold the best glide or keep the aircraft level first. The call can wait ten seconds. The aircraft can’t.",
+    "ref": {
+     "src": "AIM",
+     "para": "6-3-2",
+     "title": "Obtaining Emergency Assistance",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap6_section_3.html"
+    }
+   },
+   {
+    "type": "shape",
+    "title": "What goes in it",
+    "body": "As much as you have time for. Tap each piece.",
+    "to": "Naples Tower",
+    "segments": [
+     {
+      "text": "Mayday, mayday, mayday,",
+      "part": "what",
+      "note": "Clears the frequency and gets every controller’s attention."
+     },
+     {
+      "text": "Naples Tower, Skyhawk 738VT,",
+      "part": "you",
+      "note": "Whoever you’re already talking to. No need to change frequency."
+     },
+     {
+      "text": "engine failure,",
+      "part": "what",
+      "note": "What’s wrong, in two words."
+     },
+     {
+      "text": "landing in a field,",
+      "part": "want",
+      "note": "What you’re going to do."
+     },
+     {
+      "text": "5 miles east of Naples, 1,500,",
+      "part": "where",
+      "note": "Where to send people."
+     },
+     {
+      "text": "2 on board",
+      "part": "info",
+      "note": "How many to look for."
+     }
+    ],
+    "ref": {
+     "src": "AIM",
+     "para": "6-3-2",
+     "title": "Obtaining Emergency Assistance",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap6_section_3.html"
+    }
+   },
+   {
+    "type": "pick",
+    "title": "The engine is rough but still running, and you want to go straight back. You say",
+    "options": [
+     {
+      "text": "Pan-pan, three times",
+      "correct": true,
+      "why": "Urgent, but not yet in immediate danger. If it gets worse, change it to Mayday."
+     },
+     {
+      "text": "Nothing, until it stops",
+      "correct": false,
+      "why": "Help takes time to arrange. Ask while you still have options."
+     },
+     {
+      "text": "We have a bit of a problem here",
+      "correct": false,
+      "why": "They have to guess how bad it is. Name it."
+     }
+    ],
+    "ref": {
+     "src": "AIM",
+     "para": "6-3-1",
+     "title": "Distress and Urgency Communications",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap6_section_3.html"
+    }
+   }
+  ],
+  "say": [
+   {
+    "type": "talk",
+    "id": "s1",
+    "to": "Naples Tower",
+    "situation": "The engine has quit 5 miles east of Naples at 1,500 feet. You’ve picked a field to land in. There are 2 of you.",
+    "ideal": "Mayday, mayday, mayday, Naples Tower, {CS}, engine failure, landing in a field 5 miles east of Naples, 1,500, 2 on board.",
+    "elements": [
+     {
+      "kind": "phrase",
+      "label": "Mayday",
+      "weight": "critical",
+      "any": [
+       "mayday"
+      ],
+      "why": "It clears the frequency for you.",
+      "ref": {
+       "src": "AIM",
+       "para": "6-3-1",
+       "title": "Distress and Urgency Communications",
+       "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap6_section_3.html"
+      }
+     },
+     {
+      "kind": "callsign",
+      "label": "Your callsign",
+      "weight": "critical",
+      "why": "It tells them who is talking.",
+      "ref": {
+       "src": "AIM",
+       "para": "4-2-4",
+       "title": "Aircraft Call Signs",
+       "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+      }
+     },
+     {
+      "kind": "phrase",
+      "label": "Engine failure",
+      "weight": "critical",
+      "any": [
+       "engine failure",
+       "lost my engine",
+       "engine out",
+       "lost engine",
+       "engine quit"
+      ],
+      "why": "What’s wrong.",
+      "ref": {
+       "src": "AIM",
+       "para": "6-3-2",
+       "title": "Obtaining Emergency Assistance",
+       "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap6_section_3.html"
+      }
+     },
+     {
+      "kind": "number",
+      "label": "5 miles",
+      "weight": "standard",
+      "value": 5
+     },
+     {
+      "kind": "phrase",
+      "label": "East of Naples",
+      "weight": "critical",
+      "any": [
+       "east",
+       "east of",
+       "to the east"
+      ],
+      "why": "Where to send help.",
+      "ref": {
+       "src": "AIM",
+       "para": "6-3-2",
+       "title": "Obtaining Emergency Assistance",
+       "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap6_section_3.html"
+      }
+     },
+     {
+      "kind": "phrase",
+      "label": "Landing in a field",
+      "weight": "standard",
+      "any": [
+       "field",
+       "landing in a field",
+       "landing"
+      ],
+      "why": "What you’re going to do.",
+      "ref": {
+       "src": "AIM",
+       "para": "6-3-2",
+       "title": "Obtaining Emergency Assistance",
+       "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap6_section_3.html"
+      }
+     },
+     {
+      "kind": "phrase",
+      "label": "People on board",
+      "weight": "nice",
+      "any": [
+       "two on board",
+       "on board",
+       "souls",
+       "people"
+      ],
+      "why": "How many to look for.",
+      "ref": {
+       "src": "AIM",
+       "para": "6-3-2",
+       "title": "Obtaining Emergency Assistance",
+       "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap6_section_3.html"
+      }
+     }
+    ],
+    "hint": "The word three times, who, what’s wrong, what you’ll do, where.",
+    "refs": [
+     {
+      "src": "AIM",
+      "para": "6-3-2",
+      "title": "Obtaining Emergency Assistance",
+      "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap6_section_3.html"
+     }
+    ],
+    "freq": "128.5"
+   }
+  ],
+  "refs": [
+   {
+    "src": "AIM",
+    "para": "6-3-2",
+    "title": "Obtaining Emergency Assistance",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap6_section_3.html"
+   },
+   {
+    "src": "AIM",
+    "para": "6-3-1",
+    "title": "Distress and Urgency Communications",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap6_section_3.html"
+   }
+  ]
+ },
+ {
+  "id": "craft",
+  "title": "CRAFT",
+  "summary": "A clearance always comes in the same order, so write the letters first.",
+  "level": "instrument",
+  "aircraft": {
+   "callsign": "Skyhawk 738VT",
+   "short": "Skyhawk 8VT",
+   "type": "Cessna 172S",
+   "icon": "single",
+   "customisable": true
+  },
+  "place": {
+   "airport": "KAPF",
+   "name": "Naples Municipal",
+   "zoom": 9,
+   "chart": "ifr-low",
+   "state": {
+    "lat": 26.1525,
+    "lon": -81.7797,
+    "altFt": 8,
+    "hdg": 50,
+    "phase": "ramp"
+   }
+  },
+  "cards": [
+   {
+    "type": "idea",
+    "title": "Write five letters down the page",
+    "body": "C, R, A, F, T: clearance limit, route, altitude, frequency, transponder. Then you only fill in blanks. You aren’t taking dictation.",
+    "hook": "Do it before you call, not after they start.",
+    "ref": {
+     "src": "AIM",
+     "para": "4-4-3",
+     "title": "Clearance Items",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+    }
+   },
+   {
+    "type": "shape",
+    "title": "One clearance, five blanks",
+    "body": "Tap each piece. These are Clearance Delivery’s words, not yours.",
+    "to": "Naples Clearance",
+    "segments": [
+     {
+      "text": "Cleared to Tampa airport",
+      "part": "what",
+      "note": "C: how far you’re cleared. Usually your destination."
+     },
+     {
+      "text": "as filed.",
+      "part": "what",
+      "note": "R: the route. As filed means the one in your flight plan. If it changed, ask for a full route clearance."
+     },
+     {
+      "text": "Maintain 3,000, expect 6,000 10 minutes after departure.",
+      "part": "what",
+      "note": "A: the altitude you climb to now, and the one to plan on."
+     },
+     {
+      "text": "Departure frequency 119.75,",
+      "part": "what",
+      "note": "F: who you talk to after takeoff."
+     },
+     {
+      "text": "squawk 4271",
+      "part": "what",
+      "note": "T: your transponder code."
+     }
+    ],
+    "ref": {
+     "src": "AIM",
+     "para": "5-2-6",
+     "title": "Abbreviated IFR Departure Clearance",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_2.html"
+    }
+   },
+   {
+    "type": "pick",
+    "title": "“Maintain 3,000, expect 6,000 10 minutes after departure.” Which one may you climb to now?",
+    "options": [
+     {
+      "text": "3,000",
+      "correct": true,
+      "why": "Expect isn’t a clearance. It tells you what’s likely, and it’s there if the radio fails."
+     },
+     {
+      "text": "6,000",
+      "correct": false,
+      "why": "You need to hear climb and maintain 6,000 first."
+     },
+     {
+      "text": "Either one",
+      "correct": false,
+      "why": "Only the altitude after “maintain” is yours."
+     }
+    ],
+    "ref": {
+     "src": "PCG",
+     "para": "E",
+     "title": "Expect",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-e.html"
+    }
+   },
+   {
+    "type": "idea",
+    "title": "Use your own shorthand",
+    "body": "A down arrow, a D with a line through it, “RV” for radar vectors: anything you can read a minute later. Copy numbers first, words second."
+   }
+  ],
+  "say": [
+   {
+    "type": "talk",
+    "id": "s1",
+    "to": "Naples Clearance",
+    "situation": "You have a pencil and five letters down the page. Copy it, then read it back.",
+    "ideal": "Cleared to Tampa airport as filed. Maintain 3,000, expect 6,000 10 minutes after departure. Departure frequency 119.75, squawk 4271, {CS}.",
+    "elements": [
+     {
+      "kind": "phrase",
+      "label": "C: cleared to Tampa",
+      "weight": "standard",
+      "any": [
+       "cleared to tampa",
+       "cleared to the tampa airport",
+       "cleared tampa"
+      ],
+      "why": "Where the clearance ends.",
+      "ref": {
+       "src": "AIM",
+       "para": "4-4-3",
+       "title": "Clearance Items",
+       "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+      }
+     },
+     {
+      "kind": "phrase",
+      "label": "R: as filed",
+      "weight": "standard",
+      "any": [
+       "as filed"
+      ],
+      "why": "The route.",
+      "ref": {
+       "src": "AIM",
+       "para": "5-2-6",
+       "title": "Abbreviated IFR Departure Clearance",
+       "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_2.html"
+      }
+     },
+     {
+      "kind": "altitude",
+      "label": "A: maintain 3,000",
+      "weight": "critical",
+      "value": 3000,
+      "why": "Altitudes are always read back.",
+      "ref": {
+       "src": "AIM",
+       "para": "4-4-7",
+       "title": "Pilot Responsibility upon Clearance Issuance",
+       "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+      }
+     },
+     {
+      "kind": "altitude",
+      "label": "Expect 6,000",
+      "weight": "standard",
+      "value": 6000,
+      "why": "You’d need it if the radio failed."
+     },
+     {
+      "kind": "frequency",
+      "label": "F: departure 119.75",
+      "weight": "critical",
+      "value": "119.75",
+      "why": "You need it a minute after takeoff."
+     },
+     {
+      "kind": "squawk",
+      "label": "T: squawk 4271",
+      "weight": "critical",
+      "value": "4271",
+      "why": "It ties your target to your flight plan."
+     },
+     {
+      "kind": "callsign",
+      "label": "Your callsign",
+      "weight": "critical",
+      "why": "It tells them who is talking.",
+      "ref": {
+       "src": "AIM",
+       "para": "4-2-4",
+       "title": "Aircraft Call Signs",
+       "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+      }
+     }
+    ],
+    "hint": "C, R, A, F, T, then who you are.",
+    "refs": [
+     {
+      "src": "AIM",
+      "para": "5-2-6",
+      "title": "Abbreviated IFR Departure Clearance",
+      "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_2.html"
+     }
+    ],
+    "hear": [
+     {
+      "role": "clearance",
+      "station": "Naples Clearance",
+      "text": "{CS}, cleared to Tampa airport as filed. Maintain 3,000, expect 6,000 10 minutes after departure. Departure frequency 119.75, squawk 4271."
+     }
+    ],
+    "freq": "118.0"
+   }
+  ],
+  "refs": [
+   {
+    "src": "AIM",
+    "para": "4-4-3",
+    "title": "Clearance Items",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+   },
+   {
+    "src": "AIM",
+    "para": "5-2-6",
+    "title": "Abbreviated IFR Departure Clearance",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_2.html"
+   },
+   {
+    "src": "AIM",
+    "para": "4-4-7",
+    "title": "Pilot Responsibility upon Clearance Issuance",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+   }
+  ]
+ },
+ {
+  "id": "check-in",
+  "title": "Checking in",
+  "summary": "Callsign and altitude. Say what you’re leaving and where you’re going.",
+  "level": "instrument",
+  "aircraft": {
+   "callsign": "Skyhawk 738VT",
+   "short": "Skyhawk 8VT",
+   "type": "Cessna 172S",
+   "icon": "single",
+   "customisable": true
+  },
+  "place": {
+   "airport": "KAPF",
+   "name": "Naples Municipal",
+   "zoom": 9,
+   "chart": "ifr-low",
+   "state": {
+    "lat": 26.3,
+    "lon": -81.7,
+    "altFt": 2100,
+    "hdg": 20,
+    "phase": "climb"
+   }
+  },
+  "cards": [
+   {
+    "type": "idea",
+    "title": "They check your altitude with your voice",
+    "body": "Your transponder shows an altitude. The controller compares it with the one you say, so every check-in has a number in it.",
+    "ref": {
+     "src": "AIM",
+     "para": "5-3-1",
+     "title": "ARTCC Communications",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_3.html"
+    }
+   },
+   {
+    "type": "idea",
+    "title": "Level: one number",
+    "body": "Say the altitude you’re at.",
+    "example": [
+     {
+      "by": "you",
+      "station": "You",
+      "text": "Miami Center, Skyhawk 738VT, level 6,000"
+     }
+    ],
+    "ref": {
+     "src": "AIM",
+     "para": "5-3-1",
+     "title": "ARTCC Communications",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_3.html"
+    }
+   },
+   {
+    "type": "idea",
+    "title": "Climbing or descending: two numbers",
+    "body": "The one you’re leaving, then the one you’re cleared to.",
+    "hook": "From, then to.",
+    "example": [
+     {
+      "by": "you",
+      "station": "You",
+      "text": "Fort Myers Departure, Skyhawk 738VT, leaving 2,100, climbing to 6,000"
+     }
+    ],
+    "ref": {
+     "src": "AIM",
+     "para": "5-3-1",
+     "title": "ARTCC Communications",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_3.html"
+    }
+   },
+   {
+    "type": "pick",
+    "title": "Which check-in is best?",
+    "options": [
+     {
+      "text": "Miami Center, Skyhawk 738VT, leaving 4,000, climbing to 6,000",
+      "correct": true,
+      "why": "Both numbers, nothing extra."
+     },
+     {
+      "text": "Miami Center, Skyhawk 738VT, with you",
+      "correct": false,
+      "why": "With you adds nothing. They have to ask for your altitude."
+     },
+     {
+      "text": "Miami Center, Skyhawk 738VT, climbing",
+      "correct": false,
+      "why": "Climbing from where, to where?"
+     }
+    ],
+    "ref": {
+     "src": "AIM",
+     "para": "5-3-1",
+     "title": "ARTCC Communications",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_3.html"
+    }
+   }
+  ],
+  "say": [
+   {
+    "type": "talk",
+    "id": "s1",
+    "to": "Fort Myers Departure",
+    "situation": "You’ve just taken off and been switched over. You’re passing 1,100 feet for 3,000.",
+    "ideal": "Fort Myers Departure, {CS}, leaving 1,100, climbing to 3,000.",
+    "elements": [
+     {
+      "kind": "facility",
+      "label": "Fort Myers Departure",
+      "weight": "standard",
+      "value": "Fort Myers Departure"
+     },
+     {
+      "kind": "callsign",
+      "label": "Your callsign",
+      "weight": "critical",
+      "why": "It tells them who is talking.",
+      "ref": {
+       "src": "AIM",
+       "para": "4-2-4",
+       "title": "Aircraft Call Signs",
+       "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+      }
+     },
+     {
+      "kind": "altitude",
+      "label": "Leaving 1,100",
+      "weight": "critical",
+      "value": 1100,
+      "why": "They compare it with your transponder.",
+      "ref": {
+       "src": "AIM",
+       "para": "5-3-1",
+       "title": "ARTCC Communications",
+       "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_3.html"
+      }
+     },
+     {
+      "kind": "altitude",
+      "label": "Climbing to 3,000",
+      "weight": "critical",
+      "value": 3000,
+      "why": "It confirms your assigned altitude.",
+      "ref": {
+       "src": "AIM",
+       "para": "5-3-1",
+       "title": "ARTCC Communications",
+       "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_3.html"
+      }
+     }
+    ],
+    "hint": "Them, me, from, to.",
+    "refs": [
+     {
+      "src": "AIM",
+      "para": "5-3-1",
+      "title": "ARTCC Communications",
+      "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_3.html"
+     }
+    ],
+    "freq": "119.75"
+   },
+   {
+    "type": "talk",
+    "id": "s2",
+    "to": "Miami Center",
+    "situation": "You’ve been handed off again. You’re level at 6,000.",
+    "ideal": "Miami Center, {CS}, level 6,000.",
+    "elements": [
+     {
+      "kind": "facility",
+      "label": "Miami Center",
+      "weight": "standard",
+      "value": "Miami Center"
+     },
+     {
+      "kind": "callsign",
+      "label": "Your callsign",
+      "weight": "critical",
+      "why": "It tells them who is talking.",
+      "ref": {
+       "src": "AIM",
+       "para": "4-2-4",
+       "title": "Aircraft Call Signs",
+       "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+      }
+     },
+     {
+      "kind": "altitude",
+      "label": "Level 6,000",
+      "weight": "critical",
+      "value": 6000,
+      "why": "One number when you’re level.",
+      "ref": {
+       "src": "AIM",
+       "para": "5-3-1",
+       "title": "ARTCC Communications",
+       "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_3.html"
+      }
+     }
+    ],
+    "hint": "Them, me, one number.",
+    "refs": [
+     {
+      "src": "AIM",
+      "para": "5-3-1",
+      "title": "ARTCC Communications",
+      "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_3.html"
+     }
+    ]
+   }
+  ],
+  "refs": [
+   {
+    "src": "AIM",
+    "para": "5-3-1",
+    "title": "ARTCC Communications",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_3.html"
+   }
+  ]
+ },
+ {
+  "id": "position",
+  "title": "Position reports",
+  "summary": "Where, when, how high, where next. Mostly for when radar can’t see you.",
+  "level": "instrument",
+  "aircraft": {
+   "callsign": "Skyhawk 738VT",
+   "short": "Skyhawk 8VT",
+   "type": "Cessna 172S",
+   "icon": "single",
+   "customisable": true
+  },
+  "place": {
+   "airport": "KAPF",
+   "name": "Naples Municipal",
+   "zoom": 8.5,
+   "chart": "ifr-low",
+   "state": {
+    "lat": 26.4,
+    "lon": -81.5,
+    "altFt": 6000,
+    "hdg": 30,
+    "phase": "cruise"
+   }
+  },
+  "cards": [
+   {
+    "type": "idea",
+    "title": "Only when they can’t see you",
+    "body": "In radar contact you don’t give these. They start again if you hear “radar contact lost” or “radar service terminated”.",
+    "ref": {
+     "src": "AIM",
+     "para": "5-3-2",
+     "title": "Position Reporting",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_3.html"
+    }
+   },
+   {
+    "type": "idea",
+    "title": "Now, next, then",
+    "body": "Where you are and when you got there, your altitude, the next point and when, and the name of the one after that.",
+    "hook": "Now, next, then.",
+    "ref": {
+     "src": "AIM",
+     "para": "5-3-2",
+     "title": "Position Reporting",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_3.html"
+    }
+   },
+   {
+    "type": "order",
+    "title": "Put the report in order",
+    "segments": [
+     {
+      "text": "Skyhawk 738VT,",
+      "part": "you"
+     },
+     {
+      "text": "La Belle 1512,",
+      "part": "where"
+     },
+     {
+      "text": "6,000,",
+      "part": "info"
+     },
+     {
+      "text": "Lakeland 1550,",
+      "part": "want"
+     },
+     {
+      "text": "Ocala next",
+      "part": "info"
+     }
+    ],
+    "why": "Who, where and when, how high, next point with a time, then only the name of the one after."
+   },
+   {
+    "type": "pick",
+    "title": "Which piece gets no time?",
+    "options": [
+     {
+      "text": "The point after next",
+      "correct": true,
+      "why": "Name only. They will get its time in your next report."
+     },
+     {
+      "text": "The next point",
+      "correct": false,
+      "why": "That’s the estimate they need most."
+     },
+     {
+      "text": "The point you’re over",
+      "correct": false,
+      "why": "They need the time you crossed it."
+     }
+    ],
+    "ref": {
+     "src": "AIM",
+     "para": "5-3-2",
+     "title": "Position Reporting",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_3.html"
+    }
+   }
+  ],
+  "say": [
+   {
+    "type": "talk",
+    "id": "s1",
+    "to": "Miami Center",
+    "situation": "Radar contact was lost. You crossed La Belle at 1512 at 6,000. You estimate Lakeland at 1550. Ocala comes after that.",
+    "ideal": "Miami Center, {CS}, La Belle 1512, 6,000, Lakeland 1550, Ocala next.",
+    "elements": [
+     {
+      "kind": "facility",
+      "label": "Miami Center",
+      "weight": "nice",
+      "value": "Miami Center"
+     },
+     {
+      "kind": "callsign",
+      "label": "Your callsign",
+      "weight": "critical",
+      "why": "It tells them who is talking.",
+      "ref": {
+       "src": "AIM",
+       "para": "4-2-4",
+       "title": "Aircraft Call Signs",
+       "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+      }
+     },
+     {
+      "kind": "phrase",
+      "label": "Now: La Belle",
+      "weight": "critical",
+      "any": [
+       "la belle",
+       "labelle"
+      ],
+      "why": "Where you are.",
+      "ref": {
+       "src": "AIM",
+       "para": "5-3-2",
+       "title": "Position Reporting",
+       "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_3.html"
+      }
+     },
+     {
+      "kind": "time",
+      "label": "At 1512",
+      "weight": "critical",
+      "value": "1512",
+      "why": "When you crossed it.",
+      "ref": {
+       "src": "AIM",
+       "para": "5-3-2",
+       "title": "Position Reporting",
+       "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_3.html"
+      }
+     },
+     {
+      "kind": "altitude",
+      "label": "6,000",
+      "weight": "critical",
+      "value": 6000,
+      "why": "How high.",
+      "ref": {
+       "src": "AIM",
+       "para": "5-3-2",
+       "title": "Position Reporting",
+       "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_3.html"
+      }
+     },
+     {
+      "kind": "phrase",
+      "label": "Next: Lakeland",
+      "weight": "critical",
+      "any": [
+       "lakeland"
+      ],
+      "why": "Where you’ll report next.",
+      "ref": {
+       "src": "AIM",
+       "para": "5-3-2",
+       "title": "Position Reporting",
+       "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_3.html"
+      }
+     },
+     {
+      "kind": "time",
+      "label": "At 1550",
+      "weight": "critical",
+      "value": "1550",
+      "why": "When to expect you.",
+      "ref": {
+       "src": "AIM",
+       "para": "5-3-2",
+       "title": "Position Reporting",
+       "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_3.html"
+      }
+     },
+     {
+      "kind": "phrase",
+      "label": "Then: Ocala",
+      "weight": "standard",
+      "any": [
+       "ocala"
+      ],
+      "why": "Name only.",
+      "ref": {
+       "src": "AIM",
+       "para": "5-3-2",
+       "title": "Position Reporting",
+       "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_3.html"
+      }
+     }
+    ],
+    "hint": "Now, next, then.",
+    "refs": [
+     {
+      "src": "AIM",
+      "para": "5-3-2",
+      "title": "Position Reporting",
+      "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_3.html"
+     }
+    ]
+   }
+  ],
+  "refs": [
+   {
+    "src": "AIM",
+    "para": "5-3-2",
+    "title": "Position Reporting",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_3.html"
+   }
+  ]
+ },
+ {
+  "id": "holding",
+  "title": "Copying a hold",
+  "summary": "Fix, which side, on what, how high, until when.",
+  "level": "instrument",
+  "aircraft": {
+   "callsign": "Skyhawk 738VT",
+   "short": "Skyhawk 8VT",
+   "type": "Cessna 172S",
+   "icon": "single",
+   "customisable": true
+  },
+  "place": {
+   "airport": "KAPF",
+   "name": "Naples Municipal",
+   "zoom": 8.5,
+   "chart": "ifr-low",
+   "state": {
+    "lat": 27.6,
+    "lon": -81.9,
+    "altFt": 7000,
+    "hdg": 340,
+    "phase": "hold"
+   }
+  },
+  "cards": [
+   {
+    "type": "idea",
+    "title": "Draw it as you hear it",
+    "body": "Mark the fix. Put a line on the side they name. The hold sits on that line, coming back to the fix.",
+    "hook": "“Hold northwest” is where the hold is, not the way you fly in.",
+    "ref": {
+     "src": "AIM",
+     "para": "5-3-8",
+     "title": "Holding",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_3.html"
+    }
+   },
+   {
+    "type": "idea",
+    "title": "Right turns unless they say left",
+    "body": "Standard turns are to the right and nobody mentions them. If you hear “left turns”, write a big L.",
+    "ref": {
+     "src": "AIM",
+     "para": "5-3-8",
+     "title": "Holding",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_3.html"
+    }
+   },
+   {
+    "type": "idea",
+    "title": "The time matters most",
+    "body": "“Expect further clearance” is when you should hear more. If the radio dies in the hold, you’ll want it. No time given? Ask for one.",
+    "ref": {
+     "src": "AIM",
+     "para": "5-3-8",
+     "title": "Holding",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_3.html"
+    }
+   },
+   {
+    "type": "pick",
+    "title": "Which way do you turn?",
+    "hear": {
+     "station": "Miami Center",
+     "text": "Skyhawk 738VT, cleared to the Lakeland VOR, hold south on the 170 radial, expect further clearance 1530 Zulu"
+    },
+    "options": [
+     {
+      "text": "Right",
+      "correct": true,
+      "why": "Nothing was said, so it’s standard."
+     },
+     {
+      "text": "Left",
+      "correct": false,
+      "why": "Left turns are always stated."
+     },
+     {
+      "text": "Either",
+      "correct": false,
+      "why": "Standard means right."
+     }
+    ],
+    "ref": {
+     "src": "AIM",
+     "para": "5-3-8",
+     "title": "Holding",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_3.html"
+    }
+   }
+  ],
+  "say": [
+   {
+    "type": "talk",
+    "id": "s1",
+    "to": "Miami Center",
+    "situation": "Arrivals are backed up. Copy the hold and read it back.",
+    "ideal": "Cleared to the Lakeland VOR, hold south on the 170 radial, maintain 7,000, expect further clearance 1530 Zulu, {CS}.",
+    "elements": [
+     {
+      "kind": "phrase",
+      "label": "Lakeland",
+      "weight": "critical",
+      "any": [
+       "lakeland"
+      ],
+      "why": "The holding fix.",
+      "ref": {
+       "src": "AIM",
+       "para": "5-3-8",
+       "title": "Holding",
+       "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_3.html"
+      }
+     },
+     {
+      "kind": "phrase",
+      "label": "Hold south",
+      "weight": "critical",
+      "any": [
+       "hold south",
+       "holding south",
+       "hold to the south"
+      ],
+      "why": "The side of the fix.",
+      "ref": {
+       "src": "AIM",
+       "para": "5-3-8",
+       "title": "Holding",
+       "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_3.html"
+      }
+     },
+     {
+      "kind": "number",
+      "label": "170 radial",
+      "weight": "critical",
+      "value": 170,
+      "why": "What the hold is built on.",
+      "ref": {
+       "src": "AIM",
+       "para": "5-3-8",
+       "title": "Holding",
+       "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_3.html"
+      }
+     },
+     {
+      "kind": "altitude",
+      "label": "Maintain 7,000",
+      "weight": "critical",
+      "value": 7000,
+      "why": "Altitudes are always read back.",
+      "ref": {
+       "src": "AIM",
+       "para": "4-4-7",
+       "title": "Pilot Responsibility upon Clearance Issuance",
+       "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+      }
+     },
+     {
+      "kind": "time",
+      "label": "Expect further clearance 1530",
+      "weight": "critical",
+      "value": "1530",
+      "why": "You’d need it if the radio failed.",
+      "ref": {
+       "src": "AIM",
+       "para": "5-3-8",
+       "title": "Holding",
+       "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_3.html"
+      }
+     },
+     {
+      "kind": "callsign",
+      "label": "Your callsign",
+      "weight": "critical",
+      "why": "It tells them who is talking.",
+      "ref": {
+       "src": "AIM",
+       "para": "4-2-4",
+       "title": "Aircraft Call Signs",
+       "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+      }
+     }
+    ],
+    "hint": "Fix, side, radial, altitude, time.",
+    "refs": [
+     {
+      "src": "AIM",
+      "para": "5-3-8",
+      "title": "Holding",
+      "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_3.html"
+     }
+    ],
+    "hear": [
+     {
+      "role": "center",
+      "station": "Miami Center",
+      "text": "{CS}, cleared to the Lakeland VOR, hold south on the 170 radial. Maintain 7,000, expect further clearance 1530 Zulu."
+     }
+    ]
+   }
+  ],
+  "refs": [
+   {
+    "src": "AIM",
+    "para": "5-3-8",
+    "title": "Holding",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_3.html"
+   },
+   {
+    "src": "AIM",
+    "para": "4-4-7",
+    "title": "Pilot Responsibility upon Clearance Issuance",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+   }
+  ]
+ },
+ {
+  "id": "via",
+  "title": "Climb via, descend via",
+  "summary": "One phrase that carries every altitude and speed on the chart.",
+  "level": "instrument",
+  "aircraft": {
+   "callsign": "Citation 5TX",
+   "type": "Citation CJ3",
+   "icon": "jet",
+   "customisable": false
+  },
+  "place": {
+   "airport": "KAPF",
+   "name": "Naples Municipal",
+   "zoom": 9,
+   "chart": "ifr-low",
+   "state": {
+    "lat": 26.3,
+    "lon": -81.7,
+    "altFt": 1200,
+    "hdg": 20,
+    "phase": "climb"
+   }
+  },
+  "cards": [
+   {
+    "type": "idea",
+    "title": "Via means the chart’s numbers count",
+    "body": "“Climb via SID” clears you to the top altitude, but you have to meet each published crossing and speed on the way.",
+    "hook": "Via means obey the chart.",
+    "ref": {
+     "src": "AIM",
+     "para": "5-2-9",
+     "title": "Instrument Departure Procedures",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_2.html"
+    }
+   },
+   {
+    "type": "idea",
+    "title": "On an arrival, wait for the word descend",
+    "body": "Being cleared for the arrival is a route. You stay at your last assigned altitude until you hear “descend via” or a new altitude.",
+    "ref": {
+     "src": "AIM",
+     "para": "5-4-1",
+     "title": "Standard Terminal Arrival Procedures",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_4.html"
+    }
+   },
+   {
+    "type": "idea",
+    "title": "“Expect” is for planning",
+    "body": "Altitudes and speeds marked “expect” on an arrival aren’t restrictions until a controller gives them to you.",
+    "ref": {
+     "src": "AIM",
+     "para": "5-4-1",
+     "title": "Standard Terminal Arrival Procedures",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_4.html"
+    }
+   },
+   {
+    "type": "pick",
+    "title": "May you leave FL240?",
+    "situation": "You’re level at FL240.",
+    "hear": {
+     "station": "Center",
+     "text": "Citation 5TX, cleared the Eagul Five arrival"
+    },
+    "options": [
+     {
+      "text": "No. That’s only the route",
+      "correct": true,
+      "why": "You need “descend via” or an altitude first."
+     },
+     {
+      "text": "Yes, to meet the chart",
+      "correct": false,
+      "why": "The chart’s crossings apply once you’re cleared to descend via."
+     }
+    ],
+    "ref": {
+     "src": "AIM",
+     "para": "5-4-1",
+     "title": "Standard Terminal Arrival Procedures",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_4.html"
+    }
+   },
+   {
+    "type": "idea",
+    "title": "Check in with the name",
+    "body": "Tell the next controller the altitude you’re leaving and the procedure you’re flying. The names in this lesson are examples, not ones to fly.",
+    "example": [
+     {
+      "by": "you",
+      "station": "You",
+      "text": "Miami Departure, Citation 5TX, leaving 1,200, climbing via the Laura Two departure"
+     }
+    ],
+    "ref": {
+     "src": "AIM",
+     "para": "5-2-9",
+     "title": "Instrument Departure Procedures",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_2.html"
+    }
+   }
+  ],
+  "say": [
+   {
+    "type": "talk",
+    "id": "s1",
+    "to": "Miami Departure",
+    "situation": "You’ve just taken off on a climb via clearance for the Laura Two departure, passing 1,200 feet.",
+    "ideal": "Miami Departure, {CS}, leaving 1,200, climbing via the Laura Two departure.",
+    "elements": [
+     {
+      "kind": "facility",
+      "label": "Miami Departure",
+      "weight": "standard",
+      "value": "Miami Departure"
+     },
+     {
+      "kind": "callsign",
+      "label": "Your callsign",
+      "weight": "critical",
+      "why": "It tells them who is talking.",
+      "ref": {
+       "src": "AIM",
+       "para": "4-2-4",
+       "title": "Aircraft Call Signs",
+       "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+      }
+     },
+     {
+      "kind": "altitude",
+      "label": "Leaving 1,200",
+      "weight": "critical",
+      "value": 1200,
+      "why": "They check it against your transponder.",
+      "ref": {
+       "src": "AIM",
+       "para": "5-2-9",
+       "title": "Instrument Departure Procedures",
+       "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_2.html"
+      }
+     },
+     {
+      "kind": "phrase",
+      "label": "Climbing via",
+      "weight": "critical",
+      "any": [
+       "climbing via",
+       "climb via"
+      ],
+      "why": "It tells them which rules you’re climbing under.",
+      "ref": {
+       "src": "AIM",
+       "para": "5-2-9",
+       "title": "Instrument Departure Procedures",
+       "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_2.html"
+      }
+     },
+     {
+      "kind": "phrase",
+      "label": "Laura Two departure",
+      "weight": "critical",
+      "any": [
+       "laura two",
+       "laura"
+      ],
+      "why": "Names the procedure.",
+      "ref": {
+       "src": "AIM",
+       "para": "5-2-9",
+       "title": "Instrument Departure Procedures",
+       "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_2.html"
+      }
+     }
+    ],
+    "hint": "Them, me, what you’re leaving, climbing via what.",
+    "refs": [
+     {
+      "src": "AIM",
+      "para": "5-2-9",
+      "title": "Instrument Departure Procedures",
+      "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_2.html"
+     }
+    ]
+   }
+  ],
+  "refs": [
+   {
+    "src": "AIM",
+    "para": "5-2-9",
+    "title": "Instrument Departure Procedures",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_2.html"
+   },
+   {
+    "src": "AIM",
+    "para": "5-4-1",
+    "title": "Standard Terminal Arrival Procedures",
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_4.html"
+   }
+  ]
+ }
+]

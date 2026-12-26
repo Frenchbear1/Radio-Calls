@@ -1,0 +1,66 @@
+.ln .ln-title { font-size: var(--t-title); font-weight: 500; }
+.ln .ln-title:focus { outline: none; }
+.ln .ticks { margin-top: 2px; }
+.ln .debrief-more { margin-top: 2px; }
+.ln .choices + .refs, .ln .refs { display: flex; }
+.ln-text { font-size: var(--t-call); line-height: 1.55; }
+.ln-tick { display: inline-block; vertical-align: -5px; margin-right: 8px; }
+.ln-inline { display: inline-block; vertical-align: -5px; margin-right: 6px; }
+.ln-hook { font: 500 var(--t-lead)/1.35 var(--title); background: var(--buff); color: var(--on-buff); border-radius: var(--r-control); padding: 12px 16px; }
+.ln-hooks { display: grid; gap: 8px; }
+.ln-hooks li { font: 500 1.125rem/1.35 var(--title); padding-left: 14px; border-left: 3px solid var(--buff); }
+.ln-why { display: grid; gap: 10px; justify-items: start; }
+.ln-slot { min-height: 76px; }
+.ln-big p { font-size: var(--t-lead); line-height: 1.5; }
+.ln-heard > p:first-child { display: flex; align-items: center; gap: 6px; color: var(--ink-2); font-size: var(--t-note); }
+.ln-pass { min-height: 76px; }
+.ln-pass p { font-size: var(--t-lead); }
+.ln-row { display: flex; gap: 10px; }
+.ln-row > * { flex: 1; }
+.ln-key { padding-bottom: 6px; }
+.ln-nokey { height: 62px; }
+.ln-replay { min-height: 48px; margin-top: 6px; }
+.ln-from { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.ln-got > li { grid-template-columns: 1fr auto; gap: 14px; align-items: baseline; }
+.ln-again { margin-top: 14px; }
+.ln-short { display: grid; gap: 0; }
+.ln-short div { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 9px 0; border-top: 1px solid var(--line); }
+.ln-short dt { color: var(--ink-2); } .ln-short dd { font: 500 1.0625rem/1.4 var(--title); }
+
+/* the call, in pieces */
+.shape-call { display: flex; flex-wrap: wrap; gap: 6px 4px; margin-inline: -4px; }
+.shape-call button { min-height: 44px; padding: 6px; text-align: left; border: 0; border-bottom: 3px solid var(--line); background: none; font-size: var(--t-call); line-height: 1.35; cursor: pointer; border-radius: 6px 6px 0 0; transition: background-color var(--fast), border-color var(--fast); }
+.shape[data-who='you'] button { --tone: var(--you); --wash: var(--you-wash); }
+.shape[data-who='them'] button { --tone: var(--them); --wash: var(--them-wash); }
+.shape-call button[aria-selected='true'] { background: var(--wash); border-color: var(--tone); }
+/* every note takes the same space, so nothing moves as you tap through */
+.shape-note { display: grid; margin-top: 14px; }
+.shape-note p { grid-area: 1 / 1; visibility: hidden; line-height: 1.5; }
+.shape-note p[data-on] { visibility: visible; }
+.shape-note b { display: block; font: 600 1.0625rem/1.4 var(--title); }
+
+/* course page */
+.ln-next { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; background: var(--terrain); border-radius: var(--r-radio); padding: 20px 22px; }
+.ln-next > div { flex: 1 1 240px; }
+.ln-next h2 { font-size: var(--t-title); font-weight: 500; }
+.ln-next p { margin-top: 4px; }
+.ln-sec { margin-top: 26px; }
+aside .ln-sec { margin-top: 0; }
+.ln-sec > h2 { font-size: var(--t-lead); font-weight: 500; margin-bottom: 8px; }
+.ln-sec > .k-seg { margin-bottom: 8px; }
+.ln-quiet { color: var(--ink-2); font-size: var(--t-note); }
+.ln-stage { border-bottom: 1px solid var(--line); }
+.ln-stage summary { display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 12px 0; cursor: pointer; list-style: none; }
+.ln-stage summary::-webkit-details-marker { display: none; }
+.ln-stage summary > span:first-child { flex: 1; min-width: 0; }
+.ln-stage summary b { display: block; font: 500 1.125rem/1.3 var(--title); }
+.ln-stage summary small { display: block; font-size: var(--t-note); color: var(--ink-2); margin-top: 2px; }
+.ln-count { color: var(--ink-2); font-size: var(--t-note); }
+.ln-chev { transition: transform var(--fast); }
+.ln-stage[open] .ln-chev { transform: rotate(180deg); }
+.ln-stage > ul { padding: 0 0 10px 12px; }
+.ln-dim { color: var(--ink-2); }
+
+/* a lesson takes more of the screen than a call does, but the aeroplane stays in view */
+@container stage (max-aspect-ratio: 1/1) { .stage[data-tall] .stage-radio:has(.ln) { height: max(70cqh, min(100cqh - 64px, 480px)); } }
+@container stage (min-width: 600px) and (max-aspect-ratio: 1/1) { .stage[data-tall] .stage-radio:has(.ln) { height: 58cqh; } }

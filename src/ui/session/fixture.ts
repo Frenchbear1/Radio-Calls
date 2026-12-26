@@ -1,0 +1,22 @@
+import type { Scenario } from '../../core/types'
+/* Dev only: exercises every state of the radio at #/fly/demo. Never shipped. */
+const ref = { src: 'AIM', para: '4-3-18', title: 'Taxiing', url: 'https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_3.html' }
+export const demo: Scenario = {
+  id: 'demo', title: 'Taxi with a hold short of a crossing runway', level: 'private', category: 'ground', difficulty: 1, minutes: 4,
+  summary: 'Call ground, read back a taxi clearance that stops you short of a runway.', skills: ['hold short'],
+  aircraft: { callsign: 'Skyhawk 738VT', short: 'Skyhawk 8VT', type: 'Cessna 172S', icon: 'single', customisable: true },
+  place: { airport: 'KAPF', name: 'Naples Municipal', chart: 'sectional', zoom: 12 }, asOf: '2026-12',
+  brief: 'You are parked at the general aviation ramp at Naples with the engine running and the ATIS copied. You want to depart to the north.',
+  steps: [
+    { id: 's1', type: 'talk', freq: '121.6', state: { lat: 26.1525, lon: -81.7756, altFt: 8, hdg: 50, phase: 'ramp' }, to: 'Naples Ground', situation: 'You are at the general aviation ramp with information Bravo, ready to taxi for a VFR departure to the north.', ideal: 'Naples Ground, {CS}, at the general aviation ramp, information B, taxi, VFR northbound', hint: 'Who you are calling, who you are, where you are, what you want.', refs: [ref], tip: 'Listen for a few seconds before you press the key.',
+      elements: [{ kind: 'facility', value: 'Naples Ground', label: 'Naples Ground', weight: 'standard' }, { kind: 'callsign', label: 'Your callsign', weight: 'critical', why: 'Without it the controller can’t tell who is asking.', ref }, { kind: 'phrase', any: ['ramp'], label: 'Where you are', weight: 'standard', why: 'Ground needs to know where to start your route.', ref }, { kind: 'phrase', any: ['taxi'], label: 'Ready to taxi', weight: 'critical' }] },
+    { id: 's2', type: 'hear', role: 'traffic', station: 'Citation 5TX', text: 'Naples Ground, Citation 5TX, clear of runway 23, taxi to the ramp' },
+    { id: 's3', type: 'hear', role: 'ground', station: 'Naples Ground', text: '{CS}, Naples Ground, runway 5, taxi via A, hold short of runway 14' },
+    { id: 's4', type: 'talk', to: 'Naples Ground', situation: 'Ground has given you a route that stops before a runway. Answer it.', ideal: 'Runway 5, taxi via A, hold short of runway 14, {CS}', hint: 'Runway, route, where you stop, and who you are.', refs: [ref], allowShortCallsign: true, tip: 'Write the hold short down before you answer.',
+      elements: [{ kind: 'runway', value: '5', label: 'Runway 5', weight: 'critical', why: 'Reading the runway back catches a mix-up before you move.', ref }, { kind: 'taxiway', value: 'A', label: 'Via Alpha', weight: 'standard' }, { kind: 'runway', value: '14', label: 'Hold short of runway 14', weight: 'critical', why: 'Controllers must get hold short instructions read back with the runway.', ref }, { kind: 'callsign', label: 'Your callsign', weight: 'critical', ref }] },
+    { id: 's5', type: 'decide', situation: 'You reach the hold short line for runway 14. The runway looks empty.', question: 'What do you do?', options: [{ text: 'Stop and wait for a crossing clearance', correct: true, why: 'Each runway crossing needs its own clearance.' }, { text: 'Cross, because the route continues on the other side', correct: false, why: 'A taxi route never includes permission to cross a runway you were told to hold short of.' }, { text: 'Look both ways, then cross without delay', correct: false, why: 'Looking is right, but you still have no clearance to cross.' }], refs: [ref] },
+    { id: 's6', type: 'hear', role: 'ground', station: 'Naples Ground', text: '{cs}, cross runway 14, contact Tower 128.5' },
+    { id: 's7', type: 'talk', freq: '128.5', to: 'Naples Tower', situation: 'You are holding short of runway 5, ready to go.', ideal: 'Naples Tower, {CS}, holding short runway 5, ready for departure', hint: 'Name the runway you are at.', refs: [ref], elements: [{ kind: 'runway', value: '5', label: 'Runway 5', weight: 'critical', ref }, { kind: 'callsign', label: 'Your callsign', weight: 'critical' }, { kind: 'phrase', any: ['ready'], label: 'Ready for departure', weight: 'critical' }] },
+  ],
+  debrief: [{ point: 'Read back every runway assignment and every hold short instruction.', ref }, { point: 'Each runway crossing needs its own clearance.', ref }], refs: [ref],
+}

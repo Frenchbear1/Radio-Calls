@@ -1,0 +1,63 @@
+.pl h1 { font-size: clamp(1.5rem, 1.35rem + 0.8vw, 2rem); font-weight: 500; }
+.pl h1:focus { outline: none; }
+.pl h2 { font-size: var(--t-lead); font-weight: 500; margin: 28px 0 6px; }
+.pl-intro { margin-top: 6px; color: var(--ink-2); }
+.pl-form { display: grid; gap: 14px; margin-top: 16px; }
+.pl-form textarea { resize: none; min-height: 84px; line-height: 1.5; display: block; font-variant-numeric: tabular-nums; }
+.pl-go { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.pl-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: start; }
+.pl-pair .lib-select { display: flex; flex: none; }
+.pl-pair .lib-select select { min-height: 48px; }
+.pl-pair .k-seg-track { min-height: 48px; }
+.pl-busy { margin-top: 18px; }
+.pl-busy p { font: 500 1.0625rem/1.4 var(--title); }
+.pl-busy div { height: 8px; border-radius: 4px; background: var(--well); overflow: hidden; margin-top: 8px; }
+.pl-busy i { display: block; height: 100%; background: var(--ink); transform-origin: left; transition: transform 200ms var(--ease); }
+.pl-stale { opacity: 0.5; pointer-events: none; }
+.pl-err { display: grid; gap: 10px; margin-top: 4px; }
+.pl-err li, .pl-note { display: grid; grid-template-columns: 22px 1fr; gap: 10px; }
+.pl-err svg { color: var(--bad); }
+.pl-sum { margin-top: 6px; color: var(--ink-2); }
+.pl-notes { display: grid; gap: 10px; margin-top: 16px; font-size: var(--t-note); }
+.pl-note[data-l='stop'] { background: var(--buff); color: var(--on-buff); padding: 12px; border-radius: var(--r-control); font-size: var(--t-body); }
+.pl-adjust { margin-top: 20px; display: grid; gap: 14px; }
+
+.pl-strip { margin-top: 8px; }
+.pl-stop { position: relative; border-bottom: 1px solid var(--line); }
+.pl-stop summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 14px minmax(0, 1fr) auto; gap: 0 12px; align-items: center; min-height: 64px; padding: 10px 0; border-radius: var(--r-mark); }
+.pl-stop summary::-webkit-details-marker { display: none; }
+.pl-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--them); }
+.pl-stop[data-k='airspace'] .pl-dot { border-radius: 2px; background: none; border: 2.5px solid var(--ink-2); }
+.pl-stop b { display: block; font: 500 1.125rem/1.3 var(--title); overflow-wrap: anywhere; }
+.pl-stop summary small { display: block; font-size: var(--t-note); line-height: 1.4; color: var(--ink-2); }
+.pl-mhz { font: 500 1.375rem/1.1 var(--title); font-variant-numeric: tabular-nums; text-align: right; }
+.pl-mhz small { font: 400 var(--t-small)/1.3 var(--text); }
+.pl-in { padding: 2px 0 18px 26px; display: grid; gap: 12px; font-size: var(--t-body); }
+.pl-in .pl-src { font-size: var(--t-small); color: var(--ink-2); }
+.pl-line { border-left: 3px solid var(--them); padding-left: 12px; }
+.pl-line[data-by='you'] { border-color: var(--you); }
+.pl-line small { display: block; font: 500 var(--t-note)/1.4 var(--title); color: var(--them); }
+.pl-line[data-by='you'] small { color: var(--you); }
+.pl-quiet { display: grid; gap: 8px; font-size: var(--t-note); color: var(--ink-2); }
+.pl-foot { display: flex; gap: 10px; align-items: center; }
+.pl-foot .k-btn-primary { flex: 1; }
+
+.card { font-size: var(--t-note); }
+.card h3 { font: 500 1.25rem/1.2 var(--title); }
+.card table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+.card td { padding: 7px 10px 7px 0; border-top: 1px solid var(--line); vertical-align: top; }
+.card td:first-child { font: 500 1.0625rem/1.3 var(--title); font-variant-numeric: tabular-nums; white-space: nowrap; width: 1%; }
+.card td b { display: block; }
+.card p { margin-top: 3px; }
+.card-foot { margin-top: 12px; color: var(--ink-2); font-size: var(--t-small); }
+.print-only { display: none; }
+@media print {
+  @page { margin: 12mm; }
+  html:has(.print-only), html:has(.print-only) body { height: auto; overflow: visible; background: #fff; color: #000; }
+  html:has(.print-only) body > :not(.print-only) { display: none !important; }
+  .print-only { display: block; }
+  .print-only .card, .print-only .card-foot { color: #000; font-size: 10.5pt; }
+  .print-only .card tr { break-inside: avoid; }
+  .print-only .card td { border-color: #999; }
+}
+.pl-warm { border-bottom: 1px solid var(--line); }

@@ -1,0 +1,274 @@
+[
+ {
+  "id": "roger-affirmative",
+  "a": "Roger",
+  "b": "Affirmative",
+  "question": "Tower asks a yes or no question. The answer is yes.",
+  "right": "b",
+  "why": "Roger only says you received it. A question needs yes or no.",
+  "hook": "Roger received it. Affirmative answers it.",
+  "ref": {
+   "src": "PCG",
+   "para": "A",
+   "title": "Affirmative",
+   "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-a.html"
+  },
+  "level": "private",
+  "hear": {
+   "station": "Naples Tower",
+   "text": "Skyhawk 8VT, do you have the airport in sight?"
+  }
+ },
+ {
+  "id": "roger-wilco",
+  "a": "Roger",
+  "b": "Wilco",
+  "question": "You’ll do what they asked, and there’s no number or runway in it.",
+  "right": "b",
+  "why": "Wilco means understood, and I’ll do it. It already includes roger, so never say both.",
+  "hook": "Wilco: will comply.",
+  "ref": {
+   "src": "PCG",
+   "para": "W",
+   "title": "Wilco",
+   "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-w.html"
+  },
+  "level": "private",
+  "hear": {
+   "station": "Naples Tower",
+   "text": "Skyhawk 8VT, report the shoreline"
+  }
+ },
+ {
+  "id": "contact-monitor",
+  "a": "Call them",
+  "b": "Just listen",
+  "question": "You switch to tower’s frequency. What do you do?",
+  "right": "b",
+  "why": "Monitor means listen until they call you. Contact means you call them.",
+  "hook": "A monitor watches. It doesn’t talk.",
+  "ref": {
+   "src": "PCG",
+   "para": "M",
+   "title": "Monitor",
+   "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-m.html"
+  },
+  "level": "private",
+  "hear": {
+   "station": "Naples Ground",
+   "text": "Skyhawk 738VT, monitor tower 128.5"
+  }
+ },
+ {
+  "id": "luaw-cleared",
+  "a": "Take off",
+  "b": "Wait on the runway",
+  "question": "You’re at the hold short line.",
+  "right": "b",
+  "why": "You may enter the runway and stop. Takeoff needs its own clearance.",
+  "hook": "The last word is wait.",
+  "ref": {
+   "src": "AIM",
+   "para": "5-2-5",
+   "title": "Line Up and Wait",
+   "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_2.html"
+  },
+  "level": "private",
+  "hear": {
+   "station": "Naples Tower",
+   "text": "Skyhawk 8VT, runway 23, line up and wait"
+  }
+ },
+ {
+  "id": "stand-by-name",
+  "a": "Enter",
+  "b": "Stay outside",
+  "question": "You’re at the edge of Class D and have just called.",
+  "right": "b",
+  "why": "They didn’t say your callsign, so you aren’t in contact yet.",
+  "hook": "They say your name, you’re in the game.",
+  "ref": {
+   "src": "AIM",
+   "para": "3-2-5",
+   "title": "Class D Airspace",
+   "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap3_section_2.html"
+  },
+  "level": "private",
+  "hear": {
+   "station": "Naples Tower",
+   "text": "Aircraft calling Naples, stand by"
+  }
+ },
+ {
+  "id": "bravo",
+  "a": "Enter",
+  "b": "Stay outside",
+  "question": "You’re under Class B and want to climb into it, VFR.",
+  "right": "b",
+  "why": "Radar contact means they see you. Class B needs the words “cleared to enter” or “cleared through”.",
+  "hook": "B is for “cleared”. Contact alone never does it.",
+  "ref": {
+   "src": "7110.65",
+   "para": "7-9-2",
+   "title": "VFR Aircraft in Class B Airspace",
+   "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap7_section_9.html"
+  },
+  "level": "private",
+  "hear": {
+   "station": "Miami Approach",
+   "text": "Skyhawk 738VT, radar contact, 5 miles west of Opa-locka"
+  }
+ },
+ {
+  "id": "sight",
+  "a": "Traffic in sight",
+  "b": "Negative contact",
+  "question": "You see it on your tablet, not out of the window.",
+  "right": "b",
+  "why": "In sight means your own eyes. They may ask you to follow it.",
+  "hook": "Eyes, not screens.",
+  "ref": {
+   "src": "PCG",
+   "para": "N",
+   "title": "Negative contact",
+   "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-n.html"
+  },
+  "level": "private",
+  "hear": {
+   "station": "Naples Tower",
+   "text": "Skyhawk 8VT, traffic, 10 o’clock, 2 miles"
+  }
+ },
+ {
+  "id": "option",
+  "a": "Touch and go only",
+  "b": "Your choice",
+  "question": "What may you do?",
+  "right": "b",
+  "why": "The option covers a touch and go, stop and go, low approach, missed approach or full stop.",
+  "hook": "An option is a choice.",
+  "ref": {
+   "src": "PCG",
+   "para": "C",
+   "title": "Cleared for the option",
+   "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-c.html"
+  },
+  "level": "private",
+  "hear": {
+   "station": "Naples Tower",
+   "text": "Skyhawk 8VT, runway 23, cleared for the option"
+  }
+ },
+ {
+  "id": "mayday-pan",
+  "a": "Mayday",
+  "b": "Pan-pan",
+  "question": "The engine has stopped.",
+  "right": "a",
+  "why": "That’s immediate danger. Pan-pan is for a problem that needs help soon but isn’t that yet.",
+  "hook": "Pan-pan: a problem. Mayday: an emergency.",
+  "ref": {
+   "src": "AIM",
+   "para": "6-3-1",
+   "title": "Distress and Urgency Communications",
+   "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap6_section_3.html"
+  },
+  "level": "private"
+ },
+ {
+  "id": "service-ended",
+  "a": "Keep the code they gave you",
+  "b": "Set 1200",
+  "question": "You’ve been on flight following with a code of 4271.",
+  "right": "b",
+  "why": "Squawk VFR means 1200.",
+  "hook": "VFR on your own is twelve hundred.",
+  "ref": {
+   "src": "AIM",
+   "para": "4-1-20",
+   "title": "Transponder and ADS-B Out Operation",
+   "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_1.html"
+  },
+  "level": "private",
+  "hear": {
+   "station": "Miami Approach",
+   "text": "Skyhawk 738VT, radar service terminated, squawk VFR"
+  }
+ },
+ {
+  "id": "expect-cleared",
+  "a": "Climb to 6,000 now",
+  "b": "Climb to 3,000",
+  "question": "You’ve just taken off, IFR.",
+  "right": "b",
+  "why": "Only the altitude after “maintain” is yours. Expect is for planning, and for a dead radio.",
+  "hook": "Expect isn’t yet.",
+  "ref": {
+   "src": "PCG",
+   "para": "E",
+   "title": "Expect",
+   "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-e.html"
+  },
+  "level": "instrument",
+  "hear": {
+   "station": "Naples Clearance",
+   "text": "Maintain 3,000, expect 6,000 10 minutes after departure"
+  }
+ },
+ {
+  "id": "via-arrival",
+  "a": "Start down",
+  "b": "Stay level",
+  "question": "You’re level at FL240 on an IFR flight plan.",
+  "right": "b",
+  "why": "That’s only the route. Wait for “descend via” or an altitude.",
+  "hook": "No “descend”, no descent.",
+  "ref": {
+   "src": "AIM",
+   "para": "5-4-1",
+   "title": "Standard Terminal Arrival Procedures",
+   "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_4.html"
+  },
+  "level": "instrument",
+  "hear": {
+   "station": "Center",
+   "text": "Citation 5TX, cleared the Eagul Five arrival"
+  }
+ },
+ {
+  "id": "min-fuel",
+  "a": "Priority",
+  "b": "No priority",
+  "question": "After you tell approach “minimum fuel”, what do you get?",
+  "right": "b",
+  "why": "It tells them you can’t accept much delay. If you need to go first, declare an emergency.",
+  "hook": "Minimum fuel is a warning, not a request.",
+  "ref": {
+   "src": "PCG",
+   "para": "M",
+   "title": "Minimum fuel",
+   "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-m.html"
+  },
+  "level": "instrument"
+ },
+ {
+  "id": "resume-nav",
+  "a": "Keep the last heading",
+  "b": "Navigate yourself",
+  "question": "You’ve been on vectors.",
+  "right": "b",
+  "why": "The vectors are over. Your altitude and radar service haven’t changed.",
+  "hook": "Own navigation: yours again.",
+  "ref": {
+   "src": "PCG",
+   "para": "R",
+   "title": "Resume own navigation",
+   "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-r.html"
+  },
+  "level": "private",
+  "hear": {
+   "station": "Miami Approach",
+   "text": "Skyhawk 738VT, resume own navigation"
+  }
+ }
+]

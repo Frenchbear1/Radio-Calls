@@ -1,0 +1,28 @@
+{
+ "about": "Real replies captured 2026-12-26 from services6.arcgis.com/ssFJjBXIUyZDrSYZ (FAA). Shapes were requested heavily simplified to keep this small.",
+ "classAirspace": {"type":"FeatureCollection","features":[
+  {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[-82.553,27.312],[-82.62,27.336],[-82.648,27.395],[-82.621,27.454],[-82.556,27.479],[-82.49,27.456],[-82.46,27.397],[-82.486,27.338],[-82.553,27.312]]]},"properties":{"NAME":"SARASOTA-BRADENTON AIRPORT CLASS C","IDENT":"SRQ","CLASS":"C","LOCAL_TYPE":"CLASS_C","TYPE_CODE":"CLASS","LOWER_VAL":0,"LOWER_UOM":"FT","LOWER_CODE":"SFC","UPPER_DESC":"TI","UPPER_VAL":4000,"UPPER_UOM":"FT","UPPER_CODE":"MSL","WKHR_CODE":"NOTAM"}},
+  {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[-81.706,26.133],[-81.794,26.089],[-81.846,26.166],[-81.813,26.208],[-81.757,26.216],[-81.712,26.184],[-81.706,26.133]]]},"properties":{"NAME":"NAPLES CLASS D","IDENT":"APF","CLASS":"D","LOCAL_TYPE":"CLASS_D","TYPE_CODE":"CLASS","LOWER_VAL":0,"LOWER_UOM":"FT","LOWER_CODE":"SFC","UPPER_DESC":"TI","UPPER_VAL":2500,"UPPER_UOM":"FT","UPPER_CODE":"MSL","WKHR_CODE":"NOTAM"}},
+  {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[-82.552,27.228],[-82.685,27.276],[-82.741,27.392],[-82.688,27.512],[-82.558,27.562],[-82.424,27.516],[-82.367,27.398],[-82.42,27.279],[-82.552,27.228]]]},"properties":{"NAME":"SARASOTA-BRADENTON AIRPORT CLASS C","IDENT":"SRQ","CLASS":"C","LOCAL_TYPE":"CLASS_C","TYPE_CODE":"CLASS","LOWER_VAL":1200,"LOWER_UOM":"FT","LOWER_CODE":"MSL","UPPER_DESC":"TI","UPPER_VAL":4000,"UPPER_UOM":"FT","UPPER_CODE":"MSL","WKHR_CODE":"NOTAM"}}]},
+ "sfra": {"type":"FeatureCollection","features":[{"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[-77.03,38.36],[-77.68,38.85],[-77.05,39.36],[-76.4,38.87],[-77.03,38.36]]]},"properties":{"NAME":"WASHINGTON, DC METROPOLITAN AREA SPECIAL FLIGHT RULES AREA","TYPE_CODE":"SATA","LOWER_VAL":0,"LOWER_UOM":"FT","LOWER_CODE":"SFC","UPPER_DESC":"TNI","UPPER_VAL":180,"UPPER_UOM":"FL","UPPER_CODE":"STD","IDENT":null,"LOCAL_TYPE":"SFRA"}}]},
+ "moa": {"type":"Feature","geometry":null,"properties":{"NAME":"LAKE PLACID EAST MOA","TYPE_CODE":"MOA","UPPER_DESC":"TNI","UPPER_VAL":"180","UPPER_UOM":"FL","UPPER_CODE":"STD","LOWER_VAL":"7000","LOWER_UOM":"FT","LOWER_CODE":"MSL","TIMESOFUSE":"INTERMITTENT, NORMALLY DAYLIGHT HRS, MON - FRI, OCCASIONALLY SAT - SUN; %OTHER TIMES BY NOTAM"}},
+ "rcag": {"type":"FeatureCollection","features":[
+  {"type":"Feature","geometry":{"type":"Point","coordinates":[-81.5173,27.591]},"properties":{"GLOBAL_ID":"A55116F3-4CC4-45D8-BAD8-D1E69C8CD248","NAME":"AVON PARK","ARTCC_NAME":"MIAMI"}},
+  {"type":"Feature","geometry":{"type":"Point","coordinates":[-81.8648,26.5926]},"properties":{"GLOBAL_ID":"0D558491-30CC-4396-BED9-302703112927","NAME":"FORT MYERS","ARTCC_NAME":"MIAMI"}}]},
+ "atis": {"type":"FeatureCollection","features":[
+  {"type":"Feature","geometry":null,"properties":{"GLOBAL_ID":"ED6734D1-AF92-4B3A-A396-AD4CBCDAD012","IDENT":"SRQ","TYPE_CODE":"ATIS"}},
+  {"type":"Feature","geometry":null,"properties":{"GLOBAL_ID":"AD185549-7543-4DF0-928C-EAA5CEAEFE67","IDENT":"APF","TYPE_CODE":"ATIS"}},
+  {"type":"Feature","geometry":null,"properties":{"GLOBAL_ID":"29F12297-952B-44CD-9569-34A49321724E","IDENT":"TPA","TYPE_CODE":"ATIS-ARR"}},
+  {"type":"Feature","geometry":null,"properties":{"GLOBAL_ID":"A0AAF240-ACEF-4108-9D4C-21C49D72D9EF","IDENT":"TPA","TYPE_CODE":"ATIS-DEP"}}]},
+ "frequencies": {"type":"FeatureCollection","features":[
+  {"type":"Feature","geometry":null,"properties":{"FREQ_TRANS":124.375,"SERVICE_ID":"ED6734D1-AF92-4B3A-A396-AD4CBCDAD012"}},
+  {"type":"Feature","geometry":null,"properties":{"FREQ_TRANS":134.225,"SERVICE_ID":"AD185549-7543-4DF0-928C-EAA5CEAEFE67"}},
+  {"type":"Feature","geometry":null,"properties":{"FREQ_TRANS":126.45,"SERVICE_ID":"29F12297-952B-44CD-9569-34A49321724E"}},
+  {"type":"Feature","geometry":null,"properties":{"FREQ_TRANS":128.475,"SERVICE_ID":"A0AAF240-ACEF-4108-9D4C-21C49D72D9EF"}},
+  {"type":"Feature","geometry":null,"properties":{"FREQ_TRANS":126.525,"SERVICE_ID":"A55116F3-4CC4-45D8-BAD8-D1E69C8CD248"}},
+  {"type":"Feature","geometry":null,"properties":{"FREQ_TRANS":127.2,"SERVICE_ID":"A55116F3-4CC4-45D8-BAD8-D1E69C8CD248"}},
+  {"type":"Feature","geometry":null,"properties":{"FREQ_TRANS":243,"SERVICE_ID":"A55116F3-4CC4-45D8-BAD8-D1E69C8CD248"}},
+  {"type":"Feature","geometry":null,"properties":{"FREQ_TRANS":133.275,"SERVICE_ID":"0D558491-30CC-4396-BED9-302703112927"}},
+  {"type":"Feature","geometry":null,"properties":{"FREQ_TRANS":134.75,"SERVICE_ID":"0D558491-30CC-4396-BED9-302703112927"}},
+  {"type":"Feature","geometry":null,"properties":{"FREQ_TRANS":121.5,"SERVICE_ID":"0D558491-30CC-4396-BED9-302703112927"}}]}
+}

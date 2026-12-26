@@ -6,6 +6,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { basename, dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { customCallsign, fillCallsign, grade, toSpoken } from '../src/core/index.ts'
+import { trafficProblems } from './traffic/check.ts'
 import type { GradeResult, TalkStep } from '../src/core/types.ts'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
@@ -26,7 +27,7 @@ const ROLES = 'atis clearance ground tower departure approach center fss unicom 
 const PHASES = 'ramp taxi runway climb cruise descent pattern approach hold final'.split(' ')
 const KINDS: Record<string, 'string' | 'number' | null> = { callsign: null, facility: 'string', runway: 'string', altitude: 'number', heading: 'number', speed: 'number', frequency: 'string', squawk: 'string', altimeter: 'string', atis: 'string', taxiway: 'string', time: 'string', number: 'number', phrase: null }
 const KEYS = {
-  scenario: 'id title level category difficulty minutes summary skills aircraft place route asOf brief steps debrief refs',
+  scenario: 'id title level category difficulty minutes summary skills aircraft place route asOf brief steps traffic debrief refs',
   hear: 'type id state situation freq role station text say trap',
   talk: 'type id state situation freq to ideal alternates elements forbidden allowShortCallsign hint tip refs',
   decide: 'type id state situation freq question options refs',
@@ -174,6 +175,7 @@ function scenario(sc: J, file: string) {
   if (!Array.isArray(sc.debrief) || !sc.debrief.length) err('', 'needs debrief points')
   else { if (sc.debrief.length < 2 || sc.debrief.length > 5) warn('debrief', `${sc.debrief.length} points; the guide says 2 to 5`); sc.debrief.forEach((d: J, i: number) => { if (!str(d.point)) err(`debrief[${i}]`, 'needs a point'); if (d.ref) ref(d.ref, `debrief[${i}]`) }) }
   prose(sc, '')
+  if (Array.isArray(sc.steps)) for (const p of trafficProblems(sc as Parameters<typeof trafficProblems>[0])) (p.error ? err : warn)(p.at, p.message)
   if (!Array.isArray(sc.steps) || !sc.steps.length) return err('', 'needs steps')
   if (sc.steps.length < 3 || sc.steps.length > 12) warn('', `${sc.steps.length} steps; the guide says 3 to 12`)
   if (!sc.steps.some((s: J) => s.type === 'talk')) err('', 'needs at least one talk step')

@@ -1,0 +1,492 @@
+[
+ {
+  "level": "private",
+  "title": "Student to private pilot",
+  "intro": "From never having touched a mic to your own cross-country.",
+  "stages": [
+   {
+    "id": "first",
+    "title": "Get used to the key",
+    "aim": "Nothing is graded at the start. Hear it, say it.",
+    "items": [
+     {
+      "type": "trainer",
+      "id": "first"
+     },
+     {
+      "type": "lesson",
+      "id": "key"
+     },
+     {
+      "type": "lesson",
+      "id": "shape"
+     },
+     {
+      "type": "lesson",
+      "id": "numbers"
+     },
+     {
+      "type": "scenario",
+      "id": "ppl-ground-radio-check"
+     }
+    ]
+   },
+   {
+    "id": "ground",
+    "title": "Taxi out and back",
+    "aim": "Call ground, copy a route, stop where you’re told.",
+    "items": [
+     {
+      "type": "lesson",
+      "id": "callsign"
+     },
+     {
+      "type": "lesson",
+      "id": "readback"
+     },
+     {
+      "type": "drill",
+      "kind": "taxi"
+     },
+     {
+      "type": "drill",
+      "kind": "hold-short"
+     },
+     {
+      "type": "scenario",
+      "id": "ppl-ground-atis-first-taxi"
+     },
+     {
+      "type": "lesson",
+      "id": "stuck"
+     },
+     {
+      "type": "scenario",
+      "id": "ppl-ground-progressive-taxi"
+     },
+     {
+      "type": "scenario",
+      "id": "ppl-ground-hold-short"
+     }
+    ]
+   },
+   {
+    "id": "no-tower",
+    "title": "An airport with no tower",
+    "aim": "Tell other pilots where you are, leg by leg.",
+    "items": [
+     {
+      "type": "lesson",
+      "id": "ctaf"
+     },
+     {
+      "type": "drill",
+      "kind": "position-report"
+     },
+     {
+      "type": "scenario",
+      "id": "ppl-nontowered-departure"
+     },
+     {
+      "type": "scenario",
+      "id": "ppl-nontowered-first-arrival"
+     },
+     {
+      "type": "scenario",
+      "id": "ppl-nontowered-wrong-airport-name"
+     }
+    ]
+   },
+   {
+    "id": "towered",
+    "title": "Your first towered flight",
+    "aim": "Take off, stay in the pattern, land, and come in from outside.",
+    "items": [
+     {
+      "type": "lesson",
+      "id": "class-d"
+     },
+     {
+      "type": "drill",
+      "kind": "takeoff"
+     },
+     {
+      "type": "drill",
+      "kind": "landing"
+     },
+     {
+      "type": "trainer",
+      "id": "ear"
+     },
+     {
+      "type": "scenario",
+      "id": "ppl-pattern-closed-traffic-right"
+     },
+     {
+      "type": "lesson",
+      "id": "traffic"
+     },
+     {
+      "type": "scenario",
+      "id": "ppl-pattern-inbound-class-d"
+     },
+     {
+      "type": "scenario",
+      "id": "ppl-airspace-class-d-arrival"
+     },
+     {
+      "type": "scenario",
+      "id": "ppl-pattern-go-around-own"
+     }
+    ]
+   },
+   {
+    "id": "away",
+    "title": "Going somewhere",
+    "aim": "Flight following, bigger airspace, and asking for help.",
+    "items": [
+     {
+      "type": "trainer",
+      "id": "copy"
+     },
+     {
+      "type": "scenario",
+      "id": "ppl-enroute-cold-call"
+     },
+     {
+      "type": "scenario",
+      "id": "ppl-enroute-handoff"
+     },
+     {
+      "type": "scenario",
+      "id": "ppl-airspace-class-c-arrival"
+     },
+     {
+      "type": "scenario",
+      "id": "ppl-airspace-class-b-clearance"
+     },
+     {
+      "type": "trainer",
+      "id": "mixups"
+     },
+     {
+      "type": "lesson",
+      "id": "emergency"
+     },
+     {
+      "type": "scenario",
+      "id": "emergency-ga-mayday-format"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "level": "instrument",
+  "title": "Instrument rating",
+  "intro": "Copy it once, read it back right, and check in with numbers.",
+  "stages": [
+   {
+    "id": "clearance",
+    "title": "Get your clearance",
+    "aim": "Copy a clearance the first time.",
+    "items": [
+     {
+      "type": "lesson",
+      "id": "craft"
+     },
+     {
+      "type": "trainer",
+      "id": "copy"
+     },
+     {
+      "type": "drill",
+      "kind": "ifr-clearance"
+     },
+     {
+      "type": "scenario",
+      "id": "ifr-clearance-craft-as-filed"
+     },
+     {
+      "type": "scenario",
+      "id": "ifr-clearance-tower-en-route"
+     }
+    ]
+   },
+   {
+    "id": "departure",
+    "title": "Departure and en route",
+    "aim": "Check in with the right numbers.",
+    "items": [
+     {
+      "type": "lesson",
+      "id": "check-in"
+     },
+     {
+      "type": "scenario",
+      "id": "ifr-departure-heading-and-first-call"
+     },
+     {
+      "type": "scenario",
+      "id": "ifr-departure-say-altitude-leaving"
+     },
+     {
+      "type": "drill",
+      "kind": "crossing"
+     },
+     {
+      "type": "lesson",
+      "id": "via"
+     },
+     {
+      "type": "scenario",
+      "id": "ifr-clearance-climb-via-sid"
+     }
+    ]
+   },
+   {
+    "id": "arrival",
+    "title": "Arrival and holding",
+    "aim": "Get down on time, or wait your turn.",
+    "items": [
+     {
+      "type": "scenario",
+      "id": "ifr-arrival-expect-vs-cleared"
+     },
+     {
+      "type": "lesson",
+      "id": "holding"
+     },
+     {
+      "type": "drill",
+      "kind": "holding"
+     },
+     {
+      "type": "scenario",
+      "id": "ifr-arrival-hold-then-approach"
+     },
+     {
+      "type": "lesson",
+      "id": "position"
+     }
+    ]
+   },
+   {
+    "id": "approach",
+    "title": "Approach and missed",
+    "aim": "Turn, altitude, clearance. And the call when it doesn’t work out.",
+    "items": [
+     {
+      "type": "drill",
+      "kind": "approach"
+     },
+     {
+      "type": "scenario",
+      "id": "ifr-approach-ils-vectors"
+     },
+     {
+      "type": "scenario",
+      "id": "ifr-approach-visual-follow-traffic"
+     },
+     {
+      "type": "scenario",
+      "id": "ifr-missed-with-intentions"
+     },
+     {
+      "type": "scenario",
+      "id": "ifr-approach-cancel-in-the-air"
+     }
+    ]
+   },
+   {
+    "id": "trouble",
+    "title": "When it goes wrong",
+    "aim": "Unable, lost comm, and asking for help in cloud.",
+    "items": [
+     {
+      "type": "lesson",
+      "id": "emergency"
+     },
+     {
+      "type": "scenario",
+      "id": "abnormal-lostcomm-finding-atc"
+     },
+     {
+      "type": "scenario",
+      "id": "abnormal-lostcomm-ifr-imc-91185"
+     },
+     {
+      "type": "scenario",
+      "id": "emergency-ifr-jet-partial-power-imc"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "level": "commercial",
+  "title": "Commercial and instructor",
+  "intro": "Asking for unusual things clearly, and listening for someone else.",
+  "stages": [
+   {
+    "id": "sharp",
+    "title": "Sharpen up",
+    "aim": "Find what’s gone rusty.",
+    "items": [
+     {
+      "type": "trainer",
+      "id": "ear"
+     },
+     {
+      "type": "trainer",
+      "id": "copy"
+     },
+     {
+      "type": "trainer",
+      "id": "mixups"
+     }
+    ]
+   },
+   {
+    "id": "maneuvers",
+    "title": "Checkride flying",
+    "aim": "Practice area, power-off 180s, the examiner beside you.",
+    "items": [
+     {
+      "type": "scenario",
+      "id": "com-multi-cfi-maneuvers-block"
+     },
+     {
+      "type": "scenario",
+      "id": "com-multi-cfi-poweroff-180"
+     },
+     {
+      "type": "scenario",
+      "id": "com-multi-cfi-checkride-calls"
+     }
+    ]
+   },
+   {
+    "id": "work",
+    "title": "Paid flying",
+    "aim": "Survey, medevac, and turning things down.",
+    "items": [
+     {
+      "type": "scenario",
+      "id": "com-operations-survey-class-c"
+     },
+     {
+      "type": "scenario",
+      "id": "com-operations-medevac-priority"
+     },
+     {
+      "type": "scenario",
+      "id": "com-operations-noise-abatement"
+     }
+    ]
+   },
+   {
+    "id": "teach",
+    "title": "Teaching",
+    "aim": "Catch it when your student doesn’t.",
+    "items": [
+     {
+      "type": "scenario",
+      "id": "com-multi-cfi-bad-readback"
+     },
+     {
+      "type": "scenario",
+      "id": "com-multi-cfi-first-solo"
+     },
+     {
+      "type": "scenario",
+      "id": "com-multi-cfi-engine-failure"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "level": "atp",
+  "title": "Airline and jet",
+  "intro": "Big airports, published procedures, and long days on the radio.",
+  "stages": [
+   {
+    "id": "sharp",
+    "title": "Sharpen up",
+    "aim": "Procedure words and a fast clearance.",
+    "items": [
+     {
+      "type": "lesson",
+      "id": "via"
+     },
+     {
+      "type": "trainer",
+      "id": "copy"
+     },
+     {
+      "type": "trainer",
+      "id": "ear"
+     }
+    ]
+   },
+   {
+    "id": "surface",
+    "title": "On the ground at a hub",
+    "aim": "Ramp, pushback and runway crossings.",
+    "items": [
+     {
+      "type": "scenario",
+      "id": "atp-surface-pushback-interphone"
+     },
+     {
+      "type": "scenario",
+      "id": "atp-surface-taxi-hub-crossing"
+     },
+     {
+      "type": "scenario",
+      "id": "atp-surface-clearance-voice-fallback"
+     }
+    ]
+   },
+   {
+    "id": "descend",
+    "title": "Down the arrival",
+    "aim": "Descend via, crossings and changes.",
+    "items": [
+     {
+      "type": "scenario",
+      "id": "ifr-arrival-descend-via-check-in"
+     },
+     {
+      "type": "scenario",
+      "id": "ifr-arrival-cross-fix-altitude-speed"
+     },
+     {
+      "type": "scenario",
+      "id": "ifr-arrival-runway-change"
+     }
+    ]
+   },
+   {
+    "id": "trouble",
+    "title": "When it goes wrong",
+    "aim": "Reject, divert, descend.",
+    "items": [
+     {
+      "type": "scenario",
+      "id": "atp-surface-rejected-takeoff"
+     },
+     {
+      "type": "scenario",
+      "id": "emergency-ifr-jet-windshear"
+     },
+     {
+      "type": "scenario",
+      "id": "emergency-ifr-jet-decompression"
+     }
+    ]
+   }
+  ]
+ }
+]

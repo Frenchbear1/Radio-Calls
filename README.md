@@ -1,6 +1,6 @@
 # Radio Calls
 
-A free app for practising aviation radio calls out loud, from a first radio check to airline and oceanic flying. You see where you are on the FAA chart, hear the controller, make the call, and find out what you got right, got wrong or left out, with a link to the FAA source.
+A free app for practicing aviation radio calls out loud, from a first radio check to airline and oceanic flying. You see where you are on the FAA chart, hear the controller, make the call, and find out what you got right, got wrong or left out, with a link to the FAA source.
 
 For training only. Not for navigation. Always check current FAA publications and your instructor.
 

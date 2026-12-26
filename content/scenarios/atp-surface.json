@@ -1,0 +1,4315 @@
+[
+  {
+    "id": "atp-surface-clearance-voice-fallback",
+    "title": "No data link clearance, then a change after readback",
+    "level": "atp",
+    "category": "clearance",
+    "difficulty": 2,
+    "minutes": 5,
+    "summary": "The pre-departure clearance never arrives. Get it by voice, then catch what changes when Clearance calls back.",
+    "skills": [
+      "pdc",
+      "cpdlc dcl",
+      "clearance delivery",
+      "sid",
+      "top altitude",
+      "readback"
+    ],
+    "aircraft": {
+      "callsign": "Citrus 482",
+      "type": "Airbus A321",
+      "icon": "jet",
+      "customisable": false
+    },
+    "place": {
+      "airport": "KDEN",
+      "name": "Denver International",
+      "chart": "ifr-low",
+      "zoom": 10
+    },
+    "asOf": "2026-12",
+    "brief": "Denver to Chicago O'Hare, parked at the gate 25 minutes before departure. You asked for the clearance over ACARS and the printer says to contact Clearance Delivery.",
+    "steps": [
+      {
+        "id": "s1",
+        "type": "talk",
+        "to": "Denver Clearance",
+        "situation": "You are at gate B32 with information K. The data link request was rejected and you need your IFR clearance to Chicago O'Hare by voice.",
+        "ideal": "Denver Clearance, {CS}, gate B32, information K, data link clearance unavailable, request clearance to Chicago O'Hare.",
+        "elements": [
+          {
+            "kind": "facility",
+            "value": "Denver Clearance",
+            "label": "Denver Clearance",
+            "weight": "standard"
+          },
+          {
+            "kind": "callsign",
+            "label": "Callsign",
+            "weight": "critical",
+            "why": "It says who is calling."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "data link",
+              "datalink",
+              "no pdc",
+              "pdc unavailable",
+              "pdc was rejected",
+              "negative pdc",
+              "without a pdc",
+              "unable pdc"
+            ],
+            "label": "No data link clearance",
+            "weight": "standard",
+            "why": "It tells the controller why you are calling, and that you are not holding an older clearance."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "request clearance",
+              "requesting clearance",
+              "request ifr clearance",
+              "like our clearance",
+              "ready to copy clearance",
+              "request our clearance",
+              "clearance to chicago",
+              "need our clearance",
+              "looking for our clearance"
+            ],
+            "label": "Request clearance",
+            "weight": "critical",
+            "why": "This is the point of the call."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "chicago o'hare",
+              "chicago",
+              "o hare",
+              "o'hare"
+            ],
+            "label": "Destination",
+            "weight": "standard"
+          },
+          {
+            "kind": "atis",
+            "value": "K",
+            "label": "Information K",
+            "weight": "nice"
+          }
+        ],
+        "hint": "Who you are, where you are, why you are calling by voice, and what you want.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "5-2-2",
+            "title": "Automated Pre-Departure Clearance Procedures",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_2.html"
+          }
+        ],
+        "freq": "118.75",
+        "state": {
+          "lat": 39.8617,
+          "lon": -104.6731,
+          "altFt": 5434,
+          "hdg": 180,
+          "ktas": 0,
+          "phase": "ramp"
+        },
+        "tip": "Saying why you are on voice stops the controller assuming you already have a clearance on paper."
+      },
+      {
+        "id": "s2",
+        "type": "hear",
+        "role": "clearance",
+        "station": "Denver Clearance",
+        "text": "{CS}, Denver Clearance, cleared to Chicago O'Hare Airport, EMMYS Eight departure, ZIRKL transition, then as filed. Climb via SID. Departure frequency 128.25, squawk 2417."
+      },
+      {
+        "id": "s3",
+        "type": "talk",
+        "to": "Denver Clearance",
+        "situation": "You have copied the clearance. The chart shows a top altitude of FL230.",
+        "ideal": "{CS}, cleared to Chicago O'Hare, EMMYS Eight departure, ZIRKL transition, then as filed. Climb via SID, departure 128.25, squawk 2417.",
+        "elements": [
+          {
+            "kind": "callsign",
+            "label": "Callsign",
+            "weight": "critical",
+            "why": "Your callsign tells the controller who is taking the instruction."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "emmys eight",
+              "emmys departure",
+              "emmys"
+            ],
+            "label": "EMMYS Eight departure",
+            "weight": "critical",
+            "why": "The SID name carries your route and your altitudes."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "zirkl"
+            ],
+            "label": "ZIRKL transition",
+            "weight": "standard"
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "as filed"
+            ],
+            "label": "Then as filed",
+            "weight": "standard"
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "climb via sid",
+              "climb via the sid",
+              "climb via"
+            ],
+            "label": "Climb via SID",
+            "weight": "critical",
+            "why": "Climb via puts you on every published altitude and speed up to the top altitude."
+          },
+          {
+            "kind": "frequency",
+            "value": "128.25",
+            "label": "128.25",
+            "weight": "standard"
+          },
+          {
+            "kind": "squawk",
+            "value": "2417",
+            "label": "Squawk 2417",
+            "weight": "critical",
+            "why": "A wrong code puts the wrong tag on you."
+          }
+        ],
+        "hint": "Limit, departure, transition, route, altitude, frequency, code.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-4-7",
+            "title": "Pilot Responsibility upon Clearance Issuance",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+          },
+          {
+            "src": "AIM",
+            "para": "5-2-9",
+            "title": "Instrument Departure Procedures",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_2.html"
+          }
+        ]
+      },
+      {
+        "id": "s4",
+        "type": "hear",
+        "role": "clearance",
+        "station": "Denver Clearance",
+        "text": "{CS}, readback correct."
+      },
+      {
+        "id": "s5",
+        "type": "hear",
+        "role": "clearance",
+        "station": "Denver Clearance",
+        "text": "{CS}, amendment to your clearance. Climb via SID except maintain 14,000. Remainder of clearance unchanged.",
+        "situation": "Ten minutes later, with the box already loaded, Clearance calls again."
+      },
+      {
+        "id": "s6",
+        "type": "talk",
+        "to": "Denver Clearance",
+        "situation": "The departure and route have not changed. Your new top altitude is lower than the one on the chart.",
+        "ideal": "{CS}, climb via SID except maintain 14,000.",
+        "elements": [
+          {
+            "kind": "callsign",
+            "label": "Callsign",
+            "weight": "critical",
+            "why": "Your callsign tells the controller who is taking the instruction."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "climb via sid except",
+              "climb via the sid except",
+              "via sid except",
+              "except maintain"
+            ],
+            "label": "Climb via SID except",
+            "weight": "critical",
+            "why": "The published restrictions still apply. Only the top altitude changed."
+          },
+          {
+            "kind": "altitude",
+            "value": 14000,
+            "label": "14,000 feet",
+            "weight": "critical",
+            "why": "This replaces the top altitude printed on the chart."
+          }
+        ],
+        "hint": "Read back only what changed, using the same words.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "5-2-9",
+            "title": "Instrument Departure Procedures",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_2.html"
+          },
+          {
+            "src": "7110.65",
+            "para": "4-5-7",
+            "title": "Altitude Information",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap4_section_5.html"
+          }
+        ],
+        "tip": "Reset the altitude window while the other pilot listens, then both point at it."
+      },
+      {
+        "id": "s7",
+        "type": "decide",
+        "situation": "On your next leg the clearance comes as a CPDLC departure clearance instead of a PDC.",
+        "question": "What is different about how you handle it?",
+        "options": [
+          {
+            "text": "It needs a response from the flight deck, and a revision can be sent the same way",
+            "correct": true,
+            "why": "A CPDLC departure clearance is answered in the airplane, and revised clearances can be uplinked too."
+          },
+          {
+            "text": "Nothing. Neither one needs any response",
+            "correct": false,
+            "why": "That is only true of a PDC, which needs no acknowledgment or readback."
+          },
+          {
+            "text": "You must read it back by voice as well",
+            "correct": false,
+            "why": "The response goes back by data link. Use voice if there is a question about it."
+          }
+        ],
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "5-2-2",
+            "title": "Automated Pre-Departure Clearance Procedures",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_2.html"
+          }
+        ]
+      }
+    ],
+    "debrief": [
+      {
+        "point": "A PDC needs no readback. If anything about it is in doubt, call Clearance Delivery.",
+        "ref": {
+          "src": "AIM",
+          "para": "5-2-2",
+          "title": "Automated Pre-Departure Clearance Procedures",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_2.html"
+        }
+      },
+      {
+        "point": "\"Climb via SID except maintain\" changes the top altitude and nothing else.",
+        "ref": {
+          "src": "7110.65",
+          "para": "4-5-7",
+          "title": "Altitude Information",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap4_section_5.html"
+        }
+      },
+      {
+        "point": "A change after you have loaded and briefed is the one most likely to be missed. Brief it again."
+      }
+    ],
+    "refs": [
+      {
+        "src": "AIM",
+        "para": "5-2-2",
+        "title": "Automated Pre-Departure Clearance Procedures",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_2.html"
+      },
+      {
+        "src": "DTPP",
+        "para": "EMMYS EIGHT departure",
+        "title": "EMMYS EIGHT departure",
+        "url": "https://aeronav.faa.gov/d-tpp/2613/09077EMMYS.PDF"
+      }
+    ]
+  },
+  {
+    "id": "atp-surface-edct-delay",
+    "title": "A ground delay and an EDCT you cannot make",
+    "level": "atp",
+    "category": "clearance",
+    "difficulty": 2,
+    "minutes": 4,
+    "summary": "A delay program gives you a departure time. Work out the window, then speak up when the airplane will not be ready.",
+    "skills": [
+      "edct",
+      "ground delay program",
+      "gate hold",
+      "traffic management"
+    ],
+    "aircraft": {
+      "callsign": "Citrus 482",
+      "type": "Airbus A321",
+      "icon": "jet",
+      "customisable": false
+    },
+    "place": {
+      "airport": "KORD",
+      "name": "Chicago O'Hare International",
+      "chart": "ifr-low",
+      "zoom": 10
+    },
+    "asOf": "2026-12",
+    "brief": "You are at the gate at O'Hare bound for Newark. Arrivals there are being metered and your departure now has a controlled time. It is 1802 Zulu.",
+    "steps": [
+      {
+        "id": "s1",
+        "type": "hear",
+        "role": "clearance",
+        "station": "O'Hare Clearance",
+        "text": "{CS}, ground delay program in effect for Newark. Your expect departure clearance time is 1845 Zulu. Advise if unable.",
+        "freq": "121.6",
+        "state": {
+          "lat": 41.976,
+          "lon": -87.901,
+          "altFt": 665,
+          "hdg": 270,
+          "ktas": 0,
+          "phase": "ramp"
+        }
+      },
+      {
+        "id": "s2",
+        "type": "talk",
+        "to": "O'Hare Clearance",
+        "situation": "You have the controlled time and expect to make it.",
+        "ideal": "EDCT 1845 Zulu, {CS}.",
+        "elements": [
+          {
+            "kind": "callsign",
+            "label": "Callsign",
+            "weight": "critical",
+            "why": "Your callsign tells the controller who is taking the instruction."
+          },
+          {
+            "kind": "time",
+            "value": "1845",
+            "label": "EDCT 1845",
+            "weight": "critical",
+            "why": "The time is the clearance item here. Get one digit wrong and you lose the slot."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "edct",
+              "expect departure clearance time",
+              "departure clearance time",
+              "departure time",
+              "wheels up"
+            ],
+            "label": "EDCT",
+            "weight": "nice"
+          }
+        ],
+        "hint": "Read back the time and say who has it.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "5-2-7",
+            "title": "Departure Restrictions, Clearance Void Times, Hold for Release, and Release Times",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_2.html"
+          }
+        ]
+      },
+      {
+        "id": "s3",
+        "type": "decide",
+        "situation": "You want to plan pushback so that you lift off inside the allowed window.",
+        "question": "When may you be airborne with an EDCT of 1845?",
+        "options": [
+          {
+            "text": "Between 1840 and 1850",
+            "correct": true,
+            "why": "The window is five minutes either side of the time."
+          },
+          {
+            "text": "Any time after 1845",
+            "correct": false,
+            "why": "There is a late limit as well as an early one."
+          },
+          {
+            "text": "Between 1830 and 1900",
+            "correct": false,
+            "why": "That is three times too wide."
+          }
+        ],
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "5-2-7",
+            "title": "Departure Restrictions, Clearance Void Times, Hold for Release, and Release Times",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_2.html"
+          }
+        ]
+      },
+      {
+        "id": "s4",
+        "type": "talk",
+        "to": "O'Hare Clearance",
+        "situation": "At 1820 maintenance finds a fault. They need until 1905, so you now expect to be ready to taxi at 1910 and need a new time.",
+        "ideal": "O'Hare Clearance, {CS}, unable EDCT 1845 due to maintenance. We will be ready at 1910 Zulu, request a new EDCT.",
+        "elements": [
+          {
+            "kind": "facility",
+            "value": "O'Hare Clearance",
+            "label": "O'Hare Clearance",
+            "weight": "nice"
+          },
+          {
+            "kind": "callsign",
+            "label": "Callsign",
+            "weight": "critical",
+            "why": "It says who is calling."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "unable",
+              "cannot make",
+              "not going to make",
+              "will miss",
+              "not make"
+            ],
+            "label": "Unable the current time",
+            "weight": "critical",
+            "why": "Saying it early lets the slot go to someone who can use it."
+          },
+          {
+            "kind": "time",
+            "value": "1910",
+            "label": "Ready at 1910",
+            "weight": "critical",
+            "why": "A new time cannot be built without knowing when you will be ready."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "new edct",
+              "new time",
+              "revised edct",
+              "another edct",
+              "updated edct",
+              "new departure time",
+              "new release time"
+            ],
+            "label": "Request a new time",
+            "weight": "critical",
+            "why": "This is what you need from them."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "maintenance",
+              "mechanical",
+              "technical",
+              "a fault",
+              "broken"
+            ],
+            "label": "Reason",
+            "weight": "nice"
+          }
+        ],
+        "hint": "What you cannot do, when you can, and what you want.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "5-2-7",
+            "title": "Departure Restrictions, Clearance Void Times, Hold for Release, and Release Times",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_2.html"
+          },
+          {
+            "src": "7110.65",
+            "para": "4-3-4",
+            "title": "Departure Release, Hold for Release, Release Times, Departure Restrictions, and Clearance Void Times",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap4_section_3.html"
+          }
+        ],
+        "tip": "Tell dispatch at the same time. Many airlines can swap or revise the slot from their end."
+      },
+      {
+        "id": "s5",
+        "type": "hear",
+        "role": "clearance",
+        "station": "O'Hare Clearance",
+        "text": "{CS}, roger. New EDCT 1925 Zulu."
+      },
+      {
+        "id": "s6",
+        "type": "talk",
+        "to": "O'Hare Clearance",
+        "situation": "You have a new time.",
+        "ideal": "New EDCT 1925 Zulu, {CS}.",
+        "elements": [
+          {
+            "kind": "callsign",
+            "label": "Callsign",
+            "weight": "critical",
+            "why": "Your callsign tells the controller who is taking the instruction."
+          },
+          {
+            "kind": "time",
+            "value": "1925",
+            "label": "EDCT 1925",
+            "weight": "critical",
+            "why": "Read back the new time so nobody is still working to the old one."
+          }
+        ],
+        "hint": "Time and callsign.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-4-7",
+            "title": "Pilot Responsibility upon Clearance Issuance",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+          }
+        ]
+      }
+    ],
+    "debrief": [
+      {
+        "point": "An EDCT is a takeoff time, not a pushback or taxi time. Plan backwards from it."
+      },
+      {
+        "point": "The window is five minutes before to five minutes after.",
+        "ref": {
+          "src": "AIM",
+          "para": "5-2-7",
+          "title": "Departure Restrictions, Clearance Void Times, Hold for Release, and Release Times",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_2.html"
+        }
+      },
+      {
+        "point": "Call as soon as you know you will miss it."
+      }
+    ],
+    "refs": [
+      {
+        "src": "AIM",
+        "para": "5-2-7",
+        "title": "Departure Restrictions, Clearance Void Times, Hold for Release, and Release Times",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_2.html"
+      }
+    ]
+  },
+  {
+    "id": "atp-surface-pushback-interphone",
+    "title": "Ramp control, pushback and the ground crew",
+    "level": "atp",
+    "category": "airline",
+    "difficulty": 2,
+    "minutes": 5,
+    "summary": "Three different people move you off the gate. Talk to the ramp tower and the tug driver without mixing up who owns what.",
+    "skills": [
+      "ramp control",
+      "pushback",
+      "interphone",
+      "engine start",
+      "brakes",
+      "headset"
+    ],
+    "aircraft": {
+      "callsign": "Citrus 482",
+      "type": "Airbus A321",
+      "icon": "jet",
+      "customisable": false
+    },
+    "place": {
+      "airport": "KATL",
+      "name": "Hartsfield-Jackson Atlanta International",
+      "chart": "ifr-low",
+      "zoom": 13
+    },
+    "asOf": "2026-12",
+    "brief": "Gate B12 in Atlanta, doors closed, beacon on. You have your clearance on the VRSTY Three departure. Ramp towers here want to know your departure before you push.",
+    "steps": [
+      {
+        "id": "s1",
+        "type": "talk",
+        "to": "Ramp 3",
+        "situation": "You are at gate B12, ready to push, with information Q. The chart asks aircraft on the midfield ramps to tell the ramp tower which SID they have.",
+        "ideal": "Ramp 3, {CS}, gate B12, information Q, VRSTY Three departure, ready to push.",
+        "elements": [
+          {
+            "kind": "callsign",
+            "label": "Callsign",
+            "weight": "critical",
+            "why": "It says who is calling."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "gate bravo",
+              "gate b",
+              "bravo one two",
+              "bravo twelve"
+            ],
+            "label": "Gate B12",
+            "weight": "standard",
+            "why": "The ramp tower cannot plan the push without the gate."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "vrsty",
+              "versty",
+              "varsity"
+            ],
+            "label": "VRSTY Three departure",
+            "weight": "standard",
+            "why": "The SID tells the ramp which side of the airport you will leave from."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "ready to push",
+              "ready for push",
+              "request push",
+              "ready for pushback",
+              "request pushback"
+            ],
+            "label": "Ready to push",
+            "weight": "critical",
+            "why": "This is the point of the call."
+          },
+          {
+            "kind": "atis",
+            "value": "Q",
+            "label": "Information Q",
+            "weight": "nice"
+          }
+        ],
+        "hint": "Who, which gate, which departure, what you want.",
+        "refs": [
+          {
+            "src": "DTPP",
+            "para": "VRSTY THREE departure",
+            "title": "VRSTY THREE departure",
+            "url": "https://aeronav.faa.gov/d-tpp/2613/00026VRSTY.PDF"
+          }
+        ],
+        "freq": "129.275",
+        "state": {
+          "lat": 33.6408,
+          "lon": -84.4322,
+          "altFt": 1010,
+          "hdg": 90,
+          "ktas": 0,
+          "phase": "ramp"
+        }
+      },
+      {
+        "id": "s2",
+        "type": "hear",
+        "role": "ramp",
+        "station": "Ramp 3",
+        "text": "{CS}, Ramp 3, push approved, tail west. Traffic is an A220 taxiing into B16, wait for him.",
+        "say": "{CS}, Ramp three, push approved, tail west. Traffic is an Airbus two twenty taxiing into bravo sixteen, wait for him."
+      },
+      {
+        "id": "s3",
+        "type": "talk",
+        "to": "Ramp 3",
+        "situation": "You are approved to push, with one airplane to wait for.",
+        "ideal": "Push approved, tail west, will wait for the Airbus, {CS}.",
+        "elements": [
+          {
+            "kind": "callsign",
+            "label": "Callsign",
+            "weight": "critical",
+            "why": "Your callsign tells the controller who is taking the instruction."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "push approved",
+              "pushback approved",
+              "cleared to push",
+              "approved to push",
+              "push is approved",
+              "pushing"
+            ],
+            "label": "Push approved",
+            "weight": "standard"
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "tail west",
+              "tail to the west",
+              "tail is west"
+            ],
+            "label": "Tail west",
+            "weight": "critical",
+            "why": "Tail direction is the instruction the tug driver needs from you."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "traffic",
+              "airbus",
+              "the a two twenty",
+              "hold for",
+              "hold short",
+              "wait for",
+              "inbound"
+            ],
+            "label": "Wait for the traffic",
+            "weight": "critical",
+            "why": "You are responsible for the condition as well as the approval."
+          }
+        ],
+        "hint": "Direction, traffic, callsign.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-4-7",
+            "title": "Pilot Responsibility upon Clearance Issuance",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+          }
+        ]
+      },
+      {
+        "id": "s4",
+        "type": "hear",
+        "role": "crew",
+        "station": "Pushback crew",
+        "text": "Flight deck, ground. Walkaround complete, bypass pin installed, ready to push. Release brakes.",
+        "situation": "The A220 has gone by. The tug driver calls on the interphone."
+      },
+      {
+        "id": "s5",
+        "type": "talk",
+        "to": "Pushback crew",
+        "situation": "The parking brake is now off. Pass on the approval and the direction from the ramp tower.",
+        "ideal": "Brakes released, cleared to push, tail west.",
+        "elements": [
+          {
+            "kind": "phrase",
+            "any": [
+              "brakes released",
+              "brake released",
+              "brakes are released",
+              "brakes off",
+              "parking brake released"
+            ],
+            "label": "Brakes released",
+            "weight": "critical",
+            "why": "The driver must not move until you have said it. Never say it before the brake is actually off."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "cleared to push",
+              "clear to push",
+              "push approved",
+              "approved to push",
+              "ready to push"
+            ],
+            "label": "Cleared to push",
+            "weight": "critical",
+            "why": "The driver cannot hear the ramp frequency. You are the only link."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "tail west",
+              "tail to the west",
+              "tail facing west",
+              "nose east"
+            ],
+            "label": "Tail west",
+            "weight": "critical",
+            "why": "A wrong tail direction blocks the alley or puts you nose to nose."
+          }
+        ],
+        "hint": "Brake status first, then the approval and the direction.",
+        "refs": [
+          {
+            "src": "ASRS",
+            "para": "CALLBACK 515",
+            "title": "Pushback communications",
+            "url": "https://asrs.arc.nasa.gov/publications/callback/cb_515.html"
+          }
+        ],
+        "tip": "Look at the brake pressure as you say it."
+      },
+      {
+        "id": "s6",
+        "type": "hear",
+        "role": "crew",
+        "station": "Pushback crew",
+        "text": "Pushback complete. Set brakes.",
+        "state": {
+          "lat": 33.641,
+          "lon": -84.4322,
+          "altFt": 1010,
+          "hdg": 90,
+          "ktas": 0,
+          "phase": "ramp"
+        }
+      },
+      {
+        "id": "s7",
+        "type": "talk",
+        "to": "Pushback crew",
+        "situation": "You have set the parking brake, both engines are running normally, and the crew can leave. You will watch for the hand signal on the left.",
+        "ideal": "Brakes set, engines stable, cleared to disconnect, hand signals on the left.",
+        "elements": [
+          {
+            "kind": "phrase",
+            "any": [
+              "brakes set",
+              "brake set",
+              "brakes are set",
+              "parking brake set"
+            ],
+            "label": "Brakes set",
+            "weight": "critical",
+            "why": "People are about to walk under the nose."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "disconnect",
+              "cleared to disconnect",
+              "clear to disconnect"
+            ],
+            "label": "Cleared to disconnect",
+            "weight": "critical",
+            "why": "It releases the headset and the towbar."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "on the left",
+              "left side",
+              "hand signal",
+              "hand signals",
+              "salute",
+              "see you on the left"
+            ],
+            "label": "Side for the hand signal",
+            "weight": "standard",
+            "why": "The wave off with the pin in view is your proof that everyone is clear."
+          }
+        ],
+        "hint": "Brakes, disconnect, where you will look.",
+        "refs": [
+          {
+            "src": "ASRS",
+            "para": "CALLBACK 515",
+            "title": "Pushback communications",
+            "url": "https://asrs.arc.nasa.gov/publications/callback/cb_515.html"
+          }
+        ]
+      },
+      {
+        "id": "s8",
+        "type": "decide",
+        "situation": "The crew has unplugged. You have not yet seen anyone on the left holding the bypass pin.",
+        "question": "What do you do?",
+        "options": [
+          {
+            "text": "Stay put, brakes set, until you see the signal and the pin",
+            "correct": true,
+            "why": "Crews have started to taxi with people and tugs still underneath."
+          },
+          {
+            "text": "Call for taxi and look as you start to move",
+            "correct": false,
+            "why": "Once you are looking for traffic you have stopped looking for the ground crew."
+          },
+          {
+            "text": "Flash the taxi light and go",
+            "correct": false,
+            "why": "A light is a way to get attention. It is not a clearance from the crew."
+          }
+        ],
+        "refs": [
+          {
+            "src": "ASRS",
+            "para": "CALLBACK 515",
+            "title": "Pushback communications",
+            "url": "https://asrs.arc.nasa.gov/publications/callback/cb_515.html"
+          }
+        ]
+      }
+    ],
+    "debrief": [
+      {
+        "point": "Ramp towers are not FAA control towers. Ground control takes over at the edge of the movement area."
+      },
+      {
+        "point": "The tug driver only knows what you tell him. Repeat tail direction and any hold.",
+        "ref": {
+          "src": "ASRS",
+          "para": "CALLBACK 515",
+          "title": "Pushback communications",
+          "url": "https://asrs.arc.nasa.gov/publications/callback/cb_515.html"
+        }
+      },
+      {
+        "point": "Airlines word the interphone calls differently. Brake status is always explicit."
+      }
+    ],
+    "refs": [
+      {
+        "src": "ASRS",
+        "para": "CALLBACK 515",
+        "title": "Pushback communications",
+        "url": "https://asrs.arc.nasa.gov/publications/callback/cb_515.html"
+      },
+      {
+        "src": "DTPP",
+        "para": "ATL airport diagram",
+        "title": "ATL airport diagram",
+        "url": "https://aeronav.faa.gov/d-tpp/2613/00026AD.PDF"
+      }
+    ],
+    "traffic": [
+      {
+        "id": "t1",
+        "callsign": "Delta 2206",
+        "type": "Airbus A220",
+        "icon": "jet",
+        "role": "story",
+        "anchors": [
+          {
+            "step": "s2",
+            "lat": 33.63897,
+            "lon": -84.43124,
+            "altFt": 1010,
+            "hdg": 180,
+            "ktas": 8,
+            "phase": "taxi"
+          },
+          {
+            "step": "s5",
+            "lat": 33.63931,
+            "lon": -84.43202,
+            "altFt": 1010,
+            "hdg": 180,
+            "ktas": 0,
+            "phase": "ramp"
+          }
+        ],
+        "then": "taxi-clear"
+      }
+    ]
+  },
+  {
+    "id": "atp-surface-taxi-hub-crossing",
+    "title": "Taxi out across an active runway",
+    "level": "atp",
+    "category": "ground",
+    "difficulty": 2,
+    "minutes": 4,
+    "summary": "A center runway departure at Seattle means crossing the inside runway first. Read back the hold short and wait for the crossing.",
+    "skills": [
+      "taxi",
+      "hold short",
+      "runway crossing",
+      "readback"
+    ],
+    "aircraft": {
+      "callsign": "Citrus 482",
+      "type": "Airbus A321",
+      "icon": "jet",
+      "customisable": false
+    },
+    "place": {
+      "airport": "KSEA",
+      "name": "Seattle-Tacoma International",
+      "chart": "ifr-low",
+      "zoom": 13
+    },
+    "asOf": "2026-12",
+    "brief": "Seattle is landing and departing south. You have been given the center runway for its lower traffic load. Runway 16L is between you and it, and it is busy.",
+    "steps": [
+      {
+        "id": "s1",
+        "type": "talk",
+        "to": "Seattle Ground",
+        "situation": "You are at the edge of the north ramp with information T, ready to taxi for departure.",
+        "ideal": "Seattle Ground, {CS}, north ramp, ready to taxi, information T.",
+        "elements": [
+          {
+            "kind": "facility",
+            "value": "Seattle Ground",
+            "label": "Seattle Ground",
+            "weight": "standard"
+          },
+          {
+            "kind": "callsign",
+            "label": "Callsign",
+            "weight": "critical",
+            "why": "It says who is calling."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "north ramp",
+              "the north ramp",
+              "ramp"
+            ],
+            "label": "Position",
+            "weight": "standard",
+            "why": "Ground needs to know where to start your route."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "ready to taxi",
+              "ready for taxi",
+              "request taxi",
+              "taxi for departure"
+            ],
+            "label": "Ready to taxi",
+            "weight": "critical",
+            "why": "The point of the call."
+          },
+          {
+            "kind": "atis",
+            "value": "T",
+            "label": "Information T",
+            "weight": "standard"
+          }
+        ],
+        "hint": "Station, callsign, position, request, ATIS.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-3-18",
+            "title": "Taxiing",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_3.html"
+          }
+        ],
+        "freq": "121.7",
+        "state": {
+          "lat": 47.4461,
+          "lon": -122.304,
+          "altFt": 400,
+          "hdg": 340,
+          "ktas": 0,
+          "phase": "ramp"
+        }
+      },
+      {
+        "id": "s2",
+        "type": "hear",
+        "role": "ground",
+        "station": "Seattle Ground",
+        "text": "{CS}, Seattle Ground, runway 16C, taxi via B, C, hold short of runway 16L."
+      },
+      {
+        "id": "s3",
+        "type": "talk",
+        "to": "Seattle Ground",
+        "situation": "You have the diagram out and can see that C crosses runway 16L to reach the center runway.",
+        "ideal": "Runway 16C, taxi via B, C, hold short of runway 16L, {CS}.",
+        "elements": [
+          {
+            "kind": "callsign",
+            "label": "Callsign",
+            "weight": "critical",
+            "why": "Your callsign tells the controller who is taking the instruction."
+          },
+          {
+            "kind": "runway",
+            "value": "16C",
+            "label": "Runway 16C",
+            "weight": "critical",
+            "why": "Runway assignments are read back in full, including left, right or center."
+          },
+          {
+            "kind": "taxiway",
+            "value": "B",
+            "label": "Taxiway B",
+            "weight": "standard"
+          },
+          {
+            "kind": "taxiway",
+            "value": "C",
+            "label": "Taxiway C",
+            "weight": "standard"
+          },
+          {
+            "kind": "runway",
+            "value": "16L",
+            "label": "Hold short of runway 16L",
+            "weight": "critical",
+            "why": "You were not cleared to cross it. The controller must hear this back."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "hold short",
+              "holding short"
+            ],
+            "label": "Hold short",
+            "weight": "critical",
+            "why": "The words themselves are required in the readback."
+          }
+        ],
+        "hint": "Assigned runway, route, then the hold short.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-3-18",
+            "title": "Taxiing",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_3.html"
+          },
+          {
+            "src": "7110.65",
+            "para": "3-7-2",
+            "title": "Taxi and Ground Movement Operations",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap3_section_7.html"
+          }
+        ]
+      },
+      {
+        "id": "s4",
+        "type": "hear",
+        "role": "traffic",
+        "station": "Alaska 1140",
+        "text": "Runway 16L, cleared for takeoff, Alaska 1140.",
+        "state": {
+          "lat": 47.4637,
+          "lon": -122.3066,
+          "altFt": 430,
+          "hdg": 344,
+          "ktas": 0,
+          "phase": "taxi"
+        },
+        "situation": "You are stopped at the hold line on C, east of runway 16L. You are monitoring Tower on the second radio, and an airplane begins to roll."
+      },
+      {
+        "id": "s5",
+        "type": "decide",
+        "situation": "You were assigned runway 16C and the way to it is straight ahead across 16L.",
+        "question": "Does your taxi clearance to runway 16C let you cross runway 16L?",
+        "options": [
+          {
+            "text": "No. Every runway needs its own crossing clearance",
+            "correct": true,
+            "why": "A clearance to a runway never includes the runways in between."
+          },
+          {
+            "text": "Yes, once the departing traffic has gone",
+            "correct": false,
+            "why": "Clear pavement is not a clearance."
+          },
+          {
+            "text": "Yes, because 16C lies beyond it",
+            "correct": false,
+            "why": "That stopped being the rule years ago."
+          }
+        ],
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-3-18",
+            "title": "Taxiing",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_3.html"
+          }
+        ]
+      },
+      {
+        "id": "s6",
+        "type": "hear",
+        "role": "ground",
+        "station": "Seattle Ground",
+        "text": "{CS}, cross runway 16L at C."
+      },
+      {
+        "id": "s7",
+        "type": "talk",
+        "to": "Seattle Ground",
+        "situation": "You have looked both ways along the runway and up the approach.",
+        "ideal": "Cross runway 16L at C, {CS}.",
+        "elements": [
+          {
+            "kind": "callsign",
+            "label": "Callsign",
+            "weight": "critical",
+            "why": "Your callsign tells the controller who is taking the instruction."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "cross",
+              "crossing",
+              "cleared to cross",
+              "crossing now"
+            ],
+            "label": "Cross",
+            "weight": "critical",
+            "why": "Say the action, not just the runway."
+          },
+          {
+            "kind": "runway",
+            "value": "16L",
+            "label": "Cross runway 16L",
+            "weight": "critical",
+            "why": "Runway assignments are read back in full, including left, right or center."
+          },
+          {
+            "kind": "taxiway",
+            "value": "C",
+            "label": "Taxiway C",
+            "weight": "standard"
+          }
+        ],
+        "hint": "Action, runway, place, callsign.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-3-18",
+            "title": "Taxiing",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_3.html"
+          }
+        ],
+        "tip": "Lights on, no checklists, and both heads up until the tail is clear."
+      }
+    ],
+    "debrief": [
+      {
+        "point": "Read back the assigned runway and every hold short.",
+        "ref": {
+          "src": "AIM",
+          "para": "4-3-18",
+          "title": "Taxiing",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_3.html"
+        }
+      },
+      {
+        "point": "One runway, one crossing clearance.",
+        "ref": {
+          "src": "AIM",
+          "para": "4-3-18",
+          "title": "Taxiing",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_3.html"
+        }
+      },
+      {
+        "point": "Taxi is a critical phase of flight under the sterile flight deck rule.",
+        "ref": {
+          "src": "14CFR",
+          "para": "121.542",
+          "title": "Flight crewmember duties",
+          "url": "https://www.ecfr.gov/current/title-14/section-121.542"
+        }
+      }
+    ],
+    "refs": [
+      {
+        "src": "AIM",
+        "para": "4-3-18",
+        "title": "Taxiing",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_3.html"
+      },
+      {
+        "src": "DTPP",
+        "para": "SEA airport diagram",
+        "title": "SEA airport diagram",
+        "url": "https://aeronav.faa.gov/d-tpp/2613/00582AD.PDF"
+      }
+    ],
+    "traffic": [
+      {
+        "id": "t1",
+        "callsign": "Alaska 1140",
+        "type": "Boeing 737",
+        "icon": "jet",
+        "role": "story",
+        "anchors": [
+          {
+            "step": "s4",
+            "lat": 47.46282,
+            "lon": -122.308,
+            "altFt": 433,
+            "hdg": 165,
+            "ktas": 0,
+            "phase": "runway"
+          },
+          {
+            "step": "s6",
+            "lat": 47.39718,
+            "lon": -122.308,
+            "altFt": 2130,
+            "hdg": 165,
+            "ktas": 200,
+            "phase": "climb"
+          }
+        ],
+        "then": "depart",
+        "runway": "16L",
+        "speaks": [
+          "s4"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "atp-surface-low-visibility-taxi",
+    "title": "Low visibility taxi and three RVR readings",
+    "level": "atp",
+    "category": "ground",
+    "difficulty": 3,
+    "minutes": 5,
+    "summary": "RVR is under 1,200 feet and LVO/SMGCS is in use. Taxi in steps, report where you are, and read the RVR back.",
+    "skills": [
+      "lvo smgcs",
+      "low visibility",
+      "rvr",
+      "position report",
+      "stop bar"
+    ],
+    "aircraft": {
+      "callsign": "Citrus 482",
+      "type": "Airbus A321",
+      "icon": "jet",
+      "customisable": false
+    },
+    "place": {
+      "airport": "KSEA",
+      "name": "Seattle-Tacoma International",
+      "chart": "ifr-low",
+      "zoom": 13
+    },
+    "asOf": "2026-12",
+    "brief": "Fog at Seattle. The ATIS says low visibility procedures are in effect. You have the low visibility taxi chart out and your operations specifications allow takeoff on the reported values.",
+    "steps": [
+      {
+        "id": "s1",
+        "type": "decide",
+        "situation": "Runway 16L touchdown RVR is 1,000.",
+        "question": "What is LVO/SMGCS?",
+        "options": [
+          {
+            "text": "The plan and lighting an airport uses to move traffic when RVR is below 1,200 feet",
+            "correct": true,
+            "why": "It has one level from 1,200 down to 500 and a more restrictive one below 500."
+          },
+          {
+            "text": "An approach type for Category III landings",
+            "correct": false,
+            "why": "It covers movement on the ground."
+          },
+          {
+            "text": "A cockpit moving map standard",
+            "correct": false,
+            "why": "A moving map may help, but this is the airport's system."
+          }
+        ],
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-3-19",
+            "title": "Taxi During Low Visibility",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_3.html"
+          },
+          {
+            "src": "AC120-57",
+            "para": "1.5, 5.6",
+            "title": "LVO/SMGCS levels and position markings",
+            "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_120-57C.pdf"
+          }
+        ],
+        "state": {
+          "lat": 47.4461,
+          "lon": -122.304,
+          "altFt": 400,
+          "hdg": 340,
+          "ktas": 0,
+          "phase": "ramp"
+        },
+        "freq": "121.7"
+      },
+      {
+        "id": "s2",
+        "type": "hear",
+        "role": "ground",
+        "station": "Seattle Ground",
+        "text": "{CS}, Seattle Ground, runway 16L, taxi via B, hold short of E. Report holding."
+      },
+      {
+        "id": "s3",
+        "type": "talk",
+        "to": "Seattle Ground",
+        "situation": "You can see about four centerline lights.",
+        "ideal": "Runway 16L, taxi via B, hold short of E, will report holding, {CS}.",
+        "elements": [
+          {
+            "kind": "callsign",
+            "label": "Callsign",
+            "weight": "critical",
+            "why": "Your callsign tells the controller who is taking the instruction."
+          },
+          {
+            "kind": "runway",
+            "value": "16L",
+            "label": "Runway 16L",
+            "weight": "critical",
+            "why": "Runway assignments are read back in full, including left, right or center."
+          },
+          {
+            "kind": "taxiway",
+            "value": "B",
+            "label": "Taxiway B",
+            "weight": "standard"
+          },
+          {
+            "kind": "taxiway",
+            "value": "E",
+            "label": "Taxiway E",
+            "weight": "critical",
+            "why": "This is the end of your clearance."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "hold short",
+              "holding short"
+            ],
+            "label": "Hold short",
+            "weight": "critical",
+            "why": "In this visibility the controller may be separating you by voice alone."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "report holding",
+              "will report",
+              "wilco",
+              "report"
+            ],
+            "label": "Will report",
+            "weight": "standard"
+          }
+        ],
+        "hint": "Runway, route, clearance limit, and the report they asked for.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-3-18",
+            "title": "Taxiing",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_3.html"
+          },
+          {
+            "src": "AIM",
+            "para": "4-3-19",
+            "title": "Taxi During Low Visibility",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_3.html"
+          }
+        ]
+      },
+      {
+        "id": "s4",
+        "type": "talk",
+        "to": "Seattle Ground",
+        "situation": "You have stopped on B with the E sign just ahead.",
+        "ideal": "Seattle Ground, {CS}, holding short of E on B.",
+        "elements": [
+          {
+            "kind": "callsign",
+            "label": "Callsign",
+            "weight": "critical",
+            "why": "It says who is calling."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "holding short",
+              "hold short",
+              "holding"
+            ],
+            "label": "Holding short",
+            "weight": "critical",
+            "why": "Your report is what lets the next airplane move."
+          },
+          {
+            "kind": "taxiway",
+            "value": "E",
+            "label": "Taxiway E",
+            "weight": "critical",
+            "why": "This is the end of your clearance."
+          },
+          {
+            "kind": "taxiway",
+            "value": "B",
+            "label": "Taxiway B",
+            "weight": "standard"
+          }
+        ],
+        "hint": "Say exactly where you are.",
+        "refs": [
+          {
+            "src": "AC120-57",
+            "para": "1.5, 5.6",
+            "title": "LVO/SMGCS levels and position markings",
+            "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_120-57C.pdf"
+          }
+        ],
+        "state": {
+          "lat": 47.4594,
+          "lon": -122.3064,
+          "altFt": 430,
+          "hdg": 344,
+          "ktas": 0,
+          "phase": "taxi"
+        }
+      },
+      {
+        "id": "s5",
+        "type": "hear",
+        "role": "ground",
+        "station": "Seattle Ground",
+        "text": "{CS}, continue via B, hold short of runway 16L."
+      },
+      {
+        "id": "s6",
+        "type": "talk",
+        "to": "Seattle Ground",
+        "situation": "You are cleared onward to the runway holding position.",
+        "ideal": "Continue via B, hold short of runway 16L, {CS}.",
+        "elements": [
+          {
+            "kind": "callsign",
+            "label": "Callsign",
+            "weight": "critical",
+            "why": "Your callsign tells the controller who is taking the instruction."
+          },
+          {
+            "kind": "taxiway",
+            "value": "B",
+            "label": "Taxiway B",
+            "weight": "standard"
+          },
+          {
+            "kind": "runway",
+            "value": "16L",
+            "label": "Hold short of runway 16L",
+            "weight": "critical",
+            "why": "Runway assignments are read back in full, including left, right or center."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "hold short",
+              "holding short"
+            ],
+            "label": "Hold short",
+            "weight": "critical",
+            "why": "Hold short instructions are always read back."
+          }
+        ],
+        "hint": "Route and hold short.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-3-18",
+            "title": "Taxiing",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_3.html"
+          }
+        ]
+      },
+      {
+        "id": "s7",
+        "type": "talk",
+        "to": "Seattle Ground",
+        "situation": "The lights ahead do not match the chart. You have stopped, and you no longer know which taxiway you are on.",
+        "ideal": "Seattle Ground, {CS}, we have stopped and are unsure of our position. Request assistance.",
+        "elements": [
+          {
+            "kind": "callsign",
+            "label": "Callsign",
+            "weight": "critical",
+            "why": "It says who is calling."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "stopped",
+              "holding position",
+              "holding our position",
+              "have stopped",
+              "stopping"
+            ],
+            "label": "Stopped",
+            "weight": "critical",
+            "why": "The controller needs to know you are not still moving."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "unsure of our position",
+              "unsure of position",
+              "not sure where",
+              "uncertain of our position",
+              "lost",
+              "unsure where",
+              "disoriented"
+            ],
+            "label": "Unsure of position",
+            "weight": "critical",
+            "why": "Nobody else can know this unless you say it."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "request assistance",
+              "request progressive",
+              "need assistance",
+              "request help",
+              "progressive taxi",
+              "say our position"
+            ],
+            "label": "Ask for help",
+            "weight": "standard"
+          }
+        ],
+        "hint": "Stop first. Then say so, plainly.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-3-19",
+            "title": "Taxi During Low Visibility",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_3.html"
+          }
+        ],
+        "tip": "If there is any chance you are on a runway, say that first."
+      },
+      {
+        "id": "s8",
+        "type": "hear",
+        "role": "ground",
+        "station": "Seattle Ground",
+        "text": "{CS}, roger. I show you on B, 200 feet south of C. Continue via B, hold short of runway 16L, contact Seattle Tower 119.9."
+      },
+      {
+        "id": "s9",
+        "type": "hear",
+        "role": "tower",
+        "station": "Seattle Tower",
+        "text": "{CS}, Seattle Tower, runway 16L RVR 1,000, mid 800, rollout 600. Hold short of runway 16L.",
+        "freq": "119.9",
+        "state": {
+          "lat": 47.4632,
+          "lon": -122.3064,
+          "altFt": 430,
+          "hdg": 344,
+          "ktas": 0,
+          "phase": "taxi"
+        },
+        "situation": "You found the hold line and checked in with the Tower."
+      },
+      {
+        "id": "s10",
+        "type": "talk",
+        "to": "Seattle Tower",
+        "situation": "You need all three values to confirm that you are legal.",
+        "ideal": "Hold short of runway 16L. RVR 1,000, 800, 600, {CS}.",
+        "elements": [
+          {
+            "kind": "callsign",
+            "label": "Callsign",
+            "weight": "critical",
+            "why": "Your callsign tells the controller who is taking the instruction."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "hold short",
+              "holding short"
+            ],
+            "label": "Hold short",
+            "weight": "critical",
+            "why": "The readback is required every time."
+          },
+          {
+            "kind": "runway",
+            "value": "16L",
+            "label": "Hold short of runway 16L",
+            "weight": "critical",
+            "why": "Runway assignments are read back in full, including left, right or center."
+          },
+          {
+            "kind": "number",
+            "value": 1000,
+            "label": "Touchdown 1,000",
+            "weight": "nice"
+          },
+          {
+            "kind": "number",
+            "value": 800,
+            "label": "Mid 800",
+            "weight": "nice"
+          },
+          {
+            "kind": "number",
+            "value": 600,
+            "label": "Rollout 600",
+            "weight": "nice",
+            "why": "The lowest value is often the one that stops you."
+          }
+        ],
+        "hint": "Hold short first, then the three numbers in order.",
+        "refs": [
+          {
+            "src": "7110.65",
+            "para": "2-8-3",
+            "title": "RVR terminology",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap2_section_8.html"
+          },
+          {
+            "src": "AIM",
+            "para": "4-3-18",
+            "title": "Taxiing",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_3.html"
+          }
+        ]
+      }
+    ],
+    "debrief": [
+      {
+        "point": "Low visibility procedures start below 1,200 RVR and tighten again below 500.",
+        "ref": {
+          "src": "AC120-57",
+          "para": "1.5, 5.6",
+          "title": "LVO/SMGCS levels and position markings",
+          "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_120-57C.pdf"
+        }
+      },
+      {
+        "point": "If you lose your position, stop and say so.",
+        "ref": {
+          "src": "AIM",
+          "para": "4-3-19",
+          "title": "Taxi During Low Visibility",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_3.html"
+        }
+      },
+      {
+        "point": "RVR is given touchdown, mid, rollout.",
+        "ref": {
+          "src": "7110.65",
+          "para": "2-8-3",
+          "title": "RVR terminology",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap2_section_8.html"
+        }
+      }
+    ],
+    "refs": [
+      {
+        "src": "AIM",
+        "para": "4-3-19",
+        "title": "Taxi During Low Visibility",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_3.html"
+      },
+      {
+        "src": "AC120-57",
+        "para": "1.5, 5.6",
+        "title": "LVO/SMGCS levels and position markings",
+        "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_120-57C.pdf"
+      }
+    ]
+  },
+  {
+    "id": "atp-surface-intersection-wake-luaw",
+    "title": "Intersection departure behind a heavy, then a long wait on the runway",
+    "level": "atp",
+    "category": "departure",
+    "difficulty": 3,
+    "minutes": 5,
+    "summary": "Hold for wake at an intersection, line up, and ask the question when the takeoff clearance does not come.",
+    "skills": [
+      "wake turbulence",
+      "intersection departure",
+      "line up and wait",
+      "heavy"
+    ],
+    "aircraft": {
+      "callsign": "Citrus 482",
+      "type": "Airbus A321",
+      "icon": "jet",
+      "customisable": false
+    },
+    "place": {
+      "airport": "KATL",
+      "name": "Hartsfield-Jackson Atlanta International",
+      "chart": "ifr-low",
+      "zoom": 13
+    },
+    "asOf": "2026-12",
+    "brief": "Atlanta, runway 26L. Your numbers work from intersection E13, about 1,150 feet from the threshold. A Boeing 777 is taking off from full length ahead of you.",
+    "steps": [
+      {
+        "id": "s1",
+        "type": "hear",
+        "role": "tower",
+        "station": "Atlanta Tower",
+        "text": "{CS}, Atlanta Tower, runway 26L at E13, hold for wake turbulence. Traffic departing full length is a heavy Boeing 777.",
+        "freq": "125.325",
+        "state": {
+          "lat": 33.6456,
+          "lon": -84.4093,
+          "altFt": 1000,
+          "hdg": 5,
+          "ktas": 0,
+          "phase": "taxi"
+        }
+      },
+      {
+        "id": "s2",
+        "type": "talk",
+        "to": "Atlanta Tower",
+        "situation": "You are at the hold line on E13.",
+        "ideal": "Holding short of runway 26L at E13 for wake turbulence, {CS}.",
+        "elements": [
+          {
+            "kind": "callsign",
+            "label": "Callsign",
+            "weight": "critical",
+            "why": "Your callsign tells the controller who is taking the instruction."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "holding short",
+              "hold short"
+            ],
+            "label": "Holding short",
+            "weight": "critical",
+            "why": "Leave no doubt that you are not entering the runway."
+          },
+          {
+            "kind": "runway",
+            "value": "26L",
+            "label": "Runway 26L",
+            "weight": "critical",
+            "why": "Runway assignments are read back in full, including left, right or center."
+          },
+          {
+            "kind": "taxiway",
+            "value": "E13",
+            "label": "Taxiway E13",
+            "weight": "standard"
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "wake",
+              "wake turbulence"
+            ],
+            "label": "For wake",
+            "weight": "standard"
+          }
+        ],
+        "hint": "Where you are holding, and why.",
+        "refs": [
+          {
+            "src": "7110.65",
+            "para": "3-9-7",
+            "title": "Wake Turbulence Separation for Intersection Departures",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap3_section_9.html"
+          },
+          {
+            "src": "AIM",
+            "para": "4-3-18",
+            "title": "Taxiing",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_3.html"
+          }
+        ]
+      },
+      {
+        "id": "s3",
+        "type": "decide",
+        "situation": "The 777 lifted off a minute ago and the runway is empty.",
+        "question": "Why are you still waiting?",
+        "options": [
+          {
+            "text": "From an intersection, your wake category needs three minutes behind a 777",
+            "correct": true,
+            "why": "You would lift off through its wake. Behind a super it is four minutes."
+          },
+          {
+            "text": "The Tower has forgotten you",
+            "correct": false,
+            "why": "\"Hold for wake turbulence\" told you the reason."
+          },
+          {
+            "text": "A heavy needs two minutes to clear the runway",
+            "correct": false,
+            "why": "The delay is about the wake, not the pavement."
+          }
+        ],
+        "refs": [
+          {
+            "src": "7110.65",
+            "para": "3-9-7",
+            "title": "Wake Turbulence Separation for Intersection Departures",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap3_section_9.html"
+          }
+        ]
+      },
+      {
+        "id": "s4",
+        "type": "hear",
+        "role": "tower",
+        "station": "Atlanta Tower",
+        "text": "{CS}, runway 26L at E13, line up and wait."
+      },
+      {
+        "id": "s5",
+        "type": "talk",
+        "to": "Atlanta Tower",
+        "situation": "You have checked the approach path and are moving onto the runway.",
+        "ideal": "Runway 26L at E13, line up and wait, {CS}.",
+        "elements": [
+          {
+            "kind": "callsign",
+            "label": "Callsign",
+            "weight": "critical",
+            "why": "Your callsign tells the controller who is taking the instruction."
+          },
+          {
+            "kind": "runway",
+            "value": "26L",
+            "label": "Runway 26L",
+            "weight": "critical",
+            "why": "Runway assignments are read back in full, including left, right or center."
+          },
+          {
+            "kind": "taxiway",
+            "value": "E13",
+            "label": "Taxiway E13",
+            "weight": "critical",
+            "why": "The intersection tells everyone where on the runway you are."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "line up and wait"
+            ],
+            "label": "Line up and wait",
+            "weight": "critical",
+            "why": "This is not a takeoff clearance, and the readback proves you know it."
+          }
+        ],
+        "hint": "Runway, intersection, instruction.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "5-2-5",
+            "title": "Line Up and Wait",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_2.html"
+          }
+        ],
+        "forbidden": [
+          {
+            "any": [
+              "position and hold",
+              "cleared for takeoff"
+            ],
+            "why": "You were told to line up and wait. \"Position and hold\" is no longer used, and you have not been cleared to go."
+          }
+        ]
+      },
+      {
+        "id": "s6",
+        "type": "talk",
+        "to": "Atlanta Tower",
+        "situation": "You have been lined up at E13 for ninety seconds. Nobody has mentioned a delay and you can see landing lights behind you on the TCAS display.",
+        "ideal": "Atlanta Tower, {CS}, lined up and waiting, runway 26L at E13.",
+        "elements": [
+          {
+            "kind": "callsign",
+            "label": "Callsign",
+            "weight": "critical",
+            "why": "It says who is calling."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "lined up and waiting",
+              "line up and wait",
+              "holding in position",
+              "still on the runway",
+              "on the runway",
+              "waiting on",
+              "holding on"
+            ],
+            "label": "On the runway, waiting",
+            "weight": "critical",
+            "why": "Aircraft have been forgotten on runways. This call is what breaks that chain."
+          },
+          {
+            "kind": "runway",
+            "value": "26L",
+            "label": "Runway 26L",
+            "weight": "critical",
+            "why": "Naming the runway leaves no doubt which one you mean."
+          },
+          {
+            "kind": "taxiway",
+            "value": "E13",
+            "label": "Taxiway E13",
+            "weight": "standard"
+          }
+        ],
+        "hint": "Remind the Tower who is on which runway, and where.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "5-2-5",
+            "title": "Line Up and Wait",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_2.html"
+          },
+          {
+            "src": "7110.65",
+            "para": "3-9-4",
+            "title": "Line Up and Wait",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap3_section_9.html"
+          }
+        ],
+        "state": {
+          "lat": 33.6468,
+          "lon": -84.4093,
+          "altFt": 1000,
+          "hdg": 275,
+          "ktas": 0,
+          "phase": "runway"
+        },
+        "tip": "If an arrival is close and you get no answer, leave the runway."
+      },
+      {
+        "id": "s7",
+        "type": "hear",
+        "role": "tower",
+        "station": "Atlanta Tower",
+        "text": "{CS}, RNAV to SNUFY, runway 26L at E13, cleared for takeoff."
+      },
+      {
+        "id": "s8",
+        "type": "talk",
+        "to": "Atlanta Tower",
+        "situation": "SNUFY is the first fix in the box.",
+        "ideal": "RNAV to SNUFY, runway 26L at E13, cleared for takeoff, {CS}.",
+        "elements": [
+          {
+            "kind": "callsign",
+            "label": "Callsign",
+            "weight": "critical",
+            "why": "Your callsign tells the controller who is taking the instruction."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "rnav to snufy",
+              "snufy",
+              "snuffy"
+            ],
+            "label": "RNAV to SNUFY",
+            "weight": "standard",
+            "why": "It confirms the first fix in the box matches the clearance."
+          },
+          {
+            "kind": "runway",
+            "value": "26L",
+            "label": "Runway 26L",
+            "weight": "critical",
+            "why": "Runway assignments are read back in full, including left, right or center."
+          },
+          {
+            "kind": "taxiway",
+            "value": "E13",
+            "label": "Taxiway E13",
+            "weight": "standard"
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "cleared for takeoff",
+              "cleared for take off",
+              "cleared takeoff"
+            ],
+            "label": "Cleared for takeoff",
+            "weight": "critical",
+            "why": "Say the words so there is no doubt you are rolling on your own clearance."
+          }
+        ],
+        "hint": "Fix, runway, intersection, clearance.",
+        "refs": [
+          {
+            "src": "7110.65",
+            "para": "5-8-2",
+            "title": "Initial Heading",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap5_section_8.html"
+          },
+          {
+            "src": "AIM",
+            "para": "5-2-5",
+            "title": "Line Up and Wait",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_2.html"
+          }
+        ]
+      }
+    ],
+    "debrief": [
+      {
+        "point": "From an intersection you wait three minutes behind a 777 and four behind a super. The controller goes by wake categories, not the word heavy.",
+        "ref": {
+          "src": "7110.65",
+          "para": "3-9-7",
+          "title": "Wake Turbulence Separation for Intersection Departures",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap3_section_9.html"
+        }
+      },
+      {
+        "point": "Controllers aim not to leave you lined up for more than 90 seconds without saying something.",
+        "ref": {
+          "src": "7110.65",
+          "para": "3-9-4",
+          "title": "Line Up and Wait",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap3_section_9.html"
+        }
+      },
+      {
+        "point": "Query early. Silence on a runway is not normal.",
+        "ref": {
+          "src": "AIM",
+          "para": "5-2-5",
+          "title": "Line Up and Wait",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_2.html"
+        }
+      }
+    ],
+    "refs": [
+      {
+        "src": "7110.65",
+        "para": "3-9-7",
+        "title": "Wake Turbulence Separation for Intersection Departures",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap3_section_9.html"
+      },
+      {
+        "src": "AIM",
+        "para": "5-2-5",
+        "title": "Line Up and Wait",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_2.html"
+      }
+    ],
+    "traffic": [
+      {
+        "id": "t1",
+        "callsign": "Emirates 226",
+        "type": "Boeing 777",
+        "icon": "heavy",
+        "role": "story",
+        "anchors": [
+          {
+            "step": "s1",
+            "lat": 33.6468,
+            "lon": -84.40616,
+            "altFt": 1026,
+            "hdg": 276,
+            "ktas": 0,
+            "phase": "runway"
+          },
+          {
+            "step": "s3",
+            "lat": 33.64678,
+            "lon": -84.48953,
+            "altFt": 2730,
+            "hdg": 276,
+            "ktas": 200,
+            "phase": "climb"
+          }
+        ],
+        "then": "depart",
+        "runway": "26L"
+      },
+      {
+        "id": "t2",
+        "callsign": "Delta 1907",
+        "type": "Boeing 737",
+        "icon": "jet",
+        "role": "story",
+        "anchors": [
+          {
+            "step": "s6",
+            "lat": 33.64946,
+            "lon": -84.32947,
+            "altFt": 2350,
+            "hdg": 276,
+            "ktas": 140,
+            "phase": "final"
+          }
+        ],
+        "then": "land",
+        "runway": "26R"
+      }
+    ]
+  },
+  {
+    "id": "atp-surface-rnav-sid-mismatch",
+    "title": "The takeoff clearance does not match the box",
+    "level": "atp",
+    "category": "departure",
+    "difficulty": 3,
+    "minutes": 3,
+    "summary": "Tower names a first fix that is not the one your flight management system is showing. Stop and sort it out.",
+    "skills": [
+      "rnav sid",
+      "takeoff clearance",
+      "fms",
+      "verify"
+    ],
+    "aircraft": {
+      "callsign": "Citrus 482",
+      "type": "Airbus A321",
+      "icon": "jet",
+      "customisable": false
+    },
+    "place": {
+      "airport": "KATL",
+      "name": "Hartsfield-Jackson Atlanta International",
+      "chart": "ifr-low",
+      "zoom": 12
+    },
+    "asOf": "2026-12",
+    "brief": "Atlanta, number one for runway 26L on the VRSTY Three departure. From this runway the chart goes first to SNUFY. That is what the box shows.",
+    "steps": [
+      {
+        "id": "s1",
+        "type": "hear",
+        "role": "tower",
+        "station": "Atlanta Tower",
+        "text": "{CS}, RNAV to SLAWW, runway 26L, cleared for takeoff.",
+        "freq": "125.325",
+        "state": {
+          "lat": 33.6456,
+          "lon": -84.406,
+          "altFt": 995,
+          "hdg": 5,
+          "ktas": 0,
+          "phase": "taxi"
+        },
+        "trap": "From 26L the chart goes to SNUFY first. SLAWW is the first fix from the 27s."
+      },
+      {
+        "id": "s2",
+        "type": "decide",
+        "situation": "You are still short of the hold line.",
+        "question": "What do you do?",
+        "options": [
+          {
+            "text": "Hold where you are and ask",
+            "correct": true,
+            "why": "The mismatch means either the clearance or the box is wrong. Find out before you roll."
+          },
+          {
+            "text": "Accept it. SLAWW is on the route anyway",
+            "correct": false,
+            "why": "It is the second fix from this runway. Going direct turns you toward traffic from the parallel."
+          },
+          {
+            "text": "Take off and sort it out with Departure",
+            "correct": false,
+            "why": "The first turn comes before you will be talking to them."
+          }
+        ],
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "5-2-9",
+            "title": "Instrument Departure Procedures",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_2.html"
+          }
+        ]
+      },
+      {
+        "id": "s3",
+        "type": "talk",
+        "to": "Atlanta Tower",
+        "situation": "You are holding short with the box showing SNUFY as the first fix.",
+        "ideal": "Atlanta Tower, {CS}, holding short of runway 26L. We show SNUFY as the first fix, verify RNAV to SLAWW.",
+        "elements": [
+          {
+            "kind": "callsign",
+            "label": "Callsign",
+            "weight": "critical",
+            "why": "Your callsign tells the controller who is taking the instruction."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "holding short",
+              "hold short",
+              "still short"
+            ],
+            "label": "Holding short",
+            "weight": "critical",
+            "why": "They have just cleared you for takeoff. Tell them you are not going."
+          },
+          {
+            "kind": "runway",
+            "value": "26L",
+            "label": "Runway 26L",
+            "weight": "standard"
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "snufy",
+              "snuffy"
+            ],
+            "label": "What the box shows",
+            "weight": "critical",
+            "why": "Giving your fix lets the controller see the problem at once."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "verify",
+              "confirm",
+              "say again",
+              "is that correct"
+            ],
+            "label": "Ask to verify",
+            "weight": "critical",
+            "why": "A question, not a silent correction."
+          }
+        ],
+        "hint": "Say you are not moving, what you have, and what needs checking.",
+        "refs": [
+          {
+            "src": "14CFR",
+            "para": "91.123",
+            "title": "Compliance with ATC clearances and instructions",
+            "url": "https://www.ecfr.gov/current/title-14/section-91.123"
+          },
+          {
+            "src": "AIM",
+            "para": "5-2-9",
+            "title": "Instrument Departure Procedures",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_2.html"
+          }
+        ],
+        "tip": "The rule is simple: if a clearance is unclear, ask at once."
+      },
+      {
+        "id": "s4",
+        "type": "hear",
+        "role": "tower",
+        "station": "Atlanta Tower",
+        "text": "{CS}, correction, RNAV to SNUFY, runway 26L, cleared for takeoff."
+      },
+      {
+        "id": "s5",
+        "type": "talk",
+        "to": "Atlanta Tower",
+        "situation": "The clearance now agrees with the chart and the box.",
+        "ideal": "RNAV to SNUFY, runway 26L, cleared for takeoff, {CS}.",
+        "elements": [
+          {
+            "kind": "callsign",
+            "label": "Callsign",
+            "weight": "critical",
+            "why": "Your callsign tells the controller who is taking the instruction."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "snufy",
+              "snuffy"
+            ],
+            "label": "RNAV to SNUFY",
+            "weight": "critical",
+            "why": "This is the item that was wrong a moment ago."
+          },
+          {
+            "kind": "runway",
+            "value": "26L",
+            "label": "Runway 26L",
+            "weight": "critical",
+            "why": "Runway assignments are read back in full, including left, right or center."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "cleared for takeoff",
+              "cleared for take off",
+              "cleared takeoff"
+            ],
+            "label": "Cleared for takeoff",
+            "weight": "critical",
+            "why": "Say the words before you roll."
+          }
+        ],
+        "hint": "Fix, runway, clearance.",
+        "refs": [
+          {
+            "src": "7110.65",
+            "para": "5-8-2",
+            "title": "Initial Heading",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap5_section_8.html"
+          }
+        ]
+      }
+    ],
+    "debrief": [
+      {
+        "point": "\"RNAV to\" is a last check that the runway in the box is the runway you are on.",
+        "ref": {
+          "src": "7110.65",
+          "para": "5-8-2",
+          "title": "Initial Heading",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap5_section_8.html"
+        }
+      },
+      {
+        "point": "If you find a different departure or runway loaded, tell ATC before takeoff.",
+        "ref": {
+          "src": "AIM",
+          "para": "5-2-9",
+          "title": "Instrument Departure Procedures",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_2.html"
+        }
+      }
+    ],
+    "refs": [
+      {
+        "src": "AIM",
+        "para": "5-2-9",
+        "title": "Instrument Departure Procedures",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_2.html"
+      },
+      {
+        "src": "DTPP",
+        "para": "VRSTY THREE departure",
+        "title": "VRSTY THREE departure",
+        "url": "https://aeronav.faa.gov/d-tpp/2613/00026VRSTY.PDF"
+      }
+    ]
+  },
+  {
+    "id": "atp-surface-deice-pad",
+    "title": "Through the deicing pad at O'Hare",
+    "level": "atp",
+    "category": "airline",
+    "difficulty": 2,
+    "minutes": 5,
+    "summary": "Get to the pad, confirm the airplane is configured, and take down the four facts that start your holdover time.",
+    "skills": [
+      "deicing",
+      "holdover time",
+      "type iv",
+      "deice pad"
+    ],
+    "aircraft": {
+      "callsign": "Citrus 482",
+      "type": "Airbus A321",
+      "icon": "jet",
+      "customisable": false
+    },
+    "place": {
+      "airport": "KORD",
+      "name": "Chicago O'Hare International",
+      "chart": "ifr-low",
+      "zoom": 12
+    },
+    "asOf": "2026-12",
+    "brief": "Light snow at O'Hare. Your wings need treatment. The Central Deicing Facility is on the west side, and you expect runway 10L after it. Pad staff use their own frequency and their own scripts.",
+    "steps": [
+      {
+        "id": "s1",
+        "type": "talk",
+        "to": "O'Hare Ground",
+        "situation": "You are clear of the ramp with information W and need to be deiced before departure.",
+        "ideal": "O'Hare Ground, {CS}, information W, request taxi to the deicing facility.",
+        "elements": [
+          {
+            "kind": "facility",
+            "value": "O'Hare Ground",
+            "label": "O'Hare Ground",
+            "weight": "standard"
+          },
+          {
+            "kind": "callsign",
+            "label": "Callsign",
+            "weight": "critical",
+            "why": "It says who is calling."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "deicing facility",
+              "deice",
+              "deicing",
+              "deice pad",
+              "central deicing",
+              "de-ice",
+              "de-icing"
+            ],
+            "label": "Request deicing",
+            "weight": "critical",
+            "why": "Ground will send you to a runway unless you say otherwise."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "taxi"
+            ],
+            "label": "Taxi",
+            "weight": "standard"
+          },
+          {
+            "kind": "atis",
+            "value": "W",
+            "label": "Information W",
+            "weight": "nice"
+          }
+        ],
+        "hint": "Say where you need to go before they give you a runway.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-3-18",
+            "title": "Taxiing",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_3.html"
+          }
+        ],
+        "freq": "121.75",
+        "state": {
+          "lat": 41.9725,
+          "lon": -87.908,
+          "altFt": 660,
+          "hdg": 270,
+          "ktas": 0,
+          "phase": "taxi"
+        }
+      },
+      {
+        "id": "s2",
+        "type": "hear",
+        "role": "ground",
+        "station": "O'Hare Ground",
+        "text": "{CS}, taxi to the Central Deicing Facility via A, hold short of SS. Monitor deice control."
+      },
+      {
+        "id": "s3",
+        "type": "talk",
+        "to": "O'Hare Ground",
+        "situation": "You have the route and a clearance limit.",
+        "ideal": "Taxi to the deicing facility via A, hold short of SS, {CS}.",
+        "elements": [
+          {
+            "kind": "callsign",
+            "label": "Callsign",
+            "weight": "critical",
+            "why": "Your callsign tells the controller who is taking the instruction."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "deicing facility",
+              "deice",
+              "deicing",
+              "de-ice",
+              "de-icing",
+              "pad"
+            ],
+            "label": "Deicing facility",
+            "weight": "standard"
+          },
+          {
+            "kind": "taxiway",
+            "value": "A",
+            "label": "Taxiway A",
+            "weight": "standard"
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "hold short of sierra sierra",
+              "hold short sierra sierra",
+              "hold short of ss"
+            ],
+            "label": "Hold short of SS",
+            "weight": "critical",
+            "why": "It is the limit of your clearance."
+          }
+        ],
+        "hint": "Destination, route, limit.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-3-18",
+            "title": "Taxiing",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_3.html"
+          }
+        ]
+      },
+      {
+        "id": "s4",
+        "type": "hear",
+        "role": "ramp",
+        "station": "Deice control",
+        "text": "{CS}, stop there, pad 6. Set brakes, configure for deicing, and say treatment.",
+        "state": {
+          "lat": 41.9766,
+          "lon": -87.9242,
+          "altFt": 670,
+          "hdg": 270,
+          "ktas": 0,
+          "phase": "taxi"
+        },
+        "situation": "You have been marshalled onto a pad."
+      },
+      {
+        "id": "s5",
+        "type": "talk",
+        "to": "Deice control",
+        "situation": "The parking brake is set and the airplane is configured by your checklist, with the bleeds off. You want a full treatment: Type I to remove, then Type IV to protect.",
+        "ideal": "{CS}, brakes set, configured for deicing. Request Type I and Type IV, full aircraft.",
+        "elements": [
+          {
+            "kind": "callsign",
+            "label": "Callsign",
+            "weight": "standard"
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "brakes set",
+              "brake set",
+              "parking brake set",
+              "brakes are set"
+            ],
+            "label": "Brakes set",
+            "weight": "critical",
+            "why": "Vehicles and people are about to close in on the wings."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "configured",
+              "configuration complete",
+              "ready for deicing",
+              "aircraft is configured"
+            ],
+            "label": "Configured",
+            "weight": "critical",
+            "why": "Fluid sprayed with the bleeds or flaps wrong ends up in the cabin or the wrong places."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "type one",
+              "type i"
+            ],
+            "label": "Type I",
+            "weight": "standard"
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "type four",
+              "type iv"
+            ],
+            "label": "Type IV",
+            "weight": "critical",
+            "why": "The fluid you ask for decides which holdover table you use."
+          }
+        ],
+        "hint": "Brakes, configuration, what you want sprayed.",
+        "refs": [
+          {
+            "src": "FAA-DEICE",
+            "para": "2026-2027, sections 2 and 9",
+            "title": "General information on ground deicing",
+            "url": "https://www.faa.gov/other_visit/aviation_industry/airline_operators/airline_safety/deicing/26-27_FAA_General_Information_Document.pdf"
+          }
+        ]
+      },
+      {
+        "id": "s6",
+        "type": "hear",
+        "role": "ramp",
+        "station": "Deice control",
+        "text": "{CS}, treatment complete. Type IV, 100 percent mix. Final application started at 1822 Zulu. Post-treatment check complete, equipment and personnel clear."
+      },
+      {
+        "id": "s7",
+        "type": "talk",
+        "to": "Deice control",
+        "situation": "You are writing down what goes into the holdover table.",
+        "ideal": "{CS} copies Type IV, 100 percent, started 1822 Zulu, check complete, all clear.",
+        "elements": [
+          {
+            "kind": "callsign",
+            "label": "Callsign",
+            "weight": "standard"
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "type four",
+              "type iv"
+            ],
+            "label": "Type IV",
+            "weight": "critical",
+            "why": "Fluid type selects the table."
+          },
+          {
+            "kind": "number",
+            "value": 100,
+            "label": "100 percent mix",
+            "weight": "standard",
+            "why": "Mix changes the holdover time."
+          },
+          {
+            "kind": "time",
+            "value": "1822",
+            "label": "Start time 1822",
+            "weight": "critical",
+            "why": "Holdover time runs from the start of the final application, not the end."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "check complete",
+              "all clear",
+              "equipment clear",
+              "personnel clear",
+              "clear"
+            ],
+            "label": "Check complete and clear",
+            "weight": "standard"
+          }
+        ],
+        "hint": "Fluid, mix, start time, confirmation.",
+        "refs": [
+          {
+            "src": "FAA-DEICE",
+            "para": "2026-2027, sections 2 and 9",
+            "title": "General information on ground deicing",
+            "url": "https://www.faa.gov/other_visit/aviation_industry/airline_operators/airline_safety/deicing/26-27_FAA_General_Information_Document.pdf"
+          }
+        ],
+        "tip": "Start the clock from the time they gave you, not from when you leave the pad."
+      },
+      {
+        "id": "s8",
+        "type": "decide",
+        "situation": "It is 1851. Your holdover range for these conditions is 20 to 35 minutes, and there are six airplanes ahead of you.",
+        "question": "What does this tell you?",
+        "options": [
+          {
+            "text": "You are inside the range but near the end. Plan the check your program requires, and plan to go back if it is exceeded",
+            "correct": true,
+            "why": "It is 29 minutes since 1822. The time is guidance, and the wing decides."
+          },
+          {
+            "text": "You have 35 minutes from leaving the pad",
+            "correct": false,
+            "why": "The clock started at 1822."
+          },
+          {
+            "text": "Holdover time stops while you are queued",
+            "correct": false,
+            "why": "Snow does not."
+          }
+        ],
+        "refs": [
+          {
+            "src": "FAA-DEICE",
+            "para": "2026-2027, sections 2 and 9",
+            "title": "General information on ground deicing",
+            "url": "https://www.faa.gov/other_visit/aviation_industry/airline_operators/airline_safety/deicing/26-27_FAA_General_Information_Document.pdf"
+          }
+        ]
+      }
+    ],
+    "debrief": [
+      {
+        "point": "Four things to record: fluid, mix, start of the final application, check complete.",
+        "ref": {
+          "src": "FAA-DEICE",
+          "para": "2026-2027, sections 2 and 9",
+          "title": "General information on ground deicing",
+          "url": "https://www.faa.gov/other_visit/aviation_industry/airline_operators/airline_safety/deicing/26-27_FAA_General_Information_Document.pdf"
+        }
+      },
+      {
+        "point": "Holdover times are estimates, and heavier precipitation shortens them.",
+        "ref": {
+          "src": "FAA-DEICE",
+          "para": "2026-2027, sections 2 and 9",
+          "title": "General information on ground deicing",
+          "url": "https://www.faa.gov/other_visit/aviation_industry/airline_operators/airline_safety/deicing/26-27_FAA_General_Information_Document.pdf"
+        }
+      },
+      {
+        "point": "Pad scripts differ between airports. Brief the local page."
+      }
+    ],
+    "refs": [
+      {
+        "src": "FAA-DEICE",
+        "para": "2026-2027, sections 2 and 9",
+        "title": "General information on ground deicing",
+        "url": "https://www.faa.gov/other_visit/aviation_industry/airline_operators/airline_safety/deicing/26-27_FAA_General_Information_Document.pdf"
+      },
+      {
+        "src": "DTPP",
+        "para": "ORD airport diagram",
+        "title": "ORD airport diagram",
+        "url": "https://aeronav.faa.gov/d-tpp/2613/00166AD.PDF"
+      }
+    ]
+  },
+  {
+    "id": "atp-surface-tarmac-delay-return",
+    "title": "Going back to the gate before the three hour limit",
+    "level": "atp",
+    "category": "airline",
+    "difficulty": 2,
+    "minutes": 4,
+    "summary": "A long queue is running into the tarmac delay rule. Ask for the gate early, with a time the controller can work to.",
+    "skills": [
+      "tarmac delay",
+      "gate return",
+      "company",
+      "passenger"
+    ],
+    "aircraft": {
+      "callsign": "Citrus 482",
+      "type": "Airbus A321",
+      "icon": "jet",
+      "customisable": false
+    },
+    "place": {
+      "airport": "KJFK",
+      "name": "John F. Kennedy International",
+      "chart": "ifr-low",
+      "zoom": 12
+    },
+    "asOf": "2026-12",
+    "brief": "Kennedy, a domestic flight, thunderstorms over every departure gate. You left the gate at 1625 Zulu and it is now 1835. Dispatch agrees that you should come back to the gate if you will not be off by 1900.",
+    "steps": [
+      {
+        "id": "s1",
+        "type": "talk",
+        "to": "Kennedy Ground",
+        "situation": "You are stopped in the queue. You need passengers to have the chance to get off by 1925, and you want to go back to the gate because of the tarmac delay rule.",
+        "ideal": "Kennedy Ground, {CS}, request return to the gate under the three hour tarmac rule. We need to be at the gate by 1925 Zulu.",
+        "elements": [
+          {
+            "kind": "facility",
+            "value": "Kennedy Ground",
+            "label": "Kennedy Ground",
+            "weight": "nice"
+          },
+          {
+            "kind": "callsign",
+            "label": "Callsign",
+            "weight": "critical",
+            "why": "It says who is calling."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "return to the gate",
+              "back to the gate",
+              "gate return",
+              "return to gate",
+              "return to the ramp"
+            ],
+            "label": "Return to the gate",
+            "weight": "critical",
+            "why": "This is the point of the call."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "tarmac rule",
+              "tarmac delay",
+              "three hour",
+              "tarmac"
+            ],
+            "label": "Tarmac rule",
+            "weight": "standard",
+            "why": "Controllers have specific guidance for this request, so name it."
+          },
+          {
+            "kind": "time",
+            "value": "1925",
+            "label": "Needed by 1925",
+            "weight": "standard",
+            "why": "A time lets them plan your way out of the queue."
+          }
+        ],
+        "hint": "What you want, why, and by when.",
+        "refs": [
+          {
+            "src": "7110.65",
+            "para": "3-1-15",
+            "title": "Ground Operations Related to Three/Four-Hour Tarmac Rule",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap3_section_1.html"
+          }
+        ],
+        "freq": "121.9",
+        "state": {
+          "lat": 40.635,
+          "lon": -73.7815,
+          "altFt": 12,
+          "hdg": 121,
+          "ktas": 0,
+          "phase": "taxi"
+        },
+        "tip": "Call while there is still time to dig you out of the line."
+      },
+      {
+        "id": "s2",
+        "type": "hear",
+        "role": "ground",
+        "station": "Kennedy Ground",
+        "text": "{CS}, roger, expect a 15 minute delay due to departing traffic. Hold position."
+      },
+      {
+        "id": "s3",
+        "type": "talk",
+        "to": "Kennedy Ground",
+        "situation": "You will wait where you are.",
+        "ideal": "Hold position, expect 15 minutes, {CS}.",
+        "elements": [
+          {
+            "kind": "callsign",
+            "label": "Callsign",
+            "weight": "critical",
+            "why": "Your callsign tells the controller who is taking the instruction."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "hold position",
+              "holding position",
+              "holding our position",
+              "holding here"
+            ],
+            "label": "Hold position",
+            "weight": "critical",
+            "why": "You are surrounded by moving airplanes."
+          },
+          {
+            "kind": "number",
+            "value": 15,
+            "label": "15 minutes",
+            "weight": "standard"
+          }
+        ],
+        "hint": "What to do, how long.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-3-18",
+            "title": "Taxiing",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_3.html"
+          }
+        ]
+      },
+      {
+        "id": "s4",
+        "type": "talk",
+        "to": "Citrus Operations",
+        "situation": "Tell the station that you are coming back, that you expect to be there at about 1900, and that you need a gate and an agent.",
+        "ideal": "Citrus Operations, {CS}, returning to the gate for the tarmac rule, estimating 1900 Zulu. Request a gate and an agent to meet us.",
+        "elements": [
+          {
+            "kind": "callsign",
+            "label": "Callsign",
+            "weight": "critical",
+            "why": "It says who is calling."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "returning to the gate",
+              "return to the gate",
+              "gate return",
+              "coming back",
+              "back to the gate"
+            ],
+            "label": "Returning to the gate",
+            "weight": "critical",
+            "why": "The station has probably given your gate away."
+          },
+          {
+            "kind": "time",
+            "value": "1900",
+            "label": "Estimate 1900",
+            "weight": "standard"
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "request a gate",
+              "need a gate",
+              "a gate",
+              "gate assignment",
+              "agent"
+            ],
+            "label": "Gate and staff",
+            "weight": "standard"
+          }
+        ],
+        "hint": "What is happening, when, what you need.",
+        "refs": [
+          {
+            "src": "14CFR",
+            "para": "121.542",
+            "title": "Flight crewmember duties",
+            "url": "https://www.ecfr.gov/current/title-14/section-121.542"
+          }
+        ],
+        "tip": "Make this call with the brakes set. One pilot stays on Ground."
+      },
+      {
+        "id": "s5",
+        "type": "hear",
+        "role": "company",
+        "station": "Citrus Operations",
+        "text": "{CS}, gate 22, agent will be standing by."
+      },
+      {
+        "id": "s6",
+        "type": "hear",
+        "role": "ground",
+        "station": "Kennedy Ground",
+        "text": "{CS}, traffic ahead is clear. Taxi to the ramp via A, hold short of K.",
+        "state": {
+          "lat": 40.635,
+          "lon": -73.7815,
+          "altFt": 12,
+          "hdg": 121,
+          "ktas": 0,
+          "phase": "taxi"
+        }
+      },
+      {
+        "id": "s7",
+        "type": "talk",
+        "to": "Kennedy Ground",
+        "situation": "You have a route back with a limit on it.",
+        "ideal": "Taxi to the ramp via A, hold short of K, {CS}.",
+        "elements": [
+          {
+            "kind": "callsign",
+            "label": "Callsign",
+            "weight": "critical",
+            "why": "Your callsign tells the controller who is taking the instruction."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "ramp",
+              "the ramp"
+            ],
+            "label": "To the ramp",
+            "weight": "standard"
+          },
+          {
+            "kind": "taxiway",
+            "value": "A",
+            "label": "Taxiway A",
+            "weight": "standard"
+          },
+          {
+            "kind": "taxiway",
+            "value": "K",
+            "label": "Taxiway K",
+            "weight": "critical",
+            "why": "This is the end of your clearance."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "hold short",
+              "holding short"
+            ],
+            "label": "Hold short",
+            "weight": "critical",
+            "why": "It is the limit of your clearance."
+          }
+        ],
+        "hint": "Destination, route, limit.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-3-18",
+            "title": "Taxiing",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_3.html"
+          }
+        ]
+      }
+    ],
+    "debrief": [
+      {
+        "point": "The controller can grant the request, give you a delay, or tell you it cannot be done without disrupting the operation.",
+        "ref": {
+          "src": "7110.65",
+          "para": "3-1-15",
+          "title": "Ground Operations Related to Three/Four-Hour Tarmac Rule",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap3_section_1.html"
+        }
+      },
+      {
+        "point": "Work back from the limit: taxi time, gate time and door time all count."
+      }
+    ],
+    "refs": [
+      {
+        "src": "7110.65",
+        "para": "3-1-15",
+        "title": "Ground Operations Related to Three/Four-Hour Tarmac Rule",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap3_section_1.html"
+      }
+    ],
+    "traffic": [
+      {
+        "id": "t1",
+        "callsign": "JetBlue 1723",
+        "type": "Airbus A320",
+        "icon": "jet",
+        "role": "story",
+        "anchors": [
+          {
+            "step": "s1",
+            "lat": 40.63468,
+            "lon": -73.78025,
+            "altFt": 12,
+            "hdg": 121,
+            "ktas": 0,
+            "phase": "taxi"
+          },
+          {
+            "step": "s6",
+            "lat": 40.63315,
+            "lon": -73.77422,
+            "altFt": 12,
+            "hdg": 121,
+            "ktas": 0,
+            "phase": "taxi"
+          }
+        ],
+        "then": "taxi-clear"
+      }
+    ]
+  },
+  {
+    "id": "atp-surface-rejected-takeoff",
+    "title": "Rejected takeoff at high speed",
+    "level": "atp",
+    "category": "abnormal",
+    "difficulty": 3,
+    "minutes": 4,
+    "summary": "Fly the reject first. Then tell the Tower in one breath, and ask for the help you need.",
+    "skills": [
+      "rejected takeoff",
+      "arff",
+      "hot brakes",
+      "emergency"
+    ],
+    "aircraft": {
+      "callsign": "Citrus 482",
+      "type": "Airbus A321",
+      "icon": "jet",
+      "customisable": false
+    },
+    "place": {
+      "airport": "KPHX",
+      "name": "Phoenix Sky Harbor International",
+      "chart": "ifr-low",
+      "zoom": 13
+    },
+    "asOf": "2026-12",
+    "brief": "Phoenix, runway 25R, near maximum weight on a hot afternoon. At 120 knots you get an engine warning and the captain rejects.",
+    "steps": [
+      {
+        "id": "s1",
+        "type": "talk",
+        "to": "Phoenix Tower",
+        "situation": "The airplane is slowing and under control. The Tower may have cleared someone to land behind you.",
+        "ideal": "Phoenix Tower, {CS}, rejecting takeoff, runway 25R.",
+        "elements": [
+          {
+            "kind": "callsign",
+            "label": "Callsign",
+            "weight": "critical",
+            "why": "It says who is calling."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "rejecting takeoff",
+              "rejected takeoff",
+              "aborting takeoff",
+              "aborted takeoff",
+              "reject",
+              "aborting",
+              "rejecting"
+            ],
+            "label": "Rejecting takeoff",
+            "weight": "critical",
+            "why": "The Tower has to send the next arrival around, and seconds count."
+          },
+          {
+            "kind": "runway",
+            "value": "25R",
+            "label": "Runway 25R",
+            "weight": "standard",
+            "why": "At an airport with parallels it says which runway is blocked."
+          }
+        ],
+        "hint": "Short. Who, what, where.",
+        "refs": [
+          {
+            "src": "14CFR",
+            "para": "91.3",
+            "title": "Responsibility and authority of the pilot in command",
+            "url": "https://www.ecfr.gov/current/title-14/section-91.3"
+          }
+        ],
+        "freq": "120.9",
+        "state": {
+          "lat": 33.43105,
+          "lon": -112.005,
+          "altFt": 1130,
+          "hdg": 258,
+          "ktas": 95,
+          "phase": "runway"
+        },
+        "tip": "Stopping comes first. The radio call can wait until the airplane is under control."
+      },
+      {
+        "id": "s2",
+        "type": "hear",
+        "role": "tower",
+        "station": "Phoenix Tower",
+        "text": "Delta 1482, go around."
+      },
+      {
+        "id": "s3",
+        "type": "hear",
+        "role": "tower",
+        "station": "Phoenix Tower",
+        "text": "{CS}, roger. Say intentions and if you need assistance.",
+        "state": {
+          "lat": 33.43105,
+          "lon": -112.015,
+          "altFt": 1125,
+          "hdg": 258,
+          "ktas": 0,
+          "phase": "runway"
+        }
+      },
+      {
+        "id": "s4",
+        "type": "talk",
+        "to": "Phoenix Tower",
+        "situation": "You have stopped on the runway. The engine warning has gone, but the brake temperatures are very high. You will stay where you are and want fire crews to look at the brakes.",
+        "ideal": "{CS}, stopped on the runway with hot brakes. Request ARFF to inspect the brakes.",
+        "elements": [
+          {
+            "kind": "callsign",
+            "label": "Callsign",
+            "weight": "critical",
+            "why": "Your callsign tells the controller who is taking the instruction."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "stopping on the runway",
+              "stopped on the runway",
+              "remaining on the runway",
+              "staying on the runway",
+              "holding on the runway",
+              "on the runway"
+            ],
+            "label": "Staying on the runway",
+            "weight": "critical",
+            "why": "They cannot use the runway until they know what you are doing."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "hot brakes",
+              "brakes are hot",
+              "brake temperatures",
+              "brake overheat",
+              "overheated brakes"
+            ],
+            "label": "Hot brakes",
+            "weight": "critical",
+            "why": "It changes how the fire crews approach you."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "arff",
+              "fire",
+              "fire trucks",
+              "rescue",
+              "emergency equipment",
+              "crash crews"
+            ],
+            "label": "Request fire crews",
+            "weight": "critical",
+            "why": "Ask for them by name. Nobody will assume it."
+          }
+        ],
+        "hint": "Where you are staying, what is wrong, what you want.",
+        "refs": [
+          {
+            "src": "7110.65",
+            "para": "10-2-1",
+            "title": "Information Requirements",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap10_section_2.html"
+          }
+        ]
+      },
+      {
+        "id": "s5",
+        "type": "hear",
+        "role": "tower",
+        "station": "Phoenix Tower",
+        "text": "{CS}, roger, equipment is rolling. Say souls on board and fuel remaining."
+      },
+      {
+        "id": "s6",
+        "type": "talk",
+        "to": "Phoenix Tower",
+        "situation": "There are 187 people on board and about 4 hours of fuel. There is no smoke or fire.",
+        "ideal": "{CS}, 187 souls on board, 4 hours of fuel, no smoke or fire.",
+        "elements": [
+          {
+            "kind": "callsign",
+            "label": "Callsign",
+            "weight": "standard"
+          },
+          {
+            "kind": "number",
+            "value": 187,
+            "label": "187 on board",
+            "weight": "critical",
+            "why": "The rescue leader needs a number to count against."
+          },
+          {
+            "kind": "number",
+            "value": 4,
+            "label": "4 hours of fuel",
+            "weight": "standard",
+            "why": "Fuel is given in time, so everyone can use it."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "no smoke",
+              "no fire",
+              "no smoke or fire",
+              "negative smoke",
+              "negative fire"
+            ],
+            "label": "No smoke or fire",
+            "weight": "standard"
+          }
+        ],
+        "hint": "People, fuel in time, fire or no fire.",
+        "refs": [
+          {
+            "src": "7110.65",
+            "para": "10-2-1",
+            "title": "Information Requirements",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap10_section_2.html"
+          }
+        ]
+      }
+    ],
+    "debrief": [
+      {
+        "point": "\"Rejecting\" and \"aborting\" both work on the radio. Your airline will have a preference."
+      },
+      {
+        "point": "Tell the passengers to stay seated as soon as you have stopped, before someone else decides for them."
+      },
+      {
+        "point": "The pilot in command may do whatever the emergency requires.",
+        "ref": {
+          "src": "14CFR",
+          "para": "91.3",
+          "title": "Responsibility and authority of the pilot in command",
+          "url": "https://www.ecfr.gov/current/title-14/section-91.3"
+        }
+      }
+    ],
+    "refs": [
+      {
+        "src": "14CFR",
+        "para": "91.3",
+        "title": "Responsibility and authority of the pilot in command",
+        "url": "https://www.ecfr.gov/current/title-14/section-91.3"
+      },
+      {
+        "src": "7110.65",
+        "para": "10-2-1",
+        "title": "Information Requirements",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap10_section_2.html"
+      }
+    ]
+  },
+  {
+    "id": "atp-surface-birds-on-runway",
+    "title": "Birds on the runway at the hold line",
+    "level": "atp",
+    "category": "departure",
+    "difficulty": 2,
+    "minutes": 3,
+    "summary": "You have a takeoff clearance and a runway full of gulls. Turn it down and describe what you see.",
+    "skills": [
+      "bird activity",
+      "wildlife",
+      "unable",
+      "takeoff clearance"
+    ],
+    "aircraft": {
+      "callsign": "Citrus 482",
+      "type": "Airbus A321",
+      "icon": "jet",
+      "customisable": false
+    },
+    "place": {
+      "airport": "KJFK",
+      "name": "John F. Kennedy International",
+      "chart": "ifr-low",
+      "zoom": 13
+    },
+    "asOf": "2026-12",
+    "brief": "Kennedy, first departure after a rain shower. You are holding short of runway 31L and can see it better than the Tower can.",
+    "steps": [
+      {
+        "id": "s1",
+        "type": "hear",
+        "role": "tower",
+        "station": "Kennedy Tower",
+        "text": "{CS}, Kennedy Tower, wind 320 at 11, runway 31L, cleared for takeoff.",
+        "freq": "123.9",
+        "state": {
+          "lat": 40.6283,
+          "lon": -73.7707,
+          "altFt": 12,
+          "hdg": 350,
+          "ktas": 0,
+          "phase": "taxi"
+        }
+      },
+      {
+        "id": "s2",
+        "type": "talk",
+        "to": "Kennedy Tower",
+        "situation": "About fifty gulls are standing on the runway, roughly 2,000 feet from this end. You are still short of the hold line and will not go until they have been moved.",
+        "ideal": "{CS}, unable takeoff. Holding short of runway 31L, about 50 gulls on the runway, 2,000 feet down.",
+        "elements": [
+          {
+            "kind": "callsign",
+            "label": "Callsign",
+            "weight": "critical",
+            "why": "Your callsign tells the controller who is taking the instruction."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "unable",
+              "cannot accept",
+              "negative takeoff",
+              "not able",
+              "declining"
+            ],
+            "label": "Unable",
+            "weight": "critical",
+            "why": "You have just been cleared for takeoff. Say clearly that you are not taking it."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "holding short",
+              "hold short",
+              "remaining short",
+              "still short"
+            ],
+            "label": "Holding short",
+            "weight": "critical",
+            "why": "The Tower must know the runway is empty."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "gulls",
+              "birds",
+              "flock",
+              "seagulls"
+            ],
+            "label": "Birds",
+            "weight": "critical",
+            "why": "This is the reason, and it matters to everyone behind you."
+          },
+          {
+            "kind": "runway",
+            "value": "31L",
+            "label": "Runway 31L",
+            "weight": "standard"
+          },
+          {
+            "kind": "number",
+            "value": 50,
+            "label": "About how many",
+            "weight": "nice"
+          },
+          {
+            "kind": "number",
+            "value": 2000,
+            "label": "Where",
+            "weight": "nice"
+          }
+        ],
+        "hint": "Refuse, say where you are, say what you see.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "7-5-4",
+            "title": "Reporting Bird and Other Wildlife Activities",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_5.html"
+          },
+          {
+            "src": "AIM",
+            "para": "7-5-2",
+            "title": "Reducing Bird Strike Risks",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_5.html"
+          }
+        ]
+      },
+      {
+        "id": "s3",
+        "type": "hear",
+        "role": "tower",
+        "station": "Kennedy Tower",
+        "text": "{CS}, roger, hold short of runway 31L. Airport operations is on the way."
+      },
+      {
+        "id": "s4",
+        "type": "talk",
+        "to": "Kennedy Tower",
+        "situation": "You will wait for the runway to be swept.",
+        "ideal": "Hold short of runway 31L, {CS}.",
+        "elements": [
+          {
+            "kind": "callsign",
+            "label": "Callsign",
+            "weight": "critical",
+            "why": "Your callsign tells the controller who is taking the instruction."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "hold short",
+              "holding short"
+            ],
+            "label": "Hold short",
+            "weight": "critical",
+            "why": "Hold short instructions are always read back."
+          },
+          {
+            "kind": "runway",
+            "value": "31L",
+            "label": "Hold short of runway 31L",
+            "weight": "critical",
+            "why": "Runway assignments are read back in full, including left, right or center."
+          }
+        ],
+        "hint": "The hold short and your callsign.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-3-18",
+            "title": "Taxiing",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_3.html"
+          }
+        ]
+      },
+      {
+        "id": "s5",
+        "type": "hear",
+        "role": "tower",
+        "station": "Kennedy Tower",
+        "text": "{CS}, runway swept, birds dispersed to the south. Wind 310 at 10, runway 31L, cleared for takeoff."
+      },
+      {
+        "id": "s6",
+        "type": "talk",
+        "to": "Kennedy Tower",
+        "situation": "The runway looks clear along its whole length.",
+        "ideal": "Runway 31L, cleared for takeoff, {CS}.",
+        "elements": [
+          {
+            "kind": "callsign",
+            "label": "Callsign",
+            "weight": "critical",
+            "why": "Your callsign tells the controller who is taking the instruction."
+          },
+          {
+            "kind": "runway",
+            "value": "31L",
+            "label": "Runway 31L",
+            "weight": "critical",
+            "why": "Runway assignments are read back in full, including left, right or center."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "cleared for takeoff",
+              "cleared for take off",
+              "cleared takeoff"
+            ],
+            "label": "Cleared for takeoff",
+            "weight": "critical",
+            "why": "This is a new clearance and needs its own readback."
+          }
+        ],
+        "hint": "Runway, clearance, callsign.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "5-2-5",
+            "title": "Line Up and Wait",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_2.html"
+          }
+        ]
+      }
+    ],
+    "debrief": [
+      {
+        "point": "A takeoff clearance is permission, not an order. \"Unable\" costs two minutes.",
+        "ref": {
+          "src": "14CFR",
+          "para": "91.3",
+          "title": "Responsibility and authority of the pilot in command",
+          "url": "https://www.ecfr.gov/current/title-14/section-91.3"
+        }
+      },
+      {
+        "point": "A useful bird report has location, type, number, height and direction.",
+        "ref": {
+          "src": "AIM",
+          "para": "7-5-4",
+          "title": "Reporting Bird and Other Wildlife Activities",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_5.html"
+        }
+      }
+    ],
+    "refs": [
+      {
+        "src": "AIM",
+        "para": "7-5-4",
+        "title": "Reporting Bird and Other Wildlife Activities",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_5.html"
+      }
+    ]
+  },
+  {
+    "id": "atp-surface-landing-crossings",
+    "title": "Two crossings between the landing and the gate",
+    "level": "atp",
+    "category": "arrival",
+    "difficulty": 3,
+    "minutes": 4,
+    "summary": "Land on the outer runway at Seattle, then cross two more. The second hold line comes up almost at once.",
+    "skills": [
+      "runway crossing",
+      "hold short",
+      "hot spot",
+      "after landing"
+    ],
+    "aircraft": {
+      "callsign": "Citrus 482",
+      "type": "Airbus A321",
+      "icon": "jet",
+      "customisable": false
+    },
+    "place": {
+      "airport": "KSEA",
+      "name": "Seattle-Tacoma International",
+      "chart": "ifr-low",
+      "zoom": 13
+    },
+    "asOf": "2026-12",
+    "brief": "You have landed on runway 16R at Seattle. The terminal is on the far side of 16C and 16L. The hot spot on the diagram is where taxiway J meets taxiway H.",
+    "steps": [
+      {
+        "id": "s1",
+        "type": "hear",
+        "role": "tower",
+        "station": "Seattle Tower",
+        "text": "{CS}, turn left at J, hold short of runway 16C.",
+        "freq": "120.95",
+        "state": {
+          "lat": 47.456,
+          "lon": -122.3178,
+          "altFt": 400,
+          "hdg": 164,
+          "ktas": 40,
+          "phase": "runway"
+        }
+      },
+      {
+        "id": "s2",
+        "type": "talk",
+        "to": "Seattle Tower",
+        "situation": "You are slowing for the turn.",
+        "ideal": "Left at J, hold short of runway 16C, {CS}.",
+        "elements": [
+          {
+            "kind": "callsign",
+            "label": "Callsign",
+            "weight": "critical",
+            "why": "Your callsign tells the controller who is taking the instruction."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "left"
+            ],
+            "label": "Left turn",
+            "weight": "nice"
+          },
+          {
+            "kind": "taxiway",
+            "value": "J",
+            "label": "Taxiway J",
+            "weight": "standard"
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "hold short",
+              "holding short"
+            ],
+            "label": "Hold short",
+            "weight": "critical",
+            "why": "You have not been cleared across anything."
+          },
+          {
+            "kind": "runway",
+            "value": "16C",
+            "label": "Hold short of runway 16C",
+            "weight": "critical",
+            "why": "Runway assignments are read back in full, including left, right or center."
+          }
+        ],
+        "hint": "Exit, then the hold short.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-3-21",
+            "title": "Exiting the Runway After Landing",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_3.html"
+          },
+          {
+            "src": "AIM",
+            "para": "4-3-18",
+            "title": "Taxiing",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_3.html"
+          }
+        ]
+      },
+      {
+        "id": "s3",
+        "type": "decide",
+        "situation": "The first officer has the after landing checklist ready. You are stopped short of 16C with the brakes released.",
+        "question": "When do you run it?",
+        "options": [
+          {
+            "text": "After the last crossing, when both pilots can look inside",
+            "correct": true,
+            "why": "Two crossings in under a minute need two people looking out."
+          },
+          {
+            "text": "Now, while you wait",
+            "correct": false,
+            "why": "The crossing clearance will come halfway through it."
+          },
+          {
+            "text": "While crossing, to save time",
+            "correct": false,
+            "why": "That is the one place it must not happen."
+          }
+        ],
+        "refs": [
+          {
+            "src": "14CFR",
+            "para": "121.542",
+            "title": "Flight crewmember duties",
+            "url": "https://www.ecfr.gov/current/title-14/section-121.542"
+          }
+        ],
+        "state": {
+          "lat": 47.455,
+          "lon": -122.3125,
+          "altFt": 395,
+          "hdg": 90,
+          "ktas": 0,
+          "phase": "taxi"
+        }
+      },
+      {
+        "id": "s4",
+        "type": "hear",
+        "role": "tower",
+        "station": "Seattle Tower",
+        "text": "{CS}, cross runway 16C at J, hold short of runway 16L."
+      },
+      {
+        "id": "s5",
+        "type": "talk",
+        "to": "Seattle Tower",
+        "situation": "The hold line for 16L is just past the point where J joins H, only a few airplane lengths beyond the center runway.",
+        "ideal": "Cross runway 16C at J, hold short of runway 16L, {CS}.",
+        "elements": [
+          {
+            "kind": "callsign",
+            "label": "Callsign",
+            "weight": "critical",
+            "why": "Your callsign tells the controller who is taking the instruction."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "cross",
+              "crossing",
+              "cleared to cross",
+              "crossing now"
+            ],
+            "label": "Cross",
+            "weight": "critical",
+            "why": "Say the action with the runway."
+          },
+          {
+            "kind": "runway",
+            "value": "16C",
+            "label": "Cross runway 16C",
+            "weight": "critical",
+            "why": "Runway assignments are read back in full, including left, right or center."
+          },
+          {
+            "kind": "taxiway",
+            "value": "J",
+            "label": "Taxiway J",
+            "weight": "standard"
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "hold short",
+              "holding short"
+            ],
+            "label": "Hold short",
+            "weight": "critical",
+            "why": "Crews cross this line by mistake. The hot spot exists because of it."
+          },
+          {
+            "kind": "runway",
+            "value": "16L",
+            "label": "Hold short of runway 16L",
+            "weight": "critical",
+            "why": "Runway assignments are read back in full, including left, right or center."
+          }
+        ],
+        "hint": "Cross which, hold short of which. Keep them in order.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-3-18",
+            "title": "Taxiing",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_3.html"
+          },
+          {
+            "src": "DTPP",
+            "para": "SEA hot spot HS 1",
+            "title": "SEA hot spot HS 1",
+            "url": "https://aeronav.faa.gov/d-tpp/2613/nw1hotspot.pdf"
+          }
+        ]
+      },
+      {
+        "id": "s6",
+        "type": "hear",
+        "role": "tower",
+        "station": "Seattle Tower",
+        "text": "{CS}, cross runway 16L at H, contact Ground 121.7.",
+        "state": {
+          "lat": 47.4555,
+          "lon": -122.3098,
+          "altFt": 395,
+          "hdg": 40,
+          "ktas": 0,
+          "phase": "taxi"
+        }
+      },
+      {
+        "id": "s7",
+        "type": "talk",
+        "to": "Seattle Tower",
+        "situation": "You have looked up the final and down the runway.",
+        "ideal": "Cross runway 16L at H, Ground 121.7, {CS}.",
+        "elements": [
+          {
+            "kind": "callsign",
+            "label": "Callsign",
+            "weight": "critical",
+            "why": "Your callsign tells the controller who is taking the instruction."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "cross",
+              "crossing",
+              "cleared to cross",
+              "crossing now"
+            ],
+            "label": "Cross",
+            "weight": "critical",
+            "why": "Say the action with the runway."
+          },
+          {
+            "kind": "runway",
+            "value": "16L",
+            "label": "Cross runway 16L",
+            "weight": "critical",
+            "why": "Runway assignments are read back in full, including left, right or center."
+          },
+          {
+            "kind": "taxiway",
+            "value": "H",
+            "label": "Taxiway H",
+            "weight": "standard"
+          },
+          {
+            "kind": "frequency",
+            "value": "121.7",
+            "label": "121.7",
+            "weight": "standard"
+          }
+        ],
+        "hint": "The crossing first, then the frequency.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-3-18",
+            "title": "Taxiing",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_3.html"
+          }
+        ],
+        "tip": "Change frequency after the tail is across, not on the runway."
+      }
+    ],
+    "debrief": [
+      {
+        "point": "Each crossing is a separate clearance, even when they are seconds apart.",
+        "ref": {
+          "src": "AIM",
+          "para": "4-3-18",
+          "title": "Taxiing",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_3.html"
+        }
+      },
+      {
+        "point": "Brief hot spots on the way down, not after landing.",
+        "ref": {
+          "src": "DTPP",
+          "para": "SEA hot spot HS 1",
+          "title": "SEA hot spot HS 1",
+          "url": "https://aeronav.faa.gov/d-tpp/2613/nw1hotspot.pdf"
+        }
+      },
+      {
+        "point": "Stay with the Tower until told to change.",
+        "ref": {
+          "src": "AIM",
+          "para": "4-3-14",
+          "title": "Communications",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_3.html"
+        }
+      }
+    ],
+    "refs": [
+      {
+        "src": "AIM",
+        "para": "4-3-21",
+        "title": "Exiting the Runway After Landing",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_3.html"
+      },
+      {
+        "src": "DTPP",
+        "para": "SEA airport diagram",
+        "title": "SEA airport diagram",
+        "url": "https://aeronav.faa.gov/d-tpp/2613/00582AD.PDF"
+      }
+    ]
+  },
+  {
+    "id": "atp-surface-parallel-runway-check",
+    "title": "Cleared to land on the wrong parallel",
+    "level": "atp",
+    "category": "approach",
+    "difficulty": 3,
+    "minutes": 3,
+    "summary": "You are on the ILS for the left runway. The Tower clears you to land on the right one. Catch it.",
+    "skills": [
+      "parallel runways",
+      "landing clearance",
+      "wrong runway",
+      "verify"
+    ],
+    "aircraft": {
+      "callsign": "Citrus 482",
+      "type": "Airbus A321",
+      "icon": "jet",
+      "customisable": false
+    },
+    "place": {
+      "airport": "KPHX",
+      "name": "Phoenix Sky Harbor International",
+      "chart": "ifr-low",
+      "zoom": 11
+    },
+    "asOf": "2026-12",
+    "brief": "Phoenix, landing west in good weather. You are established on the ILS for runway 25L with 25R only about 800 feet to the right of it.",
+    "steps": [
+      {
+        "id": "s1",
+        "type": "talk",
+        "to": "Phoenix Tower",
+        "situation": "You have just been handed over. You are on the ILS to runway 25L.",
+        "ideal": "Phoenix Tower, {CS}, ILS runway 25L.",
+        "elements": [
+          {
+            "kind": "facility",
+            "value": "Phoenix Tower",
+            "label": "Phoenix Tower",
+            "weight": "standard"
+          },
+          {
+            "kind": "callsign",
+            "label": "Callsign",
+            "weight": "critical",
+            "why": "It says who is calling."
+          },
+          {
+            "kind": "runway",
+            "value": "25L",
+            "label": "Runway 25L",
+            "weight": "critical",
+            "why": "Naming the runway on check-in is your first defense against landing on the wrong one."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "ils"
+            ],
+            "label": "Approach",
+            "weight": "standard"
+          }
+        ],
+        "hint": "Station, callsign, approach and runway.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-2-3",
+            "title": "Contact Procedures",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+          }
+        ],
+        "freq": "120.9",
+        "state": {
+          "lat": 33.4288,
+          "lon": -111.89,
+          "altFt": 3200,
+          "hdg": 258,
+          "ktas": 145,
+          "phase": "final"
+        }
+      },
+      {
+        "id": "s2",
+        "type": "hear",
+        "role": "tower",
+        "station": "Phoenix Tower",
+        "text": "{CS}, Phoenix Tower, wind 240 at 6, runway 25R, cleared to land.",
+        "trap": "You are flying the ILS to 25L and you told the Tower so."
+      },
+      {
+        "id": "s3",
+        "type": "talk",
+        "to": "Phoenix Tower",
+        "situation": "Your approach clearance, the box and the picture outside all say left.",
+        "ideal": "{CS} is on the ILS for runway 25L. Verify landing runway.",
+        "elements": [
+          {
+            "kind": "callsign",
+            "label": "Callsign",
+            "weight": "critical",
+            "why": "Your callsign tells the controller who is taking the instruction."
+          },
+          {
+            "kind": "runway",
+            "value": "25L",
+            "label": "You are lined up on 25L",
+            "weight": "critical",
+            "why": "Naming the runway leaves no doubt which one you mean."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "verify",
+              "confirm",
+              "say again",
+              "which runway"
+            ],
+            "label": "Ask to verify",
+            "weight": "critical",
+            "why": "Reading back 25R would lock the error in. Quietly landing on 25L would be worse."
+          }
+        ],
+        "hint": "Say what you are lined up with, then ask.",
+        "refs": [
+          {
+            "src": "14CFR",
+            "para": "91.123",
+            "title": "Compliance with ATC clearances and instructions",
+            "url": "https://www.ecfr.gov/current/title-14/section-91.123"
+          },
+          {
+            "src": "AIM",
+            "para": "4-4-7",
+            "title": "Pilot Responsibility upon Clearance Issuance",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+          }
+        ],
+        "alternates": [
+          "{CS}, confirm runway 25L or 25R? We are on the ILS to 25L.",
+          "Verify cleared to land runway 25L, {CS} is on the ILS for 25L."
+        ]
+      },
+      {
+        "id": "s4",
+        "type": "hear",
+        "role": "tower",
+        "station": "Phoenix Tower",
+        "text": "{CS}, correction, runway 25L, cleared to land.",
+        "state": {
+          "lat": 33.4288,
+          "lon": -111.94,
+          "altFt": 2050,
+          "hdg": 258,
+          "ktas": 140,
+          "phase": "final"
+        }
+      },
+      {
+        "id": "s5",
+        "type": "talk",
+        "to": "Phoenix Tower",
+        "situation": "Everything now agrees.",
+        "ideal": "Runway 25L, cleared to land, {CS}.",
+        "elements": [
+          {
+            "kind": "callsign",
+            "label": "Callsign",
+            "weight": "critical",
+            "why": "Your callsign tells the controller who is taking the instruction."
+          },
+          {
+            "kind": "runway",
+            "value": "25L",
+            "label": "Runway 25L",
+            "weight": "critical",
+            "why": "Runway assignments are read back in full, including left, right or center."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "cleared to land",
+              "clear to land",
+              "cleared land"
+            ],
+            "label": "Cleared to land",
+            "weight": "critical",
+            "why": "The clearance to land is read back with the runway."
+          }
+        ],
+        "hint": "Runway, clearance, callsign.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-4-7",
+            "title": "Pilot Responsibility upon Clearance Issuance",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+          }
+        ],
+        "tip": "Say the side as if it were the most important word. On this call it is."
+      }
+    ],
+    "debrief": [
+      {
+        "point": "Read back the full runway, including left, right or center.",
+        "ref": {
+          "src": "AIM",
+          "para": "4-4-7",
+          "title": "Pilot Responsibility upon Clearance Issuance",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+        }
+      },
+      {
+        "point": "If the clearance does not match the approach you are flying, ask at once. If there is no time, go around."
+      }
+    ],
+    "refs": [
+      {
+        "src": "AIM",
+        "para": "4-4-7",
+        "title": "Pilot Responsibility upon Clearance Issuance",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+      }
+    ]
+  }
+]

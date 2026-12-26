@@ -1,0 +1,76 @@
+/*
+  Radio Calls tokens. Use these, never raw colors.
+  --them (chart blue) = controllers and other stations. --you (chart magenta) = the learner.
+  Nothing else may use those two. Primary buttons are ink. Results use good/bad/miss with an icon and a word.
+*/
+:root {
+  color-scheme: light;
+  --paper: #f3f5ec;
+  --panel: #ffffff;
+  --well: #e9ede0;          /* recessed field inside a panel: search box, segmented track */
+  --ink: #14262b;
+  --ink-2: #52656a;
+  --line: #cfd8cc;          /* quiet dividers */
+  --edge: #7f9089;          /* outline of anything you can press or type in (3:1) */
+  --them: #0b5a92;
+  --them-wash: #e3eef5;
+  --on-them: #ffffff;
+  --you: #a81e5e;
+  --you-wash: #f9e6ee;
+  --on-you: #ffffff;
+  --terrain: #c9ddb4;
+  --buff: #ebd9a6;
+  --on-buff: #3a2f0c;
+  --good: #2c7a4b;
+  --bad: #b3391f;
+  --miss: var(--ink-2);
+  --scrim: rgb(20 38 43 / 0.45);
+
+  --title: 'Jost Variable', 'Jost', 'Futura', 'Century Gothic', system-ui, sans-serif;
+  --text: 'B612', 'Verdana', system-ui, sans-serif;
+
+  /* rem so the reader's own text size is respected */
+  --t-small: 0.8125rem;     /* 13px, the floor */
+  --t-note: 0.875rem;
+  --t-body: 1rem;
+  --t-call: 1.0625rem;      /* transmissions and captions */
+  --t-lead: 1.25rem;
+  --t-title: 1.625rem;
+  --t-screen: clamp(1.875rem, 1.55rem + 1.3vw, 2.625rem);
+
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px; --s8: 72px;
+  --r-radio: 22px;          /* the radio and sheets */
+  --r-control: 12px;        /* buttons, fields */
+  --r-mark: 6px;            /* small marks */
+  --tap: 44px;
+  --fast: 140ms;
+  --move: 240ms;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  --sat: env(safe-area-inset-top, 0px);
+  --sar: env(safe-area-inset-right, 0px);
+  --sab: env(safe-area-inset-bottom, 0px);
+  --sal: env(safe-area-inset-left, 0px);
+}
+:root[data-theme='night'] {
+  color-scheme: dark;
+  --paper: #10201f;
+  --panel: #172b2a;
+  --well: #0f1e1d;
+  --ink: #e8efe6;
+  --ink-2: #9db0ac;
+  --line: #2a4240;
+  --edge: #66827d;
+  --them: #6db6ea;
+  --them-wash: #17354a;
+  --on-them: #0a1a26;
+  --you: #f07fb0;
+  --you-wash: #45233a;
+  --on-you: #2b0a1a;
+  --terrain: #1e3a33;
+  --buff: #4a4328;
+  --on-buff: #f3e6bd;
+  --good: #74c994;
+  --bad: #f08a6c;
+  --scrim: rgb(4 12 12 / 0.62);
+}

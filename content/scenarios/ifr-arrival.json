@@ -1,0 +1,3730 @@
+[
+  {
+    "id": "ifr-arrival-check-in-request-approach",
+    "title": "Check in with the ATIS and ask for a different approach",
+    "level": "instrument",
+    "category": "arrival",
+    "difficulty": 1,
+    "minutes": 4,
+    "summary": "Call Savannah Approach with the weather, hear what to expect, then ask for the approach you want.",
+    "skills": [
+      "atis",
+      "initial contact",
+      "request approach",
+      "rnav approach"
+    ],
+    "aircraft": {
+      "callsign": "Skyhawk 738VT",
+      "type": "Cessna 172S",
+      "icon": "single",
+      "customisable": true,
+      "short": "Skyhawk 8VT"
+    },
+    "place": {
+      "airport": "KSAV",
+      "name": "Savannah/Hilton Head International",
+      "chart": "ifr-low",
+      "zoom": 9
+    },
+    "asOf": "2026-12",
+    "brief": "You are inbound to Savannah from the west on an IFR flight plan. The ILS is in use, but you are training on the RNAV approach today and would like that instead.",
+    "steps": [
+      {
+        "id": "s1",
+        "type": "hear",
+        "role": "atis",
+        "station": "Savannah ATIS",
+        "text": "Savannah Hilton Head International Airport information B, 1553 Zulu. Wind 100 at 8, visibility 4, mist, ceiling 900 overcast, temperature 18, dew point 17, altimeter 30.02. ILS runway 10 approach in use. Landing and departing runway 10. Advise on initial contact you have information B.",
+        "freq": "123.75",
+        "state": {
+          "lat": 32.1627,
+          "lon": -81.8852,
+          "altFt": 5000,
+          "hdg": 95,
+          "phase": "cruise",
+          "ktas": 115
+        }
+      },
+      {
+        "id": "s2",
+        "type": "talk",
+        "to": "Savannah Approach",
+        "situation": "Center has handed you to Savannah Approach. You are level at 5,000 and have copied information B.",
+        "ideal": "Savannah Approach, {CS}, level 5,000, information B.",
+        "elements": [
+          {
+            "kind": "facility",
+            "value": "Savannah Approach",
+            "label": "Savannah Approach",
+            "weight": "standard",
+            "why": "Name the facility first so the right controller listens."
+          },
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "The controller needs to know the right aircraft has the instruction."
+          },
+          {
+            "kind": "altitude",
+            "value": 5000,
+            "label": "Level 5,000",
+            "weight": "critical",
+            "why": "Stating your altitude lets the controller verify your Mode C."
+          },
+          {
+            "kind": "atis",
+            "value": "B",
+            "label": "Information B",
+            "weight": "standard",
+            "why": "Saves the controller reading you the weather and runway."
+          }
+        ],
+        "hint": "Who you are calling, who you are, your altitude, and the weather you have.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-2-3",
+            "title": "Contact procedures",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+          },
+          {
+            "src": "AIM",
+            "para": "4-1-13",
+            "title": "ATIS",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_1.html"
+          }
+        ],
+        "forbidden": [
+          {
+            "any": [
+              "with you"
+            ],
+            "why": "\"With you\" adds nothing. Give your altitude or position instead."
+          }
+        ],
+        "freq": "125.3",
+        "alternates": [
+          "Savannah Approach, {CS}, 5,000 with information B."
+        ],
+        "tip": "Four items is the whole call. Save requests for when the controller answers."
+      },
+      {
+        "id": "s3",
+        "type": "hear",
+        "role": "approach",
+        "station": "Savannah Approach",
+        "text": "{CS}, Savannah Approach, Savannah altimeter 30.02, expect vectors ILS runway 10 approach."
+      },
+      {
+        "id": "s4",
+        "type": "talk",
+        "to": "Savannah Approach",
+        "situation": "You would rather fly the RNAV approach to the same runway. Your aircraft is equipped for it.",
+        "ideal": "{CS}, altimeter 30.02, request RNAV runway 10 approach.",
+        "elements": [
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "standard",
+            "why": "The controller needs to know the right aircraft has the instruction."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "request",
+              "requesting",
+              "would like",
+              "we would like"
+            ],
+            "label": "Request",
+            "weight": "critical",
+            "why": "An \"expect\" is a plan. Ask early and the plan can change."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "rnav",
+              "r nav",
+              "area navigation",
+              "gps"
+            ],
+            "label": "RNAV approach",
+            "weight": "critical",
+            "why": "Say which approach you are flying."
+          },
+          {
+            "kind": "runway",
+            "value": "10",
+            "label": "Runway 10",
+            "weight": "standard",
+            "why": "Read the runway back every time, so a wrong one is caught."
+          },
+          {
+            "kind": "altimeter",
+            "value": "30.02",
+            "label": "Altimeter 30.02",
+            "weight": "nice"
+          }
+        ],
+        "hint": "Acknowledge, then ask for what you want by its name and runway.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "5-4-4",
+            "title": "Advance information on instrument approach",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_4.html"
+          },
+          {
+            "src": "AIM",
+            "para": "4-2-3",
+            "title": "Contact procedures",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+          }
+        ],
+        "alternates": [
+          "Request RNAV runway 10, {CS}."
+        ],
+        "tip": "Ask for a different approach at this point, before the vectors begin."
+      },
+      {
+        "id": "s5",
+        "type": "hear",
+        "role": "approach",
+        "station": "Savannah Approach",
+        "text": "{cs}, roger, expect RNAV runway 10 approach. Proceed direct TILEE.",
+        "state": {
+          "lat": 32.1568,
+          "lon": -81.8068,
+          "altFt": 5000,
+          "hdg": 95,
+          "phase": "cruise",
+          "ktas": 115
+        }
+      },
+      {
+        "id": "s6",
+        "type": "talk",
+        "to": "Savannah Approach",
+        "situation": "TILEE is on the RNAV runway 10 chart, about 18 miles ahead.",
+        "ideal": "Direct TILEE, expect RNAV runway 10, {cs}.",
+        "elements": [
+          {
+            "kind": "phrase",
+            "any": [
+              "direct",
+              "proceeding direct",
+              "going direct"
+            ],
+            "label": "Direct",
+            "weight": "critical",
+            "why": "This is the part that changes where you fly."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "tilee",
+              "tilly",
+              "tilley",
+              "tillie"
+            ],
+            "label": "TILEE",
+            "weight": "standard"
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "rnav",
+              "r nav",
+              "area navigation",
+              "gps"
+            ],
+            "label": "RNAV approach",
+            "weight": "nice",
+            "why": "Say which approach you are flying."
+          },
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "The controller needs to know the right aircraft has the instruction."
+          }
+        ],
+        "hint": "Read back the route change first.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-4-7",
+            "title": "Pilot responsibility upon clearance issuance",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+          }
+        ],
+        "alternates": [
+          "{cs}, direct TILEE, expect the RNAV runway 10."
+        ],
+        "allowShortCallsign": true
+      },
+      {
+        "id": "s7",
+        "type": "decide",
+        "situation": "You are level at 5,000, direct TILEE, and have been told to expect the RNAV approach.",
+        "question": "What altitude may you fly now?",
+        "options": [
+          {
+            "text": "5,000 until told otherwise",
+            "correct": true,
+            "why": "No descent and no approach clearance has been issued. \"Expect\" is information only."
+          },
+          {
+            "text": "2,600, because the chart shows it at TILEE",
+            "correct": false,
+            "why": "Published approach altitudes apply only after you are cleared for the approach and established on a published segment."
+          },
+          {
+            "text": "Any altitude above 2,600",
+            "correct": false,
+            "why": "You hold the last assigned altitude until ATC changes it."
+          }
+        ],
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "5-4-6",
+            "title": "Approach clearance",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_4.html"
+          },
+          {
+            "src": "14CFR",
+            "para": "91.175",
+            "title": "Takeoff and landing under IFR",
+            "url": "https://www.law.cornell.edu/cfr/text/14/91.175"
+          }
+        ]
+      }
+    ],
+    "debrief": [
+      {
+        "point": "Initial call to approach: facility, callsign, altitude, ATIS letter.",
+        "ref": {
+          "src": "AIM",
+          "para": "4-1-13",
+          "title": "ATIS",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_1.html"
+        }
+      },
+      {
+        "point": "The ATIS names the approach in use, but you may ask for another one.",
+        "ref": {
+          "src": "AIM",
+          "para": "5-4-4",
+          "title": "Advance information on instrument approach",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_4.html"
+        }
+      },
+      {
+        "point": "\"Expect\" helps you brief. It authorizes nothing.",
+        "ref": {
+          "src": "AIM",
+          "para": "5-4-6",
+          "title": "Approach clearance",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_4.html"
+        }
+      }
+    ],
+    "refs": [
+      {
+        "src": "AIM",
+        "para": "4-1-13",
+        "title": "ATIS",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_1.html"
+      },
+      {
+        "src": "AIM",
+        "para": "4-2-3",
+        "title": "Contact procedures",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+      },
+      {
+        "src": "AIM",
+        "para": "5-4-4",
+        "title": "Advance information on instrument approach",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_4.html"
+      },
+      {
+        "src": "AIM",
+        "para": "5-4-6",
+        "title": "Approach clearance",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_4.html"
+      },
+      {
+        "src": "TPP",
+        "para": "KSAV RNAV (GPS) RWY 10",
+        "title": "FAA chart",
+        "url": "https://aeronav.faa.gov/d-tpp/2613/00380R10.PDF"
+      }
+    ]
+  },
+  {
+    "id": "ifr-arrival-pilots-discretion",
+    "title": "Descend at pilot's discretion and report leaving",
+    "level": "instrument",
+    "category": "arrival",
+    "difficulty": 1,
+    "minutes": 3,
+    "summary": "Take a discretionary descent into Naples, call when you leave your altitude, and know what you gave up.",
+    "skills": [
+      "pilot's discretion",
+      "descent",
+      "reports",
+      "altitude readback"
+    ],
+    "aircraft": {
+      "callsign": "Cirrus 524SR",
+      "type": "Cirrus SR22",
+      "icon": "single",
+      "customisable": true,
+      "short": "Cirrus 4SR"
+    },
+    "place": {
+      "airport": "KAPF",
+      "name": "Naples Municipal",
+      "chart": "ifr-low",
+      "zoom": 9
+    },
+    "asOf": "2026-12",
+    "brief": "You are southbound off the Gulf coast at 7,000, IFR to Naples, talking to Fort Myers Approach. The air is smooth up here and bumpy below.",
+    "steps": [
+      {
+        "id": "s1",
+        "type": "hear",
+        "role": "approach",
+        "station": "Fort Myers Approach",
+        "text": "{CS}, descend at pilot's discretion, maintain 3,000.",
+        "freq": "119.75",
+        "state": {
+          "lat": 26.5874,
+          "lon": -82.1793,
+          "altFt": 7000,
+          "hdg": 165,
+          "phase": "cruise",
+          "ktas": 165
+        }
+      },
+      {
+        "id": "s2",
+        "type": "talk",
+        "to": "Fort Myers Approach",
+        "situation": "You want to stay in the smooth air a few more minutes.",
+        "ideal": "Descend at pilot's discretion, maintain 3,000, {CS}.",
+        "elements": [
+          {
+            "kind": "phrase",
+            "any": [
+              "pilot's discretion",
+              "pilots discretion",
+              "our discretion",
+              "my discretion",
+              "discretion"
+            ],
+            "label": "Pilot's discretion",
+            "weight": "critical",
+            "why": "Repeating it confirms the controller is not waiting for you to start down now."
+          },
+          {
+            "kind": "altitude",
+            "value": 3000,
+            "label": "3,000 feet",
+            "weight": "critical",
+            "why": "An altitude read back wrong is the error most likely to cost separation."
+          },
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "The controller needs to know the right aircraft has the instruction."
+          }
+        ],
+        "hint": "Two facts to read back: when you may start, and where you must stop.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-4-7",
+            "title": "Pilot responsibility upon clearance issuance",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+          },
+          {
+            "src": "AIM",
+            "para": "4-4-10",
+            "title": "Adherence to clearance",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+          }
+        ],
+        "alternates": [
+          "Pilot's discretion 3,000, {CS}."
+        ]
+      },
+      {
+        "id": "s3",
+        "type": "talk",
+        "to": "Fort Myers Approach",
+        "situation": "Five minutes later you start down.",
+        "ideal": "{CS}, leaving 7,000 for 3,000.",
+        "elements": [
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "It says who is calling."
+          },
+          {
+            "kind": "altitude",
+            "value": 7000,
+            "label": "Leaving 7,000",
+            "weight": "critical",
+            "why": "The controller can use your old altitude once you have left it."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "leaving",
+              "vacating",
+              "out of",
+              "departing"
+            ],
+            "label": "Leaving",
+            "weight": "standard"
+          },
+          {
+            "kind": "altitude",
+            "value": 3000,
+            "label": "For 3,000",
+            "weight": "standard",
+            "why": "It tells the controller your altitude, or the one you want or are cleared to, so a mismatch shows at once."
+          }
+        ],
+        "hint": "Say what you are leaving.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "5-3-3",
+            "title": "Additional reports",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_3.html"
+          },
+          {
+            "src": "AIM",
+            "para": "4-4-10",
+            "title": "Adherence to clearance",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+          }
+        ],
+        "state": {
+          "lat": 26.4032,
+          "lon": -82.0909,
+          "altFt": 7000,
+          "hdg": 165,
+          "phase": "descent",
+          "ktas": 170
+        },
+        "alternates": [
+          "{CS}, leaving 7,000, descending 3,000."
+        ],
+        "tip": "Report leaving a previously assigned altitude for a newly assigned one without being asked."
+      },
+      {
+        "id": "s4",
+        "type": "decide",
+        "situation": "Passing 5,500 you find the bumps and would like to go back up to 7,000.",
+        "question": "What are you allowed to do?",
+        "options": [
+          {
+            "text": "Climb back to 7,000, since the descent is at your discretion",
+            "correct": false,
+            "why": "Once you leave an altitude on a discretionary descent you may not return to it without a clearance."
+          },
+          {
+            "text": "Level off at 5,500 for a while, or ask for a climb",
+            "correct": true,
+            "why": "You may pause at any intermediate altitude, but going back up needs a new clearance."
+          },
+          {
+            "text": "Descend to 3,000 without stopping",
+            "correct": false,
+            "why": "Discretion covers the rate and any level-off on the way down."
+          }
+        ],
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-4-10",
+            "title": "Adherence to clearance",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+          }
+        ],
+        "state": {
+          "lat": 26.3116,
+          "lon": -82.0434,
+          "altFt": 5500,
+          "hdg": 165,
+          "phase": "descent",
+          "ktas": 170
+        }
+      },
+      {
+        "id": "s5",
+        "type": "hear",
+        "role": "approach",
+        "station": "Fort Myers Approach",
+        "text": "{cs}, amend altitude, descend and maintain 2,000."
+      },
+      {
+        "id": "s6",
+        "type": "talk",
+        "to": "Fort Myers Approach",
+        "situation": "You are still descending.",
+        "ideal": "Descend and maintain 2,000, {cs}.",
+        "elements": [
+          {
+            "kind": "altitude",
+            "value": 2000,
+            "label": "2,000 feet",
+            "weight": "critical",
+            "why": "An altitude read back wrong is the error most likely to cost separation."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "descend",
+              "descending",
+              "down to",
+              "maintain"
+            ],
+            "label": "Descending",
+            "weight": "standard"
+          },
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "The controller needs to know the right aircraft has the instruction."
+          }
+        ],
+        "hint": "New altitude and callsign.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-4-7",
+            "title": "Pilot responsibility upon clearance issuance",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+          }
+        ],
+        "alternates": [
+          "Descending 2,000, {cs}."
+        ],
+        "tip": "The discretion ended with this clearance, so go down now at a normal rate.",
+        "allowShortCallsign": true
+      }
+    ],
+    "debrief": [
+      {
+        "point": "Pilot's discretion lets you pick the start, the rate and any level-off, but not a climb back.",
+        "ref": {
+          "src": "AIM",
+          "para": "4-4-10",
+          "title": "Adherence to clearance",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+        }
+      },
+      {
+        "point": "Report leaving one assigned altitude for another.",
+        "ref": {
+          "src": "AIM",
+          "para": "5-3-3",
+          "title": "Additional reports",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_3.html"
+        }
+      },
+      {
+        "point": "A later clearance without the words \"pilot's discretion\" means start now.",
+        "ref": {
+          "src": "AIM",
+          "para": "4-4-10",
+          "title": "Adherence to clearance",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+        }
+      }
+    ],
+    "refs": [
+      {
+        "src": "AIM",
+        "para": "4-4-10",
+        "title": "Adherence to clearance",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+      },
+      {
+        "src": "AIM",
+        "para": "5-3-3",
+        "title": "Additional reports",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_3.html"
+      },
+      {
+        "src": "AIM",
+        "para": "4-4-7",
+        "title": "Pilot responsibility upon clearance issuance",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+      },
+      {
+        "src": "7110.65",
+        "para": "4-5-7",
+        "title": "Altitude information",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap4_section_5.html"
+      }
+    ]
+  },
+  {
+    "id": "ifr-arrival-expect-vs-cleared",
+    "title": "On a STAR, \"expect\" is not a descent clearance",
+    "level": "instrument",
+    "category": "arrival",
+    "difficulty": 1,
+    "minutes": 4,
+    "summary": "Read back a STAR clearance at an assigned altitude and work out what the published altitudes mean.",
+    "skills": [
+      "star",
+      "expect",
+      "maintain",
+      "published altitudes"
+    ],
+    "aircraft": {
+      "callsign": "King Air 274KB",
+      "type": "Beechcraft King Air 350",
+      "icon": "twin",
+      "customisable": true,
+      "short": "King Air 4KB"
+    },
+    "place": {
+      "airport": "KTPA",
+      "name": "Tampa International",
+      "chart": "ifr-low",
+      "zoom": 8
+    },
+    "route": [
+      {
+        "lat": 28.9272,
+        "lon": -82.3083
+      },
+      {
+        "lat": 28.3627,
+        "lon": -82.2522
+      },
+      {
+        "lat": 28.3002,
+        "lon": -82.3118
+      },
+      {
+        "lat": 27.9907,
+        "lon": -82.4153
+      },
+      {
+        "lat": 27.9171,
+        "lon": -82.4169
+      }
+    ],
+    "asOf": "2026-12",
+    "brief": "You are IFR to Tampa from the north in a King Air, at 15,000, with Tampa landing runway 1L. The DADES TWO arrival is loaded and the chart is on your lap.",
+    "steps": [
+      {
+        "id": "s1",
+        "type": "hear",
+        "role": "center",
+        "station": "Jacksonville Center",
+        "text": "{CS}, cleared to Tampa Airport via the DADES TWO arrival, maintain 15,000, expect lower in 10 miles.",
+        "state": {
+          "lat": 28.9272,
+          "lon": -82.3083,
+          "altFt": 15000,
+          "hdg": 180,
+          "phase": "cruise",
+          "ktas": 270
+        }
+      },
+      {
+        "id": "s2",
+        "type": "talk",
+        "to": "Jacksonville Center",
+        "situation": "You are level at 15,000 and can accept the arrival.",
+        "ideal": "Cleared to Tampa via the DADES TWO arrival, maintain 15,000, {CS}.",
+        "elements": [
+          {
+            "kind": "phrase",
+            "any": [
+              "dades two",
+              "dade s two",
+              "dadeys two",
+              "dades"
+            ],
+            "label": "DADES TWO arrival",
+            "weight": "critical",
+            "why": "The name and number confirm you both have the same version of the procedure.",
+            "ref": {
+              "src": "AIM",
+              "para": "5-4-1",
+              "title": "Standard Terminal Arrival procedures",
+              "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_4.html"
+            }
+          },
+          {
+            "kind": "altitude",
+            "value": 15000,
+            "label": "15,000 feet",
+            "weight": "critical",
+            "why": "An altitude read back wrong is the error most likely to cost separation."
+          },
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "The controller needs to know the right aircraft has the instruction."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "cleared",
+              "via the",
+              "arrival"
+            ],
+            "label": "Cleared",
+            "weight": "nice"
+          }
+        ],
+        "hint": "Route, altitude, callsign.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "5-4-1",
+            "title": "Standard Terminal Arrival procedures",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_4.html"
+          },
+          {
+            "src": "AIM",
+            "para": "4-4-7",
+            "title": "Pilot responsibility upon clearance issuance",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+          }
+        ],
+        "alternates": [
+          "DADES TWO arrival, maintain 15,000, {CS}."
+        ]
+      },
+      {
+        "id": "s3",
+        "type": "decide",
+        "situation": "BORST, further along the arrival, is published at 5,000 and 210 knots. The controller has said to expect lower in 10 miles.",
+        "question": "May you start down now to be ready for BORST?",
+        "options": [
+          {
+            "text": "Yes, the STAR clearance includes the published altitudes",
+            "correct": false,
+            "why": "Being cleared via a STAR is a route. You keep the last assigned altitude until told to descend."
+          },
+          {
+            "text": "No, maintain 15,000",
+            "correct": true,
+            "why": "You need \"descend via\" or a \"descend and maintain\" before leaving 15,000."
+          },
+          {
+            "text": "Yes, but only after 10 miles",
+            "correct": false,
+            "why": "\"Expect lower\" is for planning. It does not turn into a clearance by itself."
+          }
+        ],
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "5-4-1",
+            "title": "Standard Terminal Arrival procedures",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_4.html"
+          },
+          {
+            "src": "7110.65",
+            "para": "4-5-8",
+            "title": "Anticipated altitude changes",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap4_section_5.html"
+          }
+        ]
+      },
+      {
+        "id": "s4",
+        "type": "hear",
+        "role": "center",
+        "station": "Jacksonville Center",
+        "text": "{cs}, descend and maintain 10,000.",
+        "state": {
+          "lat": 28.7612,
+          "lon": -82.2918,
+          "altFt": 15000,
+          "hdg": 180,
+          "phase": "cruise",
+          "ktas": 270
+        }
+      },
+      {
+        "id": "s5",
+        "type": "talk",
+        "to": "Jacksonville Center",
+        "situation": "You are ready to go down.",
+        "ideal": "Descend and maintain 10,000, {cs}.",
+        "elements": [
+          {
+            "kind": "altitude",
+            "value": 10000,
+            "label": "10,000 feet",
+            "weight": "critical",
+            "why": "An altitude read back wrong is the error most likely to cost separation."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "descend",
+              "descending",
+              "down to",
+              "leaving"
+            ],
+            "label": "Descending",
+            "weight": "standard"
+          },
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "The controller needs to know the right aircraft has the instruction."
+          }
+        ],
+        "hint": "Altitude and callsign.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-4-7",
+            "title": "Pilot responsibility upon clearance issuance",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+          }
+        ],
+        "alternates": [
+          "Leaving 15,000 for 10,000, {cs}."
+        ],
+        "allowShortCallsign": true
+      },
+      {
+        "id": "s6",
+        "type": "decide",
+        "situation": "You reach 10,000 with BORST still ahead at 5,000 and 210 knots.",
+        "question": "What applies at BORST if you hear nothing more?",
+        "options": [
+          {
+            "text": "Cross at 5,000 and 210 knots",
+            "correct": false,
+            "why": "\"Descend and maintain 10,000\" did not authorize the published altitudes."
+          },
+          {
+            "text": "Hold 10,000 and comply with the 210 knots",
+            "correct": true,
+            "why": "The assigned altitude governs. Published speeds on the STAR still bind you."
+          },
+          {
+            "text": "Hold 10,000 and ignore the speed",
+            "correct": false,
+            "why": "Published speed restrictions apply whether or not you were cleared to descend via."
+          }
+        ],
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "5-4-1",
+            "title": "Standard Terminal Arrival procedures",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_4.html"
+          },
+          {
+            "src": "7110.65",
+            "para": "4-5-7",
+            "title": "Altitude information",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap4_section_5.html"
+          }
+        ],
+        "state": {
+          "lat": 28.4098,
+          "lon": -82.1986,
+          "altFt": 10000,
+          "hdg": 225,
+          "phase": "descent",
+          "ktas": 250
+        }
+      }
+    ],
+    "debrief": [
+      {
+        "point": "A STAR clearance is a route clearance. Altitude comes separately.",
+        "ref": {
+          "src": "AIM",
+          "para": "5-4-1",
+          "title": "Standard Terminal Arrival procedures",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_4.html"
+        }
+      },
+      {
+        "point": "\"Expect\" altitudes are for planning, not flying.",
+        "ref": {
+          "src": "AIM",
+          "para": "5-4-1",
+          "title": "Standard Terminal Arrival procedures",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_4.html"
+        }
+      },
+      {
+        "point": "Published STAR speeds bind you even at an assigned altitude.",
+        "ref": {
+          "src": "7110.65",
+          "para": "4-5-7",
+          "title": "Altitude information",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap4_section_5.html"
+        }
+      }
+    ],
+    "refs": [
+      {
+        "src": "AIM",
+        "para": "5-4-1",
+        "title": "Standard Terminal Arrival procedures",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_4.html"
+      },
+      {
+        "src": "7110.65",
+        "para": "4-5-7",
+        "title": "Altitude information",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap4_section_5.html"
+      },
+      {
+        "src": "7110.65",
+        "para": "4-5-8",
+        "title": "Anticipated altitude changes",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap4_section_5.html"
+      },
+      {
+        "src": "7110.65",
+        "para": "4-7-1",
+        "title": "Clearance information",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap4_section_7.html"
+      },
+      {
+        "src": "TPP",
+        "para": "KTPA DADES TWO (RNAV)",
+        "title": "FAA chart",
+        "url": "https://aeronav.faa.gov/d-tpp/2613/00416dades.pdf"
+      }
+    ]
+  },
+  {
+    "id": "ifr-arrival-descend-via-check-in",
+    "title": "Descend via, then check in with the next controller",
+    "level": "instrument",
+    "category": "arrival",
+    "difficulty": 2,
+    "minutes": 5,
+    "summary": "Accept a descend via clearance, change frequency, say the right things on check-in, and take an exception.",
+    "skills": [
+      "descend via",
+      "star",
+      "check in",
+      "except",
+      "crossing restriction"
+    ],
+    "aircraft": {
+      "callsign": "Citation 624PT",
+      "type": "Cessna Citation CJ3",
+      "icon": "jet",
+      "customisable": true,
+      "short": "Citation 4PT"
+    },
+    "place": {
+      "airport": "KTPA",
+      "name": "Tampa International",
+      "chart": "ifr-low",
+      "zoom": 8
+    },
+    "route": [
+      {
+        "lat": 28.7944,
+        "lon": -82.2951
+      },
+      {
+        "lat": 28.3627,
+        "lon": -82.2522
+      },
+      {
+        "lat": 28.3002,
+        "lon": -82.3118
+      },
+      {
+        "lat": 27.9907,
+        "lon": -82.4153
+      },
+      {
+        "lat": 27.9171,
+        "lon": -82.4169
+      }
+    ],
+    "asOf": "2026-12",
+    "brief": "You are a Citation inbound to Tampa from the north, landing runway 1L. The DADES TWO arrival is loaded with that landing direction, and you have information K.",
+    "steps": [
+      {
+        "id": "s1",
+        "type": "hear",
+        "role": "center",
+        "station": "Jacksonville Center",
+        "text": "{CS}, descend via the DADES TWO arrival, runway 1L.",
+        "state": {
+          "lat": 28.7944,
+          "lon": -82.2951,
+          "altFt": 15000,
+          "hdg": 180,
+          "phase": "cruise",
+          "ktas": 330
+        }
+      },
+      {
+        "id": "s2",
+        "type": "talk",
+        "to": "Jacksonville Center",
+        "situation": "You are level at 15,000.",
+        "ideal": "Descend via the DADES TWO arrival, runway 1L, {CS}.",
+        "elements": [
+          {
+            "kind": "phrase",
+            "any": [
+              "descend via",
+              "descending via",
+              "descend by"
+            ],
+            "label": "Descend via",
+            "weight": "critical",
+            "why": "These two words give you every published altitude and speed. Without them you have only a route.",
+            "ref": {
+              "src": "AIM",
+              "para": "5-4-1",
+              "title": "Standard Terminal Arrival procedures",
+              "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_4.html"
+            }
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "dades two",
+              "dadeys two",
+              "dades"
+            ],
+            "label": "DADES TWO",
+            "weight": "standard"
+          },
+          {
+            "kind": "runway",
+            "value": "1L",
+            "label": "Runway 1L",
+            "weight": "critical",
+            "why": "Read the runway back every time, so a wrong one is caught."
+          },
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "The controller needs to know the right aircraft has the instruction."
+          }
+        ],
+        "hint": "Repeat the two words that allow the descent, then the procedure and runway.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "5-4-1",
+            "title": "Standard Terminal Arrival procedures",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_4.html"
+          },
+          {
+            "src": "AIM",
+            "para": "4-4-7",
+            "title": "Pilot responsibility upon clearance issuance",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+          }
+        ]
+      },
+      {
+        "id": "s3",
+        "type": "hear",
+        "role": "center",
+        "station": "Jacksonville Center",
+        "text": "{CS}, contact Tampa Approach 135.5.",
+        "state": {
+          "lat": 28.5619,
+          "lon": -82.272,
+          "altFt": 13200,
+          "hdg": 180,
+          "phase": "descent",
+          "ktas": 320
+        }
+      },
+      {
+        "id": "s4",
+        "type": "talk",
+        "to": "Jacksonville Center",
+        "situation": "You are descending on the arrival.",
+        "ideal": "Tampa Approach 135.5, {CS}.",
+        "elements": [
+          {
+            "kind": "frequency",
+            "value": "135.5",
+            "label": "135.5",
+            "weight": "critical",
+            "why": "A wrong frequency leaves you talking to nobody."
+          },
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "The controller needs to know the right aircraft has the instruction."
+          }
+        ],
+        "hint": "Where you are going, and who you are.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-2-3",
+            "title": "Contact procedures",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+          }
+        ],
+        "alternates": [
+          "135.5, {CS}."
+        ]
+      },
+      {
+        "id": "s5",
+        "type": "talk",
+        "to": "Tampa Approach",
+        "situation": "You have just tuned Tampa and are passing 13,000 on the arrival. You have information K.",
+        "ideal": "Tampa Approach, {CS}, leaving 13,000, descending via the DADES TWO arrival, runway 1L, information K.",
+        "elements": [
+          {
+            "kind": "facility",
+            "value": "Tampa Approach",
+            "label": "Tampa Approach",
+            "weight": "standard",
+            "why": "Name the facility first so the right controller listens."
+          },
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "It says who is calling."
+          },
+          {
+            "kind": "altitude",
+            "value": 13000,
+            "label": "Altitude leaving",
+            "weight": "critical",
+            "why": "Lets the controller verify your altitude readout."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "descending via",
+              "descend via",
+              "down via",
+              "descend by"
+            ],
+            "label": "Descending via",
+            "weight": "critical",
+            "why": "The new controller must know which kind of descent you are on.",
+            "ref": {
+              "src": "AIM",
+              "para": "5-4-1",
+              "title": "Standard Terminal Arrival procedures",
+              "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_4.html"
+            }
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "dades two",
+              "dadeys two",
+              "dades"
+            ],
+            "label": "DADES TWO",
+            "weight": "standard"
+          },
+          {
+            "kind": "runway",
+            "value": "1L",
+            "label": "Runway 1L",
+            "weight": "standard",
+            "why": "Naming the runway leaves no doubt which one you mean."
+          },
+          {
+            "kind": "atis",
+            "value": "K",
+            "label": "Information K",
+            "weight": "nice",
+            "why": "Saves the controller reading you the weather and runway."
+          }
+        ],
+        "hint": "A descend via check-in needs the altitude you are leaving, the procedure, and the runway you were given.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "5-4-1",
+            "title": "Standard Terminal Arrival procedures",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_4.html"
+          },
+          {
+            "src": "AIM",
+            "para": "4-4-12",
+            "title": "Speed adjustments",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+          }
+        ],
+        "freq": "135.5",
+        "forbidden": [
+          {
+            "any": [
+              "with you"
+            ],
+            "why": "\"With you\" adds nothing. Give your altitude or position instead."
+          }
+        ],
+        "tip": "If you had been given a different altitude or an assigned speed, it would go in this call too."
+      },
+      {
+        "id": "s6",
+        "type": "hear",
+        "role": "approach",
+        "station": "Tampa Approach",
+        "text": "{CS}, Tampa Approach, altimeter 29.98. Descend via the DADES TWO arrival, except cross BORST at 6,000.",
+        "state": {
+          "lat": 28.4127,
+          "lon": -82.2522,
+          "altFt": 12000,
+          "hdg": 185,
+          "phase": "descent",
+          "ktas": 300
+        }
+      },
+      {
+        "id": "s7",
+        "type": "talk",
+        "to": "Tampa Approach",
+        "situation": "The chart shows BORST at 5,000.",
+        "ideal": "Descend via the DADES TWO arrival, except cross BORST at 6,000, {CS}.",
+        "elements": [
+          {
+            "kind": "phrase",
+            "any": [
+              "descend via",
+              "descending via",
+              "descend by"
+            ],
+            "label": "Descend via",
+            "weight": "standard"
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "borst",
+              "borced",
+              "borsed",
+              "borscht",
+              "burst"
+            ],
+            "label": "BORST",
+            "weight": "critical",
+            "why": "This is the point of the call."
+          },
+          {
+            "kind": "altitude",
+            "value": 6000,
+            "label": "Cross at 6,000",
+            "weight": "critical",
+            "why": "It replaces the charted 5,000, so it has to be read back."
+          },
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "The controller needs to know the right aircraft has the instruction."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "except",
+              "with the exception"
+            ],
+            "label": "Except",
+            "weight": "nice"
+          }
+        ],
+        "hint": "The exception matters most.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "5-4-1",
+            "title": "Standard Terminal Arrival procedures",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_4.html"
+          },
+          {
+            "src": "7110.65",
+            "para": "4-5-7",
+            "title": "Altitude information",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap4_section_5.html"
+          },
+          {
+            "src": "AIM",
+            "para": "4-4-7",
+            "title": "Pilot responsibility upon clearance issuance",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+          }
+        ],
+        "alternates": [
+          "Except cross BORST at 6,000, descend via the DADES TWO, {CS}."
+        ]
+      },
+      {
+        "id": "s8",
+        "type": "decide",
+        "situation": "BORST is charted at 5,000 and 210 knots. You have been given 6,000 there.",
+        "question": "How do you cross BORST?",
+        "options": [
+          {
+            "text": "At 6,000 and 210 knots",
+            "correct": true,
+            "why": "Only the altitude was changed. The published speed stays."
+          },
+          {
+            "text": "At 6,000, any speed",
+            "correct": false,
+            "why": "An altitude exception does not remove the published speed."
+          },
+          {
+            "text": "At 5,000 and 210 knots",
+            "correct": false,
+            "why": "The controller replaced 5,000 with 6,000."
+          }
+        ],
+        "refs": [
+          {
+            "src": "7110.65",
+            "para": "4-5-7",
+            "title": "Altitude information",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap4_section_5.html"
+          },
+          {
+            "src": "AIM",
+            "para": "5-4-1",
+            "title": "Standard Terminal Arrival procedures",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_4.html"
+          }
+        ]
+      }
+    ],
+    "debrief": [
+      {
+        "point": "Descend via check-in: altitude leaving, \"descending via\", procedure, runway, and any changed restriction.",
+        "ref": {
+          "src": "AIM",
+          "para": "5-4-1",
+          "title": "Standard Terminal Arrival procedures",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_4.html"
+        }
+      },
+      {
+        "point": "Read back only the altitudes the controller speaks. Charted ones need no readback.",
+        "ref": {
+          "src": "AIM",
+          "para": "4-4-7",
+          "title": "Pilot responsibility upon clearance issuance",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+        }
+      },
+      {
+        "point": "An \"except\" changes that one item and leaves the rest of the chart in force.",
+        "ref": {
+          "src": "7110.65",
+          "para": "4-5-7",
+          "title": "Altitude information",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap4_section_5.html"
+        }
+      }
+    ],
+    "refs": [
+      {
+        "src": "AIM",
+        "para": "5-4-1",
+        "title": "Standard Terminal Arrival procedures",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_4.html"
+      },
+      {
+        "src": "AIM",
+        "para": "4-4-7",
+        "title": "Pilot responsibility upon clearance issuance",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+      },
+      {
+        "src": "7110.65",
+        "para": "4-5-7",
+        "title": "Altitude information",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap4_section_5.html"
+      },
+      {
+        "src": "7110.65",
+        "para": "4-7-1",
+        "title": "Clearance information",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap4_section_7.html"
+      },
+      {
+        "src": "TPP",
+        "para": "KTPA DADES TWO (RNAV)",
+        "title": "FAA chart",
+        "url": "https://aeronav.faa.gov/d-tpp/2613/00416dades_c.pdf"
+      }
+    ]
+  },
+  {
+    "id": "ifr-arrival-cross-fix-altitude-speed",
+    "title": "Cross a fix at an altitude and a speed",
+    "level": "instrument",
+    "category": "arrival",
+    "difficulty": 2,
+    "minutes": 4,
+    "summary": "Read back a crossing restriction with two numbers, plan the descent, then handle an amendment.",
+    "skills": [
+      "crossing restriction",
+      "speed",
+      "descent planning",
+      "amended clearance"
+    ],
+    "aircraft": {
+      "callsign": "King Air 274KB",
+      "type": "Beechcraft King Air 350",
+      "icon": "twin",
+      "customisable": true,
+      "short": "King Air 4KB"
+    },
+    "place": {
+      "airport": "KSAV",
+      "name": "Savannah/Hilton Head International",
+      "chart": "ifr-low",
+      "zoom": 9
+    },
+    "route": [
+      {
+        "lat": 32.1307,
+        "lon": -82.1624
+      },
+      {
+        "lat": 32.1307,
+        "lon": -81.4539
+      }
+    ],
+    "asOf": "2026-12",
+    "brief": "You are a King Air from the west, level at 11,000, IFR to Savannah. The field is landing runway 28 in clear weather.",
+    "steps": [
+      {
+        "id": "s1",
+        "type": "hear",
+        "role": "approach",
+        "station": "Savannah Approach",
+        "text": "{CS}, cross TILEE at and maintain 4,000 at 210 knots.",
+        "freq": "125.3",
+        "state": {
+          "lat": 32.1307,
+          "lon": -82.1624,
+          "altFt": 11000,
+          "hdg": 95,
+          "phase": "cruise",
+          "ktas": 270
+        }
+      },
+      {
+        "id": "s2",
+        "type": "talk",
+        "to": "Savannah Approach",
+        "situation": "TILEE is 36 miles ahead and you can make it.",
+        "ideal": "Cross TILEE at and maintain 4,000 at 210 knots, {CS}.",
+        "elements": [
+          {
+            "kind": "phrase",
+            "any": [
+              "tilee",
+              "tilly",
+              "tilley",
+              "tillie"
+            ],
+            "label": "TILEE",
+            "weight": "critical",
+            "why": "The restriction is tied to this fix."
+          },
+          {
+            "kind": "altitude",
+            "value": 4000,
+            "label": "4,000 feet",
+            "weight": "critical",
+            "why": "An altitude read back wrong is the error most likely to cost separation."
+          },
+          {
+            "kind": "speed",
+            "value": 210,
+            "label": "210 knots",
+            "weight": "critical",
+            "why": "The spacing around you is built on this number."
+          },
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "The controller needs to know the right aircraft has the instruction."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "cross",
+              "crossing",
+              "cross at"
+            ],
+            "label": "Cross",
+            "weight": "standard"
+          }
+        ],
+        "hint": "Fix, altitude, speed, callsign.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-4-7",
+            "title": "Pilot responsibility upon clearance issuance",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+          },
+          {
+            "src": "7110.65",
+            "para": "5-7-2",
+            "title": "Speed adjustment methods",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap5_section_7.html"
+          }
+        ],
+        "alternates": [
+          "{CS}, cross TILEE at 4,000 and 210 knots."
+        ]
+      },
+      {
+        "id": "s3",
+        "type": "decide",
+        "situation": "You have 7,000 feet to lose, groundspeed is about 270 knots and you like a 3 degree path. You also need a few miles to slow down.",
+        "question": "About how far before TILEE should you start down?",
+        "options": [
+          {
+            "text": "About 10 miles",
+            "correct": false,
+            "why": "That is 700 feet per mile, more than twice a normal path."
+          },
+          {
+            "text": "About 24 miles",
+            "correct": true,
+            "why": "Three miles per thousand feet is 21, plus a few miles to slow."
+          },
+          {
+            "text": "Right now, whatever the distance",
+            "correct": false,
+            "why": "A crossing restriction leaves the start of the descent to you. Going down this early only burns fuel."
+          }
+        ],
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-4-10",
+            "title": "Adherence to clearance",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+          }
+        ]
+      },
+      {
+        "id": "s4",
+        "type": "hear",
+        "role": "approach",
+        "station": "Savannah Approach",
+        "text": "{cs}, amend altitude, maintain 8,000.",
+        "state": {
+          "lat": 32.1307,
+          "lon": -81.7688,
+          "altFt": 9500,
+          "hdg": 95,
+          "phase": "descent",
+          "ktas": 260
+        }
+      },
+      {
+        "id": "s5",
+        "type": "talk",
+        "to": "Savannah Approach",
+        "situation": "You are passing 9,500 in the descent.",
+        "ideal": "Maintain 8,000, {cs}.",
+        "elements": [
+          {
+            "kind": "altitude",
+            "value": 8000,
+            "label": "8,000 feet",
+            "weight": "critical",
+            "why": "An altitude read back wrong is the error most likely to cost separation."
+          },
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "The controller needs to know the right aircraft has the instruction."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "maintain",
+              "stopping at",
+              "leveling at",
+              "amended"
+            ],
+            "label": "Maintain",
+            "weight": "nice"
+          }
+        ],
+        "hint": "One new number.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-4-7",
+            "title": "Pilot responsibility upon clearance issuance",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+          }
+        ],
+        "alternates": [
+          "Amended altitude 8,000, {cs}."
+        ],
+        "allowShortCallsign": true
+      },
+      {
+        "id": "s6",
+        "type": "decide",
+        "situation": "The controller said only \"maintain 8,000\". Nothing was said about TILEE.",
+        "question": "What happened to the requirement to cross TILEE at 4,000?",
+        "options": [
+          {
+            "text": "It still applies at TILEE",
+            "correct": false,
+            "why": "You cannot do both. The latest altitude clearance governs, and restrictions not repeated are dropped."
+          },
+          {
+            "text": "It is canceled",
+            "correct": true,
+            "why": "When a new altitude is issued and a restriction is not repeated, the old one is gone. Ask if you are unsure."
+          }
+        ],
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-4-10",
+            "title": "Adherence to clearance",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+          }
+        ]
+      }
+    ],
+    "debrief": [
+      {
+        "point": "Read back fix, altitude and speed as a set.",
+        "ref": {
+          "src": "7110.65",
+          "para": "5-7-2",
+          "title": "Speed adjustment methods",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap5_section_7.html"
+        }
+      },
+      {
+        "point": "Three miles per thousand feet, plus room to slow, finds the top of descent."
+      },
+      {
+        "point": "A new altitude cancels an altitude restriction that is not restated.",
+        "ref": {
+          "src": "AIM",
+          "para": "4-4-10",
+          "title": "Adherence to clearance",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+        }
+      }
+    ],
+    "refs": [
+      {
+        "src": "AIM",
+        "para": "4-4-7",
+        "title": "Pilot responsibility upon clearance issuance",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+      },
+      {
+        "src": "7110.65",
+        "para": "5-7-2",
+        "title": "Speed adjustment methods",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap5_section_7.html"
+      },
+      {
+        "src": "AIM",
+        "para": "4-4-10",
+        "title": "Adherence to clearance",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+      }
+    ]
+  },
+  {
+    "id": "ifr-arrival-runway-change",
+    "title": "The runway changes while you are on the STAR",
+    "level": "instrument",
+    "category": "arrival",
+    "difficulty": 2,
+    "minutes": 4,
+    "summary": "The wind swings, Tampa turns around, and you get a new runway transition mid-arrival.",
+    "skills": [
+      "star",
+      "runway change",
+      "descend via",
+      "atis change"
+    ],
+    "aircraft": {
+      "callsign": "Citation 624PT",
+      "type": "Cessna Citation CJ3",
+      "icon": "jet",
+      "customisable": true,
+      "short": "Citation 4PT"
+    },
+    "place": {
+      "airport": "KTPA",
+      "name": "Tampa International",
+      "chart": "ifr-low",
+      "zoom": 9
+    },
+    "route": [
+      {
+        "lat": 28.5127,
+        "lon": -82.2522
+      },
+      {
+        "lat": 28.3627,
+        "lon": -82.2522
+      },
+      {
+        "lat": 28.3002,
+        "lon": -82.3118
+      },
+      {
+        "lat": 28.2897,
+        "lon": -82.4022
+      }
+    ],
+    "asOf": "2026-12",
+    "brief": "You are descending via the DADES TWO arrival into Tampa, set up for runway 1L, with information K. A front is crossing the field.",
+    "steps": [
+      {
+        "id": "s1",
+        "type": "hear",
+        "role": "approach",
+        "station": "Tampa Approach",
+        "text": "Attention all aircraft, information L current. Tampa landing runway 19L and runway 19R.",
+        "freq": "135.5",
+        "state": {
+          "lat": 28.5127,
+          "lon": -82.2522,
+          "altFt": 11500,
+          "hdg": 185,
+          "phase": "descent",
+          "ktas": 300
+        }
+      },
+      {
+        "id": "s2",
+        "type": "hear",
+        "role": "approach",
+        "station": "Tampa Approach",
+        "text": "{CS}, change transition to runway 19L. Descend via the DADES TWO arrival, runway 19L."
+      },
+      {
+        "id": "s3",
+        "type": "talk",
+        "to": "Tampa Approach",
+        "situation": "You have the south landing routing on the second page of the chart.",
+        "ideal": "Change transition to runway 19L, descend via the DADES TWO arrival, runway 19L, {CS}.",
+        "elements": [
+          {
+            "kind": "runway",
+            "value": "19L",
+            "label": "Runway 19L",
+            "weight": "critical",
+            "why": "Read the runway back every time, so a wrong one is caught."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "descend via",
+              "descending via",
+              "descend by"
+            ],
+            "label": "Descend via",
+            "weight": "critical",
+            "why": "Repeating it confirms you will meet the altitudes on the new routing."
+          },
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "The controller needs to know the right aircraft has the instruction."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "dades two",
+              "dadeys two",
+              "dades"
+            ],
+            "label": "DADES TWO",
+            "weight": "standard"
+          }
+        ],
+        "hint": "New runway, and the words that let you descend on the new routing.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-4-7",
+            "title": "Pilot responsibility upon clearance issuance",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+          },
+          {
+            "src": "AIM",
+            "para": "5-4-1",
+            "title": "Standard Terminal Arrival procedures",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_4.html"
+          },
+          {
+            "src": "7110.65",
+            "para": "4-7-1",
+            "title": "Clearance information",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap4_section_7.html"
+          }
+        ],
+        "alternates": [
+          "Runway 19L, descend via the DADES TWO arrival, {CS}."
+        ]
+      },
+      {
+        "id": "s4",
+        "type": "decide",
+        "situation": "You reselect the arrival in the FMS. JKBAL is on the south landing route at 6,000 and 230 knots.",
+        "question": "What do you do before trusting the box?",
+        "options": [
+          {
+            "text": "Check each fix and restriction against the chart, and check for a discontinuity",
+            "correct": true,
+            "why": "A late runway change is when wrong legs get flown. Compare the box with the chart, and ask for a heading if it is not ready."
+          },
+          {
+            "text": "Nothing, the database handles it",
+            "correct": false,
+            "why": "Reselecting can drop a leg or a restriction."
+          },
+          {
+            "text": "Fly the old routing until the final vector",
+            "correct": false,
+            "why": "You were given the new routing and must fly it from here."
+          }
+        ],
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "5-4-1",
+            "title": "Standard Terminal Arrival procedures",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_4.html"
+          }
+        ]
+      },
+      {
+        "id": "s5",
+        "type": "hear",
+        "role": "approach",
+        "station": "Tampa Approach",
+        "text": "{cs}, advise when you have information L.",
+        "state": {
+          "lat": 28.394,
+          "lon": -82.2392,
+          "altFt": 9500,
+          "hdg": 220,
+          "phase": "descent",
+          "ktas": 290
+        }
+      },
+      {
+        "id": "s6",
+        "type": "talk",
+        "to": "Tampa Approach",
+        "situation": "Your copilot has just written down information L.",
+        "ideal": "{cs} has information L.",
+        "elements": [
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "The controller needs to know the right aircraft has the instruction."
+          },
+          {
+            "kind": "atis",
+            "value": "L",
+            "label": "Information L",
+            "weight": "critical",
+            "why": "Saves the controller reading you the weather and runway."
+          }
+        ],
+        "hint": "Give the letter.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-1-13",
+            "title": "ATIS",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_1.html"
+          },
+          {
+            "src": "7110.65",
+            "para": "2-9-2",
+            "title": "ATIS operating procedures",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap2_section_9.html"
+          }
+        ],
+        "forbidden": [
+          {
+            "any": [
+              "have numbers",
+              "have the numbers"
+            ],
+            "why": "It does not indicate you have the ATIS.",
+            "ref": {
+              "src": "AIM",
+              "para": "4-1-13",
+              "title": "ATIS",
+              "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_1.html"
+            }
+          }
+        ],
+        "alternates": [
+          "Information L, {cs}."
+        ],
+        "tip": "\"Have the numbers\" does not tell the controller you have the ATIS.",
+        "allowShortCallsign": true
+      }
+    ],
+    "debrief": [
+      {
+        "point": "Read back the runway and the \"descend via\" when the transition changes.",
+        "ref": {
+          "src": "7110.65",
+          "para": "4-7-1",
+          "title": "Clearance information",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap4_section_7.html"
+        }
+      },
+      {
+        "point": "Compare the FMS with the chart after any runway change."
+      },
+      {
+        "point": "Quote the ATIS letter, never \"the numbers\".",
+        "ref": {
+          "src": "AIM",
+          "para": "4-1-13",
+          "title": "ATIS",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_1.html"
+        }
+      }
+    ],
+    "refs": [
+      {
+        "src": "AIM",
+        "para": "5-4-1",
+        "title": "Standard Terminal Arrival procedures",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_4.html"
+      },
+      {
+        "src": "7110.65",
+        "para": "4-7-1",
+        "title": "Clearance information",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap4_section_7.html"
+      },
+      {
+        "src": "AIM",
+        "para": "4-1-13",
+        "title": "ATIS",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_1.html"
+      },
+      {
+        "src": "TPP",
+        "para": "KTPA DADES TWO (RNAV), continued",
+        "title": "FAA chart",
+        "url": "https://aeronav.faa.gov/d-tpp/2613/00416dades_c.pdf"
+      }
+    ]
+  },
+  {
+    "id": "ifr-arrival-speed-until-fix",
+    "title": "Hold a speed until the final approach fix",
+    "level": "instrument",
+    "category": "arrival",
+    "difficulty": 2,
+    "minutes": 5,
+    "summary": "Take a speed reduction with a descent, then a speed that ends at a fix, and tell the tower about it.",
+    "skills": [
+      "speed adjustment",
+      "until",
+      "ils approach",
+      "tower check in"
+    ],
+    "aircraft": {
+      "callsign": "Citation 624PT",
+      "type": "Cessna Citation CJ3",
+      "icon": "jet",
+      "customisable": true,
+      "short": "Citation 4PT"
+    },
+    "place": {
+      "airport": "KSAV",
+      "name": "Savannah/Hilton Head International",
+      "chart": "ifr-low",
+      "zoom": 10
+    },
+    "route": [
+      {
+        "lat": 32.1305,
+        "lon": -81.3369
+      },
+      {
+        "lat": 32.1288,
+        "lon": -81.2188
+      }
+    ],
+    "asOf": "2026-12",
+    "brief": "You are a Citation on vectors for the ILS runway 10 at Savannah. The approach is busy and speeds are being assigned.",
+    "steps": [
+      {
+        "id": "s1",
+        "type": "hear",
+        "role": "approach",
+        "station": "Savannah Approach",
+        "text": "{CS}, reduce speed to 190, then descend and maintain 2,000.",
+        "freq": "125.3",
+        "state": {
+          "lat": 32.212,
+          "lon": -81.496,
+          "altFt": 4000,
+          "hdg": 277,
+          "phase": "approach",
+          "ktas": 230
+        }
+      },
+      {
+        "id": "s2",
+        "type": "talk",
+        "to": "Savannah Approach",
+        "situation": "You are on a left downwind at 4,000 and 230 knots.",
+        "ideal": "Reduce speed to 190, then descend and maintain 2,000, {CS}.",
+        "elements": [
+          {
+            "kind": "speed",
+            "value": 190,
+            "label": "190 knots",
+            "weight": "critical",
+            "why": "The spacing around you is built on this number."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "then"
+            ],
+            "label": "Then",
+            "weight": "nice",
+            "why": "The order matters: slow down first, then descend."
+          },
+          {
+            "kind": "altitude",
+            "value": 2000,
+            "label": "2,000 feet",
+            "weight": "critical",
+            "why": "An altitude read back wrong is the error most likely to cost separation."
+          },
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "The controller needs to know the right aircraft has the instruction."
+          }
+        ],
+        "hint": "Keep the two instructions in the order given.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-4-12",
+            "title": "Speed adjustments",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+          },
+          {
+            "src": "7110.65",
+            "para": "5-7-2",
+            "title": "Speed adjustment methods",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap5_section_7.html"
+          },
+          {
+            "src": "AIM",
+            "para": "4-4-7",
+            "title": "Pilot responsibility upon clearance issuance",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+          }
+        ],
+        "alternates": [
+          "190 knots, then descend and maintain 2,000, {CS}."
+        ]
+      },
+      {
+        "id": "s3",
+        "type": "hear",
+        "role": "approach",
+        "station": "Savannah Approach",
+        "text": "{CS}, 7 miles from SOVIE, turn left heading 120, maintain 2,000 until established on the localizer, cleared ILS runway 10 approach. Maintain 170 knots until SOVIE.",
+        "state": {
+          "lat": 32.158,
+          "lon": -81.475,
+          "altFt": 2000,
+          "hdg": 190,
+          "phase": "approach",
+          "ktas": 195
+        }
+      },
+      {
+        "id": "s4",
+        "type": "talk",
+        "to": "Savannah Approach",
+        "situation": "You are on base from the north. SOVIE is the final approach fix.",
+        "ideal": "Left heading 120, maintain 2,000 until established, cleared ILS runway 10 approach, 170 knots until SOVIE, {CS}.",
+        "elements": [
+          {
+            "kind": "heading",
+            "value": 120,
+            "label": "Heading 120",
+            "weight": "critical",
+            "why": "Headings are read back so the controller can catch a mishearing."
+          },
+          {
+            "kind": "altitude",
+            "value": 2000,
+            "label": "2,000 feet",
+            "weight": "critical",
+            "why": "An altitude read back wrong is the error most likely to cost separation."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "until established",
+              "til established",
+              "till established"
+            ],
+            "label": "Until established",
+            "weight": "standard",
+            "why": "The altitude is good only until you are on a published part of the approach."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "cleared",
+              "clear for the",
+              "clearance for"
+            ],
+            "label": "Cleared approach",
+            "weight": "critical",
+            "why": "Confirms you heard an approach clearance, not just a vector."
+          },
+          {
+            "kind": "runway",
+            "value": "10",
+            "label": "Runway 10",
+            "weight": "critical",
+            "why": "Read the runway back every time, so a wrong one is caught."
+          },
+          {
+            "kind": "speed",
+            "value": 170,
+            "label": "170 knots",
+            "weight": "critical",
+            "why": "The spacing around you is built on this number."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "sovie",
+              "sovey",
+              "so vie",
+              "sophie",
+              "sovi"
+            ],
+            "label": "SOVIE",
+            "weight": "standard",
+            "why": "The fix tells you both when the speed ends."
+          },
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "The controller needs to know the right aircraft has the instruction."
+          }
+        ],
+        "hint": "Turn, altitude, clearance, speed and where the speed ends.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "5-4-6",
+            "title": "Approach clearance",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_4.html"
+          },
+          {
+            "src": "AIM",
+            "para": "4-4-12",
+            "title": "Speed adjustments",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+          },
+          {
+            "src": "AIM",
+            "para": "4-4-7",
+            "title": "Pilot responsibility upon clearance issuance",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+          }
+        ]
+      },
+      {
+        "id": "s5",
+        "type": "hear",
+        "role": "approach",
+        "station": "Savannah Approach",
+        "text": "{CS}, contact Savannah Tower 125.975.",
+        "state": {
+          "lat": 32.1314,
+          "lon": -81.3959,
+          "altFt": 2000,
+          "hdg": 97,
+          "phase": "approach",
+          "ktas": 170
+        }
+      },
+      {
+        "id": "s6",
+        "type": "talk",
+        "to": "Savannah Approach",
+        "situation": "You are established on the localizer.",
+        "ideal": "Savannah Tower 125.975, {CS}.",
+        "elements": [
+          {
+            "kind": "frequency",
+            "value": "125.975",
+            "label": "125.975",
+            "weight": "critical",
+            "why": "A wrong frequency leaves you talking to nobody."
+          },
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "The controller needs to know the right aircraft has the instruction."
+          }
+        ],
+        "hint": "Frequency and callsign.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-2-3",
+            "title": "Contact procedures",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+          }
+        ],
+        "alternates": [
+          "125.975, {CS}."
+        ]
+      },
+      {
+        "id": "s7",
+        "type": "talk",
+        "to": "Savannah Tower",
+        "situation": "You are 9 miles out on the ILS, still holding the speed you were given.",
+        "ideal": "Savannah Tower, {CS}, ILS runway 10, 170 knots until SOVIE.",
+        "elements": [
+          {
+            "kind": "facility",
+            "value": "Savannah Tower",
+            "label": "Savannah Tower",
+            "weight": "standard",
+            "why": "Name the facility first so the right controller listens."
+          },
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "It says who is calling."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "ils",
+              "i l s",
+              "instrument landing system"
+            ],
+            "label": "ILS",
+            "weight": "standard",
+            "why": "Say which approach you are flying."
+          },
+          {
+            "kind": "runway",
+            "value": "10",
+            "label": "Runway 10",
+            "weight": "standard",
+            "why": "Naming the runway leaves no doubt which one you mean."
+          },
+          {
+            "kind": "speed",
+            "value": 170,
+            "label": "170 knots",
+            "weight": "critical",
+            "why": "An assigned speed goes with you to the next controller."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "sovie",
+              "sovey",
+              "so vie",
+              "sophie",
+              "sovi"
+            ],
+            "label": "SOVIE",
+            "weight": "nice"
+          }
+        ],
+        "hint": "Add the restriction you are still carrying.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-4-12",
+            "title": "Speed adjustments",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+          }
+        ],
+        "freq": "125.975",
+        "forbidden": [
+          {
+            "any": [
+              "with you"
+            ],
+            "why": "\"With you\" adds nothing. Give your altitude or position instead."
+          }
+        ],
+        "tip": "State an assigned speed on first contact after any frequency change."
+      },
+      {
+        "id": "s8",
+        "type": "hear",
+        "role": "tower",
+        "station": "Savannah Tower",
+        "text": "{CS}, Savannah Tower, runway 10, wind 090 at 9, cleared to land.",
+        "state": {
+          "lat": 32.1308,
+          "lon": -81.3565,
+          "altFt": 2000,
+          "hdg": 97,
+          "phase": "final",
+          "ktas": 170
+        }
+      },
+      {
+        "id": "s9",
+        "type": "talk",
+        "to": "Savannah Tower",
+        "situation": "You are approaching SOVIE.",
+        "ideal": "Runway 10, cleared to land, {CS}.",
+        "elements": [
+          {
+            "kind": "runway",
+            "value": "10",
+            "label": "Runway 10",
+            "weight": "critical",
+            "why": "Read the runway back every time, so a wrong one is caught."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "cleared to land",
+              "clear to land",
+              "cleared land"
+            ],
+            "label": "Cleared to land",
+            "weight": "critical",
+            "why": "This is the clearance."
+          },
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "The controller needs to know the right aircraft has the instruction."
+          }
+        ],
+        "hint": "Runway and clearance.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-4-7",
+            "title": "Pilot responsibility upon clearance issuance",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+          }
+        ],
+        "alternates": [
+          "Cleared to land runway 10, {CS}."
+        ]
+      }
+    ],
+    "debrief": [
+      {
+        "point": "\"Reduce speed, then descend\" is a sequence.",
+        "ref": {
+          "src": "7110.65",
+          "para": "5-7-2",
+          "title": "Speed adjustment methods",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap5_section_7.html"
+        }
+      },
+      {
+        "point": "An approach clearance cancels an earlier speed unless it is restated with the clearance.",
+        "ref": {
+          "src": "AIM",
+          "para": "4-4-12",
+          "title": "Speed adjustments",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+        }
+      },
+      {
+        "point": "Carry an assigned speed into the next check-in.",
+        "ref": {
+          "src": "AIM",
+          "para": "4-4-12",
+          "title": "Speed adjustments",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+        }
+      }
+    ],
+    "refs": [
+      {
+        "src": "AIM",
+        "para": "4-4-12",
+        "title": "Speed adjustments",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+      },
+      {
+        "src": "7110.65",
+        "para": "5-7-2",
+        "title": "Speed adjustment methods",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap5_section_7.html"
+      },
+      {
+        "src": "AIM",
+        "para": "5-4-6",
+        "title": "Approach clearance",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_4.html"
+      },
+      {
+        "src": "TPP",
+        "para": "KSAV ILS OR LOC RWY 10",
+        "title": "FAA chart",
+        "url": "https://aeronav.faa.gov/d-tpp/2613/00380IL10.PDF"
+      }
+    ]
+  },
+  {
+    "id": "ifr-arrival-unable-speed",
+    "title": "Unable the speed",
+    "level": "instrument",
+    "category": "arrival",
+    "difficulty": 2,
+    "minutes": 4,
+    "summary": "A jet is catching you on final and Approach asks for a speed your Skyhawk cannot do.",
+    "skills": [
+      "unable",
+      "speed adjustment",
+      "resequence"
+    ],
+    "aircraft": {
+      "callsign": "Skyhawk 738VT",
+      "type": "Cessna 172S",
+      "icon": "single",
+      "customisable": true,
+      "short": "Skyhawk 8VT"
+    },
+    "place": {
+      "airport": "KSAV",
+      "name": "Savannah/Hilton Head International",
+      "chart": "ifr-low",
+      "zoom": 10
+    },
+    "asOf": "2026-12",
+    "brief": "You are cleared for the ILS runway 10 at Savannah in a Skyhawk, established on the localizer in cloud. A Boeing 737 is behind you.",
+    "steps": [
+      {
+        "id": "s1",
+        "type": "hear",
+        "role": "approach",
+        "station": "Savannah Approach",
+        "text": "{CS}, increase speed to 140 knots. Traffic is a Boeing 737, 6 miles behind you.",
+        "freq": "125.3",
+        "state": {
+          "lat": 32.132,
+          "lon": -81.4353,
+          "altFt": 2600,
+          "hdg": 97,
+          "phase": "approach",
+          "ktas": 105
+        }
+      },
+      {
+        "id": "s2",
+        "type": "decide",
+        "situation": "You are at 105 knots. 115 is the most you are willing to fly in this cloud and still be stable at the final approach fix.",
+        "question": "What do you do?",
+        "options": [
+          {
+            "text": "Say \"roger\" and push the nose down",
+            "correct": false,
+            "why": "You would accept a speed you cannot hold, and the controller would space the jet on a number that is false."
+          },
+          {
+            "text": "Say unable and give the speed you can do",
+            "correct": true,
+            "why": "The controller can work with a true number."
+          },
+          {
+            "text": "Say nothing and stay at 105",
+            "correct": false,
+            "why": "Silence leaves the controller assuming compliance."
+          }
+        ],
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-4-12",
+            "title": "Speed adjustments",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+          },
+          {
+            "src": "AIM",
+            "para": "5-5-9",
+            "title": "Speed adjustments",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_5.html"
+          }
+        ]
+      },
+      {
+        "id": "s3",
+        "type": "talk",
+        "to": "Savannah Approach",
+        "situation": "Tell the controller where you stand.",
+        "ideal": "Unable 140 knots, {CS} can maintain 115 knots.",
+        "elements": [
+          {
+            "kind": "phrase",
+            "any": [
+              "unable",
+              "unable to",
+              "cannot do",
+              "not able",
+              "cannot make"
+            ],
+            "label": "Unable",
+            "weight": "critical",
+            "why": "The one word that ends any doubt.",
+            "ref": {
+              "src": "PCG",
+              "para": "UNABLE",
+              "title": "UNABLE",
+              "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-u.html"
+            }
+          },
+          {
+            "kind": "speed",
+            "value": 115,
+            "label": "What you can do: 115",
+            "weight": "critical",
+            "why": "It gives the controller a number to plan with."
+          },
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "The controller needs to know the right aircraft has the instruction."
+          }
+        ],
+        "hint": "One word for \"no\", then the number that is true.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-4-12",
+            "title": "Speed adjustments",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+          },
+          {
+            "src": "PCG",
+            "para": "UNABLE",
+            "title": "UNABLE",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-u.html"
+          }
+        ],
+        "forbidden": [
+          {
+            "any": [
+              "we will try",
+              "we'll try",
+              "do our best"
+            ],
+            "why": "\"We will try\" sounds like yes. Give a clear answer."
+          }
+        ],
+        "alternates": [
+          "{CS}, unable, maximum speed 115 knots."
+        ],
+        "tip": "Lead with \"unable\". Reasons can wait."
+      },
+      {
+        "id": "s4",
+        "type": "hear",
+        "role": "approach",
+        "station": "Savannah Approach",
+        "text": "{cs}, roger. Cancel approach clearance, turn left heading 360, climb and maintain 3,000, vector for resequencing."
+      },
+      {
+        "id": "s5",
+        "type": "talk",
+        "to": "Savannah Approach",
+        "situation": "You will be brought around behind the jet.",
+        "ideal": "Cancel approach clearance, left heading 360, climb and maintain 3,000, {cs}.",
+        "elements": [
+          {
+            "kind": "heading",
+            "value": 360,
+            "label": "Heading 360",
+            "weight": "critical",
+            "why": "Headings are read back so the controller can catch a mishearing."
+          },
+          {
+            "kind": "altitude",
+            "value": 3000,
+            "label": "3,000 feet",
+            "weight": "critical",
+            "why": "An altitude read back wrong is the error most likely to cost separation."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "left",
+              "turning left",
+              "left turn"
+            ],
+            "label": "Left turn",
+            "weight": "standard",
+            "why": "The direction prevents a turn into the traffic behind you."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "cancel approach",
+              "canceled",
+              "canceled",
+              "cancel"
+            ],
+            "label": "Approach clearance canceled",
+            "weight": "standard",
+            "why": "Confirms you will stop following the localizer."
+          },
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "The controller needs to know the right aircraft has the instruction."
+          }
+        ],
+        "hint": "Turn, altitude, and that you are off the approach.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-4-7",
+            "title": "Pilot responsibility upon clearance issuance",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+          },
+          {
+            "src": "7110.65",
+            "para": "4-8-1",
+            "title": "Approach clearance",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap4_section_8.html"
+          }
+        ],
+        "alternates": [
+          "Left heading 360, climb 3,000, approach clearance canceled, {cs}."
+        ],
+        "allowShortCallsign": true
+      },
+      {
+        "id": "s6",
+        "type": "decide",
+        "situation": "You are being sent around for a faster aircraft and it will cost you ten minutes.",
+        "question": "Which is true?",
+        "options": [
+          {
+            "text": "An approach clearance guaranteed your place, so this is an error",
+            "correct": false,
+            "why": "An approach clearance does not guarantee landing priority. The controller may change the order."
+          },
+          {
+            "text": "The sequence may be changed for safety and spacing",
+            "correct": true,
+            "why": "If the delay is a fuel problem, say so."
+          }
+        ],
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "5-4-26",
+            "title": "Landing priority",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_4.html"
+          }
+        ],
+        "state": {
+          "lat": 32.1566,
+          "lon": -81.4052,
+          "altFt": 2900,
+          "hdg": 360,
+          "phase": "climb",
+          "ktas": 90
+        }
+      }
+    ],
+    "debrief": [
+      {
+        "point": "Reject a speed that is unsafe for you, and say what you will fly.",
+        "ref": {
+          "src": "AIM",
+          "para": "4-4-12",
+          "title": "Speed adjustments",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+        }
+      },
+      {
+        "point": "Unable, then a number, is a complete answer.",
+        "ref": {
+          "src": "PCG",
+          "para": "UNABLE",
+          "title": "UNABLE",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-u.html"
+        }
+      },
+      {
+        "point": "\"Cancel approach clearance\" means stop tracking the approach and fly the new instruction.",
+        "ref": {
+          "src": "7110.65",
+          "para": "4-8-1",
+          "title": "Approach clearance",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap4_section_8.html"
+        }
+      }
+    ],
+    "refs": [
+      {
+        "src": "AIM",
+        "para": "4-4-12",
+        "title": "Speed adjustments",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+      },
+      {
+        "src": "AIM",
+        "para": "5-5-9",
+        "title": "Speed adjustments",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_5.html"
+      },
+      {
+        "src": "7110.65",
+        "para": "4-8-1",
+        "title": "Approach clearance",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap4_section_8.html"
+      }
+    ],
+    "traffic": [
+      {
+        "id": "t1",
+        "callsign": "Southwest 2216",
+        "type": "Boeing 737",
+        "icon": "jet",
+        "role": "story",
+        "anchors": [
+          {
+            "step": "s1",
+            "lat": 32.13138,
+            "lon": -81.55331,
+            "altFt": 2600,
+            "hdg": 97,
+            "ktas": 170,
+            "phase": "approach"
+          },
+          {
+            "step": "s6",
+            "lat": 32.13025,
+            "lon": -81.37613,
+            "altFt": 2640,
+            "hdg": 98,
+            "ktas": 160,
+            "phase": "final"
+          }
+        ],
+        "then": "land",
+        "runway": "10"
+      }
+    ]
+  },
+  {
+    "id": "ifr-arrival-vectored-off-star",
+    "title": "Vectored off the STAR, then sent back without an altitude",
+    "level": "instrument",
+    "category": "arrival",
+    "difficulty": 3,
+    "minutes": 5,
+    "summary": "A spacing vector takes you off the arrival. The clearance to rejoin leaves out something you need.",
+    "skills": [
+      "star",
+      "vectors",
+      "descend via",
+      "clarification",
+      "trap"
+    ],
+    "aircraft": {
+      "callsign": "King Air 274KB",
+      "type": "Beechcraft King Air 350",
+      "icon": "twin",
+      "customisable": true,
+      "short": "King Air 4KB"
+    },
+    "place": {
+      "airport": "KTPA",
+      "name": "Tampa International",
+      "chart": "ifr-low",
+      "zoom": 9
+    },
+    "route": [
+      {
+        "lat": 28.3627,
+        "lon": -82.2522
+      },
+      {
+        "lat": 28.3002,
+        "lon": -82.3118
+      },
+      {
+        "lat": 27.9907,
+        "lon": -82.4153
+      },
+      {
+        "lat": 27.9171,
+        "lon": -82.4169
+      }
+    ],
+    "asOf": "2026-12",
+    "brief": "You are descending via the DADES TWO arrival toward runway 1L at Tampa. You are passing 9,800 between DADES and LZARD.",
+    "steps": [
+      {
+        "id": "s1",
+        "type": "hear",
+        "role": "approach",
+        "station": "Tampa Approach",
+        "text": "{CS}, turn right heading 260, maintain 9,000, vector for spacing. Expect to resume the DADES TWO arrival.",
+        "freq": "135.5",
+        "state": {
+          "lat": 28.3505,
+          "lon": -82.2651,
+          "altFt": 9800,
+          "hdg": 225,
+          "phase": "descent",
+          "ktas": 250
+        }
+      },
+      {
+        "id": "s2",
+        "type": "talk",
+        "to": "Tampa Approach",
+        "situation": "You are leaving the arrival route.",
+        "ideal": "Right heading 260, maintain 9,000, {CS}.",
+        "elements": [
+          {
+            "kind": "heading",
+            "value": 260,
+            "label": "Heading 260",
+            "weight": "critical",
+            "why": "Headings are read back so the controller can catch a mishearing."
+          },
+          {
+            "kind": "altitude",
+            "value": 9000,
+            "label": "9,000 feet",
+            "weight": "critical",
+            "why": "An altitude read back wrong is the error most likely to cost separation."
+          },
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "The controller needs to know the right aircraft has the instruction."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "right",
+              "turning right",
+              "right turn"
+            ],
+            "label": "Right turn",
+            "weight": "nice"
+          }
+        ],
+        "hint": "Heading and altitude.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-4-7",
+            "title": "Pilot responsibility upon clearance issuance",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+          },
+          {
+            "src": "7110.65",
+            "para": "5-6-2",
+            "title": "Vectoring methods",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap5_section_6.html"
+          }
+        ],
+        "alternates": [
+          "Turn right heading 260, maintain 9,000, expect to resume the arrival, {CS}."
+        ]
+      },
+      {
+        "id": "s3",
+        "type": "decide",
+        "situation": "BORST is still in the box at 5,000.",
+        "question": "What applies to you now?",
+        "options": [
+          {
+            "text": "The vector and 9,000. The arrival is canceled for now",
+            "correct": true,
+            "why": "A vector off the STAR cancels the STAR and its restrictions."
+          },
+          {
+            "text": "The published altitudes, because you are expecting to resume",
+            "correct": false,
+            "why": "\"Expect to resume\" is not a clearance."
+          }
+        ],
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "5-4-1",
+            "title": "Standard Terminal Arrival procedures",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_4.html"
+          },
+          {
+            "src": "7110.65",
+            "para": "5-6-2",
+            "title": "Vectoring methods",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap5_section_6.html"
+          }
+        ]
+      },
+      {
+        "id": "s4",
+        "type": "hear",
+        "role": "approach",
+        "station": "Tampa Approach",
+        "text": "{cs}, cleared direct GUZDA, resume the DADES TWO arrival.",
+        "trap": "The controller sends you back to the arrival without saying \"descend via\" or repeating an altitude, so it is not clear whether you may leave 9,000.",
+        "state": {
+          "lat": 28.266,
+          "lon": -82.4185,
+          "altFt": 9000,
+          "hdg": 260,
+          "phase": "approach",
+          "ktas": 240
+        }
+      },
+      {
+        "id": "s5",
+        "type": "talk",
+        "to": "Tampa Approach",
+        "situation": "You can turn to GUZDA, but you need to know about the altitude.",
+        "ideal": "Direct GUZDA, resume the DADES TWO arrival, {cs}. Verify maintain 9,000 or descend via.",
+        "elements": [
+          {
+            "kind": "phrase",
+            "any": [
+              "guzda",
+              "guz da",
+              "gooz da",
+              "guzzda",
+              "goozda"
+            ],
+            "label": "Direct GUZDA",
+            "weight": "standard"
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "verify",
+              "confirm",
+              "say altitude",
+              "do you want us",
+              "are we",
+              "clarify",
+              "should we",
+              "say again",
+              "is that"
+            ],
+            "label": "Ask for the altitude",
+            "weight": "critical",
+            "why": "You must not guess. Ask before you leave 9,000.",
+            "ref": {
+              "src": "AIM",
+              "para": "4-4-7",
+              "title": "Pilot responsibility upon clearance issuance",
+              "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+            }
+          },
+          {
+            "kind": "altitude",
+            "value": 9000,
+            "label": "9,000",
+            "weight": "standard",
+            "why": "State what you have now, so the answer is simple."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "descend via",
+              "descending via",
+              "descend by"
+            ],
+            "label": "Descend via",
+            "weight": "standard"
+          },
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "The controller needs to know the right aircraft has the instruction."
+          }
+        ],
+        "hint": "Accept the route, then ask about the piece that is missing.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "5-4-1",
+            "title": "Standard Terminal Arrival procedures",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_4.html"
+          },
+          {
+            "src": "AIM",
+            "para": "4-4-7",
+            "title": "Pilot responsibility upon clearance issuance",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+          },
+          {
+            "src": "7110.65",
+            "para": "5-6-2",
+            "title": "Vectoring methods",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap5_section_6.html"
+          }
+        ],
+        "alternates": [
+          "Direct GUZDA, {cs}, confirm we maintain 9,000 or are we cleared to descend via?"
+        ],
+        "tip": "Ask a question with two choices and you get a clean answer.",
+        "allowShortCallsign": true
+      },
+      {
+        "id": "s6",
+        "type": "hear",
+        "role": "approach",
+        "station": "Tampa Approach",
+        "text": "{cs}, descend via the DADES TWO arrival."
+      },
+      {
+        "id": "s7",
+        "type": "talk",
+        "to": "Tampa Approach",
+        "situation": "That is the answer you needed.",
+        "ideal": "Descend via the DADES TWO arrival, {cs}.",
+        "elements": [
+          {
+            "kind": "phrase",
+            "any": [
+              "descend via",
+              "descending via",
+              "descend by"
+            ],
+            "label": "Descend via",
+            "weight": "critical",
+            "why": "Now the published altitudes are yours."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "dades two",
+              "dadeys two",
+              "dades"
+            ],
+            "label": "DADES TWO",
+            "weight": "standard"
+          },
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "The controller needs to know the right aircraft has the instruction."
+          }
+        ],
+        "hint": "Read back the words that let you descend.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-4-7",
+            "title": "Pilot responsibility upon clearance issuance",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+          },
+          {
+            "src": "AIM",
+            "para": "5-4-1",
+            "title": "Standard Terminal Arrival procedures",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_4.html"
+          }
+        ],
+        "state": {
+          "lat": 28.1773,
+          "lon": -82.4095,
+          "altFt": 9000,
+          "hdg": 175,
+          "phase": "descent",
+          "ktas": 240
+        },
+        "allowShortCallsign": true
+      }
+    ],
+    "debrief": [
+      {
+        "point": "A vector off a STAR cancels its restrictions.",
+        "ref": {
+          "src": "AIM",
+          "para": "5-4-1",
+          "title": "Standard Terminal Arrival procedures",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_4.html"
+        }
+      },
+      {
+        "point": "To rejoin and descend you need \"descend via\" again, or an altitude.",
+        "ref": {
+          "src": "7110.65",
+          "para": "5-6-2",
+          "title": "Vectoring methods",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap5_section_6.html"
+        }
+      },
+      {
+        "point": "When something is missing from a clearance, ask before you act.",
+        "ref": {
+          "src": "AIM",
+          "para": "4-4-7",
+          "title": "Pilot responsibility upon clearance issuance",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+        }
+      }
+    ],
+    "refs": [
+      {
+        "src": "AIM",
+        "para": "5-4-1",
+        "title": "Standard Terminal Arrival procedures",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_4.html"
+      },
+      {
+        "src": "7110.65",
+        "para": "5-6-2",
+        "title": "Vectoring methods",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap5_section_6.html"
+      },
+      {
+        "src": "7110.65",
+        "para": "4-5-7",
+        "title": "Altitude information",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap4_section_5.html"
+      },
+      {
+        "src": "AIM",
+        "para": "4-4-7",
+        "title": "Pilot responsibility upon clearance issuance",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+      }
+    ]
+  },
+  {
+    "id": "ifr-arrival-hold-then-approach",
+    "title": "Hold at South Boston, then get the approach",
+    "level": "instrument",
+    "category": "holding",
+    "difficulty": 3,
+    "minutes": 6,
+    "summary": "Copy a full holding clearance, report entering, and pick up the approach before your clearance time.",
+    "skills": [
+      "holding",
+      "expect further clearance",
+      "reports",
+      "nontowered",
+      "rnav approach"
+    ],
+    "aircraft": {
+      "callsign": "Bonanza 35LK",
+      "type": "Beechcraft A36 Bonanza",
+      "icon": "single",
+      "customisable": true,
+      "short": "Bonanza 5LK"
+    },
+    "place": {
+      "airport": "KDAN",
+      "name": "Danville Regional",
+      "chart": "ifr-low",
+      "zoom": 9
+    },
+    "route": [
+      {
+        "lat": 36.675,
+        "lon": -79.0145
+      },
+      {
+        "lat": 36.7532,
+        "lon": -79.2723
+      },
+      {
+        "lat": 36.6564,
+        "lon": -79.3075
+      },
+      {
+        "lat": 36.5785,
+        "lon": -79.3358
+      }
+    ],
+    "asOf": "2026-12",
+    "brief": "Danville has no tower, so Center lets one aircraft at a time make the approach. Someone is ahead of you. You are 14 miles southeast of the South Boston VORTAC at 5,000.",
+    "steps": [
+      {
+        "id": "s1",
+        "type": "hear",
+        "role": "center",
+        "station": "Washington Center",
+        "text": "{CS}, cleared to the South Boston VORTAC, hold southeast on the 120 radial, left turns, maintain 5,000. Expect further clearance 1842, time now 1819.",
+        "freq": "124.05",
+        "state": {
+          "lat": 36.5876,
+          "lon": -78.7448,
+          "altFt": 5000,
+          "hdg": 300,
+          "phase": "cruise",
+          "ktas": 160
+        }
+      },
+      {
+        "id": "s2",
+        "type": "talk",
+        "to": "Washington Center",
+        "situation": "You have written it all down.",
+        "ideal": "Cleared to the South Boston VORTAC, hold southeast on the 120 radial, left turns, maintain 5,000, expect further clearance 1842, {CS}.",
+        "elements": [
+          {
+            "kind": "phrase",
+            "any": [
+              "south boston"
+            ],
+            "label": "South Boston",
+            "weight": "standard"
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "hold southeast",
+              "holding southeast",
+              "hold south east"
+            ],
+            "label": "Hold southeast",
+            "weight": "critical",
+            "why": "The direction puts you on the protected side."
+          },
+          {
+            "kind": "number",
+            "value": 120,
+            "label": "120 radial",
+            "weight": "critical",
+            "why": "The radial is the holding course."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "left turns",
+              "left turn",
+              "left hand turns",
+              "left hand"
+            ],
+            "label": "Left turns",
+            "weight": "critical",
+            "why": "Left turns are nonstandard, so they get read back."
+          },
+          {
+            "kind": "altitude",
+            "value": 5000,
+            "label": "5,000 feet",
+            "weight": "critical",
+            "why": "An altitude read back wrong is the error most likely to cost separation."
+          },
+          {
+            "kind": "time",
+            "value": "1842",
+            "label": "Expect further clearance 1842",
+            "weight": "critical",
+            "why": "If your radio fails, this is the time you leave."
+          },
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "The controller needs to know the right aircraft has the instruction."
+          }
+        ],
+        "hint": "Fix, direction, radial, turns, altitude, time.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "5-3-8",
+            "title": "Holding",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_3.html"
+          },
+          {
+            "src": "7110.65",
+            "para": "4-6-4",
+            "title": "Holding instructions",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap4_section_6.html"
+          },
+          {
+            "src": "AIM",
+            "para": "4-4-7",
+            "title": "Pilot responsibility upon clearance issuance",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+          }
+        ]
+      },
+      {
+        "id": "s3",
+        "type": "talk",
+        "to": "Washington Center",
+        "situation": "You cross the VORTAC at 1824 and turn outbound.",
+        "ideal": "{CS}, South Boston at 1824, 5,000.",
+        "elements": [
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "It says who is calling."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "south boston"
+            ],
+            "label": "South Boston",
+            "weight": "standard"
+          },
+          {
+            "kind": "time",
+            "value": "1824",
+            "label": "Time 1824",
+            "weight": "standard",
+            "why": "Time and altitude are both part of the report."
+          },
+          {
+            "kind": "altitude",
+            "value": 5000,
+            "label": "5,000",
+            "weight": "standard",
+            "why": "It tells the controller your altitude, or the one you want or are cleared to, so a mismatch shows at once."
+          }
+        ],
+        "hint": "Reaching a holding fix needs a report with two numbers.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "5-3-3",
+            "title": "Additional reports",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_3.html"
+          },
+          {
+            "src": "AIM",
+            "para": "5-3-8",
+            "title": "Holding",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_3.html"
+          }
+        ],
+        "state": {
+          "lat": 36.675,
+          "lon": -79.0145,
+          "altFt": 5000,
+          "hdg": 300,
+          "phase": "hold",
+          "ktas": 140
+        },
+        "alternates": [
+          "{CS}, entering the hold at South Boston, time 1824, level 5,000."
+        ],
+        "tip": "You owe this report, and another when you leave the hold, even in radar contact."
+      },
+      {
+        "id": "s4",
+        "type": "decide",
+        "situation": "It is 1839 and nobody has called. You can hear Center talking to others.",
+        "question": "What is the best thing to do?",
+        "options": [
+          {
+            "text": "Leave the hold at 1842",
+            "correct": false,
+            "why": "The time is for lost communications. Your radio works, so you need a clearance."
+          },
+          {
+            "text": "Call now and ask for further clearance",
+            "correct": true,
+            "why": "A short nudge before the time expires gets you a clearance or a new time."
+          },
+          {
+            "text": "Say nothing and keep holding past 1842",
+            "correct": false,
+            "why": "Without a current time you have no plan if the radio fails."
+          }
+        ],
+        "refs": [
+          {
+            "src": "14CFR",
+            "para": "91.185",
+            "url": "https://www.ecfr.gov/current/title-14/section-91.185"
+          }
+        ]
+      },
+      {
+        "id": "s5",
+        "type": "talk",
+        "to": "Washington Center",
+        "situation": "Prompt the controller.",
+        "ideal": "{CS}, holding South Boston, expect further clearance time 1842, request further clearance.",
+        "elements": [
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "It says who is calling."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "request",
+              "requesting",
+              "any update"
+            ],
+            "label": "Request",
+            "weight": "critical",
+            "why": "This is the point of the call."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "further clearance",
+              "approach clearance",
+              "onward clearance"
+            ],
+            "label": "Further clearance",
+            "weight": "standard"
+          },
+          {
+            "kind": "time",
+            "value": "1842",
+            "label": "Time 1842",
+            "weight": "nice"
+          }
+        ],
+        "hint": "Say where you are, the time you were given, and what you want.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "5-3-8",
+            "title": "Holding",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_3.html"
+          }
+        ]
+      },
+      {
+        "id": "s6",
+        "type": "hear",
+        "role": "center",
+        "station": "Washington Center",
+        "text": "{cs}, traffic ahead has landed. Cross South Boston at or above 2,500, cleared RNAV runway 20 approach.",
+        "state": {
+          "lat": 36.6563,
+          "lon": -78.9567,
+          "altFt": 5000,
+          "hdg": 300,
+          "phase": "hold",
+          "ktas": 140
+        }
+      },
+      {
+        "id": "s7",
+        "type": "talk",
+        "to": "Washington Center",
+        "situation": "South Boston is an initial approach fix on the RNAV runway 20 chart, with a published 2,500 foot route to HIVDO.",
+        "ideal": "Cross South Boston at or above 2,500, cleared RNAV runway 20 approach, {cs}.",
+        "elements": [
+          {
+            "kind": "phrase",
+            "any": [
+              "south boston"
+            ],
+            "label": "South Boston",
+            "weight": "standard"
+          },
+          {
+            "kind": "altitude",
+            "value": 2500,
+            "label": "2,500 feet",
+            "weight": "critical",
+            "why": "An altitude read back wrong is the error most likely to cost separation."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "cleared",
+              "clear for the",
+              "clearance for"
+            ],
+            "label": "Cleared approach",
+            "weight": "critical",
+            "why": "Confirms you heard an approach clearance, not just a vector."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "rnav",
+              "r nav",
+              "area navigation",
+              "gps"
+            ],
+            "label": "RNAV approach",
+            "weight": "standard",
+            "why": "Say which approach you are flying."
+          },
+          {
+            "kind": "runway",
+            "value": "20",
+            "label": "Runway 20",
+            "weight": "critical",
+            "why": "Read the runway back every time, so a wrong one is caught."
+          },
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "The controller needs to know the right aircraft has the instruction."
+          }
+        ],
+        "hint": "Restriction first, then the clearance.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "5-4-6",
+            "title": "Approach clearance",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_4.html"
+          },
+          {
+            "src": "AIM",
+            "para": "4-4-7",
+            "title": "Pilot responsibility upon clearance issuance",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+          }
+        ],
+        "tip": "Next time over the VORTAC, report leaving the hold.",
+        "allowShortCallsign": true
+      }
+    ],
+    "debrief": [
+      {
+        "point": "A holding readback has six parts: fix, direction, radial, turns, altitude, time.",
+        "ref": {
+          "src": "7110.65",
+          "para": "4-6-4",
+          "title": "Holding instructions",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap4_section_6.html"
+        }
+      },
+      {
+        "point": "Report time and altitude entering, and report leaving.",
+        "ref": {
+          "src": "AIM",
+          "para": "5-3-3",
+          "title": "Additional reports",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_3.html"
+        }
+      },
+      {
+        "point": "Call before the expect-further-clearance time runs out."
+      }
+    ],
+    "refs": [
+      {
+        "src": "AIM",
+        "para": "5-3-8",
+        "title": "Holding",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_3.html"
+      },
+      {
+        "src": "7110.65",
+        "para": "4-6-4",
+        "title": "Holding instructions",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap4_section_6.html"
+      },
+      {
+        "src": "AIM",
+        "para": "5-3-3",
+        "title": "Additional reports",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_3.html"
+      },
+      {
+        "src": "AIM",
+        "para": "5-4-6",
+        "title": "Approach clearance",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_4.html"
+      },
+      {
+        "src": "TPP",
+        "para": "KDAN RNAV (GPS) RWY 20",
+        "title": "FAA chart",
+        "url": "https://aeronav.faa.gov/d-tpp/2613/00599r20.pdf"
+      }
+    ]
+  }
+]

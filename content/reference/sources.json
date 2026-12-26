@@ -5764,27 +5764,6 @@
    ]
   },
   {
-   "key": "AC120-55",
-   "title": "AC 120-55, Air Carrier Operational Approval and Use of TCAS II",
-   "short": "AC 120-55",
-   "publisher": "FAA",
-   "kind": "advisory-circular",
-   "edition": "See page",
-   "goodFor": "What to say during a TCAS resolution advisory.",
-   "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC%20120-55C.pdf",
-   "status": "opened",
-   "verified": "2026-12-26",
-   "sections": [
-    {
-     "id": "Appendix 5",
-     "title": "Phraseology for a TCAS RA",
-     "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC%20120-55C.pdf",
-     "status": "opened",
-     "verified": "2026-12-26"
-    }
-   ]
-  },
-  {
    "key": "AC120-57",
    "title": "AC 120-57, Low Visibility Operations / Surface Movement Guidance",
    "short": "AC 120-57",
@@ -5825,6 +5804,32 @@
      "verified": "2026-12-26"
     }
    ]
+  },
+  {
+   "key": "NBAA",
+   "title": "Palm Beach airport changes its name",
+   "short": "NBAA",
+   "publisher": "National Business Aviation Association",
+   "kind": "web",
+   "edition": "2026",
+   "goodFor": "The new name and identifier for Palm Beach.",
+   "url": "https://nbaa.org/aircraft-operations/airports/operators-ensure-compliance-as-palm-beach-airport-changes-name/",
+   "status": "opened",
+   "verified": "2026-12-26",
+   "sections": []
+  },
+  {
+   "key": "AC90-120",
+   "title": "AC 90-120, Operational Use of Airborne Collision Avoidance Systems",
+   "short": "AC 90-120",
+   "publisher": "FAA",
+   "kind": "advisory-circular",
+   "edition": "2024",
+   "goodFor": "What to do and say during a TCAS resolution advisory. Replaced AC 120-55C.",
+   "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_90-120.pdf",
+   "status": "opened",
+   "verified": "2026-12-26",
+   "sections": []
   }
  ]
 }

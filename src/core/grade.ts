@@ -13,7 +13,50 @@ function hear(text: string, callsign: string): Heard {
   const toks = raw.map(t => ({ ...t }))
   const { hits, near } = takeCallsign(toks, callsign)
   const ms = findMentions(toks)
+  promoteRunways(toks, ms)
   return { toks, raw, ms, cs: hits, near }
+}
+
+/** "hold short 23", "cross 14", "cleared to land 23", "taxi to 5": a runway even without the word. */
+function promoteRunways(toks: Tok[], ms: Mention[]): void {
+  for (const m of ms) {
+    if (m.slot || m.dec || m.big || m.unit || !/^\d{1,2}$/.test(m.vals[0]) || +m.vals[0] < 1 || +m.vals[0] > 36) continue
+    let k = m.i - 1
+    while (k >= 0 && ['of', 'on', 'the', 'and'].includes(toks[k].w)) k--
+    const w = toks[k]?.w ?? '', stray = /^[24]$/.test(toks[m.i].w)
+    const taxiTo = w === 'to' && toks.slice(Math.max(0, k - 5), k).some(t => t.w === 'taxi')
+    if (/^(short|cross|crossing)$/.test(w) || (!stray && (/^(land|takeoff|option|wait)$/.test(w) || taxiTo))) m.slot = 'runway'
+  }
+}
+
+type RunwayRole = 'hold' | 'cross' | 'main'
+/**
+ * Which runways the call holds short of, which it crosses, and which it uses. Worked out for the whole call at once:
+ * "hold short" and "cross" take the runway after them, or the one just before when nothing follows.
+ */
+function runwayRoles(h: Heard): Map<Mention, RunwayRole> {
+  const out = new Map<Mention, RunwayRole>()
+  const runs = h.ms.filter(m => m.slot === 'runway' || (!m.slot && !m.dec && !m.unit && !m.big && /^\d{1,2}$/.test(m.vals[0])))
+  const words = h.toks.map((t, i) => ({ i, role: t.k !== 'w' ? null : /^hold(ing)?$/.test(t.w) && h.toks.slice(i + 1, i + 3).some(x => x.w === 'short') ? 'hold' as const : /^cross(ing)?$/.test(t.w) ? 'cross' as const : null })).filter(w => w.role)
+  const back: typeof words = []
+  words.forEach((w, n) => {
+    const stop = words[n + 1]?.i ?? h.toks.length
+    let o = w.i + (w.role === 'hold' ? 2 : 1)
+    while (['of', 'the', 'short'].includes(h.toks[o]?.w ?? '')) o++
+    if (h.toks[o]?.k === 'l') return            // holding short of a taxiway
+    let next = runs.find(m => m.i > w.i && m.i < stop && m.i - w.i <= 7 && m.slot === 'runway')
+    if (!next) { back.push(w); return }
+    out.set(next, w.role!)
+    // "hold short of runways 23 and 32"
+    for (;;) {
+      const at: Mention = next, more = runs.find(m => m.i > at.i)
+      if (!more || !h.toks.slice(at.j, more.i).length || !h.toks.slice(at.j, more.i).every(t => ['and', 'runway'].includes(t.w)) || !h.toks.slice(at.j, more.i).some(t => t.w === 'and')) break
+      out.set(more, w.role!); next = more
+    }
+  })
+  for (const w of back) { const prev = [...runs].reverse().find(m => m.j <= w.i); if (prev && !out.has(prev)) out.set(prev, w.role!) }
+  for (const m of runs) if (!out.has(m)) out.set(m, 'main')
+  return out
 }
 
 /* ---------- what each kind accepts ---------- */
@@ -149,6 +192,9 @@ export function grade(transcript: string, step: TalkStep, scenario: Air, meta: {
   const models = modelCalls(step, callsign, short)
   const bareModels = step.ideal ? [step.ideal, ...(step.alternates ?? [])].map(t => hear(toSpoken(t, { callsign, short }).replace(/[,.;:?!]+/g, ' '), callsign)) : []
   const all = step.elements
+  const roles = runwayRoles(h), modelRoles = models.map(runwayRoles)
+  /** What the author's calls do with this runway. */
+  const wantRoles = (v: string) => new Set(modelRoles.flatMap(mr => [...mr].filter(([m]) => m.vals.some(x => RULES.runway.eq(x, v, m))).map(([, role]) => role)))
   const results: ElementResult[] = new Array(all.length)
   const claimed = new Map<Mention, NumKind>()
 
@@ -188,23 +234,32 @@ export function grade(transcript: string, step: TalkStep, scenario: Air, meta: {
         // Right value, wrong job: "cross runway 23, hold short runway 5" for the reverse.
         const want = new Set(models.flatMap(mod => mod.ms.filter(o => (r.sure(o, v) || r.loose(o, v)) && o.vals.some(y => r.eq(y, v, o))).map(o => governor(kind, mod, o))).filter(Boolean))
         const said = mine.map(x => governor(kind, h, x)).filter(Boolean) as string[]
-        if (want.size && said.length && said.length === mine.length && !said.some(s => want.has(s))) {
+        if (kind === 'runway') {
+          const wr = wantRoles(v), sr = mine.map(x => roles.get(x) ?? 'main')
+          const bad = sr.length && wr.size && !sr.some(x => wr.has(x)) ? sr[0] : undefined
+          // The job this runway was given belongs to another one, or its own job went to another one.
+          const taken = values.some(o => !r.eq(o, v, m) && ((bad && wantRoles(o).has(bad)) || [...roles].some(([x, role]) => wr.has(role) && x.vals.some(y => r.eq(y, o, x)) && !wantRoles(o).has(role))))
+          if (bad && (taken || bad === 'cross' || (bad === 'hold' && wr.has('cross')))) { results[i] = { element: el, status: 'wrong', heard: `${bad === 'main' ? '' : GOVWORD[bad] + ' '}${r.show(m.vals[0], m)}` }; continue }
+        }
+        const uses = (x?: string) => kind !== 'runway' || (x !== 'hold' && x !== 'cross')
+        if (want.size && uses(said[0]) && ![...want].some(x => !uses(x)) && said.length && said.length === mine.length && !said.some(s => want.has(s))) {
           const s = said[0]
           const swapped = values.some(o => !r.eq(o, v, m) && models.some(mod => mod.ms.some(q => q.vals.some(y => r.eq(y, o, q)) && governor(kind, mod, q) === s)))
-          const flip = kind === 'runway' && ((s === 'cross' && want.has('hold')) || (s === 'hold' && !want.has('hold')) || (s === 'cross' && !want.has('cross')))
           const target = kind === 'altitude' && s === 'from' && !want.has('from') ? sure.find(x => governor(kind, h, x) === 'to' && !x.vals.some(y => r.eq(y, v, x))) : undefined
           if (target) { results[i] = { element: el, status: 'wrong', heard: r.show(target.vals[0], target) }; continue }
-          if (swapped || flip) { results[i] = { element: el, status: 'wrong', heard: `${GOVWORD[s] ?? s} ${r.show(m.vals[0], m)}` }; continue }
+          if (swapped) { results[i] = { element: el, status: 'wrong', heard: `${GOVWORD[s] ?? s} ${r.show(m.vals[0], m)}` }; continue }
         }
         // A second, different value in the same slot and never corrected: we can't tell which was meant.
         if (kind !== 'taxiway' && kind !== 'number' && kind !== 'time' && kind !== 'speed') {
           const g = governor(kind, h, m)
-          const clash = sure.find(x => !known(x) && (kind !== 'altitude' || (g ?? 'to') === 'to' && (governor('altitude', h, x) ?? (x.i > m.i ? 'to' : '')) === 'to'))
+          const clash = sure.find(x => !known(x) && (kind !== 'runway' || roles.get(x) === roles.get(m) || !values.some(o => !r.eq(o, v, m) && wantRoles(o).has(roles.get(x) ?? 'main'))) && (kind !== 'altitude' || (g ?? 'to') === 'to' && (governor('altitude', h, x) ?? (x.i > m.i ? 'to' : '')) === 'to'))
           if (clash) results[i] = { element: el, status: 'wrong', heard: r.show(clash.vals[0], clash) }
         }
         continue
       }
       let pool = (sure.length ? sure : loose).filter(m => !claimed.has(m) && !known(m))
+      // A wrong number in the hold short is that element's problem, not the taxi runway's.
+      if (kind === 'runway') pool = pool.filter(m => { const x = roles.get(m) ?? 'main'; return wantRoles(v).has(x) || !values.some(o => !r.eq(o, v, m) && wantRoles(o).has(x)) })
       if (kind === 'number') {
         const sameUnit = h.ms.filter(m => unitWanted && (m.unit === unitWanted || unitBefore(h, m) === unitWanted) && !values.some(o => unitIn(models, o) === unitWanted && m.vals.some(x => +x === +o)))
         pool = sameUnit

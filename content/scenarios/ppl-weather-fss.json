@@ -1,0 +1,3671 @@
+[
+  {
+    "id": "ppl-weather-fss-standard-briefing",
+    "title": "A standard briefing by phone",
+    "level": "private",
+    "category": "preflight-weather",
+    "difficulty": 1,
+    "minutes": 5,
+    "summary": "Call 1-800-WX-BRIEF, say which briefing you want, and give the briefer what they need to help you.",
+    "skills": [
+      "weather briefing",
+      "1-800-wx-brief",
+      "standard briefing",
+      "flight service"
+    ],
+    "aircraft": {
+      "callsign": "Skyhawk 9176T",
+      "short": "Skyhawk 76T",
+      "type": "Cessna 172S",
+      "icon": "single",
+      "customisable": true
+    },
+    "place": {
+      "airport": "KDPA",
+      "name": "DuPage",
+      "chart": "sectional",
+      "zoom": 7
+    },
+    "route": [
+      {
+        "lat": 41.9078,
+        "lon": -88.2486
+      },
+      {
+        "lat": 42.402,
+        "lon": -90.7095
+      }
+    ],
+    "asOf": "2026-12",
+    "brief": "You want to fly from DuPage to Dubuque, Iowa, this morning. You have looked at nothing yet. You have called 1-800-WX-BRIEF and a specialist picks up.",
+    "steps": [
+      {
+        "id": "s1",
+        "type": "decide",
+        "state": {
+          "lat": 41.9078,
+          "lon": -88.2396,
+          "altFt": 759,
+          "hdg": 1,
+          "phase": "ramp"
+        },
+        "situation": "You leave in 90 minutes and this is your first look at the weather.",
+        "question": "Which briefing do you ask for?",
+        "options": [
+          {
+            "text": "Standard",
+            "correct": true,
+            "why": "You have no earlier briefing, and departure is close. This one covers everything in order."
+          },
+          {
+            "text": "Abbreviated",
+            "correct": false,
+            "why": "That is to update or add to something you already have."
+          },
+          {
+            "text": "Outlook",
+            "correct": false,
+            "why": "That is for a departure six or more hours away."
+          }
+        ],
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "7-1-5",
+            "title": "Preflight briefing",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_1.html"
+          }
+        ]
+      },
+      {
+        "id": "s2",
+        "type": "hear",
+        "role": "fss",
+        "station": "Flight Service",
+        "text": "Flight Service, good morning. How can I help?"
+      },
+      {
+        "id": "s3",
+        "type": "talk",
+        "situation": "You have a paper with your plan: VFR, Cessna 172, DuPage direct Dubuque, 4,500 feet, leaving at 1500 Zulu, one hour en route.",
+        "to": "Flight Service",
+        "ideal": "Good morning, request a standard briefing, VFR, {CS}, Cessna 172, DuPage direct Dubuque, departing 1500 Zulu, 4,500, one hour en route.",
+        "elements": [
+          {
+            "kind": "phrase",
+            "any": [
+              "standard briefing",
+              "standard weather briefing",
+              "standard brief"
+            ],
+            "label": "Standard briefing",
+            "weight": "critical",
+            "why": "It decides how much you are told."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "vfr",
+              "visual flight rules",
+              "v f r"
+            ],
+            "label": "VFR",
+            "weight": "critical",
+            "why": "It changes the whole briefing."
+          },
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "standard"
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "dupage",
+              "dupage airport",
+              "the dupage airport",
+              "at dupage"
+            ],
+            "label": "From",
+            "weight": "critical",
+            "why": "The briefing is built round it."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "dubuque",
+              "dubuque airport",
+              "the dubuque airport",
+              "at dubuque"
+            ],
+            "label": "To",
+            "weight": "critical",
+            "why": "The briefing is built round it."
+          },
+          {
+            "kind": "time",
+            "value": "1500",
+            "label": "Departing 1500 Zulu",
+            "weight": "critical",
+            "why": "Forecasts are read for the time you say."
+          },
+          {
+            "kind": "altitude",
+            "value": 4500,
+            "label": "4,500 feet",
+            "weight": "standard"
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "hour en route",
+              "hour enroute",
+              "hour",
+              "sixty minutes"
+            ],
+            "label": "Time en route",
+            "weight": "standard"
+          }
+        ],
+        "hint": "Kind of briefing, kind of flying, who, from, to, when, how high, how long.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "7-1-5",
+            "title": "Preflight briefing",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_1.html"
+          }
+        ],
+        "tip": "Say if you are a student or new to the area. The briefer will change the way they explain things."
+      },
+      {
+        "id": "s4",
+        "type": "hear",
+        "role": "fss",
+        "station": "Flight Service",
+        "text": "{CS}, adverse conditions first. Graphical AIRMET for moderate turbulence below 8,000 across northern Illinois until 2100 Zulu. A cold front lies along the Mississippi, moving east at 20 knots. VFR flight is not recommended west of Rockford before 1700 Zulu due to ceilings below 1,000 feet."
+      },
+      {
+        "id": "s5",
+        "type": "decide",
+        "situation": "The briefer has said VFR flight is not recommended on part of your route.",
+        "question": "What does that mean for you?",
+        "options": [
+          {
+            "text": "It is advice. The decision is yours, and the advice deserves weight.",
+            "correct": true,
+            "why": "The briefer uses that phrase when VFR looks doubtful. It does not close the airspace to you."
+          },
+          {
+            "text": "It is a prohibition.",
+            "correct": false,
+            "why": "Flight Service cannot ground you."
+          },
+          {
+            "text": "It is routine and can be ignored.",
+            "correct": false,
+            "why": "It points at a real problem on your route and time."
+          }
+        ],
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "7-1-5",
+            "title": "Preflight briefing",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_1.html"
+          }
+        ]
+      },
+      {
+        "id": "s6",
+        "type": "talk",
+        "situation": "You could leave later, at 1800 Zulu. You want to know what the weather at Dubuque should be around 1900.",
+        "to": "Flight Service",
+        "ideal": "What is the Dubuque forecast for 1900 Zulu if I depart at 1800 Zulu?",
+        "elements": [
+          {
+            "kind": "phrase",
+            "any": [
+              "forecast",
+              "taf",
+              "expected"
+            ],
+            "label": "Forecast",
+            "weight": "critical",
+            "why": "Say forecast, not current weather, for a later time."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "dubuque",
+              "dubuque airport",
+              "the dubuque airport",
+              "at dubuque"
+            ],
+            "label": "Place",
+            "weight": "critical",
+            "why": "The forecast is for a particular airport."
+          },
+          {
+            "kind": "time",
+            "value": "1900",
+            "label": "For 1900 Zulu",
+            "weight": "critical",
+            "why": "Everything they work out for you starts from the time."
+          },
+          {
+            "kind": "time",
+            "value": "1800",
+            "label": "New departure, 1800 Zulu",
+            "weight": "standard"
+          }
+        ],
+        "hint": "One clear question: which place, which time.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "7-1-5",
+            "title": "Preflight briefing",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_1.html"
+          }
+        ],
+        "alternates": [
+          "If I depart at 1800 Zulu, what is the forecast for Dubuque at 1900 Zulu?"
+        ]
+      },
+      {
+        "id": "s7",
+        "type": "hear",
+        "role": "fss",
+        "station": "Flight Service",
+        "text": "Dubuque from 1800 Zulu, wind 300 at 14 gust 22, visibility better than 6, scattered clouds at 3,500. The front should be east of you by then."
+      },
+      {
+        "id": "s8",
+        "type": "talk",
+        "situation": "Before you hang up you want NOTAMs for both ends and anything about flight restrictions on the way.",
+        "to": "Flight Service",
+        "ideal": "Request NOTAMs for DuPage and Dubuque, and any temporary flight restrictions along the route.",
+        "elements": [
+          {
+            "kind": "phrase",
+            "any": [
+              "notam",
+              "notams",
+              "notices"
+            ],
+            "label": "NOTAMs",
+            "weight": "critical",
+            "why": "Closed runways and dead lights show up here."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "dubuque",
+              "dubuque airport",
+              "the dubuque airport",
+              "at dubuque"
+            ],
+            "label": "Both airports",
+            "weight": "standard"
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "flight restrictions",
+              "flight restriction",
+              "t f r",
+              "tfrs",
+              "tfr"
+            ],
+            "label": "Flight restrictions",
+            "weight": "critical",
+            "why": "New ones appear after you brief. Ask by name."
+          }
+        ],
+        "hint": "Two things a VFR pilot should never leave to chance.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "5-1-3",
+            "title": "NOTAM service",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_1.html"
+          },
+          {
+            "src": "AIM",
+            "para": "3-5-3",
+            "title": "Temporary flight restrictions",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap3_section_5.html"
+          }
+        ],
+        "tip": "NOTAMs are part of a standard briefing. If you did not hear any, ask."
+      }
+    ],
+    "debrief": [
+      {
+        "point": "The order never changes: adverse conditions, whether VFR is recommended, big picture, current, en route, destination, winds, NOTAMs, delays.",
+        "ref": {
+          "src": "AIM",
+          "para": "7-1-5",
+          "title": "Preflight briefing",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_1.html"
+        }
+      },
+      {
+        "point": "The same service is online at 1800wxbrief.com. In Alaska the number is 1-833-AK-BRIEF.",
+        "ref": {
+          "src": "AIM",
+          "para": "7-1-2",
+          "title": "FAA weather services",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_1.html"
+        }
+      }
+    ],
+    "refs": [
+      {
+        "src": "AIM",
+        "para": "7-1-5",
+        "title": "Preflight briefing",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_1.html"
+      },
+      {
+        "src": "AIM",
+        "para": "5-1-3",
+        "title": "NOTAM service",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_1.html"
+      },
+      {
+        "src": "AIM",
+        "para": "3-5-3",
+        "title": "Temporary flight restrictions",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap3_section_5.html"
+      }
+    ]
+  },
+  {
+    "id": "ppl-weather-fss-outlook-abbreviated",
+    "title": "Outlook tonight, update in the morning",
+    "level": "private",
+    "category": "preflight-weather",
+    "difficulty": 2,
+    "minutes": 5,
+    "summary": "Use the right briefing for the time you have: an outlook the night before, an abbreviated briefing at the airport.",
+    "skills": [
+      "outlook briefing",
+      "abbreviated briefing",
+      "flight service"
+    ],
+    "aircraft": {
+      "callsign": "Archer 2558W",
+      "short": "Archer 58W",
+      "type": "Piper PA-28-181",
+      "icon": "single",
+      "customisable": true
+    },
+    "place": {
+      "airport": "KSPI",
+      "name": "Springfield, Illinois",
+      "chart": "sectional",
+      "zoom": 7
+    },
+    "route": [
+      {
+        "lat": 39.8441,
+        "lon": -89.6779
+      },
+      {
+        "lat": 39.1232,
+        "lon": -94.5928
+      }
+    ],
+    "asOf": "2026-12",
+    "brief": "It is 0100 Zulu, evening at home. Tomorrow at 1600 Zulu you hope to fly from Springfield, Illinois, to Kansas City.",
+    "steps": [
+      {
+        "id": "s1",
+        "type": "hear",
+        "state": {
+          "lat": 39.8408,
+          "lon": -89.6854,
+          "altFt": 598,
+          "hdg": 1,
+          "phase": "ramp"
+        },
+        "role": "fss",
+        "station": "Flight Service",
+        "text": "Flight Service, how can I help?"
+      },
+      {
+        "id": "s2",
+        "type": "talk",
+        "situation": "Departure is 15 hours away. You want a general idea so you can plan or cancel.",
+        "to": "Flight Service",
+        "ideal": "Request an outlook briefing for a VFR flight, {CS}, Springfield, Illinois to Kansas City, departing 1600 Zulu tomorrow.",
+        "elements": [
+          {
+            "kind": "phrase",
+            "any": [
+              "outlook briefing",
+              "outlook brief",
+              "outlook"
+            ],
+            "label": "Outlook briefing",
+            "weight": "critical",
+            "why": "It decides how much you are told."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "vfr",
+              "visual flight rules",
+              "v f r"
+            ],
+            "label": "VFR",
+            "weight": "standard"
+          },
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "nice"
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "springfield",
+              "springfield airport",
+              "the springfield airport",
+              "at springfield"
+            ],
+            "label": "From",
+            "weight": "critical",
+            "why": "The briefing is built round it."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "kansas city",
+              "kansas city airport",
+              "the kansas city airport",
+              "at kansas city"
+            ],
+            "label": "To",
+            "weight": "critical",
+            "why": "The briefing is built round it."
+          },
+          {
+            "kind": "time",
+            "value": "1600",
+            "label": "Departing 1600 Zulu",
+            "weight": "critical",
+            "why": "Everything they work out for you starts from the time."
+          }
+        ],
+        "hint": "There is a briefing made for flights this far ahead.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "7-1-5",
+            "title": "Preflight briefing",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_1.html"
+          }
+        ],
+        "tip": "An outlook is for planning only. You still need another briefing before you go."
+      },
+      {
+        "id": "s3",
+        "type": "hear",
+        "role": "fss",
+        "station": "Flight Service",
+        "text": "{CS}, high pressure over the route tomorrow. VFR is forecast along the whole route with winds light and northwest at the surface. Patchy fog is possible near the Missouri River before 1500 Zulu. Call back for a full briefing before departure."
+      },
+      {
+        "id": "s4",
+        "type": "decide",
+        "situation": "It is now 1520 Zulu next day. You read the full standard briefing online at 1400 Zulu. You want the latest on the fog and winds aloft.",
+        "question": "What do you ask for?",
+        "options": [
+          {
+            "text": "An abbreviated briefing, saying what you have and when you got it.",
+            "correct": true,
+            "why": "You are updating something. The time and source tell the briefer what has changed since."
+          },
+          {
+            "text": "Another standard briefing.",
+            "correct": false,
+            "why": "You could, but it repeats everything you already have."
+          },
+          {
+            "text": "Another outlook.",
+            "correct": false,
+            "why": "You leave in 40 minutes."
+          }
+        ],
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "7-1-5",
+            "title": "Preflight briefing",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_1.html"
+          }
+        ]
+      },
+      {
+        "id": "s5",
+        "type": "hear",
+        "role": "fss",
+        "station": "Flight Service",
+        "text": "Flight Service, good morning."
+      },
+      {
+        "id": "s6",
+        "type": "talk",
+        "situation": "Give them the background and the two things you need: current weather at Kansas City Wheeler and winds aloft at 6,000.",
+        "to": "Flight Service",
+        "ideal": "Request an abbreviated briefing, {CS}, VFR Springfield to Kansas City, standard briefing online at 1400 Zulu, need current weather at Kansas City Wheeler and winds aloft at 6,000.",
+        "elements": [
+          {
+            "kind": "phrase",
+            "any": [
+              "abbreviated briefing",
+              "abbreviated brief",
+              "abbreviated"
+            ],
+            "label": "Abbreviated briefing",
+            "weight": "critical",
+            "why": "It decides how much you are told."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "standard briefing",
+              "standard brief",
+              "already have",
+              "online"
+            ],
+            "label": "What you already have",
+            "weight": "critical",
+            "why": "Without it they do not know where to start."
+          },
+          {
+            "kind": "time",
+            "value": "1400",
+            "label": "When you got it, 1400 Zulu",
+            "weight": "critical",
+            "why": "They look for changes since then."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "current weather",
+              "current conditions",
+              "metar",
+              "latest weather"
+            ],
+            "label": "Current weather",
+            "weight": "standard"
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "winds aloft",
+              "wind aloft",
+              "upper winds"
+            ],
+            "label": "Winds aloft",
+            "weight": "standard"
+          },
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "nice"
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "kansas city",
+              "kansas city airport",
+              "the kansas city airport",
+              "at kansas city"
+            ],
+            "label": "Destination",
+            "weight": "standard"
+          }
+        ],
+        "hint": "Which briefing, what you had and when, then your short list.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "7-1-5",
+            "title": "Preflight briefing",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_1.html"
+          }
+        ]
+      },
+      {
+        "id": "s7",
+        "type": "hear",
+        "role": "fss",
+        "station": "Flight Service",
+        "text": "{CS}, no new advisories since 1400. Kansas City Wheeler at 1454, wind 320 at 6, visibility 9, sky clear. Winds aloft at 6,000 are 310 at 18."
+      },
+      {
+        "id": "s8",
+        "type": "talk",
+        "situation": "You have what you need. You would like to file a VFR flight plan while you are on the line.",
+        "to": "Flight Service",
+        "ideal": "That is all I need for weather, I would like to file a VFR flight plan.",
+        "elements": [
+          {
+            "kind": "phrase",
+            "any": [
+              "file",
+              "filing",
+              "file a",
+              "put in"
+            ],
+            "label": "File",
+            "weight": "critical",
+            "why": "Filing is a separate job from briefing."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "vfr flight plan",
+              "flight plan",
+              "my flight plan"
+            ],
+            "label": "VFR flight plan",
+            "weight": "critical",
+            "why": "It sets this apart from an IFR plan or a weather request."
+          }
+        ],
+        "hint": "One more request before you hang up.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "5-1-5",
+            "title": "Flight plan, VFR flights",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_1.html"
+          }
+        ],
+        "tip": "Filing does not open the plan. You do that yourself when you leave."
+      }
+    ],
+    "debrief": [
+      {
+        "point": "Six hours or more ahead: outlook. No earlier briefing: standard. Updating: abbreviated.",
+        "ref": {
+          "src": "AIM",
+          "para": "7-1-5",
+          "title": "Preflight briefing",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_1.html"
+        }
+      },
+      {
+        "point": "Have a pen ready and your route in front of you before you call."
+      }
+    ],
+    "refs": [
+      {
+        "src": "AIM",
+        "para": "7-1-5",
+        "title": "Preflight briefing",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_1.html"
+      },
+      {
+        "src": "AIM",
+        "para": "5-1-5",
+        "title": "Flight plan, VFR flights",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_1.html"
+      }
+    ]
+  },
+  {
+    "id": "ppl-weather-fss-open-flight-plan",
+    "title": "Open a VFR flight plan by radio",
+    "level": "private",
+    "category": "enroute",
+    "difficulty": 1,
+    "minutes": 4,
+    "summary": "Raise Flight Service after takeoff and activate the VFR flight plan you filed.",
+    "skills": [
+      "vfr flight plan",
+      "activate",
+      "flight service",
+      "122.2"
+    ],
+    "aircraft": {
+      "callsign": "Skylane 3694A",
+      "short": "Skylane 94A",
+      "type": "Cessna 182P",
+      "icon": "single",
+      "customisable": true
+    },
+    "place": {
+      "airport": "KCDC",
+      "name": "Cedar City",
+      "chart": "sectional",
+      "zoom": 8
+    },
+    "route": [
+      {
+        "lat": 37.701,
+        "lon": -113.099
+      },
+      {
+        "lat": 37.7064,
+        "lon": -112.145
+      },
+      {
+        "lat": 36.9242,
+        "lon": -111.4477
+      }
+    ],
+    "asOf": "2026-12",
+    "brief": "You filed a VFR flight plan from Cedar City to Bryce Canyon and then on to Page. You are airborne with nobody watching the clock yet.",
+    "steps": [
+      {
+        "id": "s1",
+        "type": "talk",
+        "state": {
+          "lat": 37.7177,
+          "lon": -113.0625,
+          "altFt": 7500,
+          "hdg": 85,
+          "phase": "climb",
+          "ktas": 90
+        },
+        "situation": "You are over Cedar City, climbing through 7,500 feet, on 122.2.",
+        "freq": "122.2",
+        "to": "Cedar City Radio",
+        "ideal": "Cedar City Radio, {CS} on 122.2, over Cedar City, activate VFR flight plan.",
+        "elements": [
+          {
+            "kind": "facility",
+            "value": "Cedar City Radio",
+            "label": "Cedar City Radio",
+            "weight": "standard"
+          },
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "Without it they cannot answer you."
+          },
+          {
+            "kind": "frequency",
+            "value": "122.2",
+            "label": "Frequency 122.2",
+            "weight": "standard"
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "over cedar city",
+              "cedar city",
+              "over cedar city airport",
+              "the over cedar city airport",
+              "at over cedar city"
+            ],
+            "label": "Where you are",
+            "weight": "standard"
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "activate",
+              "open",
+              "start",
+              "activation"
+            ],
+            "label": "Activate",
+            "weight": "critical",
+            "why": "A filed plan protects nobody until it is open."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "vfr flight plan",
+              "flight plan",
+              "my flight plan"
+            ],
+            "label": "VFR flight plan",
+            "weight": "critical",
+            "why": "It sets this apart from an IFR plan or a weather request."
+          }
+        ],
+        "hint": "On the air Flight Service is called \"Radio\". Include the frequency and your location.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-2-14",
+            "title": "Communications for VFR flights",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+          },
+          {
+            "src": "AIM",
+            "para": "5-1-5",
+            "title": "Flight plan, VFR flights",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_1.html"
+          }
+        ],
+        "alternates": [
+          "Cedar City Radio, {CS} on 122.2, over Cedar City, open my VFR flight plan."
+        ],
+        "tip": "The specialist may be watching a wall of frequencies in another state. Yours will light up, but it helps to say it."
+      },
+      {
+        "id": "s2",
+        "type": "hear",
+        "role": "fss",
+        "station": "Cedar City Radio",
+        "text": "{CS}, Cedar City Radio, go ahead with your departure time and destination."
+      },
+      {
+        "id": "s3",
+        "type": "talk",
+        "state": {
+          "lat": 37.7184,
+          "lon": -112.9745,
+          "altFt": 8500,
+          "hdg": 85,
+          "phase": "climb",
+          "ktas": 95
+        },
+        "situation": "You took off at 1622 Zulu for Page, Arizona.",
+        "to": "Cedar City Radio",
+        "ideal": "{CS} departed Cedar City 1622 Zulu for Page.",
+        "elements": [
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "standard"
+          },
+          {
+            "kind": "time",
+            "value": "1622",
+            "label": "Departed 1622 Zulu",
+            "weight": "critical",
+            "why": "Your arrival time is worked out from this. So is the moment they start looking."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "page",
+              "page airport",
+              "the page airport",
+              "at page"
+            ],
+            "label": "Destination",
+            "weight": "critical",
+            "why": "It tells them which way you will go and who gets you next."
+          }
+        ],
+        "hint": "Give the actual takeoff time, not the planned one.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "5-1-5",
+            "title": "Flight plan, VFR flights",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_1.html"
+          }
+        ],
+        "alternates": [
+          "Departed 1622 Zulu, destination Page, {CS}."
+        ]
+      },
+      {
+        "id": "s4",
+        "type": "hear",
+        "role": "fss",
+        "station": "Cedar City Radio",
+        "text": "{CS}, flight plan activated at 1622, Cedar City altimeter 30.18. Pilot reports are requested. Say when ready to copy an advisory."
+      },
+      {
+        "id": "s5",
+        "type": "talk",
+        "situation": "You have a pencil in hand.",
+        "to": "Cedar City Radio",
+        "ideal": "{CS}, ready to copy.",
+        "elements": [
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "standard"
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "ready to copy",
+              "go ahead",
+              "ready for"
+            ],
+            "label": "Ready to copy",
+            "weight": "critical",
+            "why": "It tells them to go ahead."
+          }
+        ],
+        "hint": "Three words will do.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-2-3",
+            "title": "Contact procedures",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+          }
+        ]
+      },
+      {
+        "id": "s6",
+        "type": "hear",
+        "role": "fss",
+        "station": "Cedar City Radio",
+        "text": "{CS}, graphical AIRMET for moderate turbulence below 14,000 over southern Utah until 2100 Zulu."
+      },
+      {
+        "id": "s7",
+        "type": "talk",
+        "situation": "You have copied it and have nothing else.",
+        "to": "Cedar City Radio",
+        "ideal": "{CS}, copied the turbulence AIRMET, thank you.",
+        "elements": [
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "standard"
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "copied",
+              "copy",
+              "roger",
+              "have the",
+              "got the"
+            ],
+            "label": "Copied",
+            "weight": "critical",
+            "why": "They need to know it reached you."
+          }
+        ],
+        "hint": "Tell them you have it.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "7-1-6",
+            "title": "Inflight aviation weather advisories",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_1.html"
+          }
+        ],
+        "alternates": [
+          "Roger, copied, {CS}."
+        ]
+      },
+      {
+        "id": "s8",
+        "type": "decide",
+        "situation": "You are on your way.",
+        "question": "What happens if you land at Page and forget about the plan?",
+        "options": [
+          {
+            "text": "Thirty minutes after your estimated arrival they start checking on you.",
+            "correct": true,
+            "why": "It begins with phone calls and grows into a search. Close the plan as soon as you arrive."
+          },
+          {
+            "text": "Page airport closes it.",
+            "correct": false,
+            "why": "Nobody closes it but you."
+          },
+          {
+            "text": "It lapses after two hours.",
+            "correct": false,
+            "why": "That is roughly how long an unopened plan is kept, not an active one."
+          }
+        ],
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "5-1-14",
+            "title": "Closing VFR/DVFR flight plans",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_1.html"
+          },
+          {
+            "src": "AIM",
+            "para": "6-2-6",
+            "title": "Search and rescue",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap6_section_2.html"
+          }
+        ]
+      }
+    ],
+    "debrief": [
+      {
+        "point": "ATC does not open VFR flight plans for you. Flight Service does.",
+        "ref": {
+          "src": "AIM",
+          "para": "5-1-5",
+          "title": "Flight plan, VFR flights",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_1.html"
+        }
+      },
+      {
+        "point": "Many radio outlets shut down from September 2026. If nobody answers, use the phone or the online tools before takeoff.",
+        "ref": {
+          "src": "FS",
+          "para": "Flight Service radio outlets",
+          "title": "FAA Flight Service, remote outlet reduction",
+          "url": "https://www.faa.gov/about/office_org/headquarters_offices/ato/service_units/systemops/fs"
+        }
+      }
+    ],
+    "refs": [
+      {
+        "src": "AIM",
+        "para": "4-2-14",
+        "title": "Communications for VFR flights",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+      },
+      {
+        "src": "AIM",
+        "para": "5-1-5",
+        "title": "Flight plan, VFR flights",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_1.html"
+      },
+      {
+        "src": "AIM",
+        "para": "4-2-3",
+        "title": "Contact procedures",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+      },
+      {
+        "src": "AIM",
+        "para": "7-1-6",
+        "title": "Inflight aviation weather advisories",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_1.html"
+      },
+      {
+        "src": "AIM",
+        "para": "5-1-14",
+        "title": "Closing VFR/DVFR flight plans",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_1.html"
+      },
+      {
+        "src": "AIM",
+        "para": "6-2-6",
+        "title": "Search and rescue",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap6_section_2.html"
+      }
+    ]
+  },
+  {
+    "id": "ppl-weather-fss-amend-flight-plan",
+    "title": "Amend the plan in flight",
+    "level": "private",
+    "category": "enroute",
+    "difficulty": 2,
+    "minutes": 4,
+    "summary": "You are running late and stopping short. Tell Flight Service the new destination and time.",
+    "skills": [
+      "vfr flight plan",
+      "amend",
+      "eta",
+      "change of destination"
+    ],
+    "aircraft": {
+      "callsign": "Cherokee 7820Q",
+      "short": "Cherokee 20Q",
+      "type": "Piper PA-28-235",
+      "icon": "single",
+      "customisable": true
+    },
+    "place": {
+      "airport": "KDRO",
+      "name": "Durango-La Plata County",
+      "chart": "sectional",
+      "zoom": 8
+    },
+    "route": [
+      {
+        "lat": 36.9242,
+        "lon": -111.4477
+      },
+      {
+        "lat": 37.1515,
+        "lon": -107.754
+      }
+    ],
+    "asOf": "2026-12",
+    "brief": "You are on an active VFR flight plan from Page to Alamosa. The headwind is strong and Durango now looks like a better place to stop.",
+    "steps": [
+      {
+        "id": "s1",
+        "type": "decide",
+        "state": {
+          "lat": 37.0726,
+          "lon": -108.458,
+          "altFt": 9500,
+          "hdg": 70,
+          "phase": "cruise",
+          "ktas": 125
+        },
+        "situation": "Your new arrival is at Durango at 2050 Zulu. The plan says Alamosa at 2110.",
+        "freq": "122.2",
+        "question": "Do you need to tell anyone?",
+        "options": [
+          {
+            "text": "Yes. The destination has changed.",
+            "correct": true,
+            "why": "If something went wrong, they would search the wrong place. Report a new destination, and any change of 30 minutes or more."
+          },
+          {
+            "text": "No. You are arriving earlier than planned.",
+            "correct": false,
+            "why": "Nobody at Alamosa will see you arrive, and the clock keeps running."
+          },
+          {
+            "text": "Only if ATC asks.",
+            "correct": false,
+            "why": "ATC does not hold your VFR flight plan."
+          }
+        ],
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "6-2-6",
+            "title": "Search and rescue",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap6_section_2.html"
+          }
+        ]
+      },
+      {
+        "id": "s2",
+        "type": "talk",
+        "state": {
+          "lat": 37.0819,
+          "lon": -108.3752,
+          "altFt": 9500,
+          "hdg": 70,
+          "phase": "cruise",
+          "ktas": 125
+        },
+        "situation": "You are 30 miles west of Durango on 122.2 at 9,500 feet. You need to change your flight plan.",
+        "to": "Denver Radio",
+        "ideal": "Denver Radio, {CS} on 122.2, 30 miles west of Durango, request to amend VFR flight plan.",
+        "elements": [
+          {
+            "kind": "facility",
+            "value": "Denver Radio",
+            "label": "Denver Radio",
+            "weight": "standard"
+          },
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "Without it they cannot answer you."
+          },
+          {
+            "kind": "frequency",
+            "value": "122.2",
+            "label": "Frequency 122.2",
+            "weight": "nice"
+          },
+          {
+            "kind": "number",
+            "value": 30,
+            "label": "Distance, 30 miles",
+            "weight": "nice"
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "west of durango",
+              "west of the durango airport",
+              "west durango"
+            ],
+            "label": "Position",
+            "weight": "standard"
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "amend",
+              "change",
+              "update",
+              "revise"
+            ],
+            "label": "Amend",
+            "weight": "critical",
+            "why": "It tells them to pull up a plan that is already open."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "vfr flight plan",
+              "flight plan",
+              "my flight plan"
+            ],
+            "label": "VFR flight plan",
+            "weight": "critical",
+            "why": "It sets this apart from an IFR plan or a weather request."
+          }
+        ],
+        "hint": "Who, on what, where, and which job you have for them.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-2-14",
+            "title": "Communications for VFR flights",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+          },
+          {
+            "src": "AIM",
+            "para": "6-2-6",
+            "title": "Search and rescue",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap6_section_2.html"
+          }
+        ]
+      },
+      {
+        "id": "s3",
+        "type": "hear",
+        "role": "fss",
+        "station": "Denver Radio",
+        "text": "{CS}, Denver Radio, go ahead with the change."
+      },
+      {
+        "id": "s4",
+        "type": "talk",
+        "situation": "New destination Durango, arriving 2050 Zulu. The original destination was Alamosa.",
+        "to": "Denver Radio",
+        "ideal": "{CS}, change destination from Alamosa to Durango, estimating 2050 Zulu.",
+        "elements": [
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "standard"
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "alamosa",
+              "alamosa airport",
+              "the alamosa airport",
+              "at alamosa"
+            ],
+            "label": "Old destination",
+            "weight": "nice"
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "durango",
+              "durango airport",
+              "the durango airport",
+              "at durango"
+            ],
+            "label": "New destination",
+            "weight": "critical",
+            "why": "It changes where you are expected, and where anyone would search."
+          },
+          {
+            "kind": "time",
+            "value": "2050",
+            "label": "New arrival, 2050 Zulu",
+            "weight": "critical",
+            "why": "Search and rescue runs from this time."
+          }
+        ],
+        "hint": "Old place, new place, new time.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "6-2-6",
+            "title": "Search and rescue",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap6_section_2.html"
+          }
+        ],
+        "alternates": [
+          "{CS}, new destination Durango instead of Alamosa, new ETA 2050 Zulu."
+        ]
+      },
+      {
+        "id": "s5",
+        "type": "hear",
+        "role": "fss",
+        "station": "Denver Radio",
+        "text": "{CS}, roger, destination Durango, estimating 2015 Zulu.",
+        "trap": "The specialist read back the wrong time."
+      },
+      {
+        "id": "s6",
+        "type": "talk",
+        "situation": "Listen to the time they gave you.",
+        "to": "Denver Radio",
+        "ideal": "{CS}, negative, estimating Durango 2050 Zulu.",
+        "elements": [
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "standard"
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "negative",
+              "correction",
+              "not twenty fifteen",
+              "that is incorrect"
+            ],
+            "label": "Correct them",
+            "weight": "critical",
+            "why": "A 35 minute error means an early search or a late one."
+          },
+          {
+            "kind": "time",
+            "value": "2050",
+            "label": "2050 Zulu",
+            "weight": "critical",
+            "why": "Everything they work out for you starts from the time."
+          }
+        ],
+        "hint": "One of the numbers is wrong.",
+        "refs": [
+          {
+            "src": "PCG",
+            "para": "NEGATIVE",
+            "title": "Negative",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-n.html"
+          },
+          {
+            "src": "AIM",
+            "para": "6-2-6",
+            "title": "Search and rescue",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap6_section_2.html"
+          }
+        ],
+        "alternates": [
+          "{CS}, correction, estimating 2050 Zulu."
+        ]
+      },
+      {
+        "id": "s7",
+        "type": "hear",
+        "role": "fss",
+        "station": "Denver Radio",
+        "text": "{CS}, thank you, destination Durango, estimating 2050 Zulu. Flight plan amended."
+      },
+      {
+        "id": "s8",
+        "type": "talk",
+        "situation": "That is right this time.",
+        "to": "Denver Radio",
+        "ideal": "{CS}, affirmative, thank you.",
+        "elements": [
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "standard"
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "affirmative",
+              "correct",
+              "roger",
+              "that is correct"
+            ],
+            "label": "Confirm",
+            "weight": "critical",
+            "why": "It settles which time is on the plan."
+          }
+        ],
+        "hint": "Confirm it.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-2-3",
+            "title": "Contact procedures",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+          }
+        ]
+      }
+    ],
+    "debrief": [
+      {
+        "point": "Tell Flight Service when your time en route changes by 30 minutes or more.",
+        "ref": {
+          "src": "AIM",
+          "para": "6-2-6",
+          "title": "Search and rescue",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap6_section_2.html"
+        }
+      },
+      {
+        "point": "File to the first stop, not the last. It gives a search team a smaller area.",
+        "ref": {
+          "src": "AIM",
+          "para": "6-2-6",
+          "title": "Search and rescue",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap6_section_2.html"
+        }
+      },
+      {
+        "point": "A readback works both ways. Listen to theirs."
+      }
+    ],
+    "refs": [
+      {
+        "src": "AIM",
+        "para": "6-2-6",
+        "title": "Search and rescue",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap6_section_2.html"
+      },
+      {
+        "src": "AIM",
+        "para": "4-2-14",
+        "title": "Communications for VFR flights",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+      },
+      {
+        "src": "PCG",
+        "para": "NEGATIVE",
+        "title": "Negative",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-n.html"
+      },
+      {
+        "src": "AIM",
+        "para": "4-2-3",
+        "title": "Contact procedures",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+      }
+    ]
+  },
+  {
+    "id": "ppl-weather-fss-close-flight-plan",
+    "title": "Close it before they come looking",
+    "level": "private",
+    "category": "arrival",
+    "difficulty": 1,
+    "minutes": 3,
+    "summary": "You are past your arrival time with an open flight plan. Close it by radio before you land.",
+    "skills": [
+      "vfr flight plan",
+      "close",
+      "overdue",
+      "flight service"
+    ],
+    "aircraft": {
+      "callsign": "Skyhawk 4413R",
+      "short": "Skyhawk 13R",
+      "type": "Cessna 172N",
+      "icon": "single",
+      "customisable": true
+    },
+    "place": {
+      "airport": "KEYW",
+      "name": "Key West International",
+      "chart": "sectional",
+      "zoom": 10
+    },
+    "route": [
+      {
+        "lat": 24.726,
+        "lon": -81.0514
+      },
+      {
+        "lat": 24.5561,
+        "lon": -81.7596
+      }
+    ],
+    "asOf": "2026-12",
+    "brief": "You have flown down the Keys to Key West on a VFR flight plan. A sightseeing loop has made you late.",
+    "steps": [
+      {
+        "id": "s1",
+        "type": "decide",
+        "state": {
+          "lat": 24.6311,
+          "lon": -81.6168,
+          "altFt": 3000,
+          "hdg": 240,
+          "phase": "cruise",
+          "ktas": 105
+        },
+        "situation": "Your flight plan says 1830 Zulu. It is now 1852 and you are eight miles northeast of Key West.",
+        "freq": "122.2",
+        "question": "How long before someone starts looking for you?",
+        "options": [
+          {
+            "text": "Eight minutes. The search process starts half an hour after your estimated arrival.",
+            "correct": true,
+            "why": "Call now, before landing gets busy."
+          },
+          {
+            "text": "An hour.",
+            "correct": false,
+            "why": "It is half an hour."
+          },
+          {
+            "text": "Never, because the tower will see you land.",
+            "correct": false,
+            "why": "Towers do not close VFR flight plans on their own."
+          }
+        ],
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "5-1-14",
+            "title": "Closing VFR/DVFR flight plans",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_1.html"
+          },
+          {
+            "src": "AIM",
+            "para": "6-2-6",
+            "title": "Search and rescue",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap6_section_2.html"
+          }
+        ]
+      },
+      {
+        "id": "s2",
+        "type": "talk",
+        "state": {
+          "lat": 24.6228,
+          "lon": -81.6326,
+          "altFt": 3000,
+          "hdg": 240,
+          "phase": "cruise",
+          "ktas": 105
+        },
+        "situation": "You are on 122.2 at 3,000 feet, above the Class D, with the airport in view.",
+        "to": "Miami Radio",
+        "ideal": "Miami Radio, {CS} on 122.2, Key West in sight, close VFR flight plan.",
+        "elements": [
+          {
+            "kind": "facility",
+            "value": "Miami Radio",
+            "label": "Miami Radio",
+            "weight": "standard"
+          },
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "Without it they cannot answer you."
+          },
+          {
+            "kind": "frequency",
+            "value": "122.2",
+            "label": "Frequency 122.2",
+            "weight": "nice"
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "key west",
+              "key west airport",
+              "the key west airport",
+              "at key west"
+            ],
+            "label": "Where you are",
+            "weight": "critical",
+            "why": "It tells them which outlet to answer on."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "close",
+              "cancel",
+              "closing",
+              "close out"
+            ],
+            "label": "Close",
+            "weight": "critical",
+            "why": "This is the reason for the call."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "vfr flight plan",
+              "flight plan",
+              "my flight plan"
+            ],
+            "label": "VFR flight plan",
+            "weight": "critical",
+            "why": "It sets this apart from an IFR plan or a weather request."
+          }
+        ],
+        "hint": "Name, frequency, place, and what you want done.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "5-1-14",
+            "title": "Closing VFR/DVFR flight plans",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_1.html"
+          },
+          {
+            "src": "AIM",
+            "para": "4-2-14",
+            "title": "Communications for VFR flights",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+          }
+        ],
+        "alternates": [
+          "Miami Radio, {CS} on 122.2, 8 miles northeast of Key West, request to close my VFR flight plan."
+        ]
+      },
+      {
+        "id": "s3",
+        "type": "hear",
+        "role": "fss",
+        "station": "Miami Radio",
+        "text": "{CS}, Miami Radio, flight plan closed at 1853. Key West altimeter 30.02."
+      },
+      {
+        "id": "s4",
+        "type": "talk",
+        "situation": "That is done. Go and talk to the tower.",
+        "to": "Miami Radio",
+        "ideal": "{CS}, roger, flight plan closed, thank you.",
+        "elements": [
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "standard"
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "closed",
+              "roger",
+              "copy"
+            ],
+            "label": "Closed",
+            "weight": "critical",
+            "why": "It confirms the clock has stopped."
+          }
+        ],
+        "hint": "Acknowledge that it is closed.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-2-3",
+            "title": "Contact procedures",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+          }
+        ]
+      },
+      {
+        "id": "s5",
+        "type": "decide",
+        "situation": "Suppose nobody had answered on 122.2.",
+        "question": "What is the fallback?",
+        "options": [
+          {
+            "text": "Land, then phone 1-800-WX-BRIEF at once. Or ask an ATC facility to pass the closure to Flight Service.",
+            "correct": true,
+            "why": "Any ATC facility can relay a cancellation if Flight Service cannot be reached."
+          },
+          {
+            "text": "Leave it. They will call the airport.",
+            "correct": false,
+            "why": "They will, and people will spend time on you who should not have to."
+          },
+          {
+            "text": "Squawk 1200 for ten minutes.",
+            "correct": false,
+            "why": "That tells nobody anything."
+          }
+        ],
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "5-1-14",
+            "title": "Closing VFR/DVFR flight plans",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_1.html"
+          }
+        ]
+      }
+    ],
+    "debrief": [
+      {
+        "point": "Write \"close flight plan\" on the last line of your landing checklist."
+      },
+      {
+        "point": "If you do get a call from Flight Service, answer it. A 30 second chat stops a search."
+      }
+    ],
+    "refs": [
+      {
+        "src": "AIM",
+        "para": "5-1-14",
+        "title": "Closing VFR/DVFR flight plans",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_1.html"
+      },
+      {
+        "src": "AIM",
+        "para": "6-2-6",
+        "title": "Search and rescue",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap6_section_2.html"
+      },
+      {
+        "src": "AIM",
+        "para": "4-2-14",
+        "title": "Communications for VFR flights",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+      },
+      {
+        "src": "AIM",
+        "para": "4-2-3",
+        "title": "Contact procedures",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+      }
+    ]
+  },
+  {
+    "id": "ppl-weather-fss-pirep",
+    "title": "Give a pilot report people can use",
+    "level": "private",
+    "category": "enroute",
+    "difficulty": 2,
+    "minutes": 4,
+    "summary": "Turn a rough ride into a useful PIREP: where, when, how high, what you fly, what you met.",
+    "skills": [
+      "pirep",
+      "pilot report",
+      "turbulence",
+      "flight service"
+    ],
+    "aircraft": {
+      "callsign": "Skylane 6249D",
+      "short": "Skylane 49D",
+      "type": "Cessna 182S",
+      "icon": "single",
+      "customisable": true
+    },
+    "place": {
+      "airport": "KRAP",
+      "name": "Rapid City Regional",
+      "chart": "sectional",
+      "zoom": 9
+    },
+    "asOf": "2026-12",
+    "brief": "You are crossing the Black Hills on a windy afternoon. Your head has just met the ceiling. The next pilot would like to know.",
+    "steps": [
+      {
+        "id": "s1",
+        "type": "decide",
+        "state": {
+          "lat": 43.8828,
+          "lon": -103.3799,
+          "altFt": 7500,
+          "hdg": 60,
+          "phase": "cruise",
+          "ktas": 135
+        },
+        "situation": "It was bumpy enough to change your altitude and attitude, but you stayed in control the whole time.",
+        "freq": "122.4",
+        "question": "How do you grade it?",
+        "options": [
+          {
+            "text": "Moderate",
+            "correct": true,
+            "why": "Changes in altitude or attitude with positive control throughout."
+          },
+          {
+            "text": "Light",
+            "correct": false,
+            "why": "Light is slight and erratic. This did more than that."
+          },
+          {
+            "text": "Severe",
+            "correct": false,
+            "why": "Severe means large abrupt changes and possible moments out of control."
+          }
+        ],
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "7-1-21",
+            "title": "PIREPs relating to turbulence",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_1.html"
+          }
+        ]
+      },
+      {
+        "id": "s2",
+        "type": "talk",
+        "state": {
+          "lat": 43.9019,
+          "lon": -103.3419,
+          "altFt": 7500,
+          "hdg": 60,
+          "phase": "cruise",
+          "ktas": 135
+        },
+        "situation": "You are on 122.4, 15 miles southwest of Rapid City. Raise Flight Service and tell them you have a report.",
+        "to": "Huron Radio",
+        "ideal": "Huron Radio, {CS} on 122.4, 15 miles southwest of Rapid City, pilot report.",
+        "elements": [
+          {
+            "kind": "facility",
+            "value": "Huron Radio",
+            "label": "Huron Radio",
+            "weight": "standard"
+          },
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "Without it they cannot answer you."
+          },
+          {
+            "kind": "frequency",
+            "value": "122.4",
+            "label": "Frequency 122.4",
+            "weight": "standard"
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "southwest of rapid city",
+              "south west of rapid city",
+              "rapid city"
+            ],
+            "label": "Position",
+            "weight": "standard"
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "pilot report",
+              "pirep",
+              "weather report",
+              "pireps"
+            ],
+            "label": "You have a PIREP",
+            "weight": "critical",
+            "why": "It tells them to get ready to write."
+          }
+        ],
+        "hint": "A short call to open. They need to pull up a form.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "7-1-18",
+            "title": "Pilot weather reports",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_1.html"
+          },
+          {
+            "src": "AIM",
+            "para": "4-2-14",
+            "title": "Communications for VFR flights",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+          }
+        ]
+      },
+      {
+        "id": "s3",
+        "type": "hear",
+        "role": "fss",
+        "station": "Huron Radio",
+        "text": "{CS}, Huron Radio, go ahead with your report."
+      },
+      {
+        "id": "s4",
+        "type": "talk",
+        "situation": "It happened two minutes ago at 1820 Zulu, 20 miles southwest of Rapid City at 7,500 feet. You are in a Cessna 182. The turbulence was moderate, and you were clear of cloud.",
+        "to": "Huron Radio",
+        "ideal": "20 miles southwest of Rapid City at 1820 Zulu, 7,500, Cessna 182, moderate turbulence, clear of clouds.",
+        "elements": [
+          {
+            "kind": "number",
+            "value": 20,
+            "label": "Distance, 20 miles",
+            "weight": "standard"
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "southwest of rapid city",
+              "south west of rapid city",
+              "southwest of the rapid city airport",
+              "southwest rapid city"
+            ],
+            "label": "Where",
+            "weight": "critical",
+            "why": "A report with no place helps nobody."
+          },
+          {
+            "kind": "time",
+            "value": "1820",
+            "label": "Time, 1820 Zulu",
+            "weight": "critical",
+            "why": "Old turbulence is history."
+          },
+          {
+            "kind": "altitude",
+            "value": 7500,
+            "label": "7,500 feet",
+            "weight": "critical",
+            "why": "The next pilot will choose a different altitude."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "cessna",
+              "skylane",
+              "one eighty two",
+              "c one eighty two"
+            ],
+            "label": "Aircraft type",
+            "weight": "critical",
+            "why": "A bump that throws a Cessna barely moves a jet."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "moderate turbulence",
+              "moderate",
+              "moderate chop"
+            ],
+            "label": "Intensity",
+            "weight": "critical",
+            "why": "Use the graded word so other pilots can compare."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "clear of clouds",
+              "clear of cloud",
+              "sky clear",
+              "no clouds",
+              "clear skies"
+            ],
+            "label": "Cloud",
+            "weight": "nice"
+          }
+        ],
+        "hint": "Where, when, how high, in what, then what you found.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "7-1-18",
+            "title": "Pilot weather reports",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_1.html"
+          },
+          {
+            "src": "AIM",
+            "para": "7-1-21",
+            "title": "PIREPs relating to turbulence",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_1.html"
+          }
+        ],
+        "tip": "Use the graded words. \"Pretty rough\" cannot be entered in the system."
+      },
+      {
+        "id": "s5",
+        "type": "hear",
+        "role": "fss",
+        "station": "Huron Radio",
+        "text": "{CS}, thank you. Do you have temperature and duration?"
+      },
+      {
+        "id": "s6",
+        "type": "talk",
+        "situation": "The outside air is minus 4 Celsius. The bumps were there about half the time, for ten minutes.",
+        "to": "Huron Radio",
+        "ideal": "Temperature minus 4, intermittent for 10 minutes, {CS}.",
+        "elements": [
+          {
+            "kind": "phrase",
+            "any": [
+              "minus",
+              "negative",
+              "below zero"
+            ],
+            "label": "Below zero",
+            "weight": "critical",
+            "why": "Plus 4 and minus 4 are very different in cloud."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "intermittent",
+              "intermittently",
+              "on and off",
+              "about half the time"
+            ],
+            "label": "How often",
+            "weight": "standard"
+          },
+          {
+            "kind": "number",
+            "value": 10,
+            "label": "10 minutes",
+            "weight": "standard"
+          },
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "nice"
+          }
+        ],
+        "hint": "Two answers. There is a proper word for \"about half the time\".",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "7-1-21",
+            "title": "PIREPs relating to turbulence",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_1.html"
+          }
+        ],
+        "tip": "Occasional is less than a third of the time, intermittent is one to two thirds, continuous is more."
+      },
+      {
+        "id": "s7",
+        "type": "hear",
+        "role": "fss",
+        "station": "Huron Radio",
+        "text": "{CS}, thank you for the report. Rapid City altimeter 29.71."
+      }
+    ],
+    "debrief": [
+      {
+        "point": "Station, time, altitude and aircraft type always go in. Then at least one thing you observed.",
+        "ref": {
+          "src": "AIM",
+          "para": "7-1-18",
+          "title": "Pilot weather reports",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_1.html"
+        }
+      },
+      {
+        "point": "Good news counts too. \"Smooth at 5,500\" and \"tops at 6,000\" are worth having."
+      },
+      {
+        "point": "Any facility you are talking to will take it: tower, approach, center or Flight Service.",
+        "ref": {
+          "src": "AIM",
+          "para": "7-1-18",
+          "title": "Pilot weather reports",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_1.html"
+        }
+      }
+    ],
+    "refs": [
+      {
+        "src": "AIM",
+        "para": "7-1-21",
+        "title": "PIREPs relating to turbulence",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_1.html"
+      },
+      {
+        "src": "AIM",
+        "para": "7-1-18",
+        "title": "Pilot weather reports",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_1.html"
+      },
+      {
+        "src": "AIM",
+        "para": "4-2-14",
+        "title": "Communications for VFR flights",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+      }
+    ]
+  },
+  {
+    "id": "ppl-weather-fss-reply-on-vor",
+    "title": "Talk on one, listen on the VOR",
+    "level": "private",
+    "category": "enroute",
+    "difficulty": 3,
+    "minutes": 4,
+    "summary": "Some old Flight Service outlets hear you on 122.1 and answer over a VOR. Set it up and say where you are listening.",
+    "skills": [
+      "vor voice",
+      "remote outlet",
+      "122.1",
+      "flight service"
+    ],
+    "aircraft": {
+      "callsign": "Archer 8175Y",
+      "short": "Archer 75Y",
+      "type": "Piper PA-28-181",
+      "icon": "single",
+      "customisable": true
+    },
+    "place": {
+      "airport": "KABR",
+      "name": "Aberdeen, South Dakota",
+      "chart": "sectional",
+      "zoom": 8
+    },
+    "route": [
+      {
+        "lat": 45.8144,
+        "lon": -98.3762
+      },
+      {
+        "lat": 45.4491,
+        "lon": -98.4218
+      },
+      {
+        "lat": 44.914,
+        "lon": -97.1547
+      }
+    ],
+    "asOf": "2026-12",
+    "brief": "You are north of Aberdeen, South Dakota. The outlet there receives you on 122.1 and replies over the Aberdeen VOR, 113.0.",
+    "steps": [
+      {
+        "id": "s1",
+        "type": "decide",
+        "state": {
+          "lat": 45.8144,
+          "lon": -98.3762,
+          "altFt": 4500,
+          "hdg": 185,
+          "phase": "cruise",
+          "ktas": 105
+        },
+        "situation": "Your com radio is on 122.1. You will hear nothing back on it.",
+        "freq": "122.1",
+        "question": "How do you hear the answer?",
+        "options": [
+          {
+            "text": "Tune the nav radio to 113.0, turn on its audio and turn the ident down.",
+            "correct": true,
+            "why": "The specialist's voice comes over the VOR. Check the nav volume and audio panel before you call."
+          },
+          {
+            "text": "Set 113.0 in the com radio.",
+            "correct": false,
+            "why": "Com radios start at 118."
+          },
+          {
+            "text": "Listen on 122.2 at the same time.",
+            "correct": false,
+            "why": "That is not where this outlet replies."
+          }
+        ],
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-2-3",
+            "title": "Contact procedures",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+          }
+        ]
+      },
+      {
+        "id": "s2",
+        "type": "talk",
+        "state": {
+          "lat": 45.7812,
+          "lon": -98.3804,
+          "altFt": 4500,
+          "hdg": 185,
+          "phase": "cruise",
+          "ktas": 105
+        },
+        "situation": "You are 20 miles north of Aberdeen at 4,500 feet. Make the first call and tell them where to answer.",
+        "to": "Huron Radio",
+        "ideal": "Huron Radio, {CS}, 20 miles north of Aberdeen, receiving Aberdeen VOR 113.0.",
+        "elements": [
+          {
+            "kind": "facility",
+            "value": "Huron Radio",
+            "label": "Huron Radio",
+            "weight": "standard"
+          },
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "Without it they cannot answer you."
+          },
+          {
+            "kind": "number",
+            "value": 20,
+            "label": "Distance, 20 miles",
+            "weight": "nice"
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "north of aberdeen",
+              "north of the aberdeen airport",
+              "north aberdeen"
+            ],
+            "label": "Position",
+            "weight": "standard"
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "receiving aberdeen",
+              "listening aberdeen",
+              "listening on aberdeen",
+              "listening on the aberdeen",
+              "reply on aberdeen",
+              "reply on the aberdeen",
+              "aberdeen vor",
+              "monitoring aberdeen"
+            ],
+            "label": "Listening on the VOR",
+            "weight": "critical",
+            "why": "Say this or they may answer on a frequency you are not hearing."
+          },
+          {
+            "kind": "frequency",
+            "value": "113.0",
+            "label": "Frequency 113.0",
+            "weight": "standard"
+          }
+        ],
+        "hint": "The usual first call plus one extra: the place you expect the reply.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-2-3",
+            "title": "Contact procedures",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+          }
+        ],
+        "tip": "Leave a long pause. They have to pick the right transmitter."
+      },
+      {
+        "id": "s3",
+        "type": "hear",
+        "role": "fss",
+        "station": "Huron Radio",
+        "text": "{CS}, Huron Radio on the Aberdeen VOR, go ahead."
+      },
+      {
+        "id": "s4",
+        "type": "talk",
+        "state": {
+          "lat": 45.7132,
+          "lon": -98.3689,
+          "altFt": 4500,
+          "hdg": 185,
+          "phase": "cruise",
+          "ktas": 105
+        },
+        "situation": "You want the latest weather at Watertown, South Dakota, your destination.",
+        "to": "Huron Radio",
+        "ideal": "{CS}, request current weather for Watertown.",
+        "elements": [
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "standard"
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "current weather",
+              "latest weather",
+              "weather",
+              "metar",
+              "current conditions"
+            ],
+            "label": "Current weather",
+            "weight": "critical",
+            "why": "It is what you called for."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "watertown",
+              "watertown airport",
+              "the watertown airport",
+              "at watertown"
+            ],
+            "label": "Which airport",
+            "weight": "critical",
+            "why": "Name it or they have to call you back."
+          }
+        ],
+        "hint": "What and where.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-1-3",
+            "title": "Flight service stations",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_1.html"
+          }
+        ],
+        "alternates": [
+          "Request the latest weather for Watertown, South Dakota, {CS}."
+        ]
+      },
+      {
+        "id": "s5",
+        "type": "hear",
+        "role": "fss",
+        "station": "Huron Radio",
+        "text": "{CS}, Watertown at 1753 Zulu, wind 330 at 16 gust 24, visibility 10, ceiling 4,000 broken, temperature minus 2, dew point minus 8, altimeter 29.84."
+      },
+      {
+        "id": "s6",
+        "type": "talk",
+        "situation": "You heard all of it.",
+        "to": "Huron Radio",
+        "ideal": "{CS}, copied Watertown weather, altimeter 29.84.",
+        "elements": [
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "standard"
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "copied",
+              "copy",
+              "roger",
+              "have the weather"
+            ],
+            "label": "Copied",
+            "weight": "critical",
+            "why": "They need to know it reached you."
+          },
+          {
+            "kind": "altimeter",
+            "value": "29.84",
+            "label": "Altimeter 29.84",
+            "weight": "nice"
+          }
+        ],
+        "hint": "Let them know the VOR audio worked.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-2-3",
+            "title": "Contact procedures",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+          }
+        ]
+      }
+    ],
+    "debrief": [
+      {
+        "point": "You can often hear a VOR when it cannot hear you. If there is no answer, climb.",
+        "ref": {
+          "src": "AIM",
+          "para": "4-2-2",
+          "title": "Radio technique",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+        }
+      },
+      {
+        "point": "These are nearly extinct. The FAA is retiring 170 VOR voice outlets, starting in September 2026. Look for the listing in the current chart supplement before you rely on one.",
+        "ref": {
+          "src": "AOPA",
+          "para": "FAA to reduce RCO network",
+          "title": "AOPA news, July 2026",
+          "url": "https://www.aopa.org/news-and-media/all-news/2026/july/02/faa-to-reduce-rco-network"
+        }
+      },
+      {
+        "point": "The Aberdeen outlet was still in FAA data in October 2026.",
+        "ref": {
+          "src": "FS",
+          "para": "NASR 26-13 RCO corrections",
+          "title": "FAA list of restored radio outlets",
+          "url": "https://www.faa.gov/air_traffic/flight_info/aeronav/safety_alerts/media/NASR_26-13_SA_RCO-Corrections.pdf"
+        }
+      }
+    ],
+    "refs": [
+      {
+        "src": "AIM",
+        "para": "4-2-3",
+        "title": "Contact procedures",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+      },
+      {
+        "src": "AIM",
+        "para": "4-1-3",
+        "title": "Flight service stations",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_1.html"
+      }
+    ]
+  },
+  {
+    "id": "ppl-weather-fss-tfr-check",
+    "title": "Any flight restrictions ahead?",
+    "level": "private",
+    "category": "enroute",
+    "difficulty": 2,
+    "minutes": 4,
+    "summary": "Smoke on the horizon. Ask Flight Service about new TFRs, pin down the numbers and plan round it.",
+    "skills": [
+      "tfr",
+      "notam",
+      "flight service",
+      "flight restrictions"
+    ],
+    "aircraft": {
+      "callsign": "Cardinal 3485E",
+      "short": "Cardinal 85E",
+      "type": "Cessna 177B",
+      "icon": "single",
+      "customisable": true
+    },
+    "place": {
+      "airport": "KILM",
+      "name": "Wilmington",
+      "chart": "sectional",
+      "zoom": 9
+    },
+    "route": [
+      {
+        "lat": 34.2723,
+        "lon": -77.9051
+      },
+      {
+        "lat": 35.073,
+        "lon": -77.0429
+      }
+    ],
+    "asOf": "2026-12",
+    "brief": "You are flying up the North Carolina coast. You checked NOTAMs four hours ago. There is a column of smoke ahead and an aircraft circling it.",
+    "steps": [
+      {
+        "id": "s1",
+        "type": "talk",
+        "state": {
+          "lat": 34.4256,
+          "lon": -77.7495,
+          "altFt": 3500,
+          "hdg": 45,
+          "phase": "cruise",
+          "ktas": 120
+        },
+        "situation": "You are on 122.6, 12 miles northeast of Wilmington at 3,500 feet, going to New Bern. You want to know about new flight restrictions along the way.",
+        "freq": "122.6",
+        "to": "Raleigh Radio",
+        "ideal": "Raleigh Radio, {CS} on 122.6, 12 miles northeast of Wilmington, VFR to New Bern, request any temporary flight restrictions along the route.",
+        "elements": [
+          {
+            "kind": "facility",
+            "value": "Raleigh Radio",
+            "label": "Raleigh Radio",
+            "weight": "standard"
+          },
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "Without it they cannot answer you."
+          },
+          {
+            "kind": "frequency",
+            "value": "122.6",
+            "label": "Frequency 122.6",
+            "weight": "nice"
+          },
+          {
+            "kind": "number",
+            "value": 12,
+            "label": "Distance, 12 miles",
+            "weight": "nice"
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "northeast of wilmington",
+              "north east of wilmington",
+              "northeast of the wilmington airport",
+              "northeast wilmington"
+            ],
+            "label": "Position",
+            "weight": "critical",
+            "why": "They cannot find you or judge your request without it."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "new bern",
+              "new bern airport",
+              "the new bern airport",
+              "at new bern"
+            ],
+            "label": "Destination",
+            "weight": "standard"
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "flight restrictions",
+              "flight restriction",
+              "tfr",
+              "tfrs",
+              "t f r"
+            ],
+            "label": "Flight restrictions",
+            "weight": "critical",
+            "why": "New ones appear after you brief. Ask by name."
+          }
+        ],
+        "hint": "Where you are, where you are going, what you want to know.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "3-5-3",
+            "title": "Temporary flight restrictions",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap3_section_5.html"
+          },
+          {
+            "src": "AIM",
+            "para": "5-1-3",
+            "title": "NOTAM service",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_1.html"
+          },
+          {
+            "src": "AIM",
+            "para": "4-2-14",
+            "title": "Communications for VFR flights",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+          }
+        ]
+      },
+      {
+        "id": "s2",
+        "type": "hear",
+        "role": "fss",
+        "station": "Raleigh Radio",
+        "text": "{CS}, Raleigh Radio, affirmative. A flight restriction became effective at 1730 Zulu for firefighting, 5 mile radius, 28 miles northeast of the Wilmington airport, surface to 3,000 feet, until 0100 Zulu."
+      },
+      {
+        "id": "s3",
+        "type": "talk",
+        "situation": "You were writing and missed the top altitude.",
+        "to": "Raleigh Radio",
+        "ideal": "{CS}, say again the top altitude of the restriction.",
+        "elements": [
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "standard"
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "say again",
+              "repeat",
+              "confirm",
+              "verify"
+            ],
+            "label": "Say again",
+            "weight": "critical",
+            "why": "It asks for a repeat in standard words."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "altitude",
+              "top",
+              "ceiling",
+              "upper limit"
+            ],
+            "label": "Which part",
+            "weight": "critical",
+            "why": "Ask for the one piece you need."
+          }
+        ],
+        "hint": "Ask only for the part you missed.",
+        "refs": [
+          {
+            "src": "PCG",
+            "para": "SAY AGAIN",
+            "title": "Say again",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-s.html"
+          }
+        ],
+        "alternates": [
+          "{CS}, say again the upper limit."
+        ]
+      },
+      {
+        "id": "s4",
+        "type": "hear",
+        "role": "fss",
+        "station": "Raleigh Radio",
+        "text": "{CS}, surface up to and including 3,000 feet MSL."
+      },
+      {
+        "id": "s5",
+        "type": "decide",
+        "situation": "You are at 3,500 feet and your track runs over the middle of it.",
+        "question": "What is the sensible plan?",
+        "options": [
+          {
+            "text": "Go well round it, seaward or inland, and leave the fire aircraft room.",
+            "correct": true,
+            "why": "Passing 500 feet above is legal on paper. Tankers climb out through there, smoke cuts visibility, and limits change."
+          },
+          {
+            "text": "Overfly at 3,500 for a look.",
+            "correct": false,
+            "why": "Legal by 500 feet, and a poor place to be."
+          },
+          {
+            "text": "Descend below the smoke.",
+            "correct": false,
+            "why": "That puts you inside the restriction."
+          }
+        ],
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "3-5-3",
+            "title": "Temporary flight restrictions",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap3_section_5.html"
+          }
+        ]
+      },
+      {
+        "id": "s6",
+        "type": "talk",
+        "state": {
+          "lat": 34.4609,
+          "lon": -77.6769,
+          "altFt": 3500,
+          "hdg": 80,
+          "phase": "cruise",
+          "ktas": 120
+        },
+        "situation": "You will pass to the east, over the coast.",
+        "to": "Raleigh Radio",
+        "ideal": "{CS}, copied, will pass east of the area, thank you.",
+        "elements": [
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "standard"
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "copied",
+              "copy",
+              "roger"
+            ],
+            "label": "Copied",
+            "weight": "standard"
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "east",
+              "around",
+              "avoid",
+              "remain clear",
+              "remaining clear",
+              "stay clear"
+            ],
+            "label": "Going round",
+            "weight": "critical",
+            "why": "It confirms you will not enter the area."
+          }
+        ],
+        "hint": "Say you have it and what you will do.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-2-3",
+            "title": "Contact procedures",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+          }
+        ]
+      }
+    ],
+    "debrief": [
+      {
+        "point": "NOTAMs change after you take off. Check again on any flight with a gap since the briefing.",
+        "ref": {
+          "src": "AIM",
+          "para": "3-5-3",
+          "title": "Temporary flight restrictions",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap3_section_5.html"
+        }
+      },
+      {
+        "point": "An FSS can read NOTAMs to you in the air. ATC can often help too if you are on flight following.",
+        "ref": {
+          "src": "AIM",
+          "para": "5-1-3",
+          "title": "NOTAM service",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_1.html"
+        }
+      },
+      {
+        "point": "This restriction is made up for the exercise."
+      }
+    ],
+    "refs": [
+      {
+        "src": "AIM",
+        "para": "3-5-3",
+        "title": "Temporary flight restrictions",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap3_section_5.html"
+      },
+      {
+        "src": "AIM",
+        "para": "5-1-3",
+        "title": "NOTAM service",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_1.html"
+      },
+      {
+        "src": "AIM",
+        "para": "4-2-14",
+        "title": "Communications for VFR flights",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+      },
+      {
+        "src": "PCG",
+        "para": "SAY AGAIN",
+        "title": "Say again",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-s.html"
+      },
+      {
+        "src": "AIM",
+        "para": "4-2-3",
+        "title": "Contact procedures",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+      }
+    ]
+  },
+  {
+    "id": "ppl-weather-fss-sigmet-broadcast",
+    "title": "SIGMET on the frequency",
+    "level": "private",
+    "category": "enroute",
+    "difficulty": 2,
+    "minutes": 5,
+    "summary": "You hear a hazardous weather broadcast. Leave approach briefly, get the detail from Flight Service, come back.",
+    "skills": [
+      "sigmet",
+      "convective sigmet",
+      "hazardous weather",
+      "leave frequency"
+    ],
+    "aircraft": {
+      "callsign": "Bonanza 5813M",
+      "short": "Bonanza 13M",
+      "type": "Beechcraft V35B",
+      "icon": "single",
+      "customisable": true
+    },
+    "place": {
+      "airport": "KLNA",
+      "name": "Palm Beach County Park, Lantana",
+      "chart": "sectional",
+      "zoom": 8
+    },
+    "route": [
+      {
+        "lat": 26.593,
+        "lon": -80.0851
+      },
+      {
+        "lat": 27.6556,
+        "lon": -80.4179
+      }
+    ],
+    "asOf": "2026-12",
+    "brief": "It is an August afternoon in Florida. You have left Lantana northbound for Vero Beach with flight following. The sky inland is going dark.",
+    "steps": [
+      {
+        "id": "s1",
+        "type": "hear",
+        "state": {
+          "lat": 26.7407,
+          "lon": -80.1142,
+          "altFt": 4500,
+          "hdg": 355,
+          "phase": "cruise",
+          "ktas": 150
+        },
+        "freq": "127.35",
+        "role": "approach",
+        "station": "Palm Beach Approach",
+        "text": "Attention all aircraft. Hazardous weather information. Convective SIGMET 47E for thunderstorms within southeast Florida and coastal waters, available on Flight Service frequencies.",
+        "say": "Attention all aircraft. Hazardous weather information. Convective SIGMET four seven echo for thunderstorms within southeast Florida and coastal waters, available on Flight Service frequencies."
+      },
+      {
+        "id": "s2",
+        "type": "decide",
+        "situation": "You are 40 minutes from Vero Beach.",
+        "question": "What does \"Convective SIGMET\" tell you?",
+        "options": [
+          {
+            "text": "There are thunderstorms serious enough to matter to every aircraft.",
+            "correct": true,
+            "why": "It covers severe, embedded or lines of thunderstorms, and implies the turbulence, icing and wind shear that go with them."
+          },
+          {
+            "text": "Icing above the freezing level only.",
+            "correct": false,
+            "why": "That would be a non-convective SIGMET or an AIRMET."
+          },
+          {
+            "text": "Routine afternoon showers.",
+            "correct": false,
+            "why": "Those do not earn one."
+          }
+        ],
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "7-1-6",
+            "title": "Inflight aviation weather advisories",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_1.html"
+          },
+          {
+            "src": "AIM",
+            "para": "7-1-8",
+            "title": "Inflight weather advisory broadcasts",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_1.html"
+          }
+        ]
+      },
+      {
+        "id": "s3",
+        "type": "talk",
+        "situation": "You want to leave the frequency for two minutes to talk to Flight Service on 122.4.",
+        "to": "Palm Beach Approach",
+        "ideal": "{cs}, request to leave the frequency for 2 minutes to call Flight Service.",
+        "elements": [
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "It proves the right aircraft got the message."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "leave the frequency",
+              "leave frequency",
+              "off frequency",
+              "off your frequency",
+              "frequency change"
+            ],
+            "label": "Leave the frequency",
+            "weight": "critical",
+            "why": "If you vanish, they start worrying."
+          },
+          {
+            "kind": "number",
+            "value": 2,
+            "label": "2 minutes",
+            "weight": "standard"
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "flight service",
+              "weather",
+              "radio"
+            ],
+            "label": "Why",
+            "weight": "nice"
+          }
+        ],
+        "hint": "Ask, say how long, say why.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-2-14",
+            "title": "Communications for VFR flights",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+          }
+        ],
+        "alternates": [
+          "{cs}, request off frequency for 2 minutes for weather."
+        ],
+        "allowShortCallsign": true
+      },
+      {
+        "id": "s4",
+        "type": "hear",
+        "role": "approach",
+        "station": "Palm Beach Approach",
+        "text": "{cs}, frequency change approved, report back on this frequency. Remain on your code."
+      },
+      {
+        "id": "s5",
+        "type": "talk",
+        "state": {
+          "lat": 26.79,
+          "lon": -80.1239,
+          "altFt": 4500,
+          "hdg": 355,
+          "phase": "cruise",
+          "ktas": 150
+        },
+        "situation": "You are on 122.4, 12 miles north of Lantana at 4,500 feet, going to Vero Beach.",
+        "freq": "122.4",
+        "to": "Miami Radio",
+        "ideal": "Miami Radio, {CS} on 122.4, 12 miles north of Lantana, VFR to Vero Beach, request details of Convective SIGMET 47E.",
+        "elements": [
+          {
+            "kind": "facility",
+            "value": "Miami Radio",
+            "label": "Miami Radio",
+            "weight": "standard"
+          },
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "Without it they cannot answer you."
+          },
+          {
+            "kind": "frequency",
+            "value": "122.4",
+            "label": "Frequency 122.4",
+            "weight": "nice"
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "north of lantana",
+              "north of the lantana airport",
+              "north lantana"
+            ],
+            "label": "Position",
+            "weight": "standard"
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "vero beach",
+              "vero",
+              "vero beach airport",
+              "the vero beach airport",
+              "at vero beach"
+            ],
+            "label": "Destination",
+            "weight": "critical",
+            "why": "It tells them which way you will go and who gets you next."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "convective sigmet",
+              "sigmet",
+              "sigmet four seven",
+              "the sigmet"
+            ],
+            "label": "The SIGMET",
+            "weight": "critical",
+            "why": "Name the advisory and they can go straight to it."
+          }
+        ],
+        "hint": "Position, destination, and which advisory.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "7-1-8",
+            "title": "Inflight weather advisory broadcasts",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_1.html"
+          },
+          {
+            "src": "AIM",
+            "para": "4-2-14",
+            "title": "Communications for VFR flights",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+          }
+        ]
+      },
+      {
+        "id": "s6",
+        "type": "hear",
+        "role": "fss",
+        "station": "Miami Radio",
+        "text": "{CS}, Miami Radio, a line of severe thunderstorms from 20 miles west of Vero Beach to 30 miles west of Stuart, 15 miles wide, moving east at 20 knots, tops above 45,000. Vero Beach expects thunderstorms within the hour."
+      },
+      {
+        "id": "s7",
+        "type": "decide",
+        "situation": "The line will reach Vero Beach about when you do.",
+        "question": "What now?",
+        "options": [
+          {
+            "text": "Land short, at Stuart or back at Lantana, and wait it out.",
+            "correct": true,
+            "why": "Both are clear now. In two hours the line will be out over the sea."
+          },
+          {
+            "text": "Race it to Vero Beach.",
+            "correct": false,
+            "why": "Gust fronts arrive well ahead of the rain."
+          },
+          {
+            "text": "Find a gap in the line.",
+            "correct": false,
+            "why": "Gaps close. Keep 20 miles from severe storms."
+          }
+        ],
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "7-1-12",
+            "title": "ATC inflight weather avoidance assistance",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_1.html"
+          }
+        ]
+      },
+      {
+        "id": "s8",
+        "type": "talk",
+        "state": {
+          "lat": 26.8392,
+          "lon": -80.1336,
+          "altFt": 4500,
+          "hdg": 355,
+          "phase": "cruise",
+          "ktas": 150
+        },
+        "situation": "You are back on 127.35. You want to return to Lantana.",
+        "freq": "127.35",
+        "to": "Palm Beach Approach",
+        "ideal": "Palm Beach Approach, {cs}, back on frequency, request return to Lantana due to weather.",
+        "elements": [
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "It proves the right aircraft got the message."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "back on",
+              "back with",
+              "returning to frequency"
+            ],
+            "label": "Back on frequency",
+            "weight": "nice"
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "return",
+              "returning",
+              "turn back",
+              "go back",
+              "back to lantana",
+              "diverting",
+              "divert"
+            ],
+            "label": "Change of plan",
+            "weight": "critical",
+            "why": "It explains the turn before they see it."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "lantana",
+              "lantana airport",
+              "the lantana airport",
+              "at lantana"
+            ],
+            "label": "Where",
+            "weight": "critical",
+            "why": "The service or position means nothing without a place."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "weather",
+              "storm",
+              "sigmet"
+            ],
+            "label": "Why",
+            "weight": "nice"
+          }
+        ],
+        "hint": "You are back, and the plan has changed.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-2-3",
+            "title": "Contact procedures",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+          }
+        ],
+        "allowShortCallsign": true
+      }
+    ],
+    "debrief": [
+      {
+        "point": "Centers broadcast these when the area is within 150 miles of their airspace. Towers and approach may limit it to 50.",
+        "ref": {
+          "src": "AIM",
+          "para": "7-1-8",
+          "title": "Inflight weather advisory broadcasts",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_1.html"
+        }
+      },
+      {
+        "point": "The broadcast is only a headline. Flight Service or your datalink has the detail.",
+        "ref": {
+          "src": "AIM",
+          "para": "7-1-8",
+          "title": "Inflight weather advisory broadcasts",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_1.html"
+        }
+      }
+    ],
+    "refs": [
+      {
+        "src": "AIM",
+        "para": "7-1-6",
+        "title": "Inflight aviation weather advisories",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_1.html"
+      },
+      {
+        "src": "AIM",
+        "para": "7-1-8",
+        "title": "Inflight weather advisory broadcasts",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_1.html"
+      },
+      {
+        "src": "AIM",
+        "para": "4-2-14",
+        "title": "Communications for VFR flights",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+      },
+      {
+        "src": "AIM",
+        "para": "7-1-12",
+        "title": "ATC inflight weather avoidance assistance",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap7_section_1.html"
+      },
+      {
+        "src": "AIM",
+        "para": "4-2-3",
+        "title": "Contact procedures",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+      }
+    ]
+  },
+  {
+    "id": "ppl-weather-fss-ask-early",
+    "title": "Weather closing in: ask early",
+    "level": "private",
+    "category": "emergency",
+    "difficulty": 3,
+    "minutes": 6,
+    "summary": "A non-instrument pilot with a lowering ceiling. Call while still in good air, answer plainly, take the way out.",
+    "skills": [
+      "vfr into imc",
+      "deteriorating weather",
+      "assistance",
+      "pan-pan"
+    ],
+    "aircraft": {
+      "callsign": "Warrior 4039H",
+      "short": "Warrior 39H",
+      "type": "Piper PA-28-161",
+      "icon": "single",
+      "customisable": true
+    },
+    "place": {
+      "airport": "KAUG",
+      "name": "Augusta State",
+      "chart": "sectional",
+      "zoom": 9
+    },
+    "route": [
+      {
+        "lat": 44.3206,
+        "lon": -69.7973
+      },
+      {
+        "lat": 44.0485,
+        "lon": -70.2835
+      }
+    ],
+    "asOf": "2026-12",
+    "brief": "You are VFR over central Maine, going home to Augusta from the west. The cloud ahead is lower than it was ten minutes ago. You are not instrument rated.",
+    "steps": [
+      {
+        "id": "s1",
+        "type": "decide",
+        "state": {
+          "lat": 44.243,
+          "lon": -70.2023,
+          "altFt": 1900,
+          "hdg": 85,
+          "phase": "cruise",
+          "ktas": 105
+        },
+        "situation": "You are at 1,900 feet, just below cloud, with about four miles visibility behind you and less ahead.",
+        "freq": "128.35",
+        "question": "What do you do now?",
+        "options": [
+          {
+            "text": "Stay in the clear air, turn away from the worst of it, and call approach.",
+            "correct": true,
+            "why": "You are still VFR, so every option is open. In five minutes that may not be true."
+          },
+          {
+            "text": "Go a bit lower and carry on. Augusta is only 15 miles.",
+            "correct": false,
+            "why": "This is how most of these accidents begin. The hills do not get lower."
+          },
+          {
+            "text": "Climb through it. It looks thin.",
+            "correct": false,
+            "why": "Illegal, and more than you are trained for."
+          }
+        ],
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "6-2-1",
+            "title": "Radar service for VFR aircraft in difficulty",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap6_section_2.html"
+          },
+          {
+            "src": "14CFR",
+            "para": "91.155",
+            "title": "Basic VFR weather minimums",
+            "url": "https://www.law.cornell.edu/cfr/text/14/91.155"
+          }
+        ]
+      },
+      {
+        "id": "s2",
+        "type": "talk",
+        "state": {
+          "lat": 44.2516,
+          "lon": -70.1573,
+          "altFt": 1900,
+          "hdg": 200,
+          "phase": "cruise",
+          "ktas": 105
+        },
+        "situation": "You have turned so that you stay in the clear. You are 16 miles west of Augusta at 1,900 feet.",
+        "to": "Portland Approach",
+        "ideal": "Portland Approach, {CS}, 16 miles west of Augusta, 1,900, VFR, not instrument rated, weather lowering ahead, request help to a VFR airport.",
+        "elements": [
+          {
+            "kind": "facility",
+            "value": "Portland Approach",
+            "label": "Portland Approach",
+            "weight": "standard"
+          },
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "Without it they cannot answer you."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "west of augusta",
+              "west of the augusta airport",
+              "west augusta"
+            ],
+            "label": "Position",
+            "weight": "critical",
+            "why": "They cannot find you or judge your request without it."
+          },
+          {
+            "kind": "altitude",
+            "value": 1900,
+            "label": "1,900 feet",
+            "weight": "critical",
+            "why": "A wrong altitude is only caught if you say the number."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "not instrument rated",
+              "no instrument rating",
+              "vfr only",
+              "non instrument",
+              "vfr pilot",
+              "not instrument"
+            ],
+            "label": "Not instrument rated",
+            "weight": "critical",
+            "why": "It decides what they can offer you."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "weather",
+              "ceiling",
+              "visibility",
+              "clouds"
+            ],
+            "label": "The problem",
+            "weight": "standard"
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "help",
+              "assistance",
+              "vectors",
+              "vfr airport",
+              "request"
+            ],
+            "label": "Ask for help",
+            "weight": "critical",
+            "why": "Controllers act faster when you ask outright."
+          }
+        ],
+        "hint": "Where, how high, what you cannot do, what is wrong, what you want.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "6-3-2",
+            "title": "Obtaining emergency assistance",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap6_section_3.html"
+          },
+          {
+            "src": "AIM",
+            "para": "6-2-1",
+            "title": "Radar service for VFR aircraft in difficulty",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap6_section_2.html"
+          },
+          {
+            "src": "AIM",
+            "para": "4-1-17",
+            "title": "Radar assistance to VFR aircraft",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_1.html"
+          }
+        ],
+        "alternates": [
+          "Pan-Pan, Pan-Pan, Pan-Pan, Portland Approach, {CS}, 16 miles west of Augusta, 1,900, VFR only, weather closing in, request vectors to a VFR airport."
+        ],
+        "tip": "If you feel you are losing control of the situation, say Pan-Pan three times first. It is there for this."
+      },
+      {
+        "id": "s3",
+        "type": "hear",
+        "role": "approach",
+        "station": "Portland Approach",
+        "text": "{CS}, Portland Approach, squawk 0462 and ident. Are you in VFR conditions now? Say fuel remaining and persons on board."
+      },
+      {
+        "id": "s4",
+        "type": "talk",
+        "situation": "You are clear of cloud with three miles or better. You have two hours of fuel, 120 minutes, and two people aboard.",
+        "to": "Portland Approach",
+        "ideal": "Squawk 0462, affirmative VFR, 120 minutes fuel, 2 on board, {CS}.",
+        "elements": [
+          {
+            "kind": "squawk",
+            "value": "0462",
+            "label": "Squawk 0462",
+            "weight": "critical",
+            "why": "One wrong digit and you show up as someone else, or nobody."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "affirmative",
+              "in vfr",
+              "vfr conditions",
+              "clear of cloud",
+              "still vfr"
+            ],
+            "label": "Yes, VFR now",
+            "weight": "critical",
+            "why": "It is the first thing they must know before choosing your way out."
+          },
+          {
+            "kind": "number",
+            "value": 120,
+            "label": "Fuel, 120 minutes",
+            "weight": "standard"
+          },
+          {
+            "kind": "number",
+            "value": 2,
+            "label": "2 on board",
+            "weight": "standard"
+          },
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "It proves the right aircraft got the message."
+          }
+        ],
+        "hint": "Code first, then the three answers in order.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "6-3-2",
+            "title": "Obtaining emergency assistance",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap6_section_3.html"
+          },
+          {
+            "src": "7110.65",
+            "para": "10-2-8",
+            "title": "Radar assistance to VFR aircraft in weather difficulty",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap10_section_2.html"
+          }
+        ]
+      },
+      {
+        "id": "s5",
+        "type": "hear",
+        "state": {
+          "lat": 44.2237,
+          "lon": -70.1694,
+          "altFt": 1900,
+          "hdg": 200,
+          "phase": "cruise",
+          "ktas": 105
+        },
+        "role": "approach",
+        "station": "Portland Approach",
+        "text": "{CS}, radar contact. Auburn-Lewiston is reporting VFR, visibility 8, ceiling 3,500. Suggest heading 220, 12 miles. Can you maintain VFR on that heading?"
+      },
+      {
+        "id": "s6",
+        "type": "talk",
+        "state": {
+          "lat": 44.2082,
+          "lon": -70.1861,
+          "altFt": 1900,
+          "hdg": 220,
+          "phase": "cruise",
+          "ktas": 105
+        },
+        "situation": "It looks brighter that way and you can see a good distance.",
+        "to": "Portland Approach",
+        "ideal": "Affirmative, heading 220, will maintain VFR, {CS}.",
+        "elements": [
+          {
+            "kind": "phrase",
+            "any": [
+              "affirmative",
+              "able",
+              "yes"
+            ],
+            "label": "Yes",
+            "weight": "standard"
+          },
+          {
+            "kind": "heading",
+            "value": 220,
+            "label": "Heading 220",
+            "weight": "critical",
+            "why": "A misheard heading is only caught if you say the number."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "maintain vfr",
+              "remain vfr",
+              "stay vfr",
+              "vfr"
+            ],
+            "label": "Staying VFR",
+            "weight": "standard"
+          },
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "It proves the right aircraft got the message."
+          }
+        ],
+        "hint": "Answer the question and take the heading.",
+        "refs": [
+          {
+            "src": "7110.65",
+            "para": "10-2-8",
+            "title": "Radar assistance to VFR aircraft in weather difficulty",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap10_section_2.html"
+          },
+          {
+            "src": "AIM",
+            "para": "4-1-17",
+            "title": "Radar assistance to VFR aircraft",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_1.html"
+          }
+        ],
+        "tip": "If the heading starts to take you into cloud, say so and turn. It is only a suggestion."
+      },
+      {
+        "id": "s7",
+        "type": "hear",
+        "state": {
+          "lat": 44.124,
+          "lon": -70.2345,
+          "altFt": 1700,
+          "hdg": 220,
+          "phase": "descent",
+          "ktas": 105
+        },
+        "role": "approach",
+        "station": "Portland Approach",
+        "text": "{CS}, Auburn-Lewiston airport, 12 o'clock, 5 miles. Runway 22 is 5,000 feet long. Report it in sight."
+      },
+      {
+        "id": "s8",
+        "type": "talk",
+        "situation": "You see it.",
+        "to": "Portland Approach",
+        "ideal": "{CS}, airport in sight.",
+        "elements": [
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "It proves the right aircraft got the message."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "airport in sight",
+              "field in sight",
+              "runway in sight",
+              "in sight",
+              "the field in sight"
+            ],
+            "label": "Airport in sight",
+            "weight": "critical",
+            "why": "It lets the controller stop guiding you."
+          }
+        ],
+        "hint": "The report they want.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-2-3",
+            "title": "Contact procedures",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+          }
+        ]
+      },
+      {
+        "id": "s9",
+        "type": "hear",
+        "role": "approach",
+        "station": "Portland Approach",
+        "text": "{CS}, change to advisory frequency approved, 122.8. Squawk VFR. Nice work calling when you did."
+      }
+    ],
+    "debrief": [
+      {
+        "point": "A controller will first point you to an airport reporting VFR. That works best while you are still VFR yourself.",
+        "ref": {
+          "src": "7110.65",
+          "para": "10-2-8",
+          "title": "Radar assistance to VFR aircraft in weather difficulty",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap10_section_2.html"
+        }
+      },
+      {
+        "point": "Pan-Pan for urgency, Mayday for distress. Nobody needs a perfect script.",
+        "ref": {
+          "src": "AIM",
+          "para": "6-3-1",
+          "title": "Distress and urgency communications",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap6_section_3.html"
+        }
+      },
+      {
+        "point": "Set a personal limit, such as 2,000 feet and 5 miles, and make the call when you reach it."
+      }
+    ],
+    "refs": [
+      {
+        "src": "AIM",
+        "para": "6-2-1",
+        "title": "Radar service for VFR aircraft in difficulty",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap6_section_2.html"
+      },
+      {
+        "src": "14CFR",
+        "para": "91.155",
+        "title": "Basic VFR weather minimums",
+        "url": "https://www.law.cornell.edu/cfr/text/14/91.155"
+      },
+      {
+        "src": "AIM",
+        "para": "6-3-2",
+        "title": "Obtaining emergency assistance",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap6_section_3.html"
+      },
+      {
+        "src": "AIM",
+        "para": "4-1-17",
+        "title": "Radar assistance to VFR aircraft",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_1.html"
+      },
+      {
+        "src": "7110.65",
+        "para": "10-2-8",
+        "title": "Radar assistance to VFR aircraft in weather difficulty",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap10_section_2.html"
+      },
+      {
+        "src": "AIM",
+        "para": "4-2-3",
+        "title": "Contact procedures",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+      }
+    ]
+  }
+]

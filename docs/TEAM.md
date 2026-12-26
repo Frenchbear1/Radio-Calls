@@ -34,3 +34,5 @@ Rules
 **Edition note:** the AIM and FAA JO 7110.65 were reissued 24 Dec 2026 and paragraph numbers moved. content/reference/sources.json is done: check your citations against its sections and `snapshot` dates. 14 CFR 91.157, 91.173 and 91.183 could not be opened, so don't claim to have verified them.
 
 **Several people now edit content/scenarios at once.** Change scenarios only through `scripts/edit-scenario.ts` (or a script using the same `<pack>.json.lock` directory lock, re-reading inside the lock). Never write back a copy of a pack you read earlier.
+
+**American spelling everywhere** (center, maneuver, practice, airplane). `python3 scripts/american.py` fixes scenario text.

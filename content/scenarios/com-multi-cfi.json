@@ -1,0 +1,5283 @@
+[
+  {
+    "id": "com-multi-cfi-maneuvers-block",
+    "title": "Book a block of altitude for commercial maneuvers",
+    "level": "commercial",
+    "category": "enroute",
+    "difficulty": 1,
+    "minutes": 5,
+    "summary": "Steep turns, chandelles and lazy eights need more than one altitude. Ask for a block.",
+    "skills": [
+      "practice area",
+      "block altitude",
+      "chandelle",
+      "lazy eight",
+      "traffic advisories"
+    ],
+    "aircraft": {
+      "callsign": "Arrow 4132T",
+      "short": "Arrow 32T",
+      "type": "Piper PA-28R-200",
+      "icon": "single",
+      "customisable": true
+    },
+    "place": {
+      "airport": "KLOU",
+      "name": "Bowman Field",
+      "chart": "sectional",
+      "zoom": 10
+    },
+    "asOf": "2026-12",
+    "brief": "You are preparing for the commercial checkride. Louisville Approach has you on radar, and you have picked an area east of Bowman for the work.",
+    "steps": [
+      {
+        "type": "talk",
+        "to": "Louisville Approach",
+        "situation": "You are 15 miles east of Bowman at 3,500, VFR. The maneuvers will use everything from 3,000 to 5,000 for about 40 minutes.",
+        "ideal": "Louisville Approach, {CS}, 15 miles east of Bowman, 3,500, request VFR advisories, maneuvering 3,000 through 5,000, 40 minutes.",
+        "elements": [
+          {
+            "kind": "facility",
+            "value": "Louisville Approach",
+            "label": "Louisville Approach",
+            "weight": "standard"
+          },
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "Without it nobody can tell whose call this is."
+          },
+          {
+            "kind": "number",
+            "value": 15,
+            "label": "15 miles east",
+            "weight": "standard"
+          },
+          {
+            "kind": "altitude",
+            "value": 3500,
+            "label": "Present altitude",
+            "weight": "standard"
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "advisories",
+              "flight following",
+              "traffic"
+            ],
+            "label": "Advisories",
+            "weight": "standard"
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "maneuvering",
+              "maneuvers",
+              "airwork",
+              "air work",
+              "practice area"
+            ],
+            "label": "Maneuvering",
+            "weight": "critical",
+            "why": "Turns and climbs look odd on radar unless you explain them."
+          },
+          {
+            "kind": "altitude",
+            "value": 3000,
+            "label": "Bottom of the block",
+            "weight": "critical",
+            "why": "Height keeps you apart from traffic you cannot see."
+          },
+          {
+            "kind": "altitude",
+            "value": 5000,
+            "label": "Top of the block",
+            "weight": "critical",
+            "why": "A lazy eight uses several hundred feet. Give the whole range."
+          }
+        ],
+        "hint": "Position, altitude, service, then a floor and a ceiling.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-2-3",
+            "title": "Contact procedures",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+          },
+          {
+            "src": "AIM",
+            "para": "4-1-15",
+            "title": "Radar traffic information service",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_1.html"
+          }
+        ],
+        "state": {
+          "lat": 38.24,
+          "lon": -85.35,
+          "altFt": 3500,
+          "hdg": 90,
+          "ktas": 120,
+          "phase": "cruise"
+        },
+        "freq": "132.075",
+        "id": "s1"
+      },
+      {
+        "type": "hear",
+        "role": "approach",
+        "station": "Louisville Approach",
+        "text": "{CS}, Louisville Approach, squawk 0342, Bowman altimeter 30.11.",
+        "id": "s2"
+      },
+      {
+        "type": "talk",
+        "to": "Louisville Approach",
+        "situation": "A code and an altimeter setting.",
+        "ideal": "Squawk 0342, 30.11, {CS}.",
+        "elements": [
+          {
+            "kind": "squawk",
+            "value": "0342",
+            "label": "Squawk 0342",
+            "weight": "critical",
+            "why": "ATC identifies you by this code."
+          },
+          {
+            "kind": "altimeter",
+            "value": "30.11",
+            "label": "Altimeter 30.11",
+            "weight": "nice"
+          },
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "Without it nobody can tell whose call this is."
+          }
+        ],
+        "hint": "Code first.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-1-20",
+            "title": "Transponder and ADS-B Out operation",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_1.html"
+          }
+        ],
+        "alternates": [
+          "Squawking 0342, 30.11, {CS}."
+        ],
+        "allowShortCallsign": true,
+        "id": "s3"
+      },
+      {
+        "type": "hear",
+        "role": "approach",
+        "station": "Louisville Approach",
+        "text": "{cs}, radar contact 15 miles east of Bowman. Maintain VFR between 3,000 and 5,000, advise maneuvers complete.",
+        "id": "s4"
+      },
+      {
+        "type": "talk",
+        "to": "Louisville Approach",
+        "situation": "That is the block you asked for.",
+        "ideal": "VFR between 3,000 and 5,000, will advise complete, {cs}.",
+        "elements": [
+          {
+            "kind": "altitude",
+            "value": 3000,
+            "label": "Bottom of the block",
+            "weight": "critical",
+            "why": "Height keeps you apart from traffic you cannot see."
+          },
+          {
+            "kind": "altitude",
+            "value": 5000,
+            "label": "Top of the block",
+            "weight": "critical",
+            "why": "Height keeps you apart from traffic you cannot see."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "will advise",
+              "will report",
+              "will call",
+              "wilco",
+              "advise"
+            ],
+            "label": "Will advise",
+            "weight": "standard"
+          },
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "Without it nobody can tell whose call this is."
+          }
+        ],
+        "hint": "Both ends of the block.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-4-7",
+            "title": "Pilot responsibility upon clearance issuance",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+          }
+        ],
+        "alternates": [
+          "Maintain VFR, 3,000 through 5,000, wilco, {cs}."
+        ],
+        "allowShortCallsign": true,
+        "id": "s5"
+      },
+      {
+        "type": "hear",
+        "role": "approach",
+        "station": "Louisville Approach",
+        "text": "{cs}, traffic, 2 o'clock, 3 miles, southbound, a Bonanza at 4,500.",
+        "situation": "You are halfway through a chandelle, passing 4,200 in a climbing left turn.",
+        "state": {
+          "lat": 38.25,
+          "lon": -85.28,
+          "altFt": 4200,
+          "hdg": 300,
+          "ktas": 85,
+          "phase": "climb"
+        },
+        "id": "s6"
+      },
+      {
+        "type": "decide",
+        "situation": "You cannot see the Bonanza and your nose is high.",
+        "question": "What next?",
+        "options": [
+          {
+            "text": "Finish the chandelle, then look.",
+            "correct": false,
+            "why": "You are climbing toward his altitude with the view blocked."
+          },
+          {
+            "text": "Stop the maneuver, level off and look for him.",
+            "correct": true,
+            "why": "A practice maneuver can always be thrown away."
+          },
+          {
+            "text": "Ask for a vector and carry on.",
+            "correct": false,
+            "why": "Radar advisories do not replace your own lookout."
+          }
+        ],
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-1-15",
+            "title": "Radar traffic information service",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_1.html"
+          }
+        ],
+        "id": "s7"
+      },
+      {
+        "type": "talk",
+        "to": "Louisville Approach",
+        "situation": "You are level at 4,000 and still cannot find him.",
+        "ideal": "Negative contact, {cs}, level 4,000, request his position.",
+        "elements": [
+          {
+            "kind": "phrase",
+            "any": [
+              "negative contact",
+              "not in sight",
+              "no contact",
+              "looking"
+            ],
+            "label": "Not in sight",
+            "weight": "critical",
+            "why": "The controller stops helping if you sound as if you have him."
+          },
+          {
+            "kind": "altitude",
+            "value": 4000,
+            "label": "Your altitude",
+            "weight": "standard"
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "position",
+              "update",
+              "where is",
+              "say traffic",
+              "vector"
+            ],
+            "label": "Ask for an update",
+            "weight": "standard"
+          },
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "Without it nobody can tell whose call this is."
+          }
+        ],
+        "hint": "Say you do not have him, what you are doing, and what you need.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-1-15",
+            "title": "Radar traffic information service",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_1.html"
+          }
+        ],
+        "alternates": [
+          "{cs}, negative contact, level at 4,000, request vector clear of traffic."
+        ],
+        "allowShortCallsign": true,
+        "id": "s8"
+      }
+    ],
+    "debrief": [
+      {
+        "point": "Radar advisories come when workload allows. Looking out stays with you.",
+        "ref": {
+          "src": "AIM",
+          "para": "4-1-15",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_1.html"
+        }
+      },
+      {
+        "point": "Ask for a block with a floor as well as a ceiling. \"Maneuvering at 3,500\" is not true of a lazy eight."
+      }
+    ],
+    "refs": [
+      {
+        "src": "AIM",
+        "para": "4-2-3",
+        "title": "Contact procedures",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+      },
+      {
+        "src": "AIM",
+        "para": "4-1-15",
+        "title": "Radar traffic information service",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_1.html"
+      },
+      {
+        "src": "AIM",
+        "para": "4-1-20",
+        "title": "Transponder and ADS-B Out operation",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_1.html"
+      },
+      {
+        "src": "AIM",
+        "para": "4-4-7",
+        "title": "Pilot responsibility upon clearance issuance",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+      }
+    ],
+    "traffic": [
+      {
+        "id": "t1",
+        "callsign": "Bonanza 34L",
+        "type": "Beechcraft Bonanza",
+        "icon": "single",
+        "role": "story",
+        "anchors": [
+          {
+            "step": "s6",
+            "lat": 38.29973,
+            "lon": -85.28613,
+            "altFt": 4500,
+            "hdg": 180,
+            "ktas": 160,
+            "phase": "cruise"
+          }
+        ],
+        "then": "enroute"
+      }
+    ]
+  },
+  {
+    "id": "com-multi-cfi-poweroff-180",
+    "title": "Power-off 180 requests at a busy tower",
+    "level": "commercial",
+    "category": "pattern",
+    "difficulty": 2,
+    "minutes": 7,
+    "summary": "Short approach denied, then approved. Stop-and-go denied. Keep the lesson moving at Flying Cloud.",
+    "skills": [
+      "power-off 180",
+      "short approach",
+      "stop and go",
+      "option",
+      "unable",
+      "pattern"
+    ],
+    "aircraft": {
+      "callsign": "Arrow 5588C",
+      "short": "Arrow 88C",
+      "type": "Piper PA-28R-201",
+      "icon": "single",
+      "customisable": true
+    },
+    "place": {
+      "airport": "KFCM",
+      "name": "Flying Cloud",
+      "chart": "sectional",
+      "zoom": 12
+    },
+    "asOf": "2026-12",
+    "brief": "You are working on power-off 180 accuracy landings in left traffic for runway 28L at Flying Cloud. Three others are in the pattern.",
+    "steps": [
+      {
+        "type": "talk",
+        "to": "Flying Cloud Tower",
+        "situation": "You are midfield on the left downwind. Abeam your spot you want to close the throttle and turn in.",
+        "ideal": "Flying Cloud Tower, {CS}, midfield left downwind runway 28L, request short approach, the option.",
+        "elements": [
+          {
+            "kind": "facility",
+            "value": "Flying Cloud Tower",
+            "label": "Flying Cloud Tower",
+            "weight": "standard"
+          },
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "Without it nobody can tell whose call this is."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "midfield",
+              "downwind"
+            ],
+            "label": "Position",
+            "weight": "standard"
+          },
+          {
+            "kind": "runway",
+            "value": "28L",
+            "label": "Runway 28L",
+            "weight": "critical",
+            "why": "The runway is the one item always worth saying back."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "short approach",
+              "power off",
+              "power-off"
+            ],
+            "label": "Short approach",
+            "weight": "critical",
+            "why": "Tower must know you will turn in early."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "option",
+              "the option"
+            ],
+            "label": "The option",
+            "weight": "standard"
+          }
+        ],
+        "hint": "Ask before you are abeam, not after.",
+        "refs": [
+          {
+            "src": "7110.65",
+            "para": "3-8-1",
+            "title": "Sequence and spacing application",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap3_section_8.html"
+          },
+          {
+            "src": "AIM",
+            "para": "4-3-23",
+            "title": "Option approach",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_3.html"
+          }
+        ],
+        "state": {
+          "lat": 44.815,
+          "lon": -93.46,
+          "altFt": 1900,
+          "hdg": 100,
+          "ktas": 95,
+          "phase": "pattern"
+        },
+        "freq": "119.15",
+        "id": "s1"
+      },
+      {
+        "type": "hear",
+        "role": "tower",
+        "station": "Flying Cloud Tower",
+        "text": "{CS}, unable short approach, extend downwind, number two, follow a King Air on 3 mile final, runway 28L.",
+        "id": "s2"
+      },
+      {
+        "type": "talk",
+        "to": "Flying Cloud Tower",
+        "situation": "You see the King Air. So much for this one.",
+        "ideal": "Extend downwind, number two, King Air in sight, runway 28L, {cs}.",
+        "elements": [
+          {
+            "kind": "phrase",
+            "any": [
+              "extend",
+              "extending",
+              "continue downwind",
+              "staying on the downwind"
+            ],
+            "label": "Extend",
+            "weight": "critical",
+            "why": "Turning base on the old plan would cut in front of traffic."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "number two",
+              "following",
+              "follow"
+            ],
+            "label": "Sequence",
+            "weight": "standard"
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "in sight",
+              "have the traffic",
+              "have him in sight"
+            ],
+            "label": "Traffic in sight",
+            "weight": "standard"
+          },
+          {
+            "kind": "runway",
+            "value": "28L",
+            "label": "Runway 28L",
+            "weight": "standard"
+          },
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "Without it nobody can tell whose call this is."
+          }
+        ],
+        "hint": "Extend, sequence, traffic, callsign.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-4-7",
+            "title": "Pilot responsibility upon clearance issuance",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+          }
+        ],
+        "alternates": [
+          "Extending downwind, number two for runway 28L, traffic in sight, {cs}."
+        ],
+        "allowShortCallsign": true,
+        "id": "s3"
+      },
+      {
+        "type": "hear",
+        "role": "tower",
+        "station": "Flying Cloud Tower",
+        "text": "{cs}, make short approach, runway 28L, cleared for the option. Wind 270 at 7.",
+        "situation": "Next lap. You asked again at midfield.",
+        "state": {
+          "lat": 44.815,
+          "lon": -93.455,
+          "altFt": 1900,
+          "hdg": 100,
+          "ktas": 95,
+          "phase": "pattern"
+        },
+        "id": "s4"
+      },
+      {
+        "type": "talk",
+        "to": "Flying Cloud Tower",
+        "situation": "You have what you wanted.",
+        "ideal": "Short approach, runway 28L, cleared for the option, {cs}.",
+        "elements": [
+          {
+            "kind": "phrase",
+            "any": [
+              "short approach"
+            ],
+            "label": "Short approach",
+            "weight": "standard"
+          },
+          {
+            "kind": "runway",
+            "value": "28L",
+            "label": "Runway 28L",
+            "weight": "critical",
+            "why": "The runway is the one item always worth saying back."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "cleared for the option",
+              "cleared option",
+              "option",
+              "the option",
+              "clear for the option"
+            ],
+            "label": "Cleared for the option",
+            "weight": "critical",
+            "why": "It proves which clearance you heard."
+          },
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "Without it nobody can tell whose call this is."
+          }
+        ],
+        "hint": "Runway and clearance.",
+        "refs": [
+          {
+            "src": "7110.65",
+            "para": "3-8-1",
+            "title": "Sequence and spacing application",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap3_section_8.html"
+          },
+          {
+            "src": "AIM",
+            "para": "4-3-23",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_3.html"
+          }
+        ],
+        "allowShortCallsign": true,
+        "id": "s5"
+      },
+      {
+        "type": "decide",
+        "situation": "Gliding on base you are clearly going to touch down 300 feet short of the runway.",
+        "question": "What do you do?",
+        "options": [
+          {
+            "text": "Stretch the glide by raising the nose.",
+            "correct": false,
+            "why": "That makes it shorter and slower."
+          },
+          {
+            "text": "Add power or go around. The option covers either.",
+            "correct": true,
+            "why": "The option includes a low approach. Nobody fails for using judgment."
+          },
+          {
+            "text": "Ask Tower for permission to go around.",
+            "correct": false,
+            "why": "You do not need it. Fly, then tell them."
+          }
+        ],
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-3-23",
+            "title": "Option approach",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_3.html"
+          },
+          {
+            "src": "AFH",
+            "para": "9",
+            "title": "Power-off accuracy approaches",
+            "url": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/airplane_handbook/10_afh_ch9.pdf"
+          }
+        ],
+        "state": {
+          "lat": 44.82,
+          "lon": -93.44,
+          "altFt": 1350,
+          "hdg": 10,
+          "ktas": 75,
+          "phase": "pattern"
+        },
+        "id": "s6"
+      },
+      {
+        "type": "talk",
+        "to": "Flying Cloud Tower",
+        "situation": "You went around and are back on downwind. You want to stop on the runway this time and practice a short-field takeoff from where you stop.",
+        "ideal": "Flying Cloud Tower, {cs}, midfield left downwind runway 28L, request stop-and-go.",
+        "elements": [
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "Without it nobody can tell whose call this is."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "midfield",
+              "downwind"
+            ],
+            "label": "Position",
+            "weight": "standard"
+          },
+          {
+            "kind": "runway",
+            "value": "28L",
+            "label": "Runway 28L",
+            "weight": "standard"
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "stop and go",
+              "stop-and-go"
+            ],
+            "label": "Stop-and-go",
+            "weight": "critical",
+            "why": "Sitting on the runway changes the spacing Tower needs."
+          }
+        ],
+        "hint": "Ask for the exact kind of landing.",
+        "refs": [
+          {
+            "src": "7110.65",
+            "para": "3-8-1",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap3_section_8.html"
+          }
+        ],
+        "state": {
+          "lat": 44.815,
+          "lon": -93.46,
+          "altFt": 1900,
+          "hdg": 100,
+          "ktas": 95,
+          "phase": "pattern"
+        },
+        "allowShortCallsign": true,
+        "id": "s7"
+      },
+      {
+        "type": "hear",
+        "role": "tower",
+        "station": "Flying Cloud Tower",
+        "text": "{cs}, unable stop-and-go, other options approved, runway 28L. Traffic is a Cirrus on a 4 mile final.",
+        "id": "s8"
+      },
+      {
+        "type": "talk",
+        "to": "Flying Cloud Tower",
+        "situation": "You will settle for a touch-and-go.",
+        "ideal": "Negative stop-and-go, runway 28L, will make a touch-and-go, {cs}.",
+        "elements": [
+          {
+            "kind": "phrase",
+            "any": [
+              "negative stop",
+              "no stop",
+              "unable stop",
+              "without the stop",
+              "will not stop",
+              "negative on the stop",
+              "no stop and go",
+              "understand no stop",
+              "stop and go denied"
+            ],
+            "label": "No stop-and-go",
+            "weight": "critical",
+            "why": "This is the part he needs to be sure you heard."
+          },
+          {
+            "kind": "runway",
+            "value": "28L",
+            "label": "Runway 28L",
+            "weight": "critical",
+            "why": "The runway is the one item always worth saying back."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "touch and go",
+              "touch-and-go",
+              "low approach",
+              "low pass"
+            ],
+            "label": "What you will do",
+            "weight": "standard"
+          },
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "Without it nobody can tell whose call this is."
+          }
+        ],
+        "hint": "Prove you heard the no.",
+        "refs": [
+          {
+            "src": "7110.65",
+            "para": "3-8-1",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap3_section_8.html"
+          },
+          {
+            "src": "AIM",
+            "para": "4-4-7",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+          }
+        ],
+        "allowShortCallsign": true,
+        "id": "s9"
+      }
+    ],
+    "debrief": [
+      {
+        "point": "\"Cleared for the option\" lets you choose touch-and-go, low approach, missed approach, stop-and-go or full stop.",
+        "ref": {
+          "src": "AIM",
+          "para": "4-3-23",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_3.html"
+        }
+      },
+      {
+        "point": "\"Unable\" is not personal. Ask again next lap."
+      },
+      {
+        "point": "Ask at midfield, so Tower has time to look at the final."
+      }
+    ],
+    "refs": [
+      {
+        "src": "7110.65",
+        "para": "3-8-1",
+        "title": "Sequence and spacing application",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap3_section_8.html"
+      },
+      {
+        "src": "AIM",
+        "para": "4-3-23",
+        "title": "Option approach",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_3.html"
+      },
+      {
+        "src": "AIM",
+        "para": "4-4-7",
+        "title": "Pilot responsibility upon clearance issuance",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+      },
+      {
+        "src": "AFH",
+        "para": "9",
+        "title": "Power-off accuracy approaches",
+        "url": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/airplane_handbook/10_afh_ch9.pdf"
+      }
+    ],
+    "traffic": [
+      {
+        "id": "t1",
+        "callsign": "King Air 52B",
+        "type": "Beechcraft King Air",
+        "icon": "twin",
+        "role": "story",
+        "anchors": [
+          {
+            "step": "s2",
+            "lat": 44.81683,
+            "lon": -93.38266,
+            "altFt": 1910,
+            "hdg": 281,
+            "ktas": 110,
+            "phase": "final"
+          },
+          {
+            "step": "s4",
+            "lat": 44.82967,
+            "lon": -93.46661,
+            "altFt": 906,
+            "hdg": 11,
+            "ktas": 0,
+            "phase": "taxi"
+          }
+        ],
+        "then": "taxi-clear",
+        "runway": "28L"
+      },
+      {
+        "id": "t2",
+        "callsign": "Cirrus 903KM",
+        "type": "Cirrus SR22",
+        "icon": "single",
+        "role": "story",
+        "anchors": [
+          {
+            "step": "s8",
+            "lat": 44.81362,
+            "lon": -93.35962,
+            "altFt": 1910,
+            "hdg": 281,
+            "ktas": 80,
+            "phase": "final"
+          }
+        ],
+        "then": "land",
+        "runway": "28L"
+      }
+    ]
+  },
+  {
+    "id": "com-multi-cfi-single-engine-ils",
+    "title": "Practice single-engine ILS at a towered airport",
+    "level": "commercial",
+    "category": "approach",
+    "difficulty": 2,
+    "minutes": 7,
+    "summary": "One throttle at zero thrust, a busy tower, and the word that stops them rolling the trucks.",
+    "skills": [
+      "multiengine",
+      "simulated single engine",
+      "practice approach",
+      "ils",
+      "mei"
+    ],
+    "aircraft": {
+      "callsign": "Seminole 218PA",
+      "short": "Seminole 8PA",
+      "type": "Piper PA-44-180",
+      "icon": "twin",
+      "customisable": true
+    },
+    "place": {
+      "airport": "KFXE",
+      "name": "Fort Lauderdale Executive",
+      "chart": "sectional",
+      "zoom": 11
+    },
+    "asOf": "2026-12",
+    "brief": "You are an MEI with a multiengine student at Fort Lauderdale Executive, VFR. The student will fly the ILS to runway 9 with the left engine at zero thrust.",
+    "steps": [
+      {
+        "type": "talk",
+        "to": "Miami Approach",
+        "situation": "You are 12 miles west of Executive at 2,000 with information M. You want the ILS and a low approach, staying VFR.",
+        "ideal": "Miami Approach, {CS}, 12 miles west of Executive, 2,000, information M, request practice ILS runway 9, low approach, VFR.",
+        "elements": [
+          {
+            "kind": "facility",
+            "value": "Miami Approach",
+            "label": "Miami Approach",
+            "weight": "standard"
+          },
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "Without it nobody can tell whose call this is."
+          },
+          {
+            "kind": "number",
+            "value": 12,
+            "label": "12 miles west",
+            "weight": "standard"
+          },
+          {
+            "kind": "atis",
+            "value": "M",
+            "label": "Information M",
+            "weight": "standard"
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "practice"
+            ],
+            "label": "Practice",
+            "weight": "critical",
+            "why": "The AIM asks you to say practice, so nobody assumes you are IFR."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "ils",
+              "i l s"
+            ],
+            "label": "ILS",
+            "weight": "standard"
+          },
+          {
+            "kind": "runway",
+            "value": "9",
+            "label": "Runway 9",
+            "weight": "critical",
+            "why": "The runway is the one item always worth saying back."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "low approach",
+              "missed approach",
+              "option",
+              "low pass",
+              "the option"
+            ],
+            "label": "How it ends",
+            "weight": "standard"
+          }
+        ],
+        "hint": "Position, then the four parts of a practice approach request.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-3-22",
+            "title": "Practice instrument approaches",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_3.html"
+          }
+        ],
+        "state": {
+          "lat": 26.19,
+          "lon": -80.39,
+          "altFt": 2000,
+          "hdg": 90,
+          "ktas": 130,
+          "phase": "cruise"
+        },
+        "freq": "119.7",
+        "id": "s1"
+      },
+      {
+        "type": "hear",
+        "role": "approach",
+        "station": "Miami Approach",
+        "text": "{CS}, Miami Approach, squawk 0427, maintain VFR, practice approach approved, no separation services provided. Fly heading 060 to join the localizer.",
+        "id": "s2"
+      },
+      {
+        "type": "talk",
+        "to": "Miami Approach",
+        "situation": "Code, VFR, heading.",
+        "ideal": "Squawk 0427, maintain VFR, heading 060 to join, {CS}.",
+        "elements": [
+          {
+            "kind": "squawk",
+            "value": "0427",
+            "label": "Squawk 0427",
+            "weight": "critical",
+            "why": "ATC identifies you by this code."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "maintain vfr",
+              "vfr",
+              "v f r"
+            ],
+            "label": "Maintain VFR",
+            "weight": "critical",
+            "why": "It confirms you know nobody is separating you."
+          },
+          {
+            "kind": "heading",
+            "value": 60,
+            "label": "Heading 060",
+            "weight": "critical",
+            "why": "Assigned headings are read back."
+          },
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "Without it nobody can tell whose call this is."
+          }
+        ],
+        "hint": "Three instructions.",
+        "refs": [
+          {
+            "src": "7110.65",
+            "para": "4-8-11",
+            "title": "Practice approaches",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap4_section_8.html"
+          },
+          {
+            "src": "AIM",
+            "para": "4-4-7",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+          }
+        ],
+        "allowShortCallsign": true,
+        "id": "s3"
+      },
+      {
+        "type": "hear",
+        "role": "approach",
+        "station": "Miami Approach",
+        "text": "{cs}, contact Executive Tower 120.9.",
+        "state": {
+          "lat": 26.195,
+          "lon": -80.3,
+          "altFt": 1600,
+          "hdg": 85,
+          "ktas": 110,
+          "phase": "approach"
+        },
+        "id": "s4"
+      },
+      {
+        "type": "talk",
+        "to": "Executive Tower",
+        "situation": "You are on a 6 mile final. The left engine is at zero thrust for training. Everything works.",
+        "ideal": "Executive Tower, {CS}, ILS runway 9, 6 mile final, simulated single engine, low approach.",
+        "elements": [
+          {
+            "kind": "facility",
+            "value": "Executive Tower",
+            "label": "Executive Tower",
+            "weight": "standard"
+          },
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "Without it nobody can tell whose call this is."
+          },
+          {
+            "kind": "runway",
+            "value": "9",
+            "label": "Runway 9",
+            "weight": "critical",
+            "why": "The runway is the one item always worth saying back."
+          },
+          {
+            "kind": "number",
+            "value": 6,
+            "label": "6 mile final",
+            "weight": "standard"
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "simulated",
+              "simulating",
+              "practice single engine"
+            ],
+            "label": "Simulated",
+            "weight": "critical",
+            "why": "Leave out this word and you may be met by fire trucks."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "single engine",
+              "engine out",
+              "engine failure",
+              "engine failed",
+              "lost our engine",
+              "lost my engine",
+              "engine is out",
+              "engine stopped",
+              "engine died",
+              "no engine",
+              "loss of power",
+              "dead engine",
+              "lost the right engine",
+              "engine quit",
+              "one engine out"
+            ],
+            "label": "Single engine",
+            "weight": "critical",
+            "why": "It explains your speed and your limits."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "low approach",
+              "low pass"
+            ],
+            "label": "Low approach",
+            "weight": "standard"
+          }
+        ],
+        "hint": "One word separates a lesson from an emergency.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-3-22",
+            "title": "Practice instrument approaches",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_3.html"
+          },
+          {
+            "src": "AIM",
+            "para": "4-3-12",
+            "title": "Low approach",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_3.html"
+          }
+        ],
+        "freq": "120.9",
+        "id": "s5"
+      },
+      {
+        "type": "hear",
+        "role": "tower",
+        "station": "Executive Tower",
+        "text": "{CS}, Executive Tower, verify simulated.",
+        "id": "s6"
+      },
+      {
+        "type": "talk",
+        "to": "Executive Tower",
+        "situation": "Both engines are healthy.",
+        "ideal": "Affirmative, simulated, {cs}, both engines operating.",
+        "elements": [
+          {
+            "kind": "phrase",
+            "any": [
+              "affirmative",
+              "simulated"
+            ],
+            "label": "Yes, simulated",
+            "weight": "critical",
+            "why": "It cancels the emergency response."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "both engines",
+              "no emergency",
+              "operations normal",
+              "training"
+            ],
+            "label": "Both engines fine",
+            "weight": "nice"
+          },
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "Without it nobody can tell whose call this is."
+          }
+        ],
+        "hint": "Leave no doubt.",
+        "refs": [
+          {
+            "src": "PCG",
+            "para": "Affirmative",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-a.html"
+          }
+        ],
+        "allowShortCallsign": true,
+        "id": "s7"
+      },
+      {
+        "type": "hear",
+        "role": "tower",
+        "station": "Executive Tower",
+        "text": "{cs}, runway 9, cleared low approach. Traffic, a Gulfstream departing runway 9. After the low approach, turn left heading 040, maintain VFR at or below 1,500.",
+        "id": "s8"
+      },
+      {
+        "type": "talk",
+        "to": "Executive Tower",
+        "situation": "You are cleared, with a climb-out.",
+        "ideal": "Runway 9, cleared low approach, then left heading 040, at or below 1,500, {cs}.",
+        "elements": [
+          {
+            "kind": "runway",
+            "value": "9",
+            "label": "Runway 9",
+            "weight": "critical",
+            "why": "The runway is the one item always worth saying back."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "low approach",
+              "low pass"
+            ],
+            "label": "Low approach",
+            "weight": "critical",
+            "why": "You are not cleared to touch down, so say what you are cleared for."
+          },
+          {
+            "kind": "heading",
+            "value": 40,
+            "label": "Heading 040",
+            "weight": "critical",
+            "why": "Assigned headings are read back."
+          },
+          {
+            "kind": "altitude",
+            "value": 1500,
+            "label": "At or below 1,500",
+            "weight": "critical",
+            "why": "Height keeps you apart from traffic you cannot see."
+          },
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "Without it nobody can tell whose call this is."
+          }
+        ],
+        "hint": "Runway, clearance, turn, altitude.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-4-7",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+          },
+          {
+            "src": "7110.65",
+            "para": "4-8-12",
+            "title": "Low approach and touch-and-go",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap4_section_8.html"
+          }
+        ],
+        "allowShortCallsign": true,
+        "id": "s9"
+      },
+      {
+        "type": "decide",
+        "situation": "At 400 feet, still at zero thrust, the airspeed is falling toward blue line and the student is behind the airplane.",
+        "question": "What do you do?",
+        "options": [
+          {
+            "text": "Let the student sort it out for the lesson value.",
+            "correct": false,
+            "why": "Low, slow and asymmetric is not a place to learn."
+          },
+          {
+            "text": "Say \"my airplane\", bring both engines up and fly out.",
+            "correct": true,
+            "why": "The simulation ends the moment it stops being useful."
+          },
+          {
+            "text": "Tell Tower you have an emergency.",
+            "correct": false,
+            "why": "You have two good engines. Use them."
+          }
+        ],
+        "refs": [
+          {
+            "src": "AFH",
+            "para": "13",
+            "title": "Transition to multiengine airplanes",
+            "url": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/airplane_handbook/14_afh_ch13.pdf"
+          }
+        ],
+        "state": {
+          "lat": 26.197,
+          "lon": -80.195,
+          "altFt": 420,
+          "hdg": 85,
+          "ktas": 88,
+          "phase": "final"
+        },
+        "id": "s10"
+      }
+    ],
+    "debrief": [
+      {
+        "point": "A VFR practice approach carries no separation from anyone unless you are told otherwise, and no automatic missed approach.",
+        "ref": {
+          "src": "AIM",
+          "para": "4-3-22",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_3.html"
+        }
+      },
+      {
+        "point": "Say \"simulated\" on first contact and again if asked."
+      },
+      {
+        "point": "Some airports ban simulated engine-out work in the pattern. Check the remarks first."
+      }
+    ],
+    "refs": [
+      {
+        "src": "AIM",
+        "para": "4-3-22",
+        "title": "Practice instrument approaches",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_3.html"
+      },
+      {
+        "src": "7110.65",
+        "para": "4-8-11",
+        "title": "Practice approaches",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap4_section_8.html"
+      },
+      {
+        "src": "AIM",
+        "para": "4-4-7",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+      },
+      {
+        "src": "AIM",
+        "para": "4-3-12",
+        "title": "Low approach",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_3.html"
+      },
+      {
+        "src": "PCG",
+        "para": "Affirmative",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-a.html"
+      },
+      {
+        "src": "7110.65",
+        "para": "4-8-12",
+        "title": "Low approach and touch-and-go",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap4_section_8.html"
+      },
+      {
+        "src": "AFH",
+        "para": "13",
+        "title": "Transition to multiengine airplanes",
+        "url": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/airplane_handbook/14_afh_ch13.pdf"
+      }
+    ],
+    "traffic": [
+      {
+        "id": "t1",
+        "callsign": "Gulfstream 41QT",
+        "type": "Gulfstream G450",
+        "icon": "jet",
+        "role": "story",
+        "anchors": [
+          {
+            "step": "s8",
+            "lat": 26.19767,
+            "lon": -80.18017,
+            "altFt": 13,
+            "hdg": 91,
+            "ktas": 0,
+            "phase": "runway"
+          },
+          {
+            "step": "s10",
+            "lat": 26.20851,
+            "lon": -80.07019,
+            "altFt": 3000,
+            "hdg": 91,
+            "ktas": 180,
+            "phase": "climb"
+          }
+        ],
+        "then": "depart",
+        "runway": "9"
+      }
+    ]
+  },
+  {
+    "id": "com-multi-cfi-vmc-demo",
+    "title": "Decline an altitude that is too low for a Vmc demo",
+    "level": "commercial",
+    "category": "enroute",
+    "difficulty": 2,
+    "minutes": 5,
+    "summary": "Daytona offers you 2,500 feet. Your maneuver has a floor.",
+    "skills": [
+      "vmc",
+      "multiengine",
+      "unable",
+      "practice area"
+    ],
+    "aircraft": {
+      "callsign": "Duchess 6711D",
+      "short": "Duchess 11D",
+      "type": "Beechcraft Duchess",
+      "icon": "twin",
+      "customisable": true
+    },
+    "place": {
+      "airport": "KDED",
+      "name": "DeLand, practice area west",
+      "chart": "sectional",
+      "zoom": 10
+    },
+    "asOf": "2026-12",
+    "brief": "You have a multiengine applicant and plan stalls and a Vmc demonstration west of DeLand. The ground is near sea level. You recover from everything by 3,000 feet above the surface.",
+    "steps": [
+      {
+        "type": "talk",
+        "to": "Daytona Approach",
+        "situation": "You are 10 miles west of DeLand at 4,500 and want to work between 4,000 and 5,500 for 30 minutes.",
+        "ideal": "Daytona Approach, {CS}, 10 miles west of DeLand, 4,500, request multiengine maneuvers between 4,000 and 5,500, 30 minutes.",
+        "elements": [
+          {
+            "kind": "facility",
+            "value": "Daytona Approach",
+            "label": "Daytona Approach",
+            "weight": "standard"
+          },
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "Without it nobody can tell whose call this is."
+          },
+          {
+            "kind": "number",
+            "value": 10,
+            "label": "10 miles west",
+            "weight": "standard"
+          },
+          {
+            "kind": "altitude",
+            "value": 4500,
+            "label": "Present altitude",
+            "weight": "standard"
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "maneuvers",
+              "maneuvering",
+              "air work",
+              "airwork",
+              "stalls"
+            ],
+            "label": "Maneuvers",
+            "weight": "critical",
+            "why": "Turns and climbs look odd on radar unless you explain them."
+          },
+          {
+            "kind": "altitude",
+            "value": 4000,
+            "label": "Bottom of the block",
+            "weight": "critical",
+            "why": "Height keeps you apart from traffic you cannot see."
+          },
+          {
+            "kind": "altitude",
+            "value": 5500,
+            "label": "Top of the block",
+            "weight": "critical",
+            "why": "Height keeps you apart from traffic you cannot see."
+          },
+          {
+            "kind": "number",
+            "value": 30,
+            "label": "30 minutes",
+            "weight": "nice"
+          }
+        ],
+        "hint": "Where, what, floor, ceiling, how long.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-2-3",
+            "title": "Contact procedures",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+          }
+        ],
+        "state": {
+          "lat": 29.07,
+          "lon": -81.47,
+          "altFt": 4500,
+          "hdg": 270,
+          "ktas": 130,
+          "phase": "cruise"
+        },
+        "freq": "125.35",
+        "id": "s1"
+      },
+      {
+        "type": "hear",
+        "role": "approach",
+        "station": "Daytona Approach",
+        "text": "{CS}, Daytona Approach, squawk 4615. Can you do that at or below 2,500? I have arrivals to Sanford above you.",
+        "id": "s2"
+      },
+      {
+        "type": "decide",
+        "situation": "The Vmc demonstration needs room to recover.",
+        "question": "What is the right floor?",
+        "options": [
+          {
+            "text": "2,500 is fine in an airplane that behaves well.",
+            "correct": false,
+            "why": "The handbook puts the demonstration no lower than 3,000 feet above the ground."
+          },
+          {
+            "text": "Not below 3,000 feet above the ground, so 2,500 will not do.",
+            "correct": true,
+            "why": "Loss of directional control close to the ground is what the margin is for."
+          },
+          {
+            "text": "1,500 feet above the ground, as for other aerobatic work.",
+            "correct": false,
+            "why": "That is a different rule for a different purpose."
+          }
+        ],
+        "refs": [
+          {
+            "src": "AFH",
+            "para": "13",
+            "title": "Vmc demonstration",
+            "url": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/airplane_handbook/14_afh_ch13.pdf"
+          }
+        ],
+        "id": "s3"
+      },
+      {
+        "type": "talk",
+        "to": "Daytona Approach",
+        "situation": "You need to keep above 4,000. You could go further west if that helps.",
+        "ideal": "Unable 2,500, {cs}, need 4,000 or above, can move further west. Squawk 4615.",
+        "elements": [
+          {
+            "kind": "phrase",
+            "any": [
+              "unable",
+              "negative",
+              "cannot"
+            ],
+            "label": "Unable",
+            "weight": "critical",
+            "why": "Say it first and nobody will assume you complied."
+          },
+          {
+            "kind": "altitude",
+            "value": 4000,
+            "label": "What you need",
+            "weight": "critical",
+            "why": "A refusal is only useful with a number attached."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "west",
+              "move",
+              "another area"
+            ],
+            "label": "An alternative",
+            "weight": "standard"
+          },
+          {
+            "kind": "squawk",
+            "value": "4615",
+            "label": "Squawk 4615",
+            "weight": "critical",
+            "why": "ATC identifies you by this code."
+          },
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "Without it nobody can tell whose call this is."
+          }
+        ],
+        "hint": "No, then what you need, then what you can offer.",
+        "refs": [
+          {
+            "src": "PCG",
+            "para": "Unable",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-u.html"
+          },
+          {
+            "src": "AFH",
+            "para": "13",
+            "url": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/airplane_handbook/14_afh_ch13.pdf"
+          }
+        ],
+        "allowShortCallsign": true,
+        "id": "s4"
+      },
+      {
+        "type": "hear",
+        "role": "approach",
+        "station": "Daytona Approach",
+        "text": "{cs}, roger. Proceed 5 miles further west, then maneuvering approved, VFR between 4,000 and 5,500.",
+        "id": "s5"
+      },
+      {
+        "type": "talk",
+        "to": "Daytona Approach",
+        "situation": "That works.",
+        "ideal": "5 miles west, then VFR between 4,000 and 5,500, {cs}.",
+        "elements": [
+          {
+            "kind": "number",
+            "value": 5,
+            "label": "5 miles west",
+            "weight": "standard"
+          },
+          {
+            "kind": "altitude",
+            "value": 4000,
+            "label": "Bottom of the block",
+            "weight": "critical",
+            "why": "Height keeps you apart from traffic you cannot see."
+          },
+          {
+            "kind": "altitude",
+            "value": 5500,
+            "label": "Top of the block",
+            "weight": "critical",
+            "why": "Height keeps you apart from traffic you cannot see."
+          },
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "Without it nobody can tell whose call this is."
+          }
+        ],
+        "hint": "Place, floor, ceiling.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-4-7",
+            "title": "Pilot responsibility upon clearance issuance",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+          }
+        ],
+        "allowShortCallsign": true,
+        "id": "s6"
+      }
+    ],
+    "debrief": [
+      {
+        "point": "Vmc demonstrations: at least 3,000 feet above the ground, higher if the flight manual says so.",
+        "ref": {
+          "src": "AFH",
+          "para": "13",
+          "url": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/airplane_handbook/14_afh_ch13.pdf"
+        }
+      },
+      {
+        "point": "A controller offering a different altitude is solving their problem. Tell them yours."
+      }
+    ],
+    "refs": [
+      {
+        "src": "AIM",
+        "para": "4-2-3",
+        "title": "Contact procedures",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+      },
+      {
+        "src": "AFH",
+        "para": "13",
+        "title": "Vmc demonstration",
+        "url": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/airplane_handbook/14_afh_ch13.pdf"
+      },
+      {
+        "src": "PCG",
+        "para": "Unable",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-u.html"
+      },
+      {
+        "src": "AIM",
+        "para": "4-4-7",
+        "title": "Pilot responsibility upon clearance issuance",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+      }
+    ]
+  },
+  {
+    "id": "com-multi-cfi-engine-failure",
+    "title": "Engine failure in a twin, for real",
+    "level": "commercial",
+    "category": "abnormal",
+    "difficulty": 3,
+    "minutes": 8,
+    "summary": "Right engine feathered over east Tennessee. Say it early, ask for the long runway, and land once.",
+    "skills": [
+      "engine failure",
+      "multiengine",
+      "pan-pan",
+      "urgency",
+      "emergency",
+      "single-engine approach"
+    ],
+    "aircraft": {
+      "callsign": "Baron 5842K",
+      "short": "Baron 42K",
+      "type": "Beechcraft Baron 58",
+      "icon": "twin",
+      "customisable": true
+    },
+    "place": {
+      "airport": "KTYS",
+      "name": "McGhee Tyson",
+      "chart": "ifr-low",
+      "zoom": 9
+    },
+    "route": [
+      {
+        "lat": 35.76,
+        "lon": -84.45
+      },
+      {
+        "lat": 35.745,
+        "lon": -84.075
+      },
+      {
+        "lat": 35.803,
+        "lon": -84.006
+      }
+    ],
+    "asOf": "2026-12",
+    "brief": "You are IFR at 9,000 in a Baron with one passenger. The right engine lost oil pressure, ran rough and is now shut down and feathered. The weather is good.",
+    "steps": [
+      {
+        "type": "decide",
+        "situation": "The airplane is flying. It will hold about 6,000 feet on one engine.",
+        "question": "What do you tell ATC?",
+        "options": [
+          {
+            "text": "Nothing yet. Two engines is a luxury.",
+            "correct": false,
+            "why": "You have lost performance and safety equipment in controlled airspace. ATC needs to know now."
+          },
+          {
+            "text": "Declare: Pan-Pan, or Mayday if you are in any doubt.",
+            "correct": true,
+            "why": "Urgency at least. You are allowed to pick the stronger word."
+          },
+          {
+            "text": "Ask for lower and say you will explain later.",
+            "correct": false,
+            "why": "You would lose the help you could have for free."
+          }
+        ],
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "6-3-1",
+            "title": "Distress and urgency communications",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap6_section_3.html"
+          }
+        ],
+        "state": {
+          "lat": 35.76,
+          "lon": -84.51,
+          "altFt": 9000,
+          "hdg": 70,
+          "ktas": 140,
+          "phase": "cruise"
+        },
+        "id": "s1"
+      },
+      {
+        "type": "talk",
+        "to": "Knoxville Approach",
+        "situation": "You are 25 miles west of McGhee Tyson at 9,000, drifting down slowly. You want to land there.",
+        "ideal": "Pan-Pan, Pan-Pan, Pan-Pan, Knoxville Approach, {CS}, right engine failed and feathered, 25 miles west, 9,000, request vectors direct McGhee Tyson, descending.",
+        "elements": [
+          {
+            "kind": "phrase",
+            "any": [
+              "pan pan",
+              "pan-pan",
+              "mayday",
+              "declaring an emergency",
+              "declaring emergency",
+              "declare emergency",
+              "this is an emergency",
+              "we are an emergency",
+              "need to declare"
+            ],
+            "label": "Pan-Pan or Mayday",
+            "weight": "critical",
+            "why": "It clears the air and sets your priority in one second."
+          },
+          {
+            "kind": "facility",
+            "value": "Knoxville Approach",
+            "label": "Knoxville Approach",
+            "weight": "standard"
+          },
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "Without it nobody can tell whose call this is."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "engine failed",
+              "engine failure",
+              "lost an engine",
+              "engine is out",
+              "engine out",
+              "engine shut down",
+              "failed and feathered",
+              "lost our engine",
+              "lost my engine",
+              "engine stopped",
+              "engine died",
+              "no engine",
+              "loss of power",
+              "dead engine",
+              "lost the right engine",
+              "engine quit",
+              "one engine out",
+              "single engine"
+            ],
+            "label": "What is wrong",
+            "weight": "critical",
+            "why": "One plain phrase lets the controller plan for you."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "mcghee tyson",
+              "knoxville",
+              "nearest",
+              "vectors",
+              "direct"
+            ],
+            "label": "What you want",
+            "weight": "critical",
+            "why": "Help arrives faster when you name it."
+          },
+          {
+            "kind": "number",
+            "value": 25,
+            "label": "Position",
+            "weight": "standard"
+          },
+          {
+            "kind": "altitude",
+            "value": 9000,
+            "label": "Altitude",
+            "weight": "standard"
+          }
+        ],
+        "hint": "Signal three times, who, what is wrong, what you want, where you are.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "6-3-2",
+            "title": "Obtaining emergency assistance",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap6_section_3.html"
+          }
+        ],
+        "freq": "123.9",
+        "alternates": [
+          "Mayday, Mayday, Mayday, Knoxville Approach, {CS}, right engine failure, request direct McGhee Tyson, 25 miles west, 9,000."
+        ],
+        "id": "s2"
+      },
+      {
+        "type": "hear",
+        "role": "approach",
+        "station": "Knoxville Approach",
+        "text": "{CS}, Knoxville Approach, roger, cleared direct McGhee Tyson, descend at pilot's discretion, maintain 5,000. Say fuel remaining and people on board.",
+        "id": "s3"
+      },
+      {
+        "type": "talk",
+        "to": "Knoxville Approach",
+        "situation": "Two aboard. The good engine has 2 hours of fuel.",
+        "ideal": "Direct McGhee Tyson, pilot's discretion to 5,000, 2 people on board, 2 hours fuel, {cs}.",
+        "elements": [
+          {
+            "kind": "phrase",
+            "any": [
+              "direct"
+            ],
+            "label": "Direct",
+            "weight": "standard"
+          },
+          {
+            "kind": "altitude",
+            "value": 5000,
+            "label": "5,000 feet",
+            "weight": "critical",
+            "why": "Height keeps you apart from traffic you cannot see."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "two people",
+              "people on board",
+              "souls",
+              "two on board"
+            ],
+            "label": "People on board",
+            "weight": "critical",
+            "why": "The rescue crew needs the count."
+          },
+          {
+            "kind": "number",
+            "value": 2,
+            "label": "2 hours of fuel",
+            "weight": "standard"
+          },
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "Without it nobody can tell whose call this is."
+          }
+        ],
+        "hint": "Clearance first, then the two answers.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "6-3-2",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap6_section_3.html"
+          },
+          {
+            "src": "7110.65",
+            "para": "10-2-1",
+            "title": "Emergency assistance: information requirements",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap10_section_2.html"
+          }
+        ],
+        "state": {
+          "lat": 35.77,
+          "lon": -84.35,
+          "altFt": 7500,
+          "hdg": 75,
+          "ktas": 140,
+          "phase": "descent"
+        },
+        "allowShortCallsign": true,
+        "id": "s4"
+      },
+      {
+        "type": "hear",
+        "role": "approach",
+        "station": "Knoxville Approach",
+        "text": "{cs}, landing runway 5R in use, 9,000 feet. Runway 5L also available, 10,000 feet. Which would you like?",
+        "id": "s5"
+      },
+      {
+        "type": "talk",
+        "to": "Knoxville Approach",
+        "situation": "You want the long one, a straight-in, and trucks standing by. You do not plan to go around.",
+        "ideal": "Request runway 5L, straight-in, equipment standing by, unable to go around, {cs}.",
+        "elements": [
+          {
+            "kind": "runway",
+            "value": "5L",
+            "label": "Runway 5L",
+            "weight": "critical",
+            "why": "You are the emergency. Pick the runway you want."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "straight in",
+              "straight-in",
+              "straight in approach"
+            ],
+            "label": "Straight-in",
+            "weight": "standard"
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "equipment",
+              "fire trucks",
+              "crash rescue",
+              "trucks",
+              "crash trucks",
+              "fire and rescue",
+              "arff",
+              "emergency vehicles"
+            ],
+            "label": "Equipment",
+            "weight": "standard"
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "unable to go around",
+              "cannot go around",
+              "no go around",
+              "unable go around",
+              "committed to land",
+              "do not plan to go around"
+            ],
+            "label": "No go-around",
+            "weight": "critical",
+            "why": "A go-around on one engine may not work, so Tower must protect the runway."
+          },
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "Without it nobody can tell whose call this is."
+          }
+        ],
+        "hint": "Runway, how, who should be waiting, and what you cannot do.",
+        "refs": [
+          {
+            "src": "AFH",
+            "para": "13",
+            "title": "Engine inoperative approach and landing",
+            "url": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/airplane_handbook/14_afh_ch13.pdf"
+          },
+          {
+            "src": "14CFR",
+            "para": "91.123",
+            "url": "https://www.ecfr.gov/current/title-14/section-91.123"
+          }
+        ],
+        "allowShortCallsign": true,
+        "id": "s6"
+      },
+      {
+        "type": "hear",
+        "role": "approach",
+        "station": "Knoxville Approach",
+        "text": "{cs}, turn left heading 040, descend and maintain 3,000, expect visual approach runway 5L, report airport in sight.",
+        "state": {
+          "lat": 35.74,
+          "lon": -84.13,
+          "altFt": 5000,
+          "hdg": 75,
+          "ktas": 130,
+          "phase": "descent"
+        },
+        "id": "s7"
+      },
+      {
+        "type": "talk",
+        "to": "Knoxville Approach",
+        "situation": "The airport is off the nose, 9 miles.",
+        "ideal": "Left heading 040, descend and maintain 3,000, airport in sight, {cs}.",
+        "elements": [
+          {
+            "kind": "heading",
+            "value": 40,
+            "label": "Heading 040",
+            "weight": "critical",
+            "why": "Assigned headings are read back."
+          },
+          {
+            "kind": "altitude",
+            "value": 3000,
+            "label": "3,000 feet",
+            "weight": "critical",
+            "why": "Height keeps you apart from traffic you cannot see."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "airport in sight",
+              "field in sight",
+              "runway in sight",
+              "have the airport",
+              "have the field",
+              "have the runway",
+              "mcghee tyson in sight",
+              "airport is in sight",
+              "see the airport"
+            ],
+            "label": "Airport in sight",
+            "weight": "critical",
+            "why": "You cannot get a visual approach without it."
+          },
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "Without it nobody can tell whose call this is."
+          }
+        ],
+        "hint": "Turn, altitude, and yes you see it.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-4-7",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+          }
+        ],
+        "allowShortCallsign": true,
+        "id": "s8"
+      },
+      {
+        "type": "hear",
+        "role": "approach",
+        "station": "Knoxville Approach",
+        "text": "{cs}, cleared visual approach runway 5L. Contact McGhee Tyson Tower 121.2.",
+        "id": "s9"
+      },
+      {
+        "type": "talk",
+        "to": "McGhee Tyson Tower",
+        "situation": "You are on a 6 mile final for the visual to runway 5L.",
+        "ideal": "McGhee Tyson Tower, {CS}, visual approach runway 5L, 6 mile final, single engine.",
+        "elements": [
+          {
+            "kind": "phrase",
+            "any": [
+              "tower"
+            ],
+            "label": "Tower",
+            "weight": "standard"
+          },
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "Without it nobody can tell whose call this is."
+          },
+          {
+            "kind": "runway",
+            "value": "5L",
+            "label": "Runway 5L",
+            "weight": "critical",
+            "why": "The runway is the one item always worth saying back."
+          },
+          {
+            "kind": "number",
+            "value": 6,
+            "label": "6 mile final",
+            "weight": "nice"
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "single engine",
+              "one engine",
+              "engine out",
+              "emergency"
+            ],
+            "label": "Single engine",
+            "weight": "critical",
+            "why": "The tower probably knows. Say it anyway."
+          }
+        ],
+        "hint": "Who, runway, where, and the thing that makes you different.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-2-3",
+            "title": "Contact procedures",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+          }
+        ],
+        "state": {
+          "lat": 35.745,
+          "lon": -84.075,
+          "altFt": 2700,
+          "hdg": 45,
+          "ktas": 115,
+          "phase": "final"
+        },
+        "freq": "121.2",
+        "id": "s10"
+      },
+      {
+        "type": "hear",
+        "role": "tower",
+        "station": "McGhee Tyson Tower",
+        "text": "{CS}, McGhee Tyson Tower, runway 5L, cleared to land. Wind 060 at 7. Equipment is standing by, traffic is clear.",
+        "id": "s11"
+      },
+      {
+        "type": "talk",
+        "to": "McGhee Tyson Tower",
+        "situation": "Cleared to land. Gear stays up until landing is assured.",
+        "ideal": "Runway 5L, cleared to land, {CS}.",
+        "elements": [
+          {
+            "kind": "runway",
+            "value": "5L",
+            "label": "Runway 5L",
+            "weight": "critical",
+            "why": "The runway is the one item always worth saying back."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "cleared to land",
+              "clear to land",
+              "cleared land"
+            ],
+            "label": "Cleared to land",
+            "weight": "critical",
+            "why": "It proves the runway is yours."
+          },
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "Without it nobody can tell whose call this is."
+          }
+        ],
+        "hint": "Three items, then fly.",
+        "refs": [
+          {
+            "src": "7110.65",
+            "para": "3-10-5",
+            "title": "Landing clearance",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap3_section_10.html"
+          }
+        ],
+        "alternates": [
+          "Cleared to land runway 5L, {CS}."
+        ],
+        "allowShortCallsign": true,
+        "id": "s12"
+      }
+    ],
+    "debrief": [
+      {
+        "point": "Mayday or Pan-Pan three times, then as many of the listed items as you have time for.",
+        "ref": {
+          "src": "AIM",
+          "para": "6-3-2",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap6_section_3.html"
+        }
+      },
+      {
+        "point": "ATC may ask for a written report after giving you priority. That is all it costs.",
+        "ref": {
+          "src": "14CFR",
+          "para": "91.123",
+          "url": "https://www.ecfr.gov/current/title-14/section-91.123"
+        }
+      },
+      {
+        "point": "Fly blue line. Do not let the radio set the pace.",
+        "ref": {
+          "src": "AFH",
+          "para": "13",
+          "url": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/airplane_handbook/14_afh_ch13.pdf"
+        }
+      }
+    ],
+    "refs": [
+      {
+        "src": "AIM",
+        "para": "6-3-1",
+        "title": "Distress and urgency communications",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap6_section_3.html"
+      },
+      {
+        "src": "AIM",
+        "para": "6-3-2",
+        "title": "Obtaining emergency assistance",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap6_section_3.html"
+      },
+      {
+        "src": "7110.65",
+        "para": "10-2-1",
+        "title": "Emergency assistance: information requirements",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap10_section_2.html"
+      },
+      {
+        "src": "AFH",
+        "para": "13",
+        "title": "Engine inoperative approach and landing",
+        "url": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/airplane_handbook/14_afh_ch13.pdf"
+      },
+      {
+        "src": "14CFR",
+        "para": "91.123",
+        "url": "https://www.ecfr.gov/current/title-14/section-91.123"
+      },
+      {
+        "src": "AIM",
+        "para": "4-4-7",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+      },
+      {
+        "src": "AIM",
+        "para": "4-2-3",
+        "title": "Contact procedures",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+      },
+      {
+        "src": "7110.65",
+        "para": "3-10-5",
+        "title": "Landing clearance",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap3_section_10.html"
+      }
+    ]
+  },
+  {
+    "id": "com-multi-cfi-bad-readback",
+    "title": "Catch your student's wrong readback",
+    "level": "commercial",
+    "category": "radio-basics",
+    "difficulty": 2,
+    "minutes": 5,
+    "summary": "Your student flips an altitude restriction. The controller misses it. You should not.",
+    "skills": [
+      "readback error",
+      "instructor",
+      "cfi",
+      "altitude restriction"
+    ],
+    "aircraft": {
+      "callsign": "Skyhawk 738VT",
+      "short": "Skyhawk 8VT",
+      "type": "Cessna 172S",
+      "icon": "single",
+      "customisable": true
+    },
+    "place": {
+      "airport": "KTYS",
+      "name": "McGhee Tyson",
+      "chart": "sectional",
+      "zoom": 10
+    },
+    "asOf": "2026-12",
+    "brief": "You are instructing in the right seat. The student has the radio, and you want to interrupt as little as possible.",
+    "steps": [
+      {
+        "type": "hear",
+        "role": "approach",
+        "station": "Knoxville Approach",
+        "text": "{CS}, traffic, 1 o'clock, 4 miles, westbound, a Dash 8 at 3,500. Maintain VFR at or below 3,000.",
+        "state": {
+          "lat": 35.95,
+          "lon": -84.15,
+          "altFt": 2900,
+          "hdg": 130,
+          "ktas": 110,
+          "phase": "cruise"
+        },
+        "freq": "123.9",
+        "id": "s1"
+      },
+      {
+        "type": "hear",
+        "role": "pilot",
+        "station": "Your student",
+        "text": "Maintain VFR at or above 3,000, looking for traffic, {cs}.",
+        "trap": "The student read back \"at or above\" instead of \"at or below\".",
+        "id": "s2"
+      },
+      {
+        "type": "decide",
+        "situation": "The frequency goes quiet. The controller did not catch it.",
+        "question": "What is wrong?",
+        "options": [
+          {
+            "text": "Nothing. 3,000 was right.",
+            "correct": false,
+            "why": "The number was right. The direction was not."
+          },
+          {
+            "text": "\"At or above\" should have been \"at or below\".",
+            "correct": true,
+            "why": "A climb would put you at the Dash 8's altitude."
+          },
+          {
+            "text": "He should have said traffic in sight.",
+            "correct": false,
+            "why": "He was honest. He does not see it."
+          }
+        ],
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-4-7",
+            "title": "Pilot responsibility upon clearance issuance",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+          }
+        ],
+        "id": "s3"
+      },
+      {
+        "type": "talk",
+        "to": "Knoxville Approach",
+        "situation": "The student is already reaching for the trim to climb. Stop that, then fix the radio.",
+        "ideal": "Knoxville Approach, correction, {cs}, maintain VFR at or below 3,000.",
+        "elements": [
+          {
+            "kind": "phrase",
+            "any": [
+              "correction",
+              "correcting",
+              "negative",
+              "verify"
+            ],
+            "label": "Correction",
+            "weight": "critical",
+            "why": "It tells everyone that the last readback was wrong."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "at or below",
+              "below"
+            ],
+            "label": "At or below",
+            "weight": "critical",
+            "why": "The direction of the limit is as important as the number."
+          },
+          {
+            "kind": "altitude",
+            "value": 3000,
+            "label": "3,000 feet",
+            "weight": "critical",
+            "why": "Height keeps you apart from traffic you cannot see."
+          },
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "Without it nobody can tell whose call this is."
+          }
+        ],
+        "hint": "One word flags the error. Then give the right version.",
+        "refs": [
+          {
+            "src": "PCG",
+            "para": "Correction",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-c.html"
+          },
+          {
+            "src": "14CFR",
+            "para": "91.123",
+            "url": "https://www.ecfr.gov/current/title-14/section-91.123"
+          }
+        ],
+        "alternates": [
+          "Correction, {CS}, at or below 3,000."
+        ],
+        "allowShortCallsign": true,
+        "id": "s4"
+      },
+      {
+        "type": "hear",
+        "role": "approach",
+        "station": "Knoxville Approach",
+        "text": "{cs}, readback correct, thank you. Traffic no longer a factor. Resume appropriate VFR altitudes, contact Approach 118.0.",
+        "id": "s5"
+      },
+      {
+        "type": "decide",
+        "situation": "The student looks embarrassed and looks at you.",
+        "question": "What is the best use of the next minute?",
+        "options": [
+          {
+            "text": "Take over the radio for the rest of the flight.",
+            "correct": false,
+            "why": "He will learn that mistakes end the lesson."
+          },
+          {
+            "text": "Let him make the next call, and talk about the slip when it is quiet.",
+            "correct": true,
+            "why": "A clean call straight afterwards is worth more than a lecture."
+          },
+          {
+            "text": "Tell the controller the pilot is a student and it was his fault.",
+            "correct": false,
+            "why": "It fills the frequency and helps nobody."
+          }
+        ],
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-2-1",
+            "title": "Radio communications: general",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+          }
+        ],
+        "id": "s6"
+      },
+      {
+        "type": "talk",
+        "to": "Knoxville Approach",
+        "situation": "You are demonstrating this one so the student can copy the rhythm.",
+        "ideal": "118.0, {cs}.",
+        "elements": [
+          {
+            "kind": "frequency",
+            "value": "118.0",
+            "label": "Frequency 118.0",
+            "weight": "critical",
+            "why": "A misheard frequency means a lost aircraft."
+          },
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "Without it nobody can tell whose call this is."
+          }
+        ],
+        "hint": "Two items.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-2-3",
+            "title": "Contact procedures",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+          }
+        ],
+        "alternates": [
+          "Over to 118.0, {CS}."
+        ],
+        "allowShortCallsign": true,
+        "id": "s7"
+      }
+    ],
+    "debrief": [
+      {
+        "point": "You are pilot in command. Student radio work does not change who must comply.",
+        "ref": {
+          "src": "14CFR",
+          "para": "91.123",
+          "url": "https://www.ecfr.gov/current/title-14/section-91.123"
+        }
+      },
+      {
+        "point": "Listen to the student's readback the way a controller should: number, direction, callsign."
+      },
+      {
+        "point": "A controller missing a bad readback does not make it right."
+      }
+    ],
+    "refs": [
+      {
+        "src": "AIM",
+        "para": "4-4-7",
+        "title": "Pilot responsibility upon clearance issuance",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+      },
+      {
+        "src": "PCG",
+        "para": "Correction",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-c.html"
+      },
+      {
+        "src": "14CFR",
+        "para": "91.123",
+        "url": "https://www.ecfr.gov/current/title-14/section-91.123"
+      },
+      {
+        "src": "AIM",
+        "para": "4-2-1",
+        "title": "Radio communications: general",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+      },
+      {
+        "src": "AIM",
+        "para": "4-2-3",
+        "title": "Contact procedures",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+      }
+    ],
+    "traffic": [
+      {
+        "id": "t1",
+        "callsign": "Dash 8",
+        "type": "Dash 8",
+        "icon": "twin",
+        "role": "story",
+        "anchors": [
+          {
+            "step": "s1",
+            "lat": 35.89013,
+            "lon": -84.11391,
+            "altFt": 3500,
+            "hdg": 270,
+            "ktas": 230,
+            "phase": "cruise"
+          },
+          {
+            "step": "s5",
+            "lat": 35.92131,
+            "lon": -84.20052,
+            "altFt": 3500,
+            "hdg": 270,
+            "ktas": 230,
+            "phase": "cruise"
+          }
+        ],
+        "then": "enroute"
+      }
+    ]
+  },
+  {
+    "id": "com-multi-cfi-first-solo",
+    "title": "Send a student on a first solo",
+    "level": "commercial",
+    "category": "pattern",
+    "difficulty": 2,
+    "minutes": 6,
+    "summary": "Set it up with Ground and Tower, get out, and stay useful without taking over the frequency.",
+    "skills": [
+      "student pilot",
+      "first solo",
+      "cfi",
+      "pattern"
+    ],
+    "aircraft": {
+      "callsign": "Skyhawk 52JP",
+      "short": "Skyhawk 2JP",
+      "type": "Cessna 172N",
+      "icon": "single",
+      "customisable": true
+    },
+    "place": {
+      "airport": "KRHV",
+      "name": "Reid-Hillview",
+      "chart": "sectional",
+      "zoom": 12
+    },
+    "asOf": "2026-12",
+    "brief": "The student has just flown three good landings at Reid-Hillview. You will get out near the flight school and let them fly three full-stop landings on runway 31L.",
+    "steps": [
+      {
+        "type": "talk",
+        "to": "Reid-Hillview Ground",
+        "situation": "You are clear of the runway. You want to taxi in, drop yourself off, and then have the student taxi back out alone.",
+        "ideal": "Reid-Hillview Ground, {CS}, request taxi to the flight school to drop off the instructor, then student pilot, first solo.",
+        "elements": [
+          {
+            "kind": "facility",
+            "value": "Reid-Hillview Ground",
+            "label": "Reid-Hillview Ground",
+            "weight": "standard"
+          },
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "Without it nobody can tell whose call this is."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "drop off",
+              "dropping off",
+              "instructor",
+              "deplane"
+            ],
+            "label": "Drop off the instructor",
+            "weight": "critical",
+            "why": "It explains why you are stopping halfway."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "student pilot",
+              "student",
+              "student solo"
+            ],
+            "label": "Student pilot",
+            "weight": "critical",
+            "why": "The AIM encourages it, and controllers then slow down and simplify."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "first solo",
+              "solo"
+            ],
+            "label": "First solo",
+            "weight": "standard"
+          }
+        ],
+        "hint": "What you want now, then what happens next.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-2-4",
+            "title": "Aircraft call signs",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+          }
+        ],
+        "state": {
+          "lat": 37.3325,
+          "lon": -121.8205,
+          "altFt": 135,
+          "hdg": 130,
+          "ktas": 0,
+          "phase": "taxi"
+        },
+        "freq": "121.65",
+        "id": "s1"
+      },
+      {
+        "type": "hear",
+        "role": "ground",
+        "station": "Reid-Hillview Ground",
+        "text": "{CS}, Reid-Hillview Ground, taxi to the flight school. Have the student call when ready, I will let Tower know.",
+        "id": "s2"
+      },
+      {
+        "type": "talk",
+        "to": "Reid-Hillview Ground",
+        "situation": "Agree and pass on the plan: three full stops with taxi back.",
+        "ideal": "Taxi to the flight school, student will call, planning three full-stop taxi-backs, {cs}.",
+        "elements": [
+          {
+            "kind": "phrase",
+            "any": [
+              "flight school",
+              "taxi"
+            ],
+            "label": "Taxi to the school",
+            "weight": "standard"
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "student will call",
+              "will call",
+              "call when ready"
+            ],
+            "label": "Student will call",
+            "weight": "standard"
+          },
+          {
+            "kind": "number",
+            "value": 3,
+            "label": "Three landings",
+            "weight": "standard"
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "full stop",
+              "full-stop",
+              "taxi back"
+            ],
+            "label": "Full stop",
+            "weight": "standard"
+          },
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "Without it nobody can tell whose call this is."
+          }
+        ],
+        "hint": "Read back, then the plan.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-3-18",
+            "title": "Taxiing",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_3.html"
+          }
+        ],
+        "allowShortCallsign": true,
+        "id": "s3"
+      },
+      {
+        "type": "decide",
+        "situation": "You are standing on the ramp with a handheld radio tuned to Tower. The student is on downwind and sounds nervous.",
+        "question": "How do you use the radio?",
+        "options": [
+          {
+            "text": "Coach the student through the first landing on Tower frequency.",
+            "correct": false,
+            "why": "It blocks a control frequency and teaches the student to wait for your voice."
+          },
+          {
+            "text": "Listen only.",
+            "correct": true,
+            "why": "If something needs saying, phone the tower."
+          },
+          {
+            "text": "Tell Tower you are taking over the communication.",
+            "correct": false,
+            "why": "You are not in the airplane."
+          }
+        ],
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-2-1",
+            "title": "Radio communications: general",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+          }
+        ],
+        "state": {
+          "lat": 37.325,
+          "lon": -121.832,
+          "altFt": 1100,
+          "hdg": 130,
+          "ktas": 90,
+          "phase": "pattern"
+        },
+        "freq": "126.1",
+        "id": "s4"
+      },
+      {
+        "type": "hear",
+        "role": "tower",
+        "station": "Reid-Hillview Tower",
+        "text": "{cs}, wind now 250 at 11 gust 17, runway 31L, cleared to land.",
+        "id": "s5"
+      },
+      {
+        "type": "decide",
+        "situation": "The student's solo endorsement limits the crosswind to 7 knots. This is more than that.",
+        "question": "What do you do?",
+        "options": [
+          {
+            "text": "Nothing. The student must learn to decide.",
+            "correct": false,
+            "why": "You set the limit, so you act when it is reached."
+          },
+          {
+            "text": "Phone the tower and have them pass on a plan.",
+            "correct": true,
+            "why": "The student keeps one voice in their ear, and it is the controller's."
+          },
+          {
+            "text": "Run to the runway and wave.",
+            "correct": false,
+            "why": "You would be a runway incursion."
+          }
+        ],
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-2-1",
+            "title": "Radio communications: general",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+          }
+        ],
+        "id": "s6"
+      },
+      {
+        "type": "talk",
+        "to": "Reid-Hillview Tower",
+        "situation": "On the phone to the tower cab. You want the student to land and stop for the day, with no more circuits, and to go around if it feels wrong.",
+        "ideal": "Reid-Hillview Tower, this is the instructor for {CS}. The wind is above the student's limit. Request this one be a full stop, and go around if needed.",
+        "elements": [
+          {
+            "kind": "phrase",
+            "any": [
+              "instructor",
+              "cfi",
+              "flight instructor"
+            ],
+            "label": "Who you are",
+            "weight": "critical",
+            "why": "The tower must know who is asking."
+          },
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "Without it nobody can tell whose call this is."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "wind",
+              "crosswind"
+            ],
+            "label": "Why",
+            "weight": "critical",
+            "why": "The controller can help better knowing the reason."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "full stop",
+              "last landing",
+              "stop after this",
+              "terminate"
+            ],
+            "label": "Full stop",
+            "weight": "critical",
+            "why": "It tells Tower how the landing ends."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "go around"
+            ],
+            "label": "Go around allowed",
+            "weight": "nice"
+          }
+        ],
+        "hint": "Who you are, which airplane, the problem, the plan.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-2-1",
+            "title": "Radio communications: general",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+          }
+        ],
+        "tip": "On the phone, plain English and good manners are fine.",
+        "id": "s7"
+      },
+      {
+        "type": "hear",
+        "role": "tower",
+        "station": "Reid-Hillview Tower",
+        "text": "{cs}, your instructor would like this one to be a full stop. Go around at any time if you are not happy. Runway 31L, cleared to land.",
+        "id": "s8"
+      },
+      {
+        "type": "hear",
+        "role": "pilot",
+        "station": "Your student",
+        "text": "Full stop, runway 31L, cleared to land, {cs}, student pilot.",
+        "id": "s9"
+      }
+    ],
+    "debrief": [
+      {
+        "point": "Student pilots should say so on initial contact with each facility.",
+        "ref": {
+          "src": "AIM",
+          "para": "4-2-4",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+        }
+      },
+      {
+        "point": "Give the tower your phone number before you get out."
+      },
+      {
+        "point": "Your voice on the frequency makes a solo less solo."
+      }
+    ],
+    "refs": [
+      {
+        "src": "AIM",
+        "para": "4-2-4",
+        "title": "Aircraft call signs",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+      },
+      {
+        "src": "AIM",
+        "para": "4-3-18",
+        "title": "Taxiing",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_3.html"
+      },
+      {
+        "src": "AIM",
+        "para": "4-2-1",
+        "title": "Radio communications: general",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+      }
+    ]
+  },
+  {
+    "id": "com-multi-cfi-dme-arc",
+    "title": "Practice a DME arc under VFR",
+    "level": "commercial",
+    "category": "enroute",
+    "difficulty": 2,
+    "minutes": 5,
+    "summary": "An arc cuts across everyone's path north of Ormond Beach. Describe it so a controller can picture it.",
+    "skills": [
+      "dme arc",
+      "vor",
+      "practice",
+      "radial",
+      "ifr training"
+    ],
+    "aircraft": {
+      "callsign": "Skylane 903TA",
+      "short": "Skylane 3TA",
+      "type": "Cessna 182T",
+      "icon": "single",
+      "customisable": true
+    },
+    "place": {
+      "airport": "KOMN",
+      "name": "Ormond Beach",
+      "chart": "ifr-low",
+      "zoom": 10
+    },
+    "asOf": "2026-12",
+    "brief": "Your instrument student needs DME arcs. You will use the Ormond Beach VORTAC, VFR, on Daytona Approach.",
+    "steps": [
+      {
+        "type": "talk",
+        "to": "Daytona Approach",
+        "situation": "You are 12 miles west of the VORTAC at 2,500. You want the 10 mile arc, clockwise, from the 270 radial round to the 360 radial.",
+        "ideal": "Daytona Approach, {CS}, 12 miles west of Ormond Beach, 2,500, request practice 10 DME arc, clockwise from the 270 radial to the 360 radial, VFR.",
+        "elements": [
+          {
+            "kind": "facility",
+            "value": "Daytona Approach",
+            "label": "Daytona Approach",
+            "weight": "standard"
+          },
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "Without it nobody can tell whose call this is."
+          },
+          {
+            "kind": "altitude",
+            "value": 2500,
+            "label": "2,500 feet",
+            "weight": "critical",
+            "why": "Height keeps you apart from traffic you cannot see."
+          },
+          {
+            "kind": "number",
+            "value": 10,
+            "label": "10 DME arc",
+            "weight": "critical",
+            "why": "A number is what lets others picture it."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "arc"
+            ],
+            "label": "Arc",
+            "weight": "critical",
+            "why": "It is the maneuver you want."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "clockwise"
+            ],
+            "label": "Direction",
+            "weight": "critical",
+            "why": "Without it the controller does not know which way you will turn."
+          },
+          {
+            "kind": "number",
+            "value": 270,
+            "label": "Start radial",
+            "weight": "standard"
+          },
+          {
+            "kind": "number",
+            "value": 360,
+            "label": "End radial",
+            "weight": "standard"
+          }
+        ],
+        "hint": "Distance, direction round, first radial, last radial.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-2-3",
+            "title": "Contact procedures",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+          }
+        ],
+        "state": {
+          "lat": 29.31,
+          "lon": -81.34,
+          "altFt": 2500,
+          "hdg": 90,
+          "ktas": 130,
+          "phase": "cruise"
+        },
+        "freq": "125.8",
+        "id": "s1"
+      },
+      {
+        "type": "hear",
+        "role": "approach",
+        "station": "Daytona Approach",
+        "text": "{CS}, Daytona Approach, squawk 4631, maintain VFR, say altitude for the arc.",
+        "id": "s2"
+      },
+      {
+        "type": "talk",
+        "to": "Daytona Approach",
+        "situation": "You are happy at 2,500.",
+        "ideal": "Squawk 4631, 2,500 for the arc, {CS}.",
+        "elements": [
+          {
+            "kind": "squawk",
+            "value": "4631",
+            "label": "Squawk 4631",
+            "weight": "critical",
+            "why": "ATC identifies you by this code."
+          },
+          {
+            "kind": "altitude",
+            "value": 2500,
+            "label": "2,500 feet",
+            "weight": "critical",
+            "why": "Height keeps you apart from traffic you cannot see."
+          },
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "Without it nobody can tell whose call this is."
+          }
+        ],
+        "hint": "Code, then the answer.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-2-9",
+            "title": "Altitudes and flight levels",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+          }
+        ],
+        "allowShortCallsign": true,
+        "id": "s3"
+      },
+      {
+        "type": "hear",
+        "role": "approach",
+        "station": "Daytona Approach",
+        "text": "{cs}, radar contact, 10 DME arc approved, maintain VFR at 2,500. Caution, numerous training aircraft north of Ormond Beach.",
+        "id": "s4"
+      },
+      {
+        "type": "talk",
+        "to": "Daytona Approach",
+        "situation": "Approved.",
+        "ideal": "10 DME arc approved, VFR at 2,500, {cs}.",
+        "elements": [
+          {
+            "kind": "number",
+            "value": 10,
+            "label": "10 DME arc",
+            "weight": "standard"
+          },
+          {
+            "kind": "altitude",
+            "value": 2500,
+            "label": "2,500 feet",
+            "weight": "critical",
+            "why": "Height keeps you apart from traffic you cannot see."
+          },
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "Without it nobody can tell whose call this is."
+          }
+        ],
+        "hint": "What you may do, and where to stay.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-4-7",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+          }
+        ],
+        "allowShortCallsign": true,
+        "id": "s5"
+      },
+      {
+        "type": "hear",
+        "role": "approach",
+        "station": "Daytona Approach",
+        "text": "{cs}, traffic, 12 o'clock, 3 miles, opposite direction, a Cessna at 2,400. Suggest heading 090.",
+        "situation": "You are crossing the 315 radial, turning gently right, with the student under the hood.",
+        "state": {
+          "lat": 29.42,
+          "lon": -81.25,
+          "altFt": 2500,
+          "hdg": 45,
+          "ktas": 120,
+          "phase": "cruise"
+        },
+        "id": "s6"
+      },
+      {
+        "type": "decide",
+        "situation": "He is head-on and 100 feet below you.",
+        "question": "The student wants to finish the arc. What do you do?",
+        "options": [
+          {
+            "text": "Continue. The heading was only a suggestion.",
+            "correct": false,
+            "why": "You are VFR and separation is yours, but this is good advice with nothing to lose."
+          },
+          {
+            "text": "Take the turn yourself, now.",
+            "correct": true,
+            "why": "The arc is practice. You can rejoin it in two minutes."
+          },
+          {
+            "text": "Ask the student to lift the hood and look first.",
+            "correct": false,
+            "why": "With this closure rate you have about 45 seconds."
+          }
+        ],
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-1-15",
+            "title": "Radar traffic information service",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_1.html"
+          },
+          {
+            "src": "14CFR",
+            "para": "91.113",
+            "url": "https://www.ecfr.gov/current/title-14/section-91.113"
+          }
+        ],
+        "id": "s7"
+      },
+      {
+        "type": "talk",
+        "to": "Daytona Approach",
+        "situation": "You are turning and will want to come back to the arc once he has passed.",
+        "ideal": "Right heading 090, {cs}, request to rejoin the arc when clear.",
+        "elements": [
+          {
+            "kind": "heading",
+            "value": 90,
+            "label": "Heading 090",
+            "weight": "critical",
+            "why": "Assigned headings are read back."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "rejoin",
+              "resume the arc",
+              "return to the arc",
+              "continue the arc",
+              "back on the arc"
+            ],
+            "label": "Rejoin later",
+            "weight": "standard"
+          },
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "Without it nobody can tell whose call this is."
+          }
+        ],
+        "hint": "Turn first, then ask for what comes after.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-1-15",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_1.html"
+          }
+        ],
+        "alternates": [
+          "Turning right heading 090, {cs}, request to resume the arc when clear of traffic."
+        ],
+        "allowShortCallsign": true,
+        "id": "s8"
+      }
+    ],
+    "debrief": [
+      {
+        "point": "Four things describe an arc: distance, direction round, first radial, last radial."
+      },
+      {
+        "point": "A practice procedure flown VFR leaves you responsible for seeing traffic, so the safety pilot looks out.",
+        "ref": {
+          "src": "AIM",
+          "para": "4-3-22",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_3.html"
+        }
+      }
+    ],
+    "refs": [
+      {
+        "src": "AIM",
+        "para": "4-2-3",
+        "title": "Contact procedures",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+      },
+      {
+        "src": "AIM",
+        "para": "4-2-9",
+        "title": "Altitudes and flight levels",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+      },
+      {
+        "src": "AIM",
+        "para": "4-4-7",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+      },
+      {
+        "src": "AIM",
+        "para": "4-1-15",
+        "title": "Radar traffic information service",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_1.html"
+      },
+      {
+        "src": "14CFR",
+        "para": "91.113",
+        "url": "https://www.ecfr.gov/current/title-14/section-91.113"
+      },
+      {
+        "src": "AIM",
+        "para": "4-3-22",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_3.html"
+      }
+    ],
+    "traffic": [
+      {
+        "id": "t1",
+        "callsign": "Cessna",
+        "type": "Cessna 172",
+        "icon": "single",
+        "role": "story",
+        "anchors": [
+          {
+            "step": "s6",
+            "lat": 29.45945,
+            "lon": -81.21479,
+            "altFt": 2400,
+            "hdg": 225,
+            "ktas": 110,
+            "phase": "cruise"
+          }
+        ],
+        "then": "enroute"
+      }
+    ]
+  },
+  {
+    "id": "com-multi-cfi-spin-training",
+    "title": "Spin training with Tulsa Approach watching",
+    "level": "commercial",
+    "category": "special-ops",
+    "difficulty": 2,
+    "minutes": 5,
+    "summary": "Before you drop 2,000 feet in ten seconds, tell someone with a radar.",
+    "skills": [
+      "spin training",
+      "cfi",
+      "practice area",
+      "parachute"
+    ],
+    "aircraft": {
+      "callsign": "Citabria 5032G",
+      "short": "Citabria 32G",
+      "type": "American Champion 7GCBC",
+      "icon": "single",
+      "customisable": true
+    },
+    "place": {
+      "airport": "KRVS",
+      "name": "Tulsa Riverside",
+      "chart": "sectional",
+      "zoom": 10
+    },
+    "asOf": "2026-12",
+    "brief": "You are giving spin training to a CFI applicant 20 miles southwest of Riverside. The ground is about 700 feet above sea level and the airplane is approved for spins.",
+    "steps": [
+      {
+        "type": "decide",
+        "situation": "Two-turn spins in this airplane lose roughly 1,500 feet, plus the pull-out.",
+        "question": "You must be recovered by 1,500 feet above the ground. Where do you start?",
+        "options": [
+          {
+            "text": "3,000 feet MSL.",
+            "correct": false,
+            "why": "That is 2,300 feet above the ground. One slow recovery uses it all."
+          },
+          {
+            "text": "5,500 feet MSL.",
+            "correct": true,
+            "why": "About 4,800 above the ground, with room for a bad recovery."
+          },
+          {
+            "text": "2,500 feet MSL.",
+            "correct": false,
+            "why": "You would finish below the minimum."
+          }
+        ],
+        "refs": [
+          {
+            "src": "AFH",
+            "para": "5",
+            "title": "Intentional spins",
+            "url": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/airplane_handbook/06_afh_ch5.pdf"
+          }
+        ],
+        "id": "s1",
+        "state": {
+          "lat": 35.82,
+          "lon": -96.27,
+          "altFt": 5500,
+          "hdg": 240,
+          "ktas": 100,
+          "phase": "cruise"
+        }
+      },
+      {
+        "type": "talk",
+        "to": "Tulsa Approach",
+        "situation": "You are 20 miles southwest of Riverside at 5,500. You will be going down to 3,000 and climbing back, several times, for 25 minutes.",
+        "ideal": "Tulsa Approach, {CS}, 20 miles southwest of Riverside, 5,500, request traffic advisories, spin training, 5,500 down to 3,000, 25 minutes.",
+        "elements": [
+          {
+            "kind": "facility",
+            "value": "Tulsa Approach",
+            "label": "Tulsa Approach",
+            "weight": "standard"
+          },
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "Without it nobody can tell whose call this is."
+          },
+          {
+            "kind": "number",
+            "value": 20,
+            "label": "20 miles southwest",
+            "weight": "standard"
+          },
+          {
+            "kind": "altitude",
+            "value": 5500,
+            "label": "5,500 feet",
+            "weight": "critical",
+            "why": "Height keeps you apart from traffic you cannot see."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "advisories",
+              "flight following"
+            ],
+            "label": "Advisories",
+            "weight": "standard"
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "spin",
+              "spins"
+            ],
+            "label": "Spins",
+            "weight": "critical",
+            "why": "A target that stops and falls looks like an accident on radar."
+          },
+          {
+            "kind": "altitude",
+            "value": 3000,
+            "label": "Bottom altitude",
+            "weight": "critical",
+            "why": "Height keeps you apart from traffic you cannot see."
+          },
+          {
+            "kind": "number",
+            "value": 25,
+            "label": "25 minutes",
+            "weight": "nice"
+          }
+        ],
+        "hint": "Name the maneuver. Then the top and the bottom.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-2-3",
+            "title": "Contact procedures",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+          },
+          {
+            "src": "AFH",
+            "para": "5",
+            "title": "Intentional spins",
+            "url": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/airplane_handbook/06_afh_ch5.pdf"
+          }
+        ],
+        "state": {
+          "lat": 35.82,
+          "lon": -96.27,
+          "altFt": 5500,
+          "hdg": 240,
+          "ktas": 100,
+          "phase": "cruise"
+        },
+        "freq": "134.7",
+        "id": "s2"
+      },
+      {
+        "type": "hear",
+        "role": "approach",
+        "station": "Tulsa Approach",
+        "text": "{CS}, Tulsa Approach, squawk 0361, radar contact 20 miles southwest of Riverside. No traffic observed within 5 miles. Advise complete with each spin.",
+        "id": "s3"
+      },
+      {
+        "type": "talk",
+        "to": "Tulsa Approach",
+        "situation": "A code and a request to call after each one.",
+        "ideal": "Squawk 0361, will advise after each spin, {cs}.",
+        "elements": [
+          {
+            "kind": "squawk",
+            "value": "0361",
+            "label": "Squawk 0361",
+            "weight": "critical",
+            "why": "ATC identifies you by this code."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "will advise",
+              "will report",
+              "will call",
+              "wilco",
+              "advise"
+            ],
+            "label": "Will call after each",
+            "weight": "critical",
+            "why": "They will wait for it."
+          },
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "Without it nobody can tell whose call this is."
+          }
+        ],
+        "hint": "Code, then agree to the report.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-4-7",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+          }
+        ],
+        "allowShortCallsign": true,
+        "id": "s4"
+      },
+      {
+        "type": "talk",
+        "to": "Tulsa Approach",
+        "situation": "You have cleared the area and are about to enter the first one from 5,500.",
+        "ideal": "{cs}, starting the first spin, leaving 5,500.",
+        "elements": [
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "Without it nobody can tell whose call this is."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "starting",
+              "beginning",
+              "entering",
+              "commencing",
+              "first spin"
+            ],
+            "label": "Starting",
+            "weight": "critical",
+            "why": "It explains the target about to fall."
+          },
+          {
+            "kind": "altitude",
+            "value": 5500,
+            "label": "Leaving 5,500",
+            "weight": "standard"
+          }
+        ],
+        "hint": "Short. Then hands on the airplane.",
+        "refs": [
+          {
+            "src": "AFH",
+            "para": "5",
+            "title": "Intentional spins",
+            "url": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/airplane_handbook/06_afh_ch5.pdf"
+          }
+        ],
+        "allowShortCallsign": true,
+        "id": "s5"
+      },
+      {
+        "type": "talk",
+        "to": "Tulsa Approach",
+        "situation": "You recovered at 3,300 and are climbing. The next one will be in about 5 minutes.",
+        "ideal": "{cs}, recovered, 3,300, climbing 5,500, next spin in 5 minutes.",
+        "elements": [
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "Without it nobody can tell whose call this is."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "recovered",
+              "recovery complete",
+              "spin complete",
+              "level",
+              "complete"
+            ],
+            "label": "Recovered",
+            "weight": "critical",
+            "why": "They were waiting to hear it."
+          },
+          {
+            "kind": "altitude",
+            "value": 3300,
+            "label": "Present altitude",
+            "weight": "standard"
+          },
+          {
+            "kind": "altitude",
+            "value": 5500,
+            "label": "Climbing back",
+            "weight": "standard"
+          },
+          {
+            "kind": "number",
+            "value": 5,
+            "label": "Next in 5 minutes",
+            "weight": "nice"
+          }
+        ],
+        "hint": "The first word is the one they are waiting for.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-2-1",
+            "title": "Radio communications: general",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+          }
+        ],
+        "state": {
+          "lat": 35.82,
+          "lon": -96.28,
+          "altFt": 3300,
+          "hdg": 240,
+          "ktas": 85,
+          "phase": "climb"
+        },
+        "allowShortCallsign": true,
+        "id": "s6"
+      }
+    ],
+    "debrief": [
+      {
+        "point": "Start high enough to finish recovery at or above 1,500 feet above the ground.",
+        "ref": {
+          "src": "AFH",
+          "para": "5",
+          "url": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/airplane_handbook/06_afh_ch5.pdf"
+        }
+      },
+      {
+        "point": "If you agree to call after each one, call. Silence after a spin starts a search."
+      },
+      {
+        "point": "Aerobatic limits apply too: airways, surface areas, visibility.",
+        "ref": {
+          "src": "14CFR",
+          "para": "91.303",
+          "url": "https://www.ecfr.gov/current/title-14/section-91.303"
+        }
+      }
+    ],
+    "refs": [
+      {
+        "src": "AFH",
+        "para": "5",
+        "title": "Intentional spins",
+        "url": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/airplane_handbook/06_afh_ch5.pdf"
+      },
+      {
+        "src": "AIM",
+        "para": "4-2-3",
+        "title": "Contact procedures",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+      },
+      {
+        "src": "AIM",
+        "para": "4-4-7",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+      },
+      {
+        "src": "AIM",
+        "para": "4-2-1",
+        "title": "Radio communications: general",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+      },
+      {
+        "src": "14CFR",
+        "para": "91.303",
+        "url": "https://www.ecfr.gov/current/title-14/section-91.303"
+      }
+    ]
+  },
+  {
+    "id": "com-multi-cfi-discovery-flight",
+    "title": "Discovery flight under San Francisco Class B",
+    "level": "commercial",
+    "category": "airspace",
+    "difficulty": 2,
+    "minutes": 7,
+    "summary": "A nervous guest, a short runway and airspace you may not touch until you are cleared.",
+    "skills": [
+      "intro flight",
+      "class b",
+      "san carlos",
+      "bay tour",
+      "cleared into bravo"
+    ],
+    "aircraft": {
+      "callsign": "Skyhawk 9127E",
+      "short": "Skyhawk 27E",
+      "type": "Cessna 172R",
+      "icon": "single",
+      "customisable": true
+    },
+    "place": {
+      "airport": "KSQL",
+      "name": "San Carlos",
+      "chart": "tac",
+      "zoom": 11
+    },
+    "route": [
+      {
+        "lat": 37.512,
+        "lon": -122.25
+      },
+      {
+        "lat": 37.535,
+        "lon": -122.215
+      },
+      {
+        "lat": 37.7,
+        "lon": -122.24
+      },
+      {
+        "lat": 37.8,
+        "lon": -122.33
+      },
+      {
+        "lat": 37.82,
+        "lon": -122.478
+      }
+    ],
+    "asOf": "2026-12",
+    "brief": "You are taking a first-time guest from San Carlos to see the Golden Gate. You must stay out of San Francisco Class B until cleared. The Class B route and altitudes you are given are made up for practice, so take the real floors from the terminal area chart.",
+    "steps": [
+      {
+        "type": "talk",
+        "to": "San Carlos Ground",
+        "situation": "You are at the flight school with information T and want a VFR departure for a Bay tour to the Golden Gate at 2,000.",
+        "ideal": "San Carlos Ground, {CS}, flight school ramp, information T, taxi for departure, Bay tour to the Golden Gate, 2,000.",
+        "elements": [
+          {
+            "kind": "facility",
+            "value": "San Carlos Ground",
+            "label": "San Carlos Ground",
+            "weight": "standard"
+          },
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "Without it nobody can tell whose call this is."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "ramp",
+              "flight school",
+              "parking"
+            ],
+            "label": "Where you are",
+            "weight": "standard"
+          },
+          {
+            "kind": "atis",
+            "value": "T",
+            "label": "Information T",
+            "weight": "standard"
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "taxi",
+              "departure"
+            ],
+            "label": "Taxi",
+            "weight": "critical",
+            "why": "It is what you want from Ground."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "golden gate",
+              "bay tour"
+            ],
+            "label": "Where to",
+            "weight": "standard"
+          },
+          {
+            "kind": "altitude",
+            "value": 2000,
+            "label": "2,000 feet",
+            "weight": "nice"
+          }
+        ],
+        "hint": "Who, where, weather, what.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-3-18",
+            "title": "Taxiing",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_3.html"
+          }
+        ],
+        "state": {
+          "lat": 37.5125,
+          "lon": -122.2505,
+          "altFt": 6,
+          "hdg": 120,
+          "ktas": 0,
+          "phase": "ramp"
+        },
+        "freq": "118.025",
+        "id": "s1"
+      },
+      {
+        "type": "hear",
+        "role": "tower",
+        "station": "San Carlos Tower",
+        "text": "{cs}, right downwind departure approved, remain outside Bravo airspace, contact NorCal Departure 135.65.",
+        "situation": "Off runway 30, turning right crosswind.",
+        "state": {
+          "lat": 37.525,
+          "lon": -122.262,
+          "altFt": 900,
+          "hdg": 30,
+          "ktas": 80,
+          "phase": "climb"
+        },
+        "freq": "119.0",
+        "id": "s2"
+      },
+      {
+        "type": "talk",
+        "to": "San Carlos Tower",
+        "situation": "Three things in one breath, and one of them is a fence.",
+        "ideal": "Right downwind departure, remain outside Bravo, 135.65, {cs}.",
+        "elements": [
+          {
+            "kind": "phrase",
+            "any": [
+              "right downwind",
+              "right hand downwind"
+            ],
+            "label": "Right downwind",
+            "weight": "standard"
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "remain outside",
+              "outside bravo",
+              "outside the bravo",
+              "outside class b",
+              "remaining outside",
+              "staying outside",
+              "stay outside",
+              "will remain outside",
+              "remain clear of",
+              "stay clear of"
+            ],
+            "label": "Remain outside Bravo",
+            "weight": "critical",
+            "why": "You may not enter until you hear a clearance."
+          },
+          {
+            "kind": "frequency",
+            "value": "135.65",
+            "label": "Frequency 135.65",
+            "weight": "critical",
+            "why": "A misheard frequency means a lost aircraft."
+          },
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "Without it nobody can tell whose call this is."
+          }
+        ],
+        "hint": "The fence matters most.",
+        "refs": [
+          {
+            "src": "7110.65",
+            "para": "7-9-2",
+            "title": "VFR aircraft in Class B airspace",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap7_section_9.html"
+          },
+          {
+            "src": "AIM",
+            "para": "4-4-7",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+          }
+        ],
+        "allowShortCallsign": true,
+        "id": "s3"
+      },
+      {
+        "type": "talk",
+        "to": "NorCal Departure",
+        "situation": "You are 2 miles northeast of San Carlos at 1,200. You want to go up the Bay at 2,000, through the Class B, to the Golden Gate.",
+        "ideal": "NorCal Departure, {CS}, 2 miles northeast of San Carlos, 1,200, request Class B transition to the Golden Gate at 2,000.",
+        "elements": [
+          {
+            "kind": "phrase",
+            "any": [
+              "norcal"
+            ],
+            "label": "Facility",
+            "weight": "standard"
+          },
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "Without it nobody can tell whose call this is."
+          },
+          {
+            "kind": "number",
+            "value": 2,
+            "label": "Position",
+            "weight": "standard"
+          },
+          {
+            "kind": "altitude",
+            "value": 1200,
+            "label": "Present altitude",
+            "weight": "standard"
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "class b transition",
+              "bravo transition",
+              "class bravo",
+              "bravo clearance",
+              "class b clearance",
+              "through the bravo"
+            ],
+            "label": "Class B transition",
+            "weight": "critical",
+            "why": "You cannot enter without a clearance, so ask for it by name."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "golden gate"
+            ],
+            "label": "Where to",
+            "weight": "critical",
+            "why": "The controller needs to know which airspace you will use."
+          },
+          {
+            "kind": "altitude",
+            "value": 2000,
+            "label": "Requested altitude",
+            "weight": "standard"
+          }
+        ],
+        "hint": "Position, altitude, clearance, destination, altitude wanted.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "3-2-3",
+            "title": "Class B airspace",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap3_section_2.html"
+          }
+        ],
+        "state": {
+          "lat": 37.535,
+          "lon": -122.215,
+          "altFt": 1200,
+          "hdg": 60,
+          "ktas": 95,
+          "phase": "climb"
+        },
+        "freq": "135.65",
+        "id": "s4"
+      },
+      {
+        "type": "hear",
+        "role": "approach",
+        "station": "NorCal Departure",
+        "text": "{CS}, NorCal Departure, squawk 0325, remain outside Bravo airspace, standby.",
+        "id": "s5"
+      },
+      {
+        "type": "decide",
+        "situation": "Your guest asks, \"He said your name, so are we allowed in?\"",
+        "question": "What is the honest answer?",
+        "options": [
+          {
+            "text": "Yes, we have two-way contact.",
+            "correct": false,
+            "why": "That is enough for Class C or D. Not here."
+          },
+          {
+            "text": "Not yet. We need to hear that we are cleared.",
+            "correct": true,
+            "why": "And you were told in plain words to stay out."
+          },
+          {
+            "text": "Yes, as soon as the code is in.",
+            "correct": false,
+            "why": "A code only lets him see who you are."
+          }
+        ],
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "3-2-3",
+            "title": "Class B airspace",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap3_section_2.html"
+          }
+        ],
+        "id": "s6"
+      },
+      {
+        "type": "hear",
+        "role": "approach",
+        "station": "NorCal Departure",
+        "text": "{cs}, radar contact, cleared through Bravo airspace via the eastern shoreline, then direct the Golden Gate, maintain VFR at 2,000 while in Bravo airspace.",
+        "id": "s7"
+      },
+      {
+        "type": "talk",
+        "to": "NorCal Departure",
+        "situation": "That is the clearance.",
+        "ideal": "Cleared through the Bravo via the eastern shoreline, direct Golden Gate, VFR at 2,000, {cs}.",
+        "elements": [
+          {
+            "kind": "phrase",
+            "any": [
+              "cleared through",
+              "cleared bravo",
+              "cleared into",
+              "cleared class b"
+            ],
+            "label": "Cleared through Bravo",
+            "weight": "critical",
+            "why": "Saying it back proves you heard a clearance, not just your callsign."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "eastern shoreline",
+              "east shoreline",
+              "eastern shore",
+              "east shore"
+            ],
+            "label": "Eastern shoreline",
+            "weight": "critical",
+            "why": "The route keeps you out of the jet traffic."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "golden gate"
+            ],
+            "label": "Golden Gate",
+            "weight": "standard"
+          },
+          {
+            "kind": "altitude",
+            "value": 2000,
+            "label": "2,000 feet",
+            "weight": "critical",
+            "why": "Height keeps you apart from traffic you cannot see."
+          },
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "Without it nobody can tell whose call this is."
+          }
+        ],
+        "hint": "Clearance, route, altitude.",
+        "refs": [
+          {
+            "src": "7110.65",
+            "para": "7-9-2",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap7_section_9.html"
+          },
+          {
+            "src": "AIM",
+            "para": "4-4-7",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+          }
+        ],
+        "allowShortCallsign": true,
+        "id": "s8"
+      },
+      {
+        "type": "decide",
+        "situation": "The guest keeps talking on the intercom while NorCal is calling other traffic.",
+        "question": "How do you handle it?",
+        "options": [
+          {
+            "text": "Turn the radio down for a moment.",
+            "correct": false,
+            "why": "The next call may be yours."
+          },
+          {
+            "text": "Hold up a hand, as you briefed, and answer when it is quiet.",
+            "correct": true,
+            "why": "Brief a stop signal before start. Guests are happy to follow it."
+          },
+          {
+            "text": "Isolate the guest's headset for the whole flight.",
+            "correct": false,
+            "why": "It keeps you legal and ruins the flight."
+          }
+        ],
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-2-1",
+            "title": "Radio communications: general",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+          }
+        ],
+        "id": "s9"
+      }
+    ],
+    "debrief": [
+      {
+        "point": "Class B needs a clearance. Class C and D need two-way contact.",
+        "ref": {
+          "src": "AIM",
+          "para": "3-2-3",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap3_section_2.html"
+        }
+      },
+      {
+        "point": "\"Remain outside Bravo\" is an instruction. Know which way to turn if the clearance is late."
+      },
+      {
+        "point": "Brief the guest on a hand signal for quiet before you start."
+      }
+    ],
+    "refs": [
+      {
+        "src": "AIM",
+        "para": "4-3-18",
+        "title": "Taxiing",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_3.html"
+      },
+      {
+        "src": "7110.65",
+        "para": "7-9-2",
+        "title": "VFR aircraft in Class B airspace",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap7_section_9.html"
+      },
+      {
+        "src": "AIM",
+        "para": "4-4-7",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+      },
+      {
+        "src": "AIM",
+        "para": "3-2-3",
+        "title": "Class B airspace",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap3_section_2.html"
+      },
+      {
+        "src": "AIM",
+        "para": "4-2-1",
+        "title": "Radio communications: general",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+      }
+    ]
+  },
+  {
+    "id": "com-multi-cfi-checkride-calls",
+    "title": "Commercial checkride: radio while being tested",
+    "level": "commercial",
+    "category": "pattern",
+    "difficulty": 2,
+    "minutes": 7,
+    "summary": "Ask for each maneuver by name, handle a simulated emergency, and keep ATC out of the make-believe.",
+    "skills": [
+      "checkride",
+      "commercial",
+      "simulated emergency",
+      "option",
+      "examiner"
+    ],
+    "aircraft": {
+      "callsign": "Arrow 2217M",
+      "short": "Arrow 17M",
+      "type": "Piper PA-28R-201",
+      "icon": "single",
+      "customisable": true
+    },
+    "place": {
+      "airport": "KMFR",
+      "name": "Rogue Valley International-Medford",
+      "chart": "sectional",
+      "zoom": 11
+    },
+    "asOf": "2026-12",
+    "brief": "You are an applicant for the commercial certificate, with an examiner beside you, at Medford. The examiner has asked you to handle everything, including ATC.",
+    "steps": [
+      {
+        "type": "talk",
+        "to": "Medford Tower",
+        "situation": "You are holding short of runway 32 with information A. You will go north for maneuvers and come back for landings.",
+        "ideal": "Medford Tower, {CS}, holding short runway 32, ready, VFR northbound, maneuvers, will return for landings.",
+        "elements": [
+          {
+            "kind": "phrase",
+            "any": [
+              "tower"
+            ],
+            "label": "Tower",
+            "weight": "standard"
+          },
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "Without it nobody can tell whose call this is."
+          },
+          {
+            "kind": "runway",
+            "value": "32",
+            "label": "Holding short runway 32",
+            "weight": "critical",
+            "why": "The runway is the one item always worth saying back."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "ready"
+            ],
+            "label": "Ready",
+            "weight": "standard"
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "northbound",
+              "north departure",
+              "to the north"
+            ],
+            "label": "Direction",
+            "weight": "standard"
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "return",
+              "coming back",
+              "back for"
+            ],
+            "label": "Coming back",
+            "weight": "nice"
+          }
+        ],
+        "hint": "Where, ready, which way.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-3-14",
+            "title": "Communications",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_3.html"
+          }
+        ],
+        "state": {
+          "lat": 42.3635,
+          "lon": -122.8668,
+          "altFt": 1335,
+          "hdg": 320,
+          "ktas": 0,
+          "phase": "taxi"
+        },
+        "freq": "119.4",
+        "id": "s1"
+      },
+      {
+        "type": "hear",
+        "role": "tower",
+        "station": "Medford Tower",
+        "text": "{CS}, Medford Tower, runway 32, line up and wait. Traffic, a Horizon Embraer on a 5 mile final, runway 32.",
+        "id": "s2"
+      },
+      {
+        "type": "talk",
+        "to": "Medford Tower",
+        "situation": "You are not cleared to take off yet.",
+        "ideal": "Runway 32, line up and wait, {cs}.",
+        "elements": [
+          {
+            "kind": "runway",
+            "value": "32",
+            "label": "Runway 32",
+            "weight": "critical",
+            "why": "The runway is the one item always worth saying back."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "line up and wait"
+            ],
+            "label": "Line up and wait",
+            "weight": "critical",
+            "why": "It proves you did not hear a takeoff clearance."
+          },
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "Without it nobody can tell whose call this is."
+          }
+        ],
+        "hint": "Say exactly what you were told.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "5-2-5",
+            "title": "Line up and wait",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_2.html"
+          },
+          {
+            "src": "7110.65",
+            "para": "3-9-4",
+            "title": "Line up and wait",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap3_section_9.html"
+          }
+        ],
+        "alternates": [
+          "Line up and wait, runway 32, {cs}."
+        ],
+        "allowShortCallsign": true,
+        "id": "s3"
+      },
+      {
+        "type": "decide",
+        "situation": "You have been on the runway for a minute and Tower has gone quiet. The Embraer must be close.",
+        "question": "What do you do?",
+        "options": [
+          {
+            "text": "Wait. Tower knows you are there.",
+            "correct": false,
+            "why": "Probably. People have died on that assumption."
+          },
+          {
+            "text": "Speak up: say where you are.",
+            "correct": true,
+            "why": "If no clearance comes in a reasonable time, call. The examiner will be pleased."
+          },
+          {
+            "text": "Take off to get out of the way.",
+            "correct": false,
+            "why": "You have no clearance."
+          }
+        ],
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "5-2-5",
+            "title": "Line up and wait",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_2.html"
+          }
+        ],
+        "id": "s4"
+      },
+      {
+        "type": "talk",
+        "to": "Medford Tower",
+        "situation": "Remind them.",
+        "ideal": "Medford Tower, {cs}, holding in position runway 32.",
+        "elements": [
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "Without it nobody can tell whose call this is."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "in position",
+              "on the runway",
+              "lined up",
+              "holding on",
+              "line up and wait",
+              "lined up and waiting",
+              "still in position",
+              "waiting on the runway"
+            ],
+            "label": "In position",
+            "weight": "critical",
+            "why": "Tower may have forgotten you."
+          },
+          {
+            "kind": "runway",
+            "value": "32",
+            "label": "Runway 32",
+            "weight": "critical",
+            "why": "The runway is the one item always worth saying back."
+          }
+        ],
+        "hint": "Who, and where you are sitting.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "5-2-5",
+            "title": "Line up and wait",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_2.html"
+          }
+        ],
+        "alternates": [
+          "Tower, {cs}, still in position, runway 32."
+        ],
+        "allowShortCallsign": true,
+        "id": "s5"
+      },
+      {
+        "type": "hear",
+        "role": "tower",
+        "station": "Medford Tower",
+        "text": "{cs}, runway 32, cleared for takeoff.",
+        "id": "s6"
+      },
+      {
+        "type": "decide",
+        "situation": "Twenty minutes later, 8 miles north, the examiner pulls the throttle and says, \"Engine fire.\"",
+        "question": "You are on Tower's frequency for the return. What goes out on the radio?",
+        "options": [
+          {
+            "text": "A full Mayday call.",
+            "correct": false,
+            "why": "You would start a real rescue for a pretend fire."
+          },
+          {
+            "text": "Nothing. Say the call aloud in the cockpit and tell the examiner it is what you would transmit.",
+            "correct": true,
+            "why": "You show the knowledge and the frequency stays honest."
+          },
+          {
+            "text": "A Pan-Pan, as it is less serious.",
+            "correct": false,
+            "why": "Still a false urgency call."
+          }
+        ],
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "6-3-1",
+            "title": "Distress and urgency communications",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap6_section_3.html"
+          }
+        ],
+        "state": {
+          "lat": 42.5,
+          "lon": -122.92,
+          "altFt": 3500,
+          "hdg": 140,
+          "ktas": 100,
+          "phase": "descent"
+        },
+        "id": "s7"
+      },
+      {
+        "type": "talk",
+        "to": "Medford Tower",
+        "situation": "The exercise is over. You are 6 miles north at 2,800 with information B and want a power-off 180 on runway 32, ending in a full stop.",
+        "ideal": "Medford Tower, {CS}, 6 miles north, 2,800, information B, request power-off 180, runway 32, full stop.",
+        "elements": [
+          {
+            "kind": "phrase",
+            "any": [
+              "tower"
+            ],
+            "label": "Tower",
+            "weight": "standard"
+          },
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "Without it nobody can tell whose call this is."
+          },
+          {
+            "kind": "number",
+            "value": 6,
+            "label": "6 miles north",
+            "weight": "standard"
+          },
+          {
+            "kind": "altitude",
+            "value": 2800,
+            "label": "2,800 feet",
+            "weight": "standard"
+          },
+          {
+            "kind": "atis",
+            "value": "B",
+            "label": "Information B",
+            "weight": "standard"
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "power off",
+              "power-off",
+              "short approach"
+            ],
+            "label": "Power-off 180",
+            "weight": "critical",
+            "why": "Tower must know you will turn in early and glide."
+          },
+          {
+            "kind": "runway",
+            "value": "32",
+            "label": "Runway 32",
+            "weight": "standard"
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "full stop"
+            ],
+            "label": "Full stop",
+            "weight": "standard"
+          }
+        ],
+        "hint": "Position, weather, maneuver, how it ends.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-2-3",
+            "title": "Contact procedures",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+          },
+          {
+            "src": "AFH",
+            "para": "9",
+            "title": "Power-off accuracy approaches",
+            "url": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/airplane_handbook/10_afh_ch9.pdf"
+          }
+        ],
+        "state": {
+          "lat": 42.475,
+          "lon": -122.9,
+          "altFt": 2800,
+          "hdg": 140,
+          "ktas": 110,
+          "phase": "descent"
+        },
+        "id": "s8"
+      },
+      {
+        "type": "hear",
+        "role": "tower",
+        "station": "Medford Tower",
+        "text": "{CS}, make right traffic runway 32, make short approach, report midfield downwind.",
+        "id": "s9"
+      },
+      {
+        "type": "talk",
+        "to": "Medford Tower",
+        "situation": "Pattern side, permission, and a report.",
+        "ideal": "Right traffic runway 32, short approach, report midfield, {cs}.",
+        "elements": [
+          {
+            "kind": "phrase",
+            "any": [
+              "right traffic",
+              "right downwind",
+              "right hand downwind"
+            ],
+            "label": "Right traffic",
+            "weight": "critical",
+            "why": "It is not the usual side."
+          },
+          {
+            "kind": "runway",
+            "value": "32",
+            "label": "Runway 32",
+            "weight": "critical",
+            "why": "The runway is the one item always worth saying back."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "short approach"
+            ],
+            "label": "Short approach",
+            "weight": "standard"
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "midfield"
+            ],
+            "label": "Report midfield",
+            "weight": "standard"
+          },
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "Without it nobody can tell whose call this is."
+          }
+        ],
+        "hint": "Four items. The side matters.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-4-7",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+          },
+          {
+            "src": "7110.65",
+            "para": "3-10-1",
+            "title": "Landing information",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap3_section_10.html"
+          }
+        ],
+        "allowShortCallsign": true,
+        "id": "s10"
+      }
+    ],
+    "debrief": [
+      {
+        "point": "Sitting on a runway with no takeoff clearance is the time to speak up.",
+        "ref": {
+          "src": "AIM",
+          "para": "5-2-5",
+          "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_2.html"
+        }
+      },
+      {
+        "point": "Simulated emergencies stay in the cockpit."
+      },
+      {
+        "point": "Do not tell Tower it is a checkride. Ask for what you need by name."
+      }
+    ],
+    "refs": [
+      {
+        "src": "AIM",
+        "para": "4-3-14",
+        "title": "Communications",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_3.html"
+      },
+      {
+        "src": "AIM",
+        "para": "5-2-5",
+        "title": "Line up and wait",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap5_section_2.html"
+      },
+      {
+        "src": "7110.65",
+        "para": "3-9-4",
+        "title": "Line up and wait",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap3_section_9.html"
+      },
+      {
+        "src": "AIM",
+        "para": "6-3-1",
+        "title": "Distress and urgency communications",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap6_section_3.html"
+      },
+      {
+        "src": "AIM",
+        "para": "4-2-3",
+        "title": "Contact procedures",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html"
+      },
+      {
+        "src": "AFH",
+        "para": "9",
+        "title": "Power-off accuracy approaches",
+        "url": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/airplane_handbook/10_afh_ch9.pdf"
+      },
+      {
+        "src": "AIM",
+        "para": "4-4-7",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_4.html"
+      },
+      {
+        "src": "7110.65",
+        "para": "3-10-1",
+        "title": "Landing information",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/atc_html/chap3_section_10.html"
+      }
+    ],
+    "traffic": [
+      {
+        "id": "t1",
+        "callsign": "Horizon 2350",
+        "type": "Embraer 175",
+        "icon": "jet",
+        "role": "story",
+        "anchors": [
+          {
+            "step": "s2",
+            "lat": 42.28605,
+            "lon": -122.82678,
+            "altFt": 2980,
+            "hdg": 325,
+            "ktas": 140,
+            "phase": "final"
+          },
+          {
+            "step": "s4",
+            "lat": 42.31712,
+            "lon": -122.84302,
+            "altFt": 2340,
+            "hdg": 325,
+            "ktas": 140,
+            "phase": "final"
+          }
+        ],
+        "then": "land",
+        "runway": "32"
+      }
+    ]
+  },
+  {
+    "id": "com-multi-cfi-nontowered-engine-out",
+    "title": "Simulated engine failure with traffic at DeLand",
+    "level": "commercial",
+    "category": "nontowered",
+    "difficulty": 2,
+    "minutes": 5,
+    "summary": "A twin on one engine flies a wider, faster pattern than the others expect. Then someone turns in front of you.",
+    "skills": [
+      "simulated engine failure",
+      "ctaf",
+      "multiengine",
+      "go around",
+      "nontowered"
+    ],
+    "aircraft": {
+      "callsign": "Seminole 3064R",
+      "short": "Seminole 64R",
+      "type": "Piper PA-44-180",
+      "icon": "twin",
+      "customisable": true
+    },
+    "place": {
+      "airport": "KDED",
+      "name": "DeLand Municipal",
+      "chart": "sectional",
+      "zoom": 12
+    },
+    "asOf": "2026-12",
+    "brief": "You are the MEI. The student has the right engine at zero thrust on the left downwind for runway 30 at DeLand.",
+    "steps": [
+      {
+        "type": "talk",
+        "to": "DeLand traffic",
+        "situation": "You are midfield on the left downwind for runway 30 for a full stop.",
+        "ideal": "DeLand traffic, {CS}, left downwind runway 30, simulated engine out, full stop, DeLand.",
+        "elements": [
+          {
+            "kind": "phrase",
+            "any": [
+              "deland"
+            ],
+            "label": "Airport name",
+            "weight": "standard"
+          },
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "Without it nobody can tell whose call this is."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "downwind"
+            ],
+            "label": "Position",
+            "weight": "standard"
+          },
+          {
+            "kind": "runway",
+            "value": "30",
+            "label": "Runway 30",
+            "weight": "critical",
+            "why": "Others place you by the runway you name."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "simulated engine out",
+              "simulated single engine",
+              "simulated engine failure",
+              "simulating single engine",
+              "simulated",
+              "practice single engine"
+            ],
+            "label": "Simulated engine out",
+            "weight": "critical",
+            "why": "Others can expect a longer pattern and no quick maneuvers."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "full stop"
+            ],
+            "label": "Full stop",
+            "weight": "nice"
+          }
+        ],
+        "hint": "A normal pattern call plus one useful fact.",
+        "refs": [
+          {
+            "src": "AC90-66",
+            "para": "9.8",
+            "title": "Self-announce position and/or intentions",
+            "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_90-66C.pdf"
+          },
+          {
+            "src": "AIM",
+            "para": "4-1-9",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_1.html"
+          }
+        ],
+        "state": {
+          "lat": 29.055,
+          "lon": -81.292,
+          "altFt": 1100,
+          "hdg": 120,
+          "ktas": 110,
+          "phase": "pattern"
+        },
+        "freq": "123.075",
+        "id": "s1"
+      },
+      {
+        "type": "hear",
+        "role": "traffic",
+        "station": "Skyhawk 61K",
+        "text": "DeLand traffic, Skyhawk 61K, 3 mile final, straight-in, runway 30, DeLand.",
+        "id": "s2"
+      },
+      {
+        "type": "decide",
+        "situation": "He is on a 3 mile final. You are abeam the numbers.",
+        "question": "What is the plan?",
+        "options": [
+          {
+            "text": "Turn base now. You are faster.",
+            "correct": false,
+            "why": "You would be turning in front of an aircraft on final."
+          },
+          {
+            "text": "Extend and follow him.",
+            "correct": true,
+            "why": "You have height and can carry some power. Keep the pattern orderly."
+          },
+          {
+            "text": "Ask him to go around because you are single engine.",
+            "correct": false,
+            "why": "You are not. Both engines run."
+          }
+        ],
+        "refs": [
+          {
+            "src": "14CFR",
+            "para": "91.113",
+            "title": "Right-of-way rules",
+            "url": "https://www.ecfr.gov/current/title-14/section-91.113"
+          },
+          {
+            "src": "AC90-66",
+            "para": "9.12",
+            "title": "Traffic patterns",
+            "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_90-66C.pdf"
+          }
+        ],
+        "id": "s3"
+      },
+      {
+        "type": "talk",
+        "to": "DeLand traffic",
+        "situation": "You see him. You will extend and follow.",
+        "ideal": "DeLand traffic, {CS}, extending left downwind runway 30, following the Skyhawk on final, in sight, DeLand.",
+        "elements": [
+          {
+            "kind": "phrase",
+            "any": [
+              "deland"
+            ],
+            "label": "Airport name",
+            "weight": "standard"
+          },
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "Without it nobody can tell whose call this is."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "extending",
+              "extend",
+              "continue downwind",
+              "staying on the downwind"
+            ],
+            "label": "Extending",
+            "weight": "critical",
+            "why": "He needs to know you will not turn in front of him."
+          },
+          {
+            "kind": "runway",
+            "value": "30",
+            "label": "Runway 30",
+            "weight": "critical",
+            "why": "Others place you by the runway you name."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "following",
+              "behind",
+              "number two"
+            ],
+            "label": "Following him",
+            "weight": "standard"
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "in sight",
+              "have the skyhawk",
+              "have the traffic",
+              "have him in sight"
+            ],
+            "label": "In sight",
+            "weight": "standard"
+          }
+        ],
+        "hint": "What you will do and whom you see.",
+        "refs": [
+          {
+            "src": "AC90-66",
+            "para": "9.8",
+            "title": "Self-announce position and/or intentions",
+            "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_90-66C.pdf"
+          }
+        ],
+        "id": "s4"
+      },
+      {
+        "type": "hear",
+        "role": "traffic",
+        "station": "Skyhawk 61K",
+        "text": "DeLand traffic, Skyhawk 61K, stopped on the runway with a flat tire, runway 30, DeLand.",
+        "situation": "You are on a 1 mile final at 400 feet, still at zero thrust on the right.",
+        "state": {
+          "lat": 29.057,
+          "lon": -81.262,
+          "altFt": 480,
+          "hdg": 300,
+          "ktas": 95,
+          "phase": "final"
+        },
+        "id": "s5"
+      },
+      {
+        "type": "decide",
+        "situation": "The runway is blocked.",
+        "question": "How do you go around?",
+        "options": [
+          {
+            "text": "On one engine, for realism.",
+            "correct": false,
+            "why": "Low, slow and dirty on one engine is how training accidents happen."
+          },
+          {
+            "text": "End the simulation. Both engines up, then go around.",
+            "correct": true,
+            "why": "You have the power, so use it."
+          },
+          {
+            "text": "Continue and stop short of him.",
+            "correct": false,
+            "why": "Betting on brakes with someone stuck ahead."
+          }
+        ],
+        "refs": [
+          {
+            "src": "AFH",
+            "para": "13",
+            "title": "Transition to multiengine airplanes",
+            "url": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/airplane_handbook/14_afh_ch13.pdf"
+          }
+        ],
+        "id": "s6"
+      },
+      {
+        "type": "talk",
+        "to": "DeLand traffic",
+        "situation": "You are climbing on both engines, slightly right of the runway so that you can see it.",
+        "ideal": "DeLand traffic, {CS}, going around, runway 30, both engines, disabled aircraft on the runway, DeLand.",
+        "elements": [
+          {
+            "kind": "phrase",
+            "any": [
+              "deland"
+            ],
+            "label": "Airport name",
+            "weight": "standard"
+          },
+          {
+            "kind": "callsign",
+            "label": "Your callsign",
+            "weight": "critical",
+            "why": "Without it nobody can tell whose call this is."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "going around",
+              "go around",
+              "on the go"
+            ],
+            "label": "Going around",
+            "weight": "critical",
+            "why": "Everyone near the runway needs to know at once."
+          },
+          {
+            "kind": "runway",
+            "value": "30",
+            "label": "Runway 30",
+            "weight": "critical",
+            "why": "Others place you by the runway you name."
+          },
+          {
+            "kind": "phrase",
+            "any": [
+              "disabled aircraft",
+              "aircraft on the runway",
+              "runway blocked",
+              "skyhawk on the runway",
+              "runway is blocked"
+            ],
+            "label": "Runway blocked",
+            "weight": "standard",
+            "why": "The next arrival has not heard this yet."
+          }
+        ],
+        "hint": "What you are doing, and why it matters to everyone behind you.",
+        "refs": [
+          {
+            "src": "AIM",
+            "para": "4-1-9",
+            "title": "Traffic advisory practices at airports without towers",
+            "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_1.html"
+          }
+        ],
+        "state": {
+          "lat": 29.066,
+          "lon": -81.278,
+          "altFt": 500,
+          "hdg": 300,
+          "ktas": 95,
+          "phase": "climb"
+        },
+        "id": "s7"
+      }
+    ],
+    "debrief": [
+      {
+        "point": "A long final does not win automatically, but never turn in front of an aircraft already on final.",
+        "ref": {
+          "src": "14CFR",
+          "para": "91.113",
+          "url": "https://www.ecfr.gov/current/title-14/section-91.113"
+        }
+      },
+      {
+        "point": "Say \"simulated\". Someone will offer help you do not need otherwise."
+      },
+      {
+        "point": "An MEI's best radio call may be the one made after ending the exercise."
+      }
+    ],
+    "refs": [
+      {
+        "src": "AC90-66",
+        "para": "9.8",
+        "title": "Self-announce position and/or intentions",
+        "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_90-66C.pdf"
+      },
+      {
+        "src": "AIM",
+        "para": "4-1-9",
+        "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_1.html"
+      },
+      {
+        "src": "14CFR",
+        "para": "91.113",
+        "title": "Right-of-way rules",
+        "url": "https://www.ecfr.gov/current/title-14/section-91.113"
+      },
+      {
+        "src": "AC90-66",
+        "para": "9.12",
+        "title": "Traffic patterns",
+        "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_90-66C.pdf"
+      },
+      {
+        "src": "AFH",
+        "para": "13",
+        "title": "Transition to multiengine airplanes",
+        "url": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/airplane_handbook/14_afh_ch13.pdf"
+      }
+    ],
+    "traffic": [
+      {
+        "id": "t1",
+        "callsign": "Skyhawk 61K",
+        "type": "Cessna 172",
+        "icon": "single",
+        "role": "story",
+        "anchors": [
+          {
+            "step": "s2",
+            "lat": 29.04205,
+            "lon": -81.22507,
+            "altFt": 1080,
+            "hdg": 304,
+            "ktas": 65,
+            "phase": "final"
+          },
+          {
+            "step": "s4",
+            "lat": 29.04815,
+            "lon": -81.23862,
+            "altFt": 830,
+            "hdg": 304,
+            "ktas": 65,
+            "phase": "final"
+          },
+          {
+            "step": "s5",
+            "lat": 29.06753,
+            "lon": -81.28174,
+            "altFt": 79,
+            "hdg": 304,
+            "ktas": 0,
+            "phase": "runway"
+          }
+        ],
+        "then": "hold-short",
+        "runway": "30",
+        "speaks": [
+          "s2",
+          "s5"
+        ]
+      }
+    ]
+  }
+]
