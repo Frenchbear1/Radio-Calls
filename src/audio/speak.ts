@@ -11,10 +11,14 @@ interface Pack { bytes: ArrayBuffer; index: Index }
 
 const base = () => `${(import.meta as { env?: { BASE_URL?: string } }).env?.BASE_URL ?? '/'}voice/`
 
+/** Clips re-recorded under the same name. Players keep clips for good, so these need a new address. */
+const REDONE = new Set(['0ffjx1sthwy', '0pgklrlmstt', '0qkwkvch4e6', '1px1o1sm22n', '1v4yacrqhbv'])
+const address = (path: string) => REDONE.has(path.replace(/^l\/|\.mp3$/g, '')) ? `${path}?v=2` : path
+
 async function get(path: string, ms = 9000): Promise<Response> {
   const stop = new AbortController(), t = setTimeout(() => stop.abort(), ms)
   try {
-    const r = await fetch(base() + path, { signal: stop.signal })
+    const r = await fetch(base() + address(path), { signal: stop.signal })
     // A dev server or navigation fallback answers a missing file with the app's own page.
     if (!r.ok || /text\/html/.test(r.headers.get('content-type') ?? '')) throw new Error(`voice ${path}: ${r.status}`)
     return r

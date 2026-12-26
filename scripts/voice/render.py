@@ -66,6 +66,7 @@ def letters(w):
 
 def respell(t):
     """Text as shown -> text the voice reads correctly."""
+    t = t.replace('Miles City one', 'Miles City, one')  # otherwise it's heard as "one one six one four"
     t = re.sub(r'\.\.\.+', ',', t).replace(':', ',').replace(';', ',').replace('"', '').replace('&', ' and ')
     t = re.sub(r'[()\[\]/]', ' ', t)
     t = re.sub(r"\b[Oo]'?clock\b", 'oclock', t); t = re.sub(r"O'Hare", 'Ohare', t); t = re.sub(r'\b[Xx]-ray\b', 'xray', t); t = re.sub(r'\bR nav\b', 'rnav', t)

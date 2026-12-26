@@ -272,6 +272,9 @@ class Piper:
         self.tts = so.OfflineTts(so.OfflineTtsConfig(model=so.OfflineTtsModelConfig(
             vits=so.OfflineTtsVitsModelConfig(model=f'{folder}/{m}.onnx', tokens=f'{folder}/tokens.txt', data_dir=f'{folder}/espeak-ng-data'), num_threads=threads), max_num_sentences=1))
 
+    # A tapped "t" turns "four eighty two" into "four A two", so the tens get a full one.
+    CLEAR = {'eighty': 'ˈeɪt iː', 'ninety': 'nˈaɪnt iː', 'forty': 'fˈɔːɹt iː', 'thirty': 'θˈɜːt iː', 'twenty': 'twˈɛnt iː'}
+
     def phonemes(self, text):
         espeak('a')  # start the backend
         out = []
@@ -279,7 +282,9 @@ class Piper:
             w = re.sub(r"^[^A-Za-z]+|[^A-Za-z]+$", '', chunk)
             tail = ''.join(c for c in chunk[-2:] if c in ',.?!')
             lo = w.lower()
-            if lo in SAY:
+            if lo in self.CLEAR:
+                p = self.CLEAR[lo]
+            elif lo in SAY:
                 p = SAY[lo]
                 for a, b in M2E:
                     p = p.replace(a, b)
