@@ -103,6 +103,16 @@ def build_lexicon(texts):
     return path, oov
 
 
+SWALLOWS = set()
+
+
+def tempo(x, sr, speed):
+    """Faster at the same pitch."""
+    p = subprocess.run(['ffmpeg', '-v', 'error', '-f', 'f32le', '-ar', str(sr), '-ac', '1', '-i', '-', '-af', f'atempo={speed:.3f}', '-f', 'f32le', '-'],
+                       input=x.tobytes(), capture_output=True, check=True)
+    return np.frombuffer(p.stdout, dtype=np.float32)
+
+
 class Voice:
     def __init__(self, lexicon, threads=1):
         import sherpa_onnx as so
@@ -111,8 +121,11 @@ class Voice:
         self.tts = so.OfflineTts(so.OfflineTtsConfig(model=so.OfflineTtsModelConfig(kokoro=k, num_threads=threads), max_num_sentences=1))
 
     def say(self, text, sid, speed):
-        a = self.tts.generate(text, sid=sid, speed=speed)
-        return np.asarray(a.samples, dtype=np.float32), a.sample_rate
+        # Asked to hurry, some voices swallow opening consonants ("Tampa" -> "ampa"). Those speak normally and are sped up after.
+        slow = sid in SWALLOWS and speed > 1.04
+        a = self.tts.generate(text, sid=sid, speed=1.0 if slow else speed)
+        x = np.asarray(a.samples, dtype=np.float32)
+        return (tempo(x, a.sample_rate, speed) if slow else x), a.sample_rate
 
 
 def resample(x, a, b):

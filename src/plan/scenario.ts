@@ -5,7 +5,7 @@
  * always hears the full call sign and the pilot only shortens it after ATC does; anything the data
  * doesn't tell us (taxiways, gates, real clearances) is kept generic and said so in the text.
  */
-import type { AircraftState, Element, Forbidden, HearStep, LatLon, Ref, Role, Scenario, Step, TalkStep } from '../core/types'
+import type { AircraftState, Element, Forbidden, HearStep, LatLon, Ref, Role, Scenario, Step, TalkStep, TrafficAircraft } from '../core/types'
 import { altAt, compass, courseAt, courseTrue, destination, distNm, norm360, pointAt, turn, type Profile, type Track } from './geo'
 import { declination } from './magvar'
 import { mhz as fmt, feet, hdg3, round100, rwy, seeded } from './text'
@@ -33,11 +33,11 @@ interface TalkOpts { hint: string; refs: Ref[]; tip?: string; alternates?: strin
 
 export function buildScenario(x: ScenarioInput): { scenario: Scenario; notes: Note[] } {
   const { dep, dest, track, prof, data, hits } = x, ifr = x.rules === 'IFR', D = track.total, cruise = x.cruiseFt, type = x.aircraft.type
-  const rnd = seeded(x.id + x.aircraft.callsign), notes: Note[] = [], steps: Step[] = []
+  const rnd = seeded(x.id + x.aircraft.callsign), notes: Note[] = [], steps: Step[] = [], traffic: TrafficAircraft[] = []
   const kind = typeWords(type, x.aircraft.callsign)
   let short = false, d = 0, ownName = ''
 
-  /* ---------- where the aeroplane is ---------- */
+  /* ---------- where the airplane is ---------- */
   const mag = (p: LatLon, trueDeg: number) => Math.round(norm360(trueDeg - declination(p.lat, p.lon))) || 360
   const round = (p: LatLon) => ({ lat: Math.round(p.lat * 1e5) / 1e5, lon: Math.round(p.lon * 1e5) / 1e5 })
   const phaseAt = (nm: number): AircraftState['phase'] => { const v = altAt(prof, nm + 0.5) - altAt(prof, nm - 0.5); return v > 20 ? 'climb' : v < -20 ? 'descent' : 'cruise' }
@@ -60,6 +60,12 @@ export function buildScenario(x: ScenarioInput): { scenario: Scenario; notes: No
   const hear = (role: Role, station: string, text: string, freq?: string, o: { state?: AircraftState; situation?: string } = {}) => {
     if (text.includes('{cs}')) short = true
     steps.push(clean<HearStep>({ id: id(), type: 'hear', role, station, text, freq, ...o }))
+  }
+  /** Puts another airplane on the chart where the line just heard says it is. */
+  const other = (callsign: string, kind: string, state: AircraftState, o: Pick<TrafficAircraft, 'then' | 'runway'> & { speaks?: boolean } = {}) => {
+    const step = `s${steps.length}`, known = traffic.find(t => t.callsign === callsign), { speaks, ...rest } = o
+    if (known) { known.anchors.push({ step, ...state }); Object.assign(known, rest); return }
+    traffic.push({ id: `t${traffic.length + 1}`, callsign, type: kind, icon: 'single', role: 'story', anchors: [{ step, ...state }], ...rest, ...(speaks ? { speaks: [step] } : {}) })
   }
   const own = (s: string) => (short ? s : s.replaceAll('{cs}', '{CS}'))
   const talk = (to: string, situation: string, ideal: string, elements: Element[], o: TalkOpts) =>
@@ -88,7 +94,7 @@ export function buildScenario(x: ScenarioInput): { scenario: Scenario; notes: No
       body: [wind, w.visSm && `visibility ${w.visSm.replace('+', '')}`, w.clouds, w.tempC !== undefined && `temperature ${deg(w.tempC)}`, w.dewC !== undefined && `dewpoint ${deg(w.dewC)}`, w.altimeter && `altimeter ${w.altimeter}`].filter(Boolean).join(', ') }
   }
   const wDep = wxText(x.wx.dep, dep, x.depRwy), wDest = wxText(x.wx.dest, dest, x.destRwy)
-  const fieldName = (a: Airport) => (/\b(airport|field|airpark|base|airfield|jetport)\b/i.test(a.name) ? a.name : `${a.name.split('/')[0]} Airport`)
+  const fieldName = (a: Airport) => (/\b(airport|field|airpark|base|airfield|jetport)\b/i.test(a.name) ? a.name : `${a.name.split('/')[0].trim()} Airport`)
   const iap = x.approach && x.approach !== 'visual' ? x.approach : null
   const appName = iap ? approachWords(iap[0], x.destRwy) : `visual approach runway ${rwy(x.destRwy.id)}`
   /** Plays the ATIS or AWOS. True when there's a letter to report. */
@@ -192,9 +198,11 @@ export function buildScenario(x: ScenarioInput): { scenario: Scenario; notes: No
       { hint: "Name the runway and say you're ready.", refs: [REF.comms], state: hold, freq: twr })
     if (rnd() < 0.6) {
       hear('tower', T, `{CS}, ${T}, hold short of runway ${R0}, traffic 2 mile final.`, twr)
+      other('Cherokee 52B', 'Piper Cherokee', place(rel(x.depRwy, 2), dep.elevFt + 640, x.depRwy.headingMag, 'final'), { runway: x.depRwy.id })
       talk(T, 'Someone is landing first. Answer the tower.', `Hold short runway ${R0}, {CS}`, [el.say('Hold short', ['hold short', 'holding short', 'hold short of'], { weight: 'critical', why: 'Controllers must hear the hold short read back.' }), el.rwy(x.depRwy.id), el.cs()],
         { hint: `Repeat the hold short and the runway. "Roger" isn't enough.`, refs: [REF.taxi, REF.jTaxi], freq: twr })
       hear('tower', T, `Cherokee 52B, turn off when able, contact ground.`, twr)
+      other('Cherokee 52B', 'Piper Cherokee', place(rel(x.depRwy, -(x.depRwy.lengthFt / 6076) * 0.6), dep.elevFt, x.depRwy.headingMag, 'runway'), { then: 'taxi-clear', runway: x.depRwy.id })
     }
     const heldFirst = steps[steps.length - 1].type === 'hear'
     const side = x.depRwy.rightTraffic ? 'right' : 'left', a = Math.abs(swing), dirWord = swing < 0 ? 'left' : 'right'
@@ -317,12 +325,14 @@ export function buildScenario(x: ScenarioInput): { scenario: Scenario; notes: No
     // One traffic call on anything long enough to have a quiet stretch
     if (D > 45) events.push({ at: D * 0.45, run: () => {
       const S = here(), st = on(D * 0.45), across = compass(st.hdg - 90)
-      // A VFR altitude that's right for the way the other aeroplane is going
-      const odd = norm360(st.hdg - 90) < 180; let other = Math.floor((st.altFt - 700) / 1000) * 1000 + 500
-      if (other > st.altFt - 400) other -= 1000
-      if (other > 3000 && (Math.floor(other / 1000) % 2 === 1) !== odd) other -= 1000
-      other = Math.max(1500, other)
-      hear(role(cur!), S, `{cs}, traffic, 2 o'clock, 4 miles, ${across}bound, altitude indicates ${feet(other)}.`, cur!.mhz, { state: st })
+      // A VFR altitude that's right for the way the other airplane is going
+      const odd = norm360(st.hdg - 90) < 180; let low = Math.floor((st.altFt - 700) / 1000) * 1000 + 500
+      if (low > st.altFt - 400) low -= 1000
+      if (low > 3000 && (Math.floor(low / 1000) % 2 === 1) !== odd) low -= 1000
+      low = Math.max(1500, low)
+      hear(role(cur!), S, `{cs}, traffic, 2 o'clock, 4 miles, ${across}bound, altitude indicates ${feet(low)}.`, cur!.mhz, { state: st })
+      const them = destination(st, st.hdg + 60 + declination(st.lat, st.lon), 4)
+      other('Cessna 61K', 'Cessna 172', place(them, low, st.hdg - 90, 'cruise'), { then: 'enroute' })
       talk(S, "You look right and slightly low, and don't see anyone yet.", 'Looking for traffic, {cs}', [el.say('Whether you see it', ['looking', 'looking for traffic', 'searching', 'negative contact', 'traffic not in sight', 'no contact'], { weight: 'critical', why: '"Roger" leaves the controller guessing whether you see it.' }), el.cs()], { hint: 'Say whether you have it in sight.', refs: [REF.traffic], freq: cur!.mhz, alternates: ['Negative contact, {cs}'] })
     } })
     // Every restricted area gets asked about; a MOA only when there isn't one, to keep the run a sensible length
@@ -519,14 +529,14 @@ export function buildScenario(x: ScenarioInput): { scenario: Scenario; notes: No
     const half = (rw.lengthFt / 6076) * 0.65, gf = f(dest, ['GND']), G = `${to} Ground`
     talk(T, 'Read back the landing clearance.', `Runway ${R}, cleared to land, {cs}`, [el.rwy(rw.id), el.say('Cleared to land', ['cleared to land', 'clear to land', 'cleared for landing'], must), el.cs()], { hint: 'Runway, cleared to land, call sign.', refs: [REF.readback, REF.jLand], freq: tf })
     hear('tower', T, `{cs}, turn off when able, contact ${G}${gf ? `, ${gf}` : ''}.`, tf, { state: place(rel(rw, -half), dest.elevFt, rw.headingMag, 'runway') })
-    talk(T, `You're slowing down on runway ${R}.${look(gf)}`, gf ? `Ground, ${gf}, {cs}` : 'Contact ground, {cs}', [gf ? el.freq(gf, { weight: 'standard' }) : el.say('Contact ground', ['ground', 'contact ground', 'over to ground']), el.cs()], { hint: 'The frequency and your call sign.', refs: [REF.exit], freq: tf, tip: 'Stop past the hold line, with the whole aeroplane clear, before you change frequency.' })
+    talk(T, `You're slowing down on runway ${R}.${look(gf)}`, gf ? `Ground, ${gf}, {cs}` : 'Contact ground, {cs}', [gf ? el.freq(gf, { weight: 'standard' }) : el.say('Contact ground', ['ground', 'contact ground', 'over to ground']), el.cs()], { hint: 'The frequency and your call sign.', refs: [REF.exit], freq: tf, tip: 'Stop past the hold line, with the whole airplane clear, before you change frequency.' })
     newStation()
     talk(G, `You're clear of runway ${R} and want to go to the ramp.`, `${G}, {CS}, clear of runway ${R}, taxi to the ramp`, [el.fac(G), el.cs(), el.say('Clear of the runway', ['clear of', 'clear of runway', 'off runway', 'clear runway']), el.rwy(rw.id, { weight: 'standard' }), el.say('Where you want to go', ['ramp', 'to the ramp', 'parking', 'transient', 'taxi'], must)], { hint: 'Where you are and where you want to go.', refs: [REF.exit, REF.taxi], freq: gf, state: place(rel(rw, -half - 0.05, 0.06), dest.elevFt, rw.headingMag + 270, 'taxi') })
     hear('ground', G, `{CS}, ${G}, taxi to the ramp.`, gf)
     talk(G, 'Read it back.', 'Taxi to the ramp, {CS}', [el.say('Taxi to the ramp', ['taxi to the ramp', 'to the ramp', 'ramp', 'parking']), el.cs()], { hint: 'The instruction and your call sign.', refs: [REF.taxi], freq: gf })
   }
   function clearOfRunway() {
-    talk(TR, `You've turned off runway ${R} and the whole aeroplane is past the hold line.`, `${TR}, {CS}, clear of runway ${R}, ${to}`, [el.fac(TR), el.cs(), el.say('Clear of the runway', ['clear of', 'clear of runway', 'off runway', 'clear runway', 'clear'], must), el.rwy(rw.id)], { hint: 'Let the next pilot know the runway is free.', refs: [REF.ctaf], freq: ctaf, forbidden: [NO_ACTIVE], state: place(rel(rw, -(rw.lengthFt / 6076) * 0.7, 0.06), dest.elevFt, rw.headingMag + 270, 'taxi') })
+    talk(TR, `You've turned off runway ${R} and the whole airplane is past the hold line.`, `${TR}, {CS}, clear of runway ${R}, ${to}`, [el.fac(TR), el.cs(), el.say('Clear of the runway', ['clear of', 'clear of runway', 'off runway', 'clear runway', 'clear'], must), el.rwy(rw.id)], { hint: 'Let the next pilot know the runway is free.', refs: [REF.ctaf], freq: ctaf, forbidden: [NO_ACTIVE], state: place(rel(rw, -(rw.lengthFt / 6076) * 0.7, 0.06), dest.elevFt, rw.headingMag + 270, 'taxi') })
   }
   function ctafArrival() {
     broadcast(dest, 'arrival', infoDest, on(D - endGame + 1))
@@ -540,7 +550,9 @@ export function buildScenario(x: ScenarioInput): { scenario: Scenario; notes: No
     newStation()
     const st = on(D8(10)), pos = from(dest, st), now = st.altFt, s = rw.rightTraffic ? 'right' : 'left', L = rw.rightTraffic ? -1 : 1, both = [NO_ADVISE, NO_ACTIVE]
     talk(TR, `You're ${pos.text} of ${to} at ${feet(now)}, planning to land on runway ${R}.${look(ctaf)}`, `${TR}, {CS}, ${pos.text}, ${feet(now)}, inbound for landing runway ${R}, ${to}`, [el.fac(TR), el.cs(), ...sideEls(pos, dest), el.alt(now, `At ${feet(now)}`, { weight: 'standard' }), el.say('Inbound to land', SAY.landing, must), el.rwy(rw.id, { weight: 'standard' })], { hint: "Airport, who, where, how high, what you're doing, airport.", refs: [REF.ctaf], freq: ctaf, forbidden: both, state: st })
-    hear('traffic', 'Cherokee 52B', `${TR}, Cherokee 52B, clear of runway ${R}, ${to}.`, ctaf)
+    const landed = traffic.some(t => t.callsign === 'Cherokee 52B') ? 'Cherokee 84R' : 'Cherokee 52B'
+    hear('traffic', landed, `${TR}, ${landed}, clear of runway ${R}, ${to}.`, ctaf)
+    other(landed, 'Piper Cherokee', place(rel(rw, -(rw.lengthFt / 6076) * 0.5, 0.06), dest.elevFt, rw.headingMag + 270, 'taxi'), { then: 'taxi-clear', runway: rw.id, speaks: true })
     talk(TR, `You're joining the ${s} downwind for runway ${R} on the 45, at pattern altitude.`, `${TR}, {CS}, entering ${s} downwind runway ${R}, ${to}`, [el.fac(TR), el.cs(), el.say(cap(`${s} downwind`), [`${s} downwind`, `${s} hand downwind`, `${s} traffic downwind`], must), el.rwy(rw.id)], { hint: 'Which leg, which side, which runway.', refs: [REF.ctaf], freq: ctaf, forbidden: both, state: place(rel(rw, -0.5, L), pat, rw.headingMag + 180, 'pattern'), tip: s === 'right' ? 'This runway has right traffic, so the downwind is on the other side from usual.' : undefined })
     talk(TR, `You're turning final for runway ${R}, landing.`, `${TR}, {CS}, turning final runway ${R}, full stop, ${to}`, [el.fac(TR), el.cs(), el.say('Final', ['final', 'turning final', 'on final'], must), el.rwy(rw.id), el.say('Full stop', SAY.landing, nice)], { hint: 'The leg and the runway.', refs: [REF.ctaf], freq: ctaf, forbidden: both, state: place(rel(rw, 1), dest.elevFt + 400, rw.headingMag, 'final') })
     clearOfRunway()
@@ -563,6 +575,6 @@ export function buildScenario(x: ScenarioInput): { scenario: Scenario; notes: No
     aircraft: x.aircraft, place: { airport: dep.ident, name: dep.name, chart: ifr ? (cruise >= 18000 ? 'ifr-high' : 'ifr-low') : 'sectional', zoom: D < 40 ? 10 : 9 },
     route: x.line.map(round), asOf: data.cycle.slice(0, 7),
     brief: `You're flying a ${type} from ${dep.name} to ${dest.name}, ${Math.round(D)} miles, ${ifr ? 'IFR' : 'VFR'} at ${feet(cruise)}${peak < cruise - 200 ? ` (the leg is short, so you'd top out near ${feet(round100(peak))})` : ''}. These are typical calls, not the exact ones you'll hear. Frequencies come from FAA data dated ${data.cycle}, so check the chart supplement.`,
-    steps, debrief: debrief.slice(0, 5), refs: [...refs.values()].slice(0, 12),
+    steps, ...(traffic.length ? { traffic } : {}), debrief: debrief.slice(0, 5), refs: [...refs.values()].slice(0, 12),
   } }
 }

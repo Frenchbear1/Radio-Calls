@@ -95,10 +95,10 @@ describe('skills', () => {
 
 describe('support', () => {
   const id = (n: number) => ({ scenarioId: 'a', stepId: `s${n}` })
-  it('fades one step at a time across new calls for a beginner', () => {
+  it('fades across new calls for a beginner, two at each level', () => {
     const log: Outcome[] = [], seen: string[] = []
-    for (let n = 0; n < 5; n++) { const s = supportFor(`a/s${n}`, log, true); seen.push(s); log.push(out({ ...id(n), support: s })) }
-    expect(seen).toEqual(['script', 'keywords', 'letters', 'none', 'none'])
+    for (let n = 0; n < 8; n++) { const s = supportFor(`a/s${n}`, log, true); seen.push(s); log.push(out({ ...id(n), support: s })) }
+    expect(seen).toEqual(['script', 'script', 'keywords', 'keywords', 'letters', 'letters', 'none', 'none'])
   })
   it('starts a certificated pilot with nothing', () => expect(supportFor('a/s1', [], false)).toBe('none'))
   it('steps back up after a miss, and to the whole call after two', () => {

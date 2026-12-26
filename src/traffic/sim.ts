@@ -9,7 +9,7 @@ import { distanceNm, localFrame, NM_M } from '../map/geo'
 import { onGround } from '../map/path'
 import { perfOf, type Perf } from './perf'
 import { along, stripNear, trueHdg, type Strip } from './runway'
-import { connect, duration, lap, onward, poseFrom, sample, trackOf, type TPose, type Track } from './track'
+import { connect, duration, lap, onward, poseFrom, sample, thenOn, trackOf, type TPose, type Track } from './track'
 import { clockCalls, fits, names } from './words'
 
 type Me = LatLon & { altFt: number; hdg?: number }
@@ -24,7 +24,7 @@ interface Live {
   anchors: { i: number; s: AircraftState }[]
   track: Track | null; tau: number
   /** Moving into this step: from tau0 to tau1 while the learner's aeroplane moves */
-  move: { from: number; to: number; warp: number; ms: number } | null
+  move: { from: number; to: number; warp: number; ms: number; now: number } | null
   limit: number; free: boolean
   here: AircraftState | null   // the anchor at the current step
   phase: AircraftState['phase']
@@ -33,6 +33,7 @@ interface Live {
 }
 export interface Shown { d: TrafficAircraft; pose: TPose; alpha: number; climbing: -1 | 0 | 1 }
 
+const eased = (f: number) => (f < 0.5 ? 2 * f * f : 1 - 2 * (1 - f) * (1 - f))
 const GAP_NM = 0.3, GAP_FT = 400
 /** Seconds on screen for so many seconds of flying: the same squeeze the learner's own aeroplane gets */
 const squeeze = (s: number) => 1000 * Math.min(8, 1.2 + 0.95 * Math.log2(1 + s / 8))
@@ -87,10 +88,11 @@ export class TrafficSim {
 
   private start(a: Live, i: number, next: boolean, world: number) {
     const k = a.anchors.findLastIndex(x => x.i <= i)
-    a.move = null
-    const go = (from: number, to: number) => { a.move = { from, to, warp: 1, ms: Math.max(this.own!.ms, to > from ? squeeze(to - from) : 0, 300) } }
-    if (k < 0) { a.want = 0; a.alpha = 0; a.pose = null; a.here = null; return }
+    const go = (from: number, to: number) => { a.move = { from, to, warp: 1, now: from, ms: Math.max(this.own!.ms, to > from ? squeeze(to - from) : 0, 300) } }
+    if (k < 0) { a.move = null; a.want = 0; a.alpha = 0; a.pose = null; a.here = null; return }
     const last = a.anchors[k], here = last.i === i ? last.s : null, following = a.anchors[k + 1]
+    // You moved on before it got there: it still flies the rest of the way first
+    const cut = a.move, was = a.here
     a.here = here; a.want = 1
     const flying = next && a.pose !== null && a.alpha > 0
     if (here) {
@@ -115,8 +117,14 @@ export class TrafficSim {
         a.pose = sample(a.track, a.tau)
         go(a.tau, a.tau)
       } else {
-        const cap = following ? duration(a.track) * 0.85 : Infinity
-        go(a.tau, Math.max(a.tau, Math.min(cap, a.tau + Math.min(300, world))))
+        let owed = 0
+        if (cut) {
+          owed = cut.to - cut.now
+          if (was) a.track = thenOn(a.track, cut.now, this.after(a, poseFrom(was, a.perf), following))
+          a.tau = was ? 0 : cut.now
+        }
+        const cap = following ? Math.max(a.tau + owed, duration(a.track) * 0.85) : Infinity
+        go(a.tau, Math.max(a.tau, Math.min(cap, a.tau + owed + Math.min(300, world))))
       }
     }
     const planned = a.move as Live['move']
@@ -136,8 +144,8 @@ export class TrafficSim {
     move.warp = best
   }
   private atMove(a: Live, f: number, warp: number): TPose {
-    const m = a.move!, e = f < 0.5 ? 2 * f * f : 1 - 2 * (1 - f) * (1 - f)
-    return sample(a.track!, m.from + (m.to - m.from) * e ** warp)
+    const m = a.move!
+    return sample(a.track!, m.from + (m.to - m.from) * eased(f) ** warp)
   }
 
   private after(a: Live, from: TPose, following?: { s: AircraftState }): Track {
@@ -174,7 +182,8 @@ export class TrafficSim {
       if (!a.pose || !a.track) continue
       const was = a.pose.altFt
       if (a.move) {
-        a.pose = this.atMove(a, f, a.move.warp); busy = true
+        a.move.now = a.move.from + (a.move.to - a.move.from) * eased(f) ** a.move.warp
+        a.pose = sample(a.track, a.move.now); busy = true
         if (f >= 1) this.settle(a)
       } else {
         const end = duration(a.track), left = a.free ? Infinity : a.limit - a.tau
@@ -220,8 +229,13 @@ export class TrafficSim {
   shown(): Shown[] { return this.live.flatMap(a => (a.pose && a.alpha > 0 ? [{ d: a.d, pose: a.pose, alpha: a.alpha, climbing: a.climbing }] : [])) }
   /** Something is on its way to a new place, rather than drifting */
   get moving() { return this.live.some(a => a.move !== null || a.alpha !== a.want) }
-  /** Named aircraft this step places within so many miles of the learner */
-  near(nm: number): LatLon[] { return this.live.flatMap(a => (a.here && a.d.role === 'story' && this.learner && distanceNm(a.here, this.learner) <= nm ? [a.here] : [])) }
+  /** Named aircraft within so many miles of the learner that this step, or one just before it, talks about */
+  near(nm: number): LatLon[] {
+    return this.live.flatMap(a => {
+      const p = a.here ?? (a.want && a.anchors.some(x => x.i < this.index && x.i >= this.index - 2) ? a.pose : null)
+      return p && a.d.role === 'story' && this.learner && distanceNm(p, this.learner) <= nm ? [p] : []
+    })
+  }
   poseOf(id: string): TPose | null { return this.live.find(a => a.d.id === id)?.pose ?? null }
   /** Whoever is transmitting in this step */
   speaker(stepId: string): TrafficAircraft | undefined { return this.list.find(d => d.speaks?.includes(stepId)) }

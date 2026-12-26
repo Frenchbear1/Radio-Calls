@@ -20,7 +20,7 @@ for (const f of readdirSync(dir).filter(f => f.endsWith('.json')).sort()) {
     const extra = ambientTraffic(s, airports), all = [...(s.traffic ?? []), ...extra]
     if (s.traffic?.length) { story++; craft += s.traffic.length }
     if (extra.length) { background++; if (list) console.log(`      ${s.id}: background ${extra.map(a => `${a.callsign} (${a.then}${a.runway ? ' ' + a.runway : ''})`).join(', ')}`) }
-    for (const p of [...trafficProblems(s), ...(all.length ? flyThrough(s, all) : [])]) {
+    for (const p of [...trafficProblems(s), ...(all.length ? [...flyThrough(s, all), ...flyThrough(s, all, 0, true)] : [])]) {
       if (p.error) errors++; else warnings++
       console.log(`${p.error ? 'ERROR' : 'warn '} ${f} > ${s.id} ${p.at}: ${p.message}`)
     }

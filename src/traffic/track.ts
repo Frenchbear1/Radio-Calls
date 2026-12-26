@@ -40,6 +40,14 @@ export function sample(k: Track, at: number): TPose {
   const a = k.p[lo], b = k.p[hi], f = (at - k.t[lo]) / (k.t[hi] - k.t[lo]), mix = (x: number, y: number) => x + (y - x) * f
   return { lat: mix(a.lat, b.lat), lon: a.lon + turn(0, b.lon - a.lon) * f, altFt: mix(a.altFt, b.altFt), hdg: norm360(a.hdg + turn(a.hdg, b.hdg) * f), kt: mix(a.kt, b.kt), ground: a.ground && b.ground }
 }
+/** What is left of one track, then the next */
+export function thenOn(a: Track, from: number, b: Track): Track {
+  const p = [sample(a, from)], t = [0]
+  a.t.forEach((x, i) => { if (x > from) { p.push(a.p[i]); t.push(x - from) } })
+  const end = t[t.length - 1]
+  b.t.forEach((x, i) => { if (i) { p.push(b.p[i]); t.push(end + x) } })
+  return { p, t }
+}
 const still = (p: TPose): Track => ({ p: [{ ...p, kt: 0 }], t: [0] })
 
 /** Curve from one pose to another at a radius the aircraft can turn in. */

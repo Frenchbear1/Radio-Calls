@@ -42,3 +42,5 @@
 .wait { height: 100%; display: grid; place-items: center; align-content: center; gap: 14px; text-align: center; padding: 24px; }
 .wait p { color: var(--ink-2); max-width: 44ch; }
 
+/* Keyboard open: the tabs give their space to what you're typing in */
+@media (max-width: 699px) and (orientation: portrait), (max-width: 559px) { [data-keyboard] .nav { display: none; } }

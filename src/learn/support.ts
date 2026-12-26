@@ -21,13 +21,15 @@ function step(o: Outcome, missedBefore: boolean): SupportLevel {
 export function supportFor(id: string, log: Outcome[], beginner: boolean): SupportLevel {
   const src = sourceOf(id)
   if (src === 'drill' || src === 'copy' || src === 'ear' || src === 'warmup') return 'none'
-  let own: SupportLevel | null = null, general: SupportLevel = beginner ? 'script' : 'none', ownMiss = false, runMiss = false, n = 0
+  let own: SupportLevel | null = null, general: SupportLevel = beginner ? 'script' : 'none', ownMiss = false, runMiss = false, n = 0, steady = 0
   for (const o of log) {
     if (o.attempt > 1) continue
     const s = sourceOf(o.scenarioId)
     if (s !== 'call' && s !== 'lesson') continue
     if (callId(o) === id) { own = step(o, ownMiss); ownMiss = !o.pass }
-    general = step(o, runMiss); runMiss = !o.pass; n++
+    // Across different calls, help goes only after two passes in a row at the same level: each call is still new.
+    if (!o.pass) { general = step(o, runMiss); steady = 0 } else if (o.support === general && ++steady < 2) { /* once more at this level */ } else { general = less(o.support); steady = 0 }
+    runMiss = !o.pass; n++
   }
   if (own) return own
   // Past the first few calls a new one never opens with the answer. Trying first is what makes it stick.

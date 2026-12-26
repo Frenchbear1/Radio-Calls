@@ -60,7 +60,7 @@ a.k-row, button.k-row { cursor: pointer; }
 .k-ref { display: inline-flex; align-items: center; gap: 5px; min-height: 32px; font-size: var(--t-note); color: var(--ink); position: relative; }
 .k-ref::after { content: ''; position: absolute; inset: -6px -4px; }
 
-.k-sheet { position: fixed; inset: 0; width: 100vw; height: 100dvh; max-width: none; max-height: none; border: 0; padding: 0; margin: 0; background: none; color: inherit; overflow: hidden; }
+.k-sheet { position: fixed; inset: 0; width: 100vw; height: var(--sheet-h, 100dvh); max-width: none; max-height: none; border: 0; padding: 0; margin: 0; background: none; color: inherit; overflow: hidden; }
 .k-sheet::backdrop { background: none; }
 .k-sheet-scrim { position: absolute; inset: 0; background: var(--scrim); }
 .k-sheet-panel { position: absolute; display: flex; flex-direction: column; background: var(--panel); will-change: transform; }
@@ -69,12 +69,12 @@ a.k-row, button.k-row { cursor: pointer; }
 .k-sheet-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 6px 22px 22px; -webkit-overflow-scrolling: touch; }
 .k-sheet-foot { flex: none; padding: 12px 22px; border-top: 1px solid var(--line); }
 @media (max-width: 699px) {
-  .k-sheet-panel { left: 0; right: 0; bottom: 0; max-height: calc(100dvh - var(--sat) - 20px); border-radius: var(--r-radio) var(--r-radio) 0 0; padding: 0 var(--sar) var(--sab) var(--sal); }
+  .k-sheet-panel { left: 0; right: 0; bottom: 0; max-height: calc(var(--sheet-h, 100dvh) - var(--sat) - 20px); border-radius: var(--r-radio) var(--r-radio) 0 0; padding: 0 var(--sar) var(--sab) var(--sal); }
   .k-sheet-top { padding-top: 22px; touch-action: none; }
   .k-sheet-handle { position: absolute; top: 9px; left: 50%; width: 40px; height: 5px; margin-left: -20px; border-radius: 3px; background: var(--edge); }
 }
 @media (min-width: 700px) {
-  .k-sheet-panel { left: 50%; top: 50%; translate: -50% -50%; width: min(520px, calc(100vw - 48px)); max-height: calc(100dvh - 40px); border-radius: var(--r-radio); }
+  .k-sheet-panel { left: 50%; top: 50%; translate: -50% -50%; width: min(520px, calc(100vw - 48px)); max-height: calc(var(--sheet-h, 100dvh) - 40px); border-radius: var(--r-radio); }
   .k-sheet-handle { display: none; }
 }
 
@@ -101,3 +101,6 @@ a.k-row, button.k-row { cursor: pointer; }
 .k-empty { padding: 32px 0; max-width: 46ch; }
 .k-empty h2 { font-size: var(--t-lead); margin-bottom: var(--s2); }
 .k-empty p { color: var(--ink-2); margin-bottom: var(--s4); }
+
+/* Keyboard open: sheets sit in the space above it */
+[data-keyboard] { --sheet-h: var(--app-h); }

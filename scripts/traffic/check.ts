@@ -123,7 +123,7 @@ const trueBearing = (a: { lat: number; lon: number }, b: { lat: number; lon: num
 }
 
 /** Flies the whole scenario with a slow learner and watches for jumps, near misses and positions that stop being true. */
-export function flyThrough(sc: Scenario, list: TrafficAircraft[], thinkSeconds = 40): Problem[] {
+export function flyThrough(sc: Scenario, list: TrafficAircraft[], thinkSeconds = 40, rushed = false): Problem[] {
   const out = new Map<string, Problem>(), say = (at: string, message: string) => { if (!out.has(at + message.slice(0, 30))) out.set(at + message.slice(0, 30), { error: true, at, message }) }
   const sim = new TrafficSim(sc.steps, list, airports), mine = learnerAt(sc)
   let now = 0, prev: AircraftState | undefined
@@ -135,7 +135,7 @@ export function flyThrough(sc: Scenario, list: TrafficAircraft[], thinkSeconds =
     const path = moved && !far ? buildPath(poseOf(prev!), me, sc.route, onGround(prev!)) : null
     sim.enter(s.id, now, path?.ms ? { ms: path.ms, at: f => sampleAt(path, f).pose } : undefined)
     const t0 = now, ms = path?.ms || 1300, wanted = new Map(list.flatMap(a => a.anchors.filter(k => k.step === s.id).map(k => [a.id, k] as const)))
-    for (let k = 0; k < (ms + thinkSeconds * 1000) / 100; k++) {
+    for (let k = 0; k < (rushed ? 6 : (ms + thinkSeconds * 1000) / 100); k++) {
       now += 100
       sim.update(now, 100)
       const f = Math.min(1, (now - t0) / ms), you = path ? sampleAt(path, f).pose : poseOf(me)
@@ -153,6 +153,7 @@ export function flyThrough(sc: Scenario, list: TrafficAircraft[], thinkSeconds =
         if (close && !(k0 && distanceNm(me, k0) < 0.2)) say(at, `passes ${gap.toFixed(2)} NM and ${Math.round(high)} ft from the learner`)
       }
     }
+    if (rushed) { prev = me; continue }
     // After all that thinking, is what was said still true?
     for (const { d, pose } of sim.shown()) {
       const k = wanted.get(d.id)

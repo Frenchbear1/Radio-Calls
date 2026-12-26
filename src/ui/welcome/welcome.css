@@ -32,3 +32,8 @@
 .wl-warn { display: flex; gap: 10px; margin-top: 18px; padding: 12px 14px; border-radius: var(--r-control); background: var(--buff); color: var(--on-buff); }
 @media (max-height: 519px) { .wl { max-width: 760px; } .wl-body { padding-top: 6px; } .wl-goals { display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; margin-top: 8px; } .wl-goals label { min-height: 52px; } }
 @media (min-width: 700px) and (min-height: 700px) { .wl { grid-template-rows: auto auto auto 1fr; } .wl-foot { padding-top: 28px; } }
+/* Keyboard open: give the space to the field */
+[data-keyboard] .wl.wl { grid-template-rows: minmax(0, 1fr) auto; padding-bottom: 10px; }
+[data-keyboard] .wl .wl-foot { padding-top: 8px; }
+[data-keyboard] .wl-body { padding-top: 8px; padding-bottom: 12px; }
+[data-keyboard] .wl-top { display: none; }

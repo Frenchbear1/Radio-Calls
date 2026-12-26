@@ -17,6 +17,41 @@ function hear(text: string, callsign: string): Heard {
   return { toks, raw, ms, cs: hits, near }
 }
 
+/** "20 left for weather" is a runway only if a runway is in play. In a deviation it is 20 degrees left. */
+function degreesNotRunways(h: Heard, models: Heard[]): void {
+  if (!models.some(m => m.toks.some(t => /^(deviat|degree)/.test(t.w)))) return
+  for (const m of h.ms) {
+    if (m.slot !== 'runway' || m.kw) continue
+    m.slot = undefined
+    m.unit = 'degree'
+    m.vals = m.vals.map(v => v.replace(/[LRC]$/, ''))
+    const side = h.toks[m.j - 1]
+    if (m.j - m.i > 1 && side?.owner === m) { side.owner = undefined; m.j-- }
+  }
+}
+
+type Side = 'left' | 'right'
+/** Every "left downwind", "right hand base", "left traffic" in a call. */
+function patternSides(h: Heard): { side: Side; said: string }[] {
+  const out: { side: Side; said: string }[] = [], t = h.toks
+  t.forEach((x, i) => {
+    if (x.w !== 'left' && x.w !== 'right') return
+    const n = t[i + 1]?.w === 'hand' ? i + 2 : i + 1, leg = t[n]?.w ?? ''
+    if (/^(downwind|base|crosswind)$/.test(leg)) out.push({ side: x.w, said: `${x.w} ${leg}` })
+    // "runway five left traffic in sight" is not left traffic
+    else if (/^(traffic|pattern|closed)$/.test(leg) && t[i - 1]?.owner?.slot !== 'runway') out.push({ side: x.w, said: `${x.w} ${leg}` })
+    else if (t[i - 1]?.w === 'the' && t[i - 2]?.w === 'on' && /^(downwind|base|crosswind)$/.test(t[i - 3]?.w ?? '')) out.push({ side: x.w, said: `${x.w} ${t[i - 3].w}` })
+  })
+  return out
+}
+/** The wrong side of the pattern: the model calls agree on one side and only the other was said. */
+function patternSide(h: Heard, models: Heard[]): { said: string; want: Side } | null {
+  const want = new Set(models.flatMap(m => patternSides(m).map(p => p.side)))
+  if (want.size !== 1) return null
+  const [side] = want, said = patternSides(h)
+  return said.length && !said.some(p => p.side === side) ? { said: said[0].said, want: side } : null
+}
+
 /** "hold short 23", "cross 14", "cleared to land 23", "taxi to 5": a runway even without the word. */
 function promoteRunways(toks: Tok[], ms: Mention[]): void {
   for (const m of ms) {
@@ -192,6 +227,8 @@ export function grade(transcript: string, step: TalkStep, scenario: Air, meta: {
   const models = modelCalls(step, callsign, short)
   const bareModels = step.ideal ? [step.ideal, ...(step.alternates ?? [])].map(t => hear(toSpoken(t, { callsign, short }).replace(/[,.;:?!]+/g, ' '), callsign)) : []
   const all = step.elements
+  if (!all.some(e => e.kind === 'runway')) degreesNotRunways(h, models)
+  const pattern = patternSide(h, models)
   const roles = runwayRoles(h), modelRoles = models.map(runwayRoles)
   /** What the author's calls do with this runway. */
   const wantRoles = (v: string) => new Set(modelRoles.flatMap(mr => [...mr].filter(([m]) => m.vals.some(x => RULES.runway.eq(x, v, m))).map(([, role]) => role)))
@@ -280,6 +317,13 @@ export function grade(transcript: string, step: TalkStep, scenario: Air, meta: {
     else if (el.kind === 'phrase') results[i] = gradePhrase(el, h, models, bareModels)
   })
 
+  if (pattern) {
+    const phrases = all.map((e, i) => ({ i, any: e.kind === 'phrase' ? e.any : [] }))
+    const leg = /\b(downwind|base|crosswind)\b|\b(left|right)\b.*\b(traffic|pattern)\b/
+    const target = phrases.find(p => leg.test(p.any[0] ?? '')) ?? phrases.find(p => p.any.some(a => leg.test(a)))
+    if (target) results[target.i] = { element: all[target.i], status: 'wrong', heard: pattern.said }
+  }
+
   const forbidden: Forbidden[] = (step.forbidden ?? []).filter(f => f.any.some(p => findPhrase(h.toks, p, true)))
   const W = { critical: 3, standard: 2, nice: 1 }
   const total = all.reduce((n, e) => n + W[e.weight], 0) || 1
@@ -288,7 +332,7 @@ export function grade(transcript: string, step: TalkStep, scenario: Air, meta: {
   if (score >= 100 && results.some(r => r.status !== 'hit')) score = 99
   score = Math.max(0, score)
   // A wrong number is worse than a missing one, so it blocks a pass whatever its weight.
-  const pass = score >= 75 && !results.some(r => (r.element.weight === 'critical' && r.status !== 'hit') || (r.status === 'wrong' && NUMERIC.has(r.element.kind)))
+  const pass = score >= 75 && !pattern && !results.some(r => (r.element.weight === 'critical' && r.status !== 'hit') || (r.status === 'wrong' && NUMERIC.has(r.element.kind)))
 
   const cleaned = transcript.replace(/\s+/g, ' ').trim()
   const fillers = (cleaned.toLowerCase().match(/[a-z']+/g) ?? []).filter(w => FILLERS.has(w)).length + (cleaned.match(/\byou know\b/gi) ?? []).length
@@ -297,7 +341,7 @@ export function grade(transcript: string, step: TalkStep, scenario: Air, meta: {
   return {
     score, pass, elements: results, forbidden, transcript: cleaned, fillers,
     ...(wpm ? { wordsPerMinute: wpm } : {}),
-    notes: notesFor({ cleaned, h, step, results, spokenWords, fillers, wpm, callsign, short, models }),
+    notes: notesFor({ cleaned, h, step, results, spokenWords, fillers, wpm, callsign, short, models, pattern }),
   }
 }
 const NUMERIC = new Set<Element['kind']>(['runway', 'altitude', 'heading', 'frequency', 'squawk', 'altimeter', 'speed'])
@@ -372,7 +416,8 @@ function alike(a: string, b: string): boolean {
 function gradePhrase(el: Element & { kind: 'phrase' }, h: Heard, models: Heard[], bareModels: Heard[]): ElementResult {
   // "Unable, TCAS RA": without punctuation the reason sounds negated. Accept it when the model call sounds the same.
   const soundsLikeModel = () => el.any.some(p => findPhrase(h.toks, p, false, true) && bareModels.some(m => !findPhrase(m.toks, p) && findPhrase(m.toks, p, false, true)))
-  if (el.any.some(p => findPhrase(h.toks, p) ?? findPhrase(h.raw, p))) {
+  // The raw words are only for things that live inside the callsign ("Skylane"). They must not revive a refused instruction.
+  if (el.any.some(p => findPhrase(h.toks, p) ?? (findPhrase(h.toks, p, false, true) ? null : findPhrase(h.raw, p)))) {
     const clash = clashSaid(h.toks, el.any)
     if (clash && !models.some(m => findPhrase(m.toks, clash)) && !h.toks.some(t => t.w === 'correction')) return { element: el, status: 'wrong', heard: clash }
     return { element: el, status: 'hit' }
@@ -385,7 +430,7 @@ function gradePhrase(el: Element & { kind: 'phrase' }, h: Heard, models: Heard[]
 
 /* ---------- delivery notes ---------- */
 
-function notesFor(a: { cleaned: string; h: Heard; step: TalkStep; results: ElementResult[]; spokenWords: number; fillers: number; wpm?: number; callsign: string; short?: string; models: Heard[] }): string[] {
+function notesFor(a: { cleaned: string; h: Heard; step: TalkStep; results: ElementResult[]; spokenWords: number; fillers: number; wpm?: number; callsign: string; short?: string; models: Heard[]; pattern: ReturnType<typeof patternSide> }): string[] {
   const { h, step, results } = a
   const n: string[] = []
   const low = ` ${a.cleaned.toLowerCase().replace(/[^a-z0-9' ]/g, ' ').replace(/\s+/g, ' ')} `
@@ -397,6 +442,7 @@ function notesFor(a: { cleaned: string; h: Heard; step: TalkStep; results: Eleme
   if (h.cs.length && !h.cs.some(c => c.form === 'full') && !step.allowShortCallsign && csWanted) n.push('Use the full callsign until the controller shortens it.')
   else if (h.cs.length && h.cs.every(c => c.prefix === 'none') && !p.airline) n.push(`Lead the callsign with ${p.prefix}.`)
   else if (h.cs.length && h.cs.every(c => c.prefix === 'other') && !h.cs.some(c => c.prefixWord === makeOf(p.prefix))) n.push(`You are ${p.prefix}, not ${cap(h.cs[0].prefixWord ?? 'that')}.`)
+  if (a.pattern) n.push(`You said ${a.pattern.said}. This is a ${a.pattern.want} pattern.`)
   const missedReadback = results.some(r => r.element.weight === 'critical' && r.status === 'missing' && r.element.kind !== 'callsign')
   if (missedReadback && /^ (roger|copy|copied|wilco|copy that|ok|okay)\b/.test(low) && a.spokenWords <= 12) n.push('An acknowledgement alone is not a readback. Repeat the instruction itself.')
   if (h.ms.some(m => m.sayTo && m.big) && !/\bto (\d|fl|flight)/.test(ideal)) n.push('Drop the "to" before an altitude. It can be heard as "two".')

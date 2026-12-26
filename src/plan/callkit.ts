@@ -44,7 +44,7 @@ export function approachWords(name: string, r: Runway): string {
   return `${kind} runway ${rwy(r.id)} approach`
 }
 export function approachSay(words: string): string[] {
-  const kind = /^(ils|rnav|gps|localizer|vor|ndb)/i.exec(words)?.[1].toLowerCase() ?? 'visual'
+  const kind = /^(ils|rnav|gps|localizer|lda|sdf|tacan|vor|ndb)/i.exec(words)?.[1].toLowerCase() ?? 'visual'
   return kind === 'rnav' ? ['rnav', 'r nav', 'gps', 'rnav approach'] : [kind, `${kind} approach`, `the ${kind}`]
 }
 const DIG: Record<string, string> = { 172: 'one seventy two', 182: 'one eighty two', 152: 'one fifty two', 150: 'one fifty', 206: 'two oh six', 210: 'two ten' }

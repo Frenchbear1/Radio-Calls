@@ -1,3 +1,4 @@
+import { watchViewport } from './ui/shell/viewport'
 import { Component, lazy, Suspense, useEffect, useRef, type ComponentType, type ReactNode } from 'react'
 import { useRoute, type ScreenName } from './ui/shell/router'
 import { useApplyTheme } from './ui/shell/theme'
@@ -44,19 +45,7 @@ export default function App() {
     return () => removeEventListener('radiocalls:unsaved', f)
   }, [])
 
-  // iOS lays the keyboard over the page instead of resizing it. Follow what's really visible.
-  useEffect(() => {
-    const vv = visualViewport
-    if (!vv) return
-    const f = () => {
-      const kb = innerHeight - vv.height > 120 && vv.scale < 1.05
-      document.documentElement.style.setProperty('--app-h', kb ? `${Math.round(vv.height)}px` : '100%')
-      document.documentElement.toggleAttribute('data-keyboard', kb)
-      if (kb) scrollTo(0, 0)
-    }
-    vv.addEventListener('resize', f); vv.addEventListener('scroll', f)
-    return () => { vv.removeEventListener('resize', f); vv.removeEventListener('scroll', f) }
-  }, [])
+  useEffect(watchViewport, [])
 
   const welcome = route.name === 'home' && !onboarded
   const full = route.name === 'fly' || welcome || ((route.name === 'drills' || route.name === 'learn') && route.params.length > 0)

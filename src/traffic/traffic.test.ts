@@ -60,6 +60,20 @@ describe('the sim', () => {
       expect(distanceNm(sim.poseOf('t1')!, plane.anchors[n])).toBeLessThan(0.3)
     }
   })
+  it('does not jump when you move on before it has arrived', () => {
+    const sim = new TrafficSim([...steps, { ...steps[1], id: 's3', state: undefined }] as Scenario['steps'], [{ ...plane, anchors: plane.anchors.slice(0, 1) }], airports)
+    let now = 0, was: { lat: number; lon: number } | null = null
+    for (const id of ['s1', 's2', 's3']) {
+      sim.enter(id, now)
+      for (let i = 0; i < 25; i++) {
+        sim.update((now += 100), 100)
+        const p = sim.shown()[0]?.pose
+        if (!p) continue
+        if (was) expect(distanceNm(was, p)).toBeLessThan(0.25)
+        was = p
+      }
+    }
+  })
   it('comes to rest, so the chart can stop drawing', () => {
     const sim = new TrafficSim(steps, [plane], airports)
     sim.enter('s1', 0)

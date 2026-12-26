@@ -5,6 +5,11 @@ import { lev, tokenize, type Tok } from './parse.ts'
 const NEG = new Set(['unable', 'not', 'never', 'without'])
 /** Words that change what a clearance is. One of these sitting inside a match spoils it. */
 const PIVOT = new Set(['unable', 'not', 'cross', 'land', 'takeoff', 'option', 'hold', 'climb', 'descend', 'cancel', 'negative', 'expect'])
+/** What "unable" can refuse: an instruction or clearance. Anything else said after it is the reason or the next plan. */
+const REFUSABLE = new Set(('hold cross climb descend maintain land cleared takeoff line taxi turn follow comply accept continue make direct reduce increase expedite contact remain report extend option touch ' +
+  'approach visual ils rnav localizer enter exit proceed go fly circle join intercept depart left right heading speed runway stop low short').split(' '))
+/** Once a reason has been given, "unable" has done its work: "unable terrain direct Naples". */
+const REASON = new Set('due because terrain weather mountains fuel oxygen icing ice tailwind crosswind wind turbulence clouds cloud thunderstorm thunderstorms storms performance equipment passengers maintenance'.split(' '))
 const CLAUSE = new Set(['cleared', 'will', 'request', 'need', 'want', 'like', 'can', 'roger', 'wilco', 'then', 'but', 'instead', 'turn', 'runway'])
 
 const STEMS: Record<string, string> = {
@@ -84,10 +89,14 @@ export function findPhrase(toks: Tok[], phrase: string, strict = false, allowNeg
 function negated(toks: Tok[], heard: string[], from: number, last: number): boolean {
   // A verb that opens a clause of its own can't be under someone else's "unable"
   const opens = CLAUSE.has(heard[from]) && heard[from] !== 'cleared' && heard[from] !== 'turn'
+  // "Unable ..., climbing 5,000": an -ing word starts the pilot's own plan. Not for hold, cross and land, where it could still be the refusal.
+  const plan = /ing$/.test(toks[from].w) && !['hold', 'cross', 'land'].includes(heard[from])
+  const refusable = !opens && !plan && REFUSABLE.has(heard[from])
   for (let k = from - 1, n = 0; k >= 0 && n < 4; k--) {
     if (toks[k + 1].brk) break
     const h = heard[k]
-    if (h === 'unable' && opens) return false
+    if (h === 'unable') return refusable
+    if (REASON.has(h)) break
     if (NEG.has(h)) return true
     const near = n === 0 || (heard[from] === 'sight' && heard[k + 1] === 'traffic')
     if (h === 'no' && near) return true
@@ -96,7 +105,10 @@ function negated(toks: Tok[], heard: string[], from: number, last: number): bool
     if (PIVOT.has(h) && !(h === 'land' && heard[from] === 'hold')) break
     if (!STOP.has(h)) n++
   }
-  return heard[last + 1] === 'unable' && (last + 2 >= heard.length || toks[last + 2].k === 'x')
+  // "hold short runway 23, unable": the refusal can trail the whole instruction
+  let z = last + 1
+  while (z < heard.length && (heard[z] === 'runway' || STOP.has(heard[z]) || toks[z].k === 'd' || toks[z].owner)) z++
+  return refusable && heard[z] === 'unable' && (z + 1 >= heard.length || toks[z + 1].k === 'x')
 }
 
 /** Saying one of these instead turns a miss into a wrong answer. Keys are matched against the wanted phrase. */
