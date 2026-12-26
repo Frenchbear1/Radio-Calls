@@ -4086,7 +4086,15 @@
    "url": "https://www.faa.gov/air_traffic/publications/atpubs/fs_html/",
    "status": "opened",
    "verified": "2026-12-26",
-   "sections": [],
+   "sections": [
+    {
+     "id": "6-5",
+     "title": "Customs Notifications and ADIZ Requirements",
+     "url": "https://www.faa.gov/Air_traffic/publications/atpubs/fs_html/chap6_section_5.html",
+     "status": "opened",
+     "verified": "2026-12-26"
+    }
+   ],
    "effective": "2026-07-09",
    "notes": "The copy we were served dates from 23 October 2026. A newer edition may have come out on 24 December 2026."
   },
@@ -5268,6 +5276,555 @@
     }
    ],
    "notes": "YouTube would not open for us. Titles and links come from the AOPA page; no transcript was read, so do not cite these for facts."
+  },
+  {
+   "key": "FAA-UAS",
+   "title": "UAS Sightings Report",
+   "short": "FAA drone sightings",
+   "publisher": "FAA",
+   "kind": "web",
+   "edition": "Not stated on page",
+   "goodFor": "What to report when you see a drone.",
+   "url": "https://www.faa.gov/uas/resources/public_records/uas_sightings_report",
+   "status": "opened",
+   "verified": "2026-12-26",
+   "sections": []
+  },
+  {
+   "key": "GFH",
+   "title": "Glider Flying Handbook, FAA-H-8083-13B",
+   "short": "GFH",
+   "publisher": "FAA",
+   "kind": "handbook",
+   "edition": "FAA-H-8083-13B",
+   "goodFor": "Glider towing, launch signals and release.",
+   "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/glider_handbook",
+   "status": "opened",
+   "verified": "2026-12-26",
+   "sections": [
+    {
+     "id": "12",
+     "title": "Towing",
+     "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/glider_handbook/gfh_chapter_12.pdf",
+     "status": "opened",
+     "verified": "2026-12-26"
+    }
+   ]
+  },
+  {
+   "key": "FAASafety",
+   "title": "FAASafety.gov course: Special Flight Rules in the Vicinity of New York City",
+   "short": "FAASafety",
+   "publisher": "FAA Safety Team",
+   "kind": "guide",
+   "edition": "Course text dated July 2010",
+   "goodFor": "Hudson and East River reporting points, altitudes and how to announce.",
+   "url": "https://www.faasafety.gov/files/gslac/courses/content/79/776/NY%20Airspace%20Text%20Only%20R2%20-072010.pdf",
+   "status": "opened",
+   "verified": "2026-12-26",
+   "sections": [
+    {
+     "id": "NY SFRA kneeboard",
+     "title": "New York SFRA kneeboard card",
+     "url": "https://www.faasafety.gov/files/gslac/courses/content/79/775/kneeboard.pdf",
+     "status": "opened",
+     "verified": "2026-12-26"
+    },
+    {
+     "id": "NY SFRA course text",
+     "title": "New York airspace course text",
+     "url": "https://www.faasafety.gov/files/gslac/courses/content/79/776/NY%20Airspace%20Text%20Only%20R2%20-072010.pdf",
+     "status": "opened",
+     "verified": "2026-12-26"
+    }
+   ],
+   "notes": "Old edition. Check the current New York charts for points and frequencies."
+  },
+  {
+   "key": "FAA-OSH",
+   "title": "FAA Domestic Notice: Oshkosh, WI, AirVenture 2026",
+   "short": "AirVenture notice",
+   "publisher": "FAA",
+   "kind": "guide",
+   "edition": "2026 notice, July 16 to 27, 2026 (expired)",
+   "goodFor": "The Fisk VFR arrival: speeds, altitudes, frequencies and who talks.",
+   "url": "https://www.faa.gov/air_traffic/publications/domesticnotices/dom26020_sp.html",
+   "status": "opened",
+   "verified": "2026-12-26",
+   "sections": [
+    {
+     "id": "Fisk VFR arrival",
+     "title": "Fisk VFR arrival to OSH",
+     "url": "https://www.faa.gov/air_traffic/publications/domesticnotices/dom26020_sp.html",
+     "status": "opened",
+     "verified": "2026-12-26"
+    }
+   ],
+   "notes": "A new notice comes out each year. Never fly from an old one."
+  },
+  {
+   "key": "NWCG",
+   "title": "NWCG airspace coordination page and Fire Traffic Area card",
+   "short": "NWCG",
+   "publisher": "National Wildfire Coordinating Group",
+   "kind": "guide",
+   "edition": "not stated on page",
+   "goodFor": "Fire Traffic Area distances and calls to aerial supervision.",
+   "url": "https://nwcg.gov/publications/pms515/airspace-coordination",
+   "status": "opened",
+   "verified": "2026-12-26",
+   "sections": [
+    {
+     "id": "PMS 515",
+     "title": "Airspace coordination",
+     "url": "https://nwcg.gov/publications/pms515/airspace-coordination",
+     "status": "opened",
+     "verified": "2026-12-26"
+    },
+    {
+     "id": "FTA card",
+     "title": "Fire Traffic Area card",
+     "url": "https://gacc.nifc.gov/gbcc/dispatch/nvcnc/Documents/Fire%20Traffic%20Area%20Postcard.pdf",
+     "status": "opened",
+     "verified": "2026-12-26"
+    }
+   ],
+   "notes": "The airspace coordination page is written for drone crews. The card is for all incident aircraft."
+  },
+  {
+   "key": "19CFR",
+   "title": "Title 19, Code of Federal Regulations",
+   "short": "19 CFR",
+   "publisher": "eCFR, National Archives and Records Administration",
+   "kind": "regulation",
+   "edition": "not stated on page",
+   "goodFor": "Customs notice of arrival for aircraft.",
+   "url": "https://www.ecfr.gov/current/title-19/section-122.31",
+   "status": "opened",
+   "verified": "2026-12-26",
+   "sections": [
+    {
+     "id": "122.31",
+     "title": "Notice of arrival",
+     "url": "https://www.ecfr.gov/current/title-19/section-122.31",
+     "status": "opened",
+     "verified": "2026-12-26"
+    }
+   ],
+   "notes": "Section 122.22, the private aircraft rule, would not load when tried."
+  },
+  {
+   "key": "32CFR",
+   "title": "Title 32, Code of Federal Regulations",
+   "short": "32 CFR",
+   "publisher": "eCFR, National Archives and Records Administration",
+   "kind": "regulation",
+   "edition": "not stated on page",
+   "goodFor": "Civil aircraft use of Air Force airfields.",
+   "url": "https://www.ecfr.gov/current/title-32/part-855",
+   "status": "opened",
+   "verified": "2026-12-26",
+   "sections": [
+    {
+     "id": "855",
+     "title": "Civil aircraft use of United States Air Force airfields",
+     "url": "https://www.ecfr.gov/current/title-32/part-855",
+     "status": "opened",
+     "verified": "2026-12-26"
+    }
+   ]
+  },
+  {
+   "key": "FS",
+   "title": "FAA Flight Service",
+   "short": "Flight Service",
+   "publisher": "FAA",
+   "kind": "web",
+   "edition": "See page",
+   "goodFor": "Flight Service contacts and radio outlet changes.",
+   "url": "https://www.faa.gov/about/office_org/headquarters_offices/ato/service_units/systemops/fs",
+   "status": "opened",
+   "verified": "2026-12-26",
+   "sections": [
+    {
+     "id": "Flight Service radio outlets",
+     "title": "FAA Flight Service, remote outlet reduction",
+     "url": "https://www.faa.gov/about/office_org/headquarters_offices/ato/service_units/systemops/fs",
+     "status": "opened",
+     "verified": "2026-12-26"
+    },
+    {
+     "id": "NASR 26-13 RCO corrections",
+     "title": "FAA list of restored radio outlets",
+     "url": "https://www.faa.gov/air_traffic/flight_info/aeronav/safety_alerts/media/NASR_26-13_SA_RCO-Corrections.pdf",
+     "status": "opened",
+     "verified": "2026-12-26"
+    }
+   ]
+  },
+  {
+   "key": "7400.10",
+   "title": "Order JO 7400.10, Special Use Airspace",
+   "short": "JO 7400.10",
+   "publisher": "FAA",
+   "kind": "order",
+   "edition": "See page",
+   "goodFor": "Restricted areas, MOAs and who controls them.",
+   "url": "https://www.faa.gov/documentLibrary/media/Order/2025-02-06_Order_JO_7400.10G-signed.pdf",
+   "status": "opened",
+   "verified": "2026-12-26",
+   "sections": [
+    {
+     "id": "R-5201 Fort Drum, NY",
+     "title": "Special use airspace",
+     "url": "https://www.faa.gov/documentLibrary/media/Order/2025-02-06_Order_JO_7400.10G-signed.pdf",
+     "status": "opened",
+     "verified": "2026-12-26"
+    }
+   ]
+  },
+  {
+   "key": "TPP",
+   "title": "Terminal Procedures Publication (approach, SID, STAR and airport charts)",
+   "short": "FAA charts",
+   "publisher": "FAA",
+   "kind": "tool",
+   "edition": "Cycle 2613, 24 Dec 2026 to 21 Jan 2027",
+   "goodFor": "The charts behind the instrument scenarios. Reissued every 28 days.",
+   "url": "https://aeronav.faa.gov/d-tpp/2613/00380R10.PDF",
+   "status": "opened",
+   "verified": "2026-12-26",
+   "sections": [
+    {
+     "id": "KSAV RNAV (GPS) RWY 10",
+     "title": "FAA chart",
+     "url": "https://aeronav.faa.gov/d-tpp/2613/00380R10.PDF",
+     "status": "opened",
+     "verified": "2026-12-26"
+    },
+    {
+     "id": "KTPA DADES TWO (RNAV)",
+     "title": "FAA chart",
+     "url": "https://aeronav.faa.gov/d-tpp/2613/00416dades.pdf",
+     "status": "opened",
+     "verified": "2026-12-26"
+    },
+    {
+     "id": "KTPA DADES TWO (RNAV), continued",
+     "title": "FAA chart",
+     "url": "https://aeronav.faa.gov/d-tpp/2613/00416dades_c.pdf",
+     "status": "opened",
+     "verified": "2026-12-26"
+    },
+    {
+     "id": "KSAV ILS OR LOC RWY 10",
+     "title": "FAA chart",
+     "url": "https://aeronav.faa.gov/d-tpp/2613/00380IL10.PDF",
+     "status": "opened",
+     "verified": "2026-12-26"
+    },
+    {
+     "id": "KDAN RNAV (GPS) RWY 20",
+     "title": "FAA chart",
+     "url": "https://aeronav.faa.gov/d-tpp/2613/00599r20.pdf",
+     "status": "opened",
+     "verified": "2026-12-26"
+    },
+    {
+     "id": "KAPF RNAV (GPS) Y RWY 05",
+     "title": "FAA chart",
+     "url": "https://aeronav.faa.gov/d-tpp/2613/06020ry5.pdf",
+     "status": "opened",
+     "verified": "2026-12-26"
+    },
+    {
+     "id": "KMRY ILS OR LOC RWY 10R",
+     "title": "FAA chart",
+     "url": "https://aeronav.faa.gov/d-tpp/2613/00271IL10R.PDF",
+     "status": "opened",
+     "verified": "2026-12-26"
+    },
+    {
+     "id": "KMRY RACEWAY VISUAL RWY 28L",
+     "title": "FAA chart",
+     "url": "https://aeronav.faa.gov/d-tpp/2613/00271RACEWAY_VIS28L.PDF",
+     "status": "opened",
+     "verified": "2026-12-26"
+    },
+    {
+     "id": "KLAX ILS OR LOC RWY 25L",
+     "title": "FAA chart",
+     "url": "https://aeronav.faa.gov/d-tpp/2613/00237il25l.pdf",
+     "status": "opened",
+     "verified": "2026-12-26"
+    },
+    {
+     "id": "KOKV ILS OR LOC RWY 32",
+     "title": "FAA chart",
+     "url": "https://aeronav.faa.gov/d-tpp/2613/05251il32.pdf",
+     "status": "opened",
+     "verified": "2026-12-26"
+    },
+    {
+     "id": "KRMG ILS OR LOC RWY 01",
+     "title": "FAA chart",
+     "url": "https://aeronav.faa.gov/d-tpp/2613/00855il1.pdf",
+     "status": "opened",
+     "verified": "2026-12-26"
+    },
+    {
+     "id": "KSBP VOR or TACAN-A",
+     "title": "FAA chart",
+     "url": "https://aeronav.faa.gov/d-tpp/2613/00989vta.pdf",
+     "status": "opened",
+     "verified": "2026-12-26"
+    },
+    {
+     "id": "KDCA LDA RWY 19",
+     "title": "FAA chart",
+     "url": "https://aeronav.faa.gov/d-tpp/2613/00443lda19.pdf",
+     "status": "opened",
+     "verified": "2026-12-26"
+    },
+    {
+     "id": "KATL PRM All Users Page",
+     "title": "FAA chart",
+     "url": "https://www.faa.gov/aero_docs/dtpp/2613/00026PRMAAUP.PDF",
+     "status": "opened",
+     "verified": "2026-12-26"
+    },
+    {
+     "id": "KATL ILS PRM RWY 28 (SA CAT I)",
+     "title": "FAA chart",
+     "url": "https://www.faa.gov/aero_docs/dtpp/2613/00026IPRM28SAC1.PDF",
+     "status": "opened",
+     "verified": "2026-12-26"
+    },
+    {
+     "id": "KAMA Radar minimums",
+     "title": "FAA chart",
+     "url": "https://www.faa.gov/aero_docs/dtpp/2613/SC2RAD.PDF",
+     "status": "opened",
+     "verified": "2026-12-26"
+    }
+   ]
+  },
+  {
+   "key": "DTPP",
+   "title": "Digital Terminal Procedures (airport diagrams and jet procedures)",
+   "short": "FAA charts",
+   "publisher": "FAA",
+   "kind": "tool",
+   "edition": "Cycle 2613, 24 Dec 2026 to 21 Jan 2027",
+   "goodFor": "Airport diagrams, SIDs and STARs. Reissued every 28 days.",
+   "url": "https://aeronav.faa.gov/d-tpp/2613/00026VRSTY.PDF",
+   "status": "opened",
+   "verified": "2026-12-26",
+   "sections": [
+    {
+     "id": "VRSTY THREE departure",
+     "title": "VRSTY THREE departure",
+     "url": "https://aeronav.faa.gov/d-tpp/2613/00026VRSTY.PDF",
+     "status": "opened",
+     "verified": "2026-12-26"
+    },
+    {
+     "id": "CAMRN FIVE arrival",
+     "title": "CAMRN FIVE arrival",
+     "url": "https://aeronav.faa.gov/d-tpp/2613/00610CAMRN.PDF",
+     "status": "opened",
+     "verified": "2026-12-26"
+    },
+    {
+     "id": "EAGUL SIX arrival",
+     "title": "EAGUL SIX arrival",
+     "url": "https://aeronav.faa.gov/d-tpp/2613/00322EAGUL_C.PDF",
+     "status": "opened",
+     "verified": "2026-12-26"
+    },
+    {
+     "id": "ATL PRM attention all users page",
+     "title": "ATL PRM attention all users page",
+     "url": "https://aeronav.faa.gov/d-tpp/2613/00026PRMAAUP.PDF",
+     "status": "opened",
+     "verified": "2026-12-26"
+    },
+    {
+     "id": "Land and hold short, Boston",
+     "title": "Land and hold short, Boston",
+     "url": "https://aeronav.faa.gov/d-tpp/2613/ne1lahso.pdf",
+     "status": "opened",
+     "verified": "2026-12-26"
+    },
+    {
+     "id": "EMMYS EIGHT departure",
+     "title": "EMMYS EIGHT departure",
+     "url": "https://aeronav.faa.gov/d-tpp/2613/09077EMMYS.PDF",
+     "status": "opened",
+     "verified": "2026-12-26"
+    },
+    {
+     "id": "ATL airport diagram",
+     "title": "ATL airport diagram",
+     "url": "https://aeronav.faa.gov/d-tpp/2613/00026AD.PDF",
+     "status": "opened",
+     "verified": "2026-12-26"
+    },
+    {
+     "id": "SEA airport diagram",
+     "title": "SEA airport diagram",
+     "url": "https://aeronav.faa.gov/d-tpp/2613/00582AD.PDF",
+     "status": "opened",
+     "verified": "2026-12-26"
+    },
+    {
+     "id": "ORD airport diagram",
+     "title": "ORD airport diagram",
+     "url": "https://aeronav.faa.gov/d-tpp/2613/00166AD.PDF",
+     "status": "opened",
+     "verified": "2026-12-26"
+    },
+    {
+     "id": "SEA hot spot HS 1",
+     "title": "SEA hot spot HS 1",
+     "url": "https://aeronav.faa.gov/d-tpp/2613/nw1hotspot.pdf",
+     "status": "opened",
+     "verified": "2026-12-26"
+    }
+   ]
+  },
+  {
+   "key": "AIP",
+   "title": "Aeronautical Information Publication, United States",
+   "short": "US AIP",
+   "publisher": "FAA",
+   "kind": "manual",
+   "edition": "See page",
+   "goodFor": "US procedures in the international format.",
+   "url": "https://www.faa.gov/air_traffic/publications/atpubs/aip_html/part2_enr_section_7.8.html",
+   "status": "opened",
+   "verified": "2026-12-26",
+   "sections": [
+    {
+     "id": "ENR 7.8, 1",
+     "title": "Report Leaving, Report Reaching",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aip_html/part2_enr_section_7.8.html",
+     "status": "opened",
+     "verified": "2026-12-26"
+    },
+    {
+     "id": "ENR 7.2",
+     "title": "Data Link Procedures",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aip_html/part2_enr_section_7.2.html",
+     "status": "opened",
+     "verified": "2026-12-26"
+    },
+    {
+     "id": "ENR 7.1, 5.4",
+     "title": "Back on route",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aip_html/part2_enr_section_7.1.html",
+     "status": "opened",
+     "verified": "2026-12-26"
+    },
+    {
+     "id": "ENR 7.3",
+     "title": "Special Procedures for In-Flight Contingencies in Oceanic Airspace",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aip_html/part2_enr_section_7.3.html",
+     "status": "opened",
+     "verified": "2026-12-26"
+    },
+    {
+     "id": "ENR 7.6",
+     "title": "NAT Route Clearance Procedures",
+     "url": "https://www.faa.gov/air_traffic/publications/atpubs/aip_html/part2_enr_section_7.6.html",
+     "status": "opened",
+     "verified": "2026-12-26"
+    }
+   ]
+  },
+  {
+   "key": "CAP413",
+   "title": "CAP 413 Radiotelephony Manual",
+   "short": "CAP 413",
+   "publisher": "UK Civil Aviation Authority",
+   "kind": "manual",
+   "edition": "See page",
+   "goodFor": "UK phraseology, for comparing with US calls.",
+   "url": "https://www.caa.co.uk/publication/download/18165",
+   "status": "opened",
+   "verified": "2026-12-26",
+   "sections": [
+    {
+     "id": "Chapters 2 and 3",
+     "title": "General procedures",
+     "url": "https://www.caa.co.uk/publication/download/18165",
+     "status": "opened",
+     "verified": "2026-12-26"
+    }
+   ]
+  },
+  {
+   "key": "AC120-55",
+   "title": "AC 120-55, Air Carrier Operational Approval and Use of TCAS II",
+   "short": "AC 120-55",
+   "publisher": "FAA",
+   "kind": "advisory-circular",
+   "edition": "See page",
+   "goodFor": "What to say during a TCAS resolution advisory.",
+   "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC%20120-55C.pdf",
+   "status": "opened",
+   "verified": "2026-12-26",
+   "sections": [
+    {
+     "id": "Appendix 5",
+     "title": "Phraseology for a TCAS RA",
+     "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC%20120-55C.pdf",
+     "status": "opened",
+     "verified": "2026-12-26"
+    }
+   ]
+  },
+  {
+   "key": "AC120-57",
+   "title": "AC 120-57, Low Visibility Operations / Surface Movement Guidance",
+   "short": "AC 120-57",
+   "publisher": "FAA",
+   "kind": "advisory-circular",
+   "edition": "See page",
+   "goodFor": "Low visibility taxi.",
+   "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_120-57C.pdf",
+   "status": "opened",
+   "verified": "2026-12-26",
+   "sections": [
+    {
+     "id": "1.5, 5.6",
+     "title": "LVO/SMGCS levels and position markings",
+     "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_120-57C.pdf",
+     "status": "opened",
+     "verified": "2026-12-26"
+    }
+   ]
+  },
+  {
+   "key": "FAA-DEICE",
+   "title": "FAA Holdover Time and General Information, 2026-27",
+   "short": "FAA deicing",
+   "publisher": "FAA",
+   "kind": "guide",
+   "edition": "See page",
+   "goodFor": "Ground deicing.",
+   "url": "https://www.faa.gov/other_visit/aviation_industry/airline_operators/airline_safety/deicing/26-27_FAA_General_Information_Document.pdf",
+   "status": "opened",
+   "verified": "2026-12-26",
+   "sections": [
+    {
+     "id": "2026-2027, sections 2 and 9",
+     "title": "General information on ground deicing",
+     "url": "https://www.faa.gov/other_visit/aviation_industry/airline_operators/airline_safety/deicing/26-27_FAA_General_Information_Document.pdf",
+     "status": "opened",
+     "verified": "2026-12-26"
+    }
+   ]
   }
  ]
 }

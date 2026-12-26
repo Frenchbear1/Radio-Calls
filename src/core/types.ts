@@ -115,6 +115,27 @@ export interface DecideStep extends StepBase {
 
 export type Step = HearStep | TalkStep | DecideStep
 
+/**
+ * Another aircraft that flies in this scenario. Anchored to steps so it is always where the radio
+ * says it is ("follow the Cessna on a two mile final"); src/traffic flies it realistically between anchors.
+ */
+export interface TrafficAircraft {
+  id: string
+  callsign: string              // "Cessna 52B", "Delta 1482"
+  type: string                  // "Cessna 172"
+  icon: Scenario['aircraft']['icon']
+  /** story = named on the radio, must match the words; ambient = realistic background, never mentioned */
+  role: 'story' | 'ambient'
+  /** Where it is when a step starts. At least one; motion in between and after the last one follows `then`. */
+  anchors: ({ step: string } & AircraftState)[]
+  /** What it goes on doing after its last anchor */
+  then?: 'pattern' | 'land' | 'depart' | 'enroute' | 'hold-short' | 'taxi-clear' | 'orbit'
+  runway?: string               // runway it is using, when it matters
+  turns?: 'left' | 'right'
+  /** ids of hear steps this aircraft is transmitting in */
+  speaks?: string[]
+}
+
 export interface Scenario {
   id: string                    // kebab-case, unique, prefixed by pack: "ppl-ground-..."
   title: string                 // sentence case, says what happens: "Taxi with a hold short of a crossing runway"
@@ -143,6 +164,7 @@ export interface Scenario {
   asOf: string                  // "2026-12"
   brief: string                 // 1–3 sentences to set the scene
   steps: Step[]
+  traffic?: TrafficAircraft[]
   debrief: { point: string; ref?: Ref }[]    // 2–5 takeaways
   refs: Ref[]
 }
