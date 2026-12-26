@@ -65,12 +65,12 @@ export default function StaticChart({ state, route, chart, zoom, icon, talker, m
     plane.current.style.setProperty('--size', state && onGround(state) ? '0.78' : '1')
     plane.current.style.visibility = 'visible'
   })
-  const from = talker?.who === 'them' && talker.at ? at(talker.at) : { x: cx, y: cy }
+  const from = talker?.who === 'them' ? talker.at && at(talker.at) : { x: cx, y: cy }
 
   return (
     <div ref={box} style={{ position: 'absolute', inset: 0 }} role={loading ? undefined : 'region'} aria-label={loading ? undefined : 'Chart'}>
       <svg width="100%" height="100%" style={{ position: 'absolute', inset: 0 }} aria-hidden="true">
-        <g style={theme === 'night' ? { filter: 'invert(0.9) hue-rotate(180deg)' } : undefined} opacity={zoom > 13 ? 0.3 : 1}>
+        <g style={theme === 'night' ? { filter: 'invert(0.9) hue-rotate(180deg)' } : undefined} opacity={zoom >= 12.2 ? 0 : 1}>
           {tiles.map(t => <image key={t.key} href={t.href} x={t.x} y={t.y} width={t.s + 0.5} height={t.s + 0.5} preserveAspectRatio="none" onError={e => { e.currentTarget.style.display = 'none' }} />)}
         </g>
         {shown.map(({ airport: a }) => {
@@ -91,7 +91,7 @@ export default function StaticChart({ state, route, chart, zoom, icon, talker, m
           )
         })}
         {route && route.length > 1 && <polyline points={route.map(p => { const q = at(p); return `${q.x},${q.y}` }).join(' ')} fill="none" stroke={c.you} strokeWidth="2.4" strokeDasharray="0.1 5" strokeLinecap="round" />}
-        {talker && state && <circle cx={from.x} cy={from.y} r="30" fill="none" stroke={talker.who === 'you' ? c.you : c.them} strokeWidth="3" />}
+        {talker && state && from && <circle cx={from.x} cy={from.y} r={talker.who === 'you' ? 24 : 14} fill="none" stroke={talker.who === 'you' ? c.you : c.them} strokeWidth="1.5" opacity="0.7" />}
       </svg>
       {!loading && size.w > 0 && markers?.map(m => {
         const q = at(m)

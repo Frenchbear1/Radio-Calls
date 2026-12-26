@@ -33,9 +33,11 @@
 }
 @media (hover: hover) { .nav-item:not([aria-current]):hover { color: var(--ink); } }
 
-.update { position: fixed; z-index: 50; right: calc(var(--sar) + 14px); top: calc(var(--sat) + 14px); display: flex; align-items: center; background: var(--ink); color: var(--paper); border-radius: var(--r-control); animation: k-drop 200ms var(--ease); }
+.update { position: fixed; z-index: 50; right: calc(var(--sar) + 14px); bottom: calc(var(--sab) + 14px); display: flex; align-items: center; background: var(--ink); color: var(--paper); border-radius: var(--r-control); animation: k-drop 200ms var(--ease); }
 .update > button:first-child { display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 6px 0 14px; border: 0; background: none; font: 500 1.0625rem var(--title); cursor: pointer; }
-.app-full .update { top: calc(var(--sat) + 66px); }
+/* phones: above the tabs, or under the top buttons while flying, so nothing you need is covered */
+@media (max-width: 699px) and (orientation: portrait) { .app:not(.app-full) .update { bottom: calc(var(--sab) + 76px); } }
+.app-full .update { bottom: auto; top: calc(var(--sat) + 66px); }
 @media (orientation: landscape) and (min-width: 560px) { .app-full .update { top: auto; bottom: calc(var(--sab) + 14px); right: auto; left: calc(var(--sal) + 14px); } }
 .update .k-iconbtn:hover { background: transparent; }
 

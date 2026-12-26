@@ -25,3 +25,6 @@ The product is a radio on top of a chart.
 
 **Width (David, 2026-12-26).** Never center a narrow column with empty margins while content is squeezed. Pages fill the space they're given; long lists and settings run in two or three columns; a table's short columns keep words whole and long ones share the rest. Only running text has a maximum line length.
 **Keyboard and zoom.** The tapped field is always visible above the keyboard, fields are at least 16px, and the page never zooms from a tap, double tap or pinch (the chart may).
+
+**Voices on the chart (David, 2026-12-26).** Rings start at whoever is talking: the tower or approach airport, the center's building (at the screen edge if it's off the chart), or the other airplane. Never at the learner's airplane unless the learner is talking. Small, thin and slow: findable, not distracting.
+**Controls on the chart.** Close and title top left, tools top right, Recenter bottom left. Nothing floats mid-screen, and prompts never cover a button.
