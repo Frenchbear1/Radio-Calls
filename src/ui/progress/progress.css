@@ -1,6 +1,6 @@
 .pg section + section { margin-top: 38px; }
 .pg h2 { font-size: var(--t-lead); font-weight: 500; }
-.pg h2 + p { color: var(--ink-2); font-size: var(--t-note); margin-top: 4px; max-width: 60ch; }
+.pg h2 + p { color: var(--ink-2); font-size: var(--t-note); margin-top: 4px; max-width: 84ch; }
 .pg-bars { margin-top: 10px; }
 .pg-bars li { display: grid; grid-template-columns: minmax(0, 9.5rem) minmax(0, 1fr) 5.5rem; gap: 4px 14px; align-items: center; min-height: var(--tap); }
 .pg-bars b { font: 500 1.0625rem/1.25 var(--title); }
@@ -16,4 +16,4 @@
 .pg-files { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
 .pg-ask { display: flex; flex-wrap: wrap; gap: 10px; }
 .pg-ask p { flex-basis: 100%; margin-bottom: 8px; }
-.pg-aside { color: var(--ink-2); font-size: var(--t-note); margin-top: 10px; max-width: 60ch; }
+.pg-aside { color: var(--ink-2); font-size: var(--t-note); margin-top: 10px; max-width: 84ch; }

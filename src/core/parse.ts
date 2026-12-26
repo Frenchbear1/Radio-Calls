@@ -338,7 +338,7 @@ export function findMentions(toks: Tok[]): Mention[] {
     const sideTok = T(end) && T(end).alt && chars[1]?.amb ? T(end + 1) : T(end)
     const at = toks.indexOf(sideTok!)
     if (sideTok) {
-      if (sideTok.k === 'w' && SIDES[sideTok.w]) {
+      if (sideTok.k === 'w' && SIDES[sideTok.w] && !(sideTok.brk && sideTok.w === 'center')) {
         const nx = T(at + 1)
         const stolen = nx && SIDE_STEALERS.has(nx.w)
         const sided = list.map(v => v + SIDES[sideTok.w])

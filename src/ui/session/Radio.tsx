@@ -54,8 +54,8 @@ function Caption({ f, s, last }: { f: Flight; s: HearStep; last: boolean }) {
 }
 
 /** The learner's own line, as much of it as they asked for. Stays up while they talk. */
-function Support({ f, step }: { f: Flight; step: TalkStep }) {
-  const t = supportText(f.support, f.fill(step.ideal), step.elements, f.cs)
+function Support({ f, step, heard }: { f: Flight; step: TalkStep; heard: string }) {
+  const t = supportText(f.support, f.fill(step.ideal), step.elements, f.cs, heard)
   return <div className="line line-you support" data-level={f.support}><b>{{ script: 'Say this', keywords: 'Key words', letters: 'First letters', none: '' }[f.support]}</b><p aria-label={f.support === 'letters' ? 'First letters of the call' : undefined}>{t}</p></div>
 }
 
@@ -73,7 +73,7 @@ function TypeBox({ f }: { f: Flight }) {
   )
 }
 
-export function Radio({ f, brief, endLabel, status }: { f: Flight; brief?: ReactNode; endLabel: string; status?: ReactNode }) {
+export function Radio({ f, brief, endLabel, status, answering }: { f: Flight; brief?: ReactNode; endLabel: string; status?: ReactNode; /** What this call answers, when it was played outside these steps */ answering?: string }) {
   const { step, phase } = f
   const cfg = useStore((s) => s.settings)
   const set = useStore((s) => s.set)
@@ -98,6 +98,7 @@ export function Radio({ f, brief, endLabel, status }: { f: Flight; brief?: React
   const typing = f.typing && step.type === 'talk' && phase === 'ready'
   const canNext = phase === 'result' || phase === 'decided' || (phase === 'hearing' && last && !f.talking)
   const hears = f.heardBefore
+  const heard = answering ?? (step.type === 'talk' && f.forYou?.station === step.to ? f.forYou.text : '')
   // On your turn, the line you're answering comes first and the rest is a tap away.
   const older = step.type === 'talk' && hears.length > 1 && !earlier
 
@@ -139,10 +140,10 @@ export function Radio({ f, brief, endLabel, status }: { f: Flight; brief?: React
             </div>}
             {step.type === 'talk' && phase === 'ready' && (
               <div className="ask">
-                <h2 className="turn">{f.forYou?.station === step.to ? 'Answer' : 'Call'} {step.to}</h2>
+                <h2 className="turn">{heard ? 'Answer' : 'Call'} {step.to}</h2>
                 <p className="situation">{f.fill(step.situation)}</p>
                 {(help || f.support !== 'none') && <div className="help">
-                  {f.support !== 'none' && <Support f={f} step={step} />}
+                  {f.support !== 'none' && <Support f={f} step={step} heard={f.fill(heard)} />}
                   {help && <SegmentedControl hideLabel label="How much of the call to show" value={f.support} onChange={(l) => { f.showSupport(l); toHelp() }} options={[{ value: 'none', label: 'Just a hint' }, { value: 'letters', label: 'First letters' }, { value: 'keywords', label: 'Key words' }, { value: 'script', label: 'Whole call' }]} />}
                   {help && <p className="hint"><Icon name="hint" size={20} /><span>{f.fill(step.hint)}</span></p>}
                 </div>}
@@ -152,7 +153,7 @@ export function Radio({ f, brief, endLabel, status }: { f: Flight; brief?: React
               </div>
             )}
             {(phase === 'sending' || phase === 'grading') && <div className="line line-you is-live" aria-live="off"><b>You</b><p>{f.live || <span className="unsaid-dim">{f.open ? 'Go ahead' : 'Opening the microphone'}</span>}</p></div>}
-            {phase === 'sending' && step.type === 'talk' && f.support !== 'none' && <Support f={f} step={step} />}
+            {phase === 'sending' && step.type === 'talk' && f.support !== 'none' && <Support f={f} step={step} heard={f.fill(heard)} />}
             {step.type === 'decide' && (
               <div className="ask">
                 <p className="situation">{f.fill(step.situation)}</p>

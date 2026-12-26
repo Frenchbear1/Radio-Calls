@@ -72,3 +72,19 @@ describe('pattern side', () => {
     expect(n).toBeGreaterThan(50)
   })
 })
+
+describe('runway 17, Center', () => {
+  const F: Element = { kind: 'facility', value: 'Fort Worth Center', label: 'fac', weight: c }
+  const land = P('land', ['cleared to land'])
+  const ends = 'Going missed runway 17, Center, {cs}', bare = [R('17'), P('missed', ['going missed']), cs]
+  it('is the facility where the step has one there', () => { for (const t of ['going missed runway 17 center', 'going missed runway one seven, center,', 'going missed runway 17 centre']) { const x = run(ends, bare, t); expect(x.g.pass, t + x.msg).toBe(true) } })
+  it('is the facility after a pause when Center is being called', () => { const x = run('Fort Worth Center, {cs}, runway 17 in sight', [F, R('17'), cs], 'runway 17, center,'); expect(x.st.r17, x.msg).toBe('hit') })
+  it('is 17C when Center was already called, or is not in the step', () => {
+    for (const t of ['fort worth center runway 17 center in sight', 'runway 17 center in sight']) { const x = run('Fort Worth Center, {cs}, runway 17 in sight', [F, R('17'), cs], t); expect(x.st.r17, t + x.msg).toBe('wrong') }
+    for (const t of ['runway 17 center cleared to land', 'runway 17, center, cleared to land', 'cleared to land 17 center', 'cleared to land runway 17C']) { const x = run('Runway 17, cleared to land, {cs}', [R('17'), land, cs], t); expect(x.st.r17, t + x.msg).toBe('wrong') }
+  })
+  it('17C still reads as 17C', () => {
+    for (const t of ['runway 17 center cleared to land', 'runway 17, center, cleared to land', 'runway 17C cleared to land', 'cleared to land one seven center']) { const x = run('Runway 17C, cleared to land, {cs}', [R('17C'), land, cs], t); expect(x.g.pass, t + x.msg).toBe(true) }
+    expect(run('Runway 17C, cleared to land, {cs}', [R('17C'), land, cs], 'runway 17 cleared to land').st.r17C).toBe('wrong')
+  })
+})

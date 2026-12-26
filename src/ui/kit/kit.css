@@ -84,18 +84,17 @@ a.k-row, button.k-row { cursor: pointer; }
 @keyframes k-drop { from { transform: translateY(-14px); opacity: 0; } }
 
 .k-screen { height: 100%; overflow-y: auto; overscroll-behavior: contain; container: screen / inline-size; padding: 0 var(--sar) 0 0; }
-.k-screen-in { max-width: 760px; margin: 0 auto; padding: calc(var(--sat) + clamp(20px, 4cqi, 52px)) clamp(18px, 5cqi, 56px) 64px; }
-.k-screen-wide { max-width: 1240px; }
+.k-screen-in { max-width: 1680px; padding: calc(var(--sat) + clamp(18px, 2.4cqi, 36px)) clamp(18px, 3cqi, 44px) 56px; }
 .k-screen-head { margin-bottom: clamp(18px, 3cqi, 32px); }
 .k-screen-title { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s2) var(--s4); }
 .k-screen-title h1 { font-size: var(--t-screen); font-weight: 500; }
 
 .k-screen-actions { display: flex; gap: var(--s2); flex-wrap: wrap; }
-.k-screen-intro { color: var(--ink-2); margin-top: var(--s2); max-width: 60ch; }
+.k-screen-intro { color: var(--ink-2); margin-top: var(--s2); max-width: 84ch; }
 .k-screen-back { margin: -8px 0 4px -12px; }
 .k-screen-split > aside { margin-top: var(--s6); }
 @container screen (min-width: 1000px) {
-  .k-screen-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 380px); gap: 64px; align-items: start; }
+  .k-screen-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 30cqi); gap: clamp(32px, 4cqi, 64px); align-items: start; }
   .k-screen-split > aside { margin-top: 0; position: sticky; top: 24px; }
 }
 .k-empty { padding: 32px 0; max-width: 46ch; }
@@ -104,3 +103,9 @@ a.k-row, button.k-row { cursor: pointer; }
 
 /* Keyboard open: sheets sit in the space above it */
 [data-keyboard] { --sheet-h: var(--app-h); }
+
+/* Use the width: long lists run in columns wherever a second one fits */
+@container screen (min-width: 820px) {
+  .k-screen-in > .k-rows, .k-screen-in > section > .k-rows, .k-screen-in > div > .k-rows, .k-screen-in > div > section > .k-rows { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(360px, 100%), 1fr)); column-gap: clamp(28px, 4cqi, 56px); }
+  .k-screen-in > .k-rows > li, .k-screen-in > section > .k-rows > li, .k-screen-in > div > .k-rows > li, .k-screen-in > div > section > .k-rows > li { border-top: 0; border-bottom: 1px solid var(--line); }
+}

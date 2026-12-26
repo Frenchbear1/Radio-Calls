@@ -3,10 +3,10 @@
 .st-stack { display: grid; gap: 18px; }
 .st-stack .k-toggle + .k-toggle { margin-top: -10px; }
 .st-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 16px; align-items: start; }
-.st-text { max-width: 64ch; display: grid; gap: 10px; }
+.st-text { max-width: 84ch; display: grid; gap: 10px; }
 .st-text + .k-btn, .st-text + div { margin-top: 14px; }
 .st-credits { display: grid; gap: 8px; font-size: var(--t-note); }
-.st-credits li { max-width: 68ch; }
+.st-credits li { max-width: 84ch; }
 .bt-line { font-size: 1.1875rem; line-height: 1.5; border-left: 3px solid var(--them); padding-left: 14px; margin: 14px 0; }
 .bt-go { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 .bt-bar { height: 12px; border-radius: 6px; background: var(--well); overflow: hidden; margin: 14px 0; }
@@ -15,3 +15,7 @@
 .bt-item h2 { font-size: 1.0625rem; font-weight: 500; }
 .bt-item .bt-line { margin: 8px 0 14px; font-size: 1.0625rem; }
 .st-stack + .k-rows { margin-top: 10px; }
+@container screen (min-width: 860px) {
+  .k-screen-in > .st:not([style]) { columns: 2; column-gap: clamp(36px, 5cqi, 72px); }
+  .k-screen-in > .st:not([style]) > section { break-inside: avoid; margin-top: 0; padding-bottom: 36px; }
+}

@@ -73,7 +73,7 @@ export type LinkStatus = 'opened' | 'found' | 'unavailable'
 export interface Section { id: string; title: string; url: string; status: LinkStatus; verified: string; paragraphs?: { id: string; title: string }[] }
 export interface Source {
   key: string; title: string; short: string; publisher: string
-  kind: 'manual' | 'order' | 'regulation' | 'advisory-circular' | 'handbook' | 'standard' | 'guide' | 'tool' | 'video' | 'newsletter'
+  kind: 'manual' | 'order' | 'regulation' | 'advisory-circular' | 'handbook' | 'standard' | 'guide' | 'tool' | 'video' | 'newsletter' | 'web'
   edition: string; effective?: string; goodFor: string; url: string; status: LinkStatus; verified: string; notes?: string; usOnly?: boolean; sections: Section[]
 }
 export type PhraseGroup = 'basics' | 'ground' | 'takeoff-landing' | 'pattern-ctaf' | 'altitude-speed' | 'heading-route' | 'clearance'

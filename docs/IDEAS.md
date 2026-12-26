@@ -31,8 +31,8 @@ Our own judgement, not from a study: the exact gaps, the two-passes-then-fade ru
 | 8 | Pick out your callsign, 0.8x to 1.3x, with look-alikes | Built | Listening is half the job, and one round in five isn't for you |
 | 9 | Before you fly: six calls from a planned route | Built | Five minutes that pay off the same day |
 | 10 | Easily mixed-up phrases, with a hook for each | Built | Small, quick, and catches real errors |
-| 11 | Home opens on the next step of the path | Next | A new student now lands on a graded scenario |
-| 12 | Key words hide the numbers in a readback | Next | They currently show every answer |
+| 11 | Home opens on the next step of the path | Built | A new student starts with the warm-up, not a graded scenario |
+| 12 | Key words hide the numbers in a readback | Built | They used to show every answer |
 | 13 | Same call, different wording from the controller | Later | Helps transfer. Needs reviewed content |
 | 14 | Compare your recording with the model, back to back | Later | Useful for pace. The session has the recording already |
 | 15 | Hear only: captions off once a scenario is passed | Later | Easy step up in realism; needs voices first |

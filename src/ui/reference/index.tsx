@@ -135,7 +135,7 @@ function Tables({ title, ids }: { title: string; ids: string[] }) {
 
 const KINDS: { title: string; kinds: Source['kind'][] }[] = [
   { title: 'Manuals and orders', kinds: ['manual', 'order'] }, { title: 'Regulations', kinds: ['regulation'] }, { title: 'Advisory circulars', kinds: ['advisory-circular'] },
-  { title: 'Handbooks', kinds: ['handbook', 'guide'] }, { title: 'Test standards', kinds: ['standard'] }, { title: 'Tools, video and newsletters', kinds: ['tool', 'video', 'newsletter'] },
+  { title: 'Handbooks', kinds: ['handbook', 'guide'] }, { title: 'Test standards', kinds: ['standard'] }, { title: 'Tools, video and newsletters', kinds: ['tool', 'web', 'video', 'newsletter'] },
 ]
 function Sources() {
   const { data, failed, load } = useLoad(loadSources)
@@ -143,7 +143,7 @@ function Sources() {
     <Screen title="Sources" back={back} intro="Every scenario cites these. Links open the page itself in a new tab.">
       {failed ? <Failed retry={load} /> : !data ? <div aria-busy="true" style={{ minHeight: 400 }} /> : KINDS.map((k) => {
         const list = data.filter((s) => k.kinds.includes(s.kind))
-        return list.length > 0 && <section key={k.title} className="rf-group"><h2>{k.title}</h2>{list.map((s) => <SourceItem key={s.key} s={s} />)}</section>
+        return list.length > 0 && <section key={k.title} className="rf-group"><h2>{k.title}</h2><div className="rf-srcs">{list.map((s) => <SourceItem key={s.key} s={s} />)}</div></section>
       })}
     </Screen>
   )

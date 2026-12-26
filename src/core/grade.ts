@@ -30,6 +30,26 @@ function degreesNotRunways(h: Heard, models: Heard[]): void {
   }
 }
 
+/**
+ * "Runway 17, Center" can be runway 17C, or runway 17 followed by a call to Center. It is the facility only when the
+ * step has a Center to call that wasn't already said, and either the model puts it there or the pilot paused.
+ */
+function centerOrFacility(h: Heard, models: Heard[], elements: Element[]): void {
+  const inSide = (x: Heard, i: number) => x.toks[i].owner?.slot === 'runway'
+  const facilities = (x: Heard) => x.toks.filter((t, i) => t.w === 'center' && !inSide(x, i)).length
+  const wanted = Math.max(0, ...models.map(facilities), elements.some(e => e.kind === 'facility' && /\bcent(er|re)\b/i.test(e.value)) ? 1 : 0)
+  const modelAfterRunway = models.some(x => x.ms.some(m => m.slot === 'runway' && x.toks[m.j]?.w === 'center'))
+  for (const m of h.ms) {
+    if (m.slot !== 'runway') continue
+    const last = h.toks[m.j - 1], next = h.toks[m.j]
+    const others = facilities(h) - (next?.w === 'center' ? 1 : 0)
+    const facility = wanted > others
+    if (last?.w === 'center' && last.owner === m && m.vals.every(v => v.endsWith('C'))) {
+      if (facility && modelAfterRunway) { m.vals = m.vals.map(v => v.slice(0, -1)); last.owner = undefined; m.j-- }
+    } else if (next?.w === 'center' && !facility && m.vals.every(v => /\d$/.test(v))) { m.vals = m.vals.map(v => v + 'C'); next.owner = m; m.j++ }
+  }
+}
+
 type Side = 'left' | 'right'
 /** Every "left downwind", "right hand base", "left traffic" in a call. */
 function patternSides(h: Heard): { side: Side; said: string }[] {
@@ -228,6 +248,7 @@ export function grade(transcript: string, step: TalkStep, scenario: Air, meta: {
   const bareModels = step.ideal ? [step.ideal, ...(step.alternates ?? [])].map(t => hear(toSpoken(t, { callsign, short }).replace(/[,.;:?!]+/g, ' '), callsign)) : []
   const all = step.elements
   if (!all.some(e => e.kind === 'runway')) degreesNotRunways(h, models)
+  centerOrFacility(h, models, all)
   const pattern = patternSide(h, models)
   const roles = runwayRoles(h), modelRoles = models.map(runwayRoles)
   /** What the author's calls do with this runway. */

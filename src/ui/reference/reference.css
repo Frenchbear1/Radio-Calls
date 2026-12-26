@@ -14,7 +14,7 @@
 .rf-in { padding: 0 0 18px; display: grid; gap: 12px; }
 .rf-in dl { display: grid; gap: 10px; }
 .rf-in dt { font: 500 1rem/1.3 var(--title); }
-.rf-in dd { max-width: 64ch; }
+.rf-in dd { max-width: 84ch; }
 .rf-say { border-left: 3px solid var(--them); padding: 2px 0 2px 12px; font-size: var(--t-call); }
 .rf-say[data-by='pilot'] { border-color: var(--you); }
 .rf-say small { display: block; font: 500 var(--t-note)/1.4 var(--title); color: var(--them); }
@@ -25,16 +25,18 @@
 .rf-table { margin-top: 30px; }
 .rf-table:first-child { margin-top: 0; }
 .rf-table > h2 { font-size: var(--t-lead); font-weight: 500; }
-.rf-table > p { color: var(--ink-2); margin-top: 6px; max-width: 64ch; }
+.rf-table > p { color: var(--ink-2); margin-top: 6px; max-width: 84ch; }
 .rf-table table { border-collapse: collapse; width: 100%; margin-top: 12px; }
 .rf-table th { text-align: left; font: 500 1rem/1.3 var(--title); }
-.rf-table td, .rf-table th { padding: 11px 16px 11px 0; vertical-align: top; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+.rf-table td, .rf-table th { padding: 11px 16px 11px 0; vertical-align: top; border-bottom: 1px solid var(--line); overflow-wrap: break-word; }
+.rf-table .rf-short { white-space: nowrap; }
+.rf-table td:last-child, .rf-table th:last-child { padding-right: 0; }
 .rf-table td:first-child { font: 500 1.0625rem/1.4 var(--title); }
 .rf-table thead th { color: var(--ink-2); }
-.rf-notes { margin-top: 14px; display: grid; gap: 8px; max-width: 64ch; font-size: var(--t-note); color: var(--ink-2); }
+.rf-notes { margin-top: 14px; display: grid; gap: 8px; max-width: 84ch; font-size: var(--t-note); color: var(--ink-2); }
 .rf-refs { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 12px; }
 .rf-steps { counter-reset: s; display: grid; gap: 16px; margin-top: 14px; }
-.rf-steps li { counter-increment: s; display: grid; grid-template-columns: 2rem 1fr; max-width: 68ch; }
+.rf-steps li { counter-increment: s; display: grid; grid-template-columns: 2rem 1fr; max-width: 84ch; }
 .rf-steps li::before { content: counter(s); font: 500 1.25rem/1.3 var(--title); color: var(--ink-2); font-variant-numeric: tabular-nums; }
 .rf-steps b { font: 500 1.0625rem/1.4 var(--title); display: block; }
 .rf-steps small { font-size: var(--t-note); color: var(--ink-2); display: block; }
@@ -65,10 +67,18 @@
 .rf-src h3 { font: 500 1.125rem/1.3 var(--title); }
 .rf-src h3 a { display: inline-block; padding: 6px 0; margin: -6px 0; }
 .rf-src h3 svg { display: inline; vertical-align: -2px; margin-left: 6px; }
-.rf-src > p { margin-top: 4px; max-width: 64ch; }
+.rf-src > p { margin-top: 4px; max-width: 84ch; }
 .rf-src .rf-ed { font-size: var(--t-note); color: var(--ink-2); }
 .rf-src details { margin-top: 4px; }
 .rf-src summary { min-height: var(--tap); display: flex; align-items: center; cursor: pointer; font: 500 1rem var(--title); text-decoration: underline; text-decoration-color: var(--edge); text-underline-offset: 0.28em; }
 .rf-secs { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); gap: 0 24px; }
 .rf-secs a { display: flex; gap: 10px; align-items: baseline; min-height: var(--tap); padding: 10px 0; font-size: var(--t-note); text-decoration-color: var(--edge); }
 .rf-secs b { flex: none; min-width: 3.5em; font-variant-numeric: tabular-nums; }
+@container screen (min-width: 820px) {
+  .rf-srcs { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(400px, 100%), 1fr)); column-gap: clamp(28px, 4cqi, 56px); align-items: start; }
+  .rf-srcs > .rf-src:has(details[open]) { grid-column: 1 / -1; }
+}
+@container screen (min-width: 820px) {
+  .rf-phrases { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(380px, 100%), 1fr)); column-gap: clamp(28px, 4cqi, 56px); align-items: start; }
+  .rf-phrases > h2, .rf-phrases > [open] { grid-column: 1 / -1; }
+}

@@ -23,7 +23,7 @@
 @media (max-height: 519px) { .lib-find { position: static; } }
 
 .sd-chart { position: relative; height: clamp(170px, 26dvh, 340px); margin-bottom: 20px; border-radius: var(--r-control); overflow: hidden; background: var(--terrain); }
-.sd-lead { font-size: 1.0625rem; max-width: 62ch; }
+.sd-lead { font-size: 1.0625rem; max-width: 84ch; }
 .sd-go { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin: 20px 0 28px; }
 .sd h2 { font-size: var(--t-lead); font-weight: 500; margin: 30px 0 8px; }
 .sd-facts { display: grid; gap: 8px; margin-top: 18px; }
@@ -37,7 +37,7 @@
 .sd-src { display: grid; gap: 4px; }
 .sd-src li { display: flex; flex-wrap: wrap; gap: 0 10px; align-items: center; }
 .sd-src span { font-size: var(--t-note); }
-.sd-note { color: var(--ink-2); font-size: var(--t-note); margin-top: 22px; max-width: 62ch; }
+.sd-note { color: var(--ink-2); font-size: var(--t-note); margin-top: 22px; max-width: 84ch; }
 @container screen (min-width: 760px) {
   .sd { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 40%); gap: clamp(32px, 5cqi, 64px); align-items: start; }
   .sd-chart { grid-area: 1 / 2; position: sticky; top: 24px; height: min(64dvh, 520px); margin: 0; }

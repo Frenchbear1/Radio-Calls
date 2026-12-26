@@ -12,14 +12,16 @@ export function TableView({ t, heading }: { t: RefTable; heading: boolean }) {
   const keys = t.id === 'phonetic-alphabet' || t.id === 'digits'
   const [heard, setHeard] = useState(false)
   useEffect(() => { if (keys) void isVoiced(lineOf(t, 1)).then(setHeard) }, [t, keys])
+  // a column of short values keeps its words whole; the long ones share the rest
+  const short = (c: RefTable['columns'][number]) => c.label.length <= 16 && t.rows.every((r) => (r[c.key] ?? '').length <= 16) ? 'rf-short' : undefined
   return (
     <section className={`rf-table ${t.columns.length > 2 ? 'rf-wide' : ''}`}>
       {heading && <h2>{t.title}</h2>}
       <p>{t.intro}{heard ? ' Tap one to hear it.' : ''}</p>
       {keys ? <Keys t={t} heard={heard} /> : t.layout === 'steps' ? <Steps t={t} /> : (
         <table>
-          <thead><tr>{t.columns.map((c) => <th key={c.key} scope="col">{c.label}</th>)}</tr></thead>
-          <tbody>{t.rows.map((r, i) => <tr key={i}>{t.columns.map((c, n) => <td key={c.key} data-label={c.label}>{n === 0 && t.id === 'light-gun' && <Lamp text={r[c.key]} />}{r[c.key]}</td>)}</tr>)}</tbody>
+          <thead><tr>{t.columns.map((c) => <th key={c.key} scope="col" className={short(c)}>{c.label}</th>)}</tr></thead>
+          <tbody>{t.rows.map((r, i) => <tr key={i}>{t.columns.map((c, n) => <td key={c.key} data-label={c.label} className={short(c)}>{n === 0 && t.id === 'light-gun' && <Lamp text={r[c.key]} />}{r[c.key]}</td>)}</tr>)}</tbody>
         </table>
       )}
       {t.notes && t.notes.length > 0 && <ul className="rf-notes">{t.notes.map((n) => <li key={n}>{n}</li>)}</ul>}

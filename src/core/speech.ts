@@ -35,7 +35,9 @@ export function toSpoken(text: string, cs?: Callsign): string {
   // Finished pieces are parked so later rules can't touch them.
   const done: string[] = []
   const park = (s: string) => { done.push(s); return `\u0001${String.fromCharCode(0xe000 + done.length - 1)}\u0002` }
-  let s = text.replace(/[\u2018\u2019]/g, "'").replace(/\u00a0/g, ' ')
+  let s = text.replace(/&#0?39;|&apos;|&rsquo;|[\u2018\u2019\u201b\u02bb\u02bc\u00b4\u2032\uff07`]/g, "'")
+    // O'Hare written with a stray space, or with the apostrophe lost
+    .replace(/\bO ?' ?(?=[A-Z][A-Za-z]{2})/g, "O'").replace(/\bO (?=(?:Hare|Neill|Neal|Brien|Connor|Fallon|Dell|Malley|Leary)\b)/g, "O'").replace(/\u00a0/g, ' ')
   if (cs) {
     const f = { callsign: fillCallsign('{CS}', cs), short: fillCallsign('{cs}', cs) }
     s = s.replace(/\{CS\}/g, () => park(speakCallsign(f.callsign))).replace(/\{cs\}/g, () => park(speakCallsign(f.short)))
