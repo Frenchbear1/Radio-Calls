@@ -7,6 +7,7 @@ import { Result } from './Result'
 import { level } from './mic'
 import { supportText } from './support'
 import type { Flight } from './useFlight'
+import type { Ship, Speed } from './useShip'
 
 /** A side slot beside the key: icon over a word, always in the same place. */
 function Slot({ icon, label, onClick, strong, disabled }: { icon: IconName; label: string; onClick: () => void; strong?: boolean; disabled?: boolean }) {
@@ -73,7 +74,23 @@ function TypeBox({ f }: { f: Flight }) {
   )
 }
 
-export function Radio({ f, brief, endLabel, status, answering }: { f: Flight; brief?: ReactNode; endLabel: string; status?: ReactNode; /** What this call answers, when it was played outside these steps */ answering?: string }) {
+/** Between calls on a planned flight: where you are, what's next, and how fast to get there. */
+function Underway({ f, t }: { f: Flight; t: Ship }) {
+  const s = f.step, v = t.seen, who = s.type === 'hear' ? s.station : s.type === 'talk' ? s.to : ''
+  const title = v.to.phase === 'taxi' || v.to.phase === 'ramp' ? 'Taxiing' : v.to.phase === 'runway' ? (v.ground ? 'Lining up' : 'Landing') : v.ground ? 'Taking off' : v.to.phase === 'final' || v.to.phase === 'pattern' ? 'Joining the pattern' : v.to.altFt - v.state.altFt > 200 ? 'Climbing' : v.state.altFt - v.to.altFt > 200 ? 'Descending' : 'On course'
+  const min = v.seconds / 60 / t.speed, far = v.nm >= 1 ? `${Math.round(v.nm)} ${Math.round(v.nm) === 1 ? 'mile' : 'miles'}` : ''
+  const when = min < 0.75 ? 'less than a minute' : `about ${Math.round(min)} ${Math.round(min) === 1 ? 'minute' : 'minutes'}`
+  return (
+    <div className="underway">
+      <h2 className="turn">{title}</h2>
+      <p className="situation">{who ? `Next on the radio: ${who}` : 'Next: a decision'}, in {far ? `${far}, ` : ''}{when}{t.speed > 1 ? ` at ${t.speed} times speed` : ''}.</p>
+      <dl className="gauges nums"><div><dt>Altitude</dt><dd>{v.state.altFt.toLocaleString('en-US')} ft</dd></div><div><dt>Heading</dt><dd>{String(v.state.hdg).padStart(3, '0')}</dd></div><div><dt>Speed</dt><dd>{v.kt} kt</dd></div></dl>
+      <SegmentedControl label="Time" value={String(t.speed)} onChange={(x) => t.setSpeed(Number(x) as Speed)} options={[{ value: '1', label: 'Real time' }, { value: '5', label: '5×' }, { value: '20', label: '20×' }]} />
+    </div>
+  )
+}
+
+export function Radio({ f, trip, brief, endLabel, status, answering }: { f: Flight; trip?: Ship; brief?: ReactNode; endLabel: string; status?: ReactNode; /** What this call answers, when it was played outside these steps */ answering?: string }) {
   const { step, phase } = f
   const cfg = useStore((s) => s.settings)
   const set = useStore((s) => s.set)
@@ -106,7 +123,7 @@ export function Radio({ f, brief, endLabel, status, answering }: { f: Flight; br
     const k = (e: KeyboardEvent) => {
       const t = e.target as HTMLElement
       if (e.metaKey || e.ctrlKey || e.altKey || t.closest('input, textarea, select') || document.querySelector('dialog[open]')) return
-      if (e.key === 'Enter' && !t.closest('button, a')) { if (phase === 'brief') f.start(); else if (canNext) f.next(); else return }
+      if (e.key === 'Enter' && !t.closest('button, a')) { if (phase === 'brief') f.start(); else if (phase === 'moving') trip?.skip(); else if (canNext) f.next(); else return }
       else if (e.key === 'r' && f.forYou) void f.sayAgain(f.forYou)
       else if (e.key === 'h' && phase === 'ready') openHelp()
       else if (e.key === 't' && phase === 'ready') f.setTyped(true)
@@ -131,7 +148,7 @@ export function Radio({ f, brief, endLabel, status, answering }: { f: Flight; br
       <Freqs f={f} />
       {status}
       <div ref={body} className="radio-body" tabIndex={-1}>
-        {phase === 'result' && f.grade ? <Result f={f} /> : (
+        {phase === 'moving' && trip ? <Underway f={f} t={trip} /> : phase === 'result' && f.grade ? <Result f={f} /> : (
           <>
             {step.type === 'hear' && step.situation && <p className="situation">{f.fill(step.situation)}</p>}
             {hears.length > 0 && (step.type !== 'decide' || earlier) && <div className="lines">
@@ -174,7 +191,9 @@ export function Radio({ f, brief, endLabel, status, answering }: { f: Flight; br
           </>
         )}
       </div>
-      {typing ? (
+      {phase === 'moving' ? (
+        <footer className="radio-foot radio-foot-next"><Button size="large" wide onClick={() => trip?.skip()}>Go to the next call</Button></footer>
+      ) : typing ? (
         <footer className="radio-foot radio-foot-type">
           <TypeBox key={f.i} f={f} />
           <div className="type-under">

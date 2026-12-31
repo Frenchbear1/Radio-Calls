@@ -51,7 +51,7 @@ export function thenOn(a: Track, from: number, b: Track): Track {
 const still = (p: TPose): Track => ({ p: [{ ...p, kt: 0 }], t: [0] })
 
 /** Curve from one pose to another at a radius the aircraft can turn in. */
-function curve(a: TPose, b: TPose, radiusM: number): TPose[] {
+export function curve(a: TPose, b: TPose, radiusM: number): TPose[] {
   const f = localFrame(a), end = f.to(b), d = Math.hypot(...end)
   if (d < 1) return [a, b]
   let line: [number, number, number][] | null = null

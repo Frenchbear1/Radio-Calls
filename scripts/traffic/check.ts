@@ -4,7 +4,8 @@
  */
 import type { AircraftState, Scenario, TrafficAircraft } from '../../src/core/types.ts'
 import { distanceNm, norm360, turn } from '../../src/map/geo.ts'
-import { buildPath, onGround, poseOf, sampleAt } from '../../src/map/path.ts'
+import { elsewhere, hurried, legTo, ownPerf, ownPose, OwnShip, shortWay } from '../../src/map/ownship.ts'
+import { onGround } from '../../src/map/path.ts'
 import { perfOf } from '../../src/traffic/perf.ts'
 import { along, stripNear, trueHdg, type Strip } from '../../src/traffic/runway.ts'
 import { TrafficSim } from '../../src/traffic/sim.ts'
@@ -126,30 +127,43 @@ const trueBearing = (a: { lat: number; lon: number }, b: { lat: number; lon: num
 export function flyThrough(sc: Scenario, list: TrafficAircraft[], thinkSeconds = 40, rushed = false): Problem[] {
   const out = new Map<string, Problem>(), say = (at: string, message: string) => { if (!out.has(at + message.slice(0, 30))) out.set(at + message.slice(0, 30), { error: true, at, message }) }
   const sim = new TrafficSim(sc.steps, list, airports), mine = learnerAt(sc)
-  let now = 0, prev: AircraftState | undefined
+  const perf = ownPerf(sc.aircraft)
+  let now = 0, prev: AircraftState | undefined, ship: OwnShip | undefined
   const last = new Map<string, { lat: number; lon: number; hdg: number }>()
   for (const s of sc.steps) {
     const me = mine.get(s.id)
     if (!me) return []
-    const moved = prev && prev !== me, far = moved && distanceNm(prev!, me) > (onGround(me) ? 5 : 2500)
-    const path = moved && !far ? buildPath(poseOf(prev!), me, sc.route, onGround(prev!)) : null
-    sim.enter(s.id, now, path?.ms ? { ms: path.ms, at: f => sampleAt(path, f).pose } : undefined)
-    const t0 = now, ms = path?.ms || 1300, wanted = new Map(list.flatMap(a => a.anchors.filter(k => k.step === s.id).map(k => [a.id, k] as const)))
+    ship ??= new OwnShip(ownPose(me, perf))
+    // The learner's own aeroplane, flown the way the app flies it: hurried to the call, then carrying on at real speed while they talk
+    const own = ship, next = sc.steps.slice(sc.steps.indexOf(s) + 1).map(x => mine.get(x.id)).find(x => x && elsewhere(me, x))
+    const drift = () => {
+      if (onGround(me)) return
+      const w = shortWay(own.pose, next, perf, sc.route)
+      own.drift(w.track, w.until)
+    }
+    if (!prev || elsewhere(prev, me)) {
+      const k = prev && legTo(own.pose, me, perf, sc.route)
+      if (k) { own.fly(k, 1, drift); own.speed = hurried(own.seconds) } else { own.place(ownPose(me, perf)); drift() }
+    }
+    const quick = own.quickMs
+    sim.enter(s.id, now, quick ? { ms: quick, at: own.preview() } : undefined)
+    const t0 = now, ms = quick || 1300, wanted = new Map(list.flatMap(a => a.anchors.filter(k => k.step === s.id).map(k => [a.id, k] as const)))
     for (let k = 0; k < (rushed ? 6 : (ms + thinkSeconds * 1000) / 100); k++) {
       now += 100
       sim.update(now, 100)
-      const f = Math.min(1, (now - t0) / ms), you = path ? sampleAt(path, f).pose : poseOf(me)
+      own.update(0.1)
+      const you = own.pose
       for (const { d, pose, alpha } of sim.shown()) {
         const was = last.get(d.id), at = `${d.callsign} in ${s.id}`
         if (was && alpha > 0.3) {
           const step = distanceNm(was, pose)
-          const moving = now - t0 <= 8200
+          const moving = now - t0 <= Math.max(8200, ms + 300) // hurried along with the learner
           if (step > (moving ? 2.5 : 0.03)) say(at, `jumps ${step.toFixed(2)} NM`)
           if (Math.abs(turn(was.hdg, pose.hdg)) > (moving ? (pose.ground ? 120 : 75) : 12)) say(at, `snaps round ${Math.round(turn(was.hdg, pose.hdg))} degrees`)
         }
         last.set(d.id, pose)
         const gap = distanceNm(you, pose), high = Math.abs(you.altFt - pose.altFt), k0 = wanted.get(d.id)
-        const close = pose.ground || onGround(me) ? gap < 0.015 : gap < 0.12 && high < 200
+        const close = pose.ground || onGround(me) ? gap < 0.015 && high < 200 : gap < 0.12 && high < 200
         if (close && !(k0 && distanceNm(me, k0) < 0.2)) say(at, `passes ${gap.toFixed(2)} NM and ${Math.round(high)} ft from the learner`)
       }
     }

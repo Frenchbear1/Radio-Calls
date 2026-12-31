@@ -6,7 +6,7 @@ import { audio, core, type Callsign, type Line, type ListenSession } from './dep
 import { defaultSupport } from './support'
 import { level, listen, micProblem, micState } from './mic'
 
-export type Phase = 'brief' | 'hearing' | 'ready' | 'sending' | 'grading' | 'result' | 'deciding' | 'decided' | 'done'
+export type Phase = 'brief' | 'moving' | 'hearing' | 'ready' | 'sending' | 'grading' | 'result' | 'deciding' | 'decided' | 'done'
 export type Placed = Step & { state: AircraftState; freq?: string }
 
 /** Give every step its own position and frequency, so any subset can be replayed. */
@@ -35,6 +35,8 @@ interface Opts {
   recordAs: (step: TalkStep) => { scenarioId: string; stepId: string }
   startAt?: number
   onStep?: (i: number) => void
+  /** Sends the aeroplane to a step. If it returns a promise, the radio waits for it to get there. */
+  onEnter?: (i: number) => Promise<void> | undefined
   onGraded?: (step: TalkStep, g: GradeResult, attempt: number) => void
   /** The learner says the last call was misheard */
   onMisheard?: (step: TalkStep, attempt: number) => void
@@ -43,7 +45,7 @@ interface Opts {
   noBrief?: boolean
 }
 
-export function useFlight({ aircraft, cs, steps, recordAs, startAt = 0, onStep, onGraded, onMisheard, onDone, noBrief }: Opts) {
+export function useFlight({ aircraft, cs, steps, recordAs, startAt = 0, onStep, onEnter, onGraded, onMisheard, onDone, noBrief }: Opts) {
   const cfg = useStore((s) => s.settings)
   const [i, setI] = useState(startAt)
   const [phase, setPhase] = useState<Phase>('brief')
@@ -71,7 +73,7 @@ export function useFlight({ aircraft, cs, steps, recordAs, startAt = 0, onStep, 
   const lastMiss = useRef<{ at: number; before?: CallRecord } | null>(null)   // set only for a spoken call that didn't pass
   const best = useRef(new Map<string, CallRecord>())
   const now = useRef({ i, phase, steps, cfg, tries }); now.current = { i, phase, steps, cfg, tries }
-  const cbs = useRef({ onStep, onGraded, onMisheard, onDone, recordAs }); cbs.current = { onStep, onGraded, onMisheard, onDone, recordAs }
+  const cbs = useRef({ onStep, onEnter, onGraded, onMisheard, onDone, recordAs }); cbs.current = { onStep, onEnter, onGraded, onMisheard, onDone, recordAs }
   const step = steps[Math.min(i, steps.length - 1)]
 
   const fill = useCallback((t: string) => core.fillCallsign(t, cs), [cs])
@@ -119,13 +121,14 @@ export function useFlight({ aircraft, cs, steps, recordAs, startAt = 0, onStep, 
     const s = steps[to]
     void audio.preload(steps.slice(to, to + 4).filter((x) => x.type === 'hear').map((x) => line(x)))
     setHint(false)
+    const mine = run.current, trip = cbs.current.onEnter?.(to)
+    if (trip) { setPhase('moving'); await trip; if (run.current !== mine) return }
     if (s.type === 'talk') {
       const r = cbs.current.recordAs(s), lvl = chosen.current ?? defaultSupport(`${r.scenarioId}/${r.stepId}`)
       setSupport(lvl); seen.current = { support: lvl, hint: false }
       setPhase('ready'); return
     }
     if (s.type === 'decide') { setPhase('deciding'); return }
-    const mine = run.current
     setPhase('hearing')
     await wait(to ? 350 : 700)
     if (run.current !== mine || !(await transmit(s))) return

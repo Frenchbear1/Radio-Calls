@@ -8,10 +8,11 @@ import { nextUp as pickNext } from '../progress/insight'
 import { usePrefs } from '../settings/prefs'
 import { Stage } from './Stage'
 import { stationAt } from './stationAt'
-import { zoomToSee } from './zoom'
+import { zoomAlong, zoomToSee } from './zoom'
 import { Radio } from './Radio'
 import { Debrief } from './Debrief'
 import { onlyCalls, place, useFlight, type Placed } from './useFlight'
+import { useShip } from './useShip'
 
 export default function Fly({ params }: { params: string[] }) {
   const id = params[0] ?? ''
@@ -28,11 +29,11 @@ export default function Fly({ params }: { params: string[] }) {
   if (failed && s === undefined) return <div className="wait"><h1>This flight didn’t download</h1><p>Check your connection, then try again. Flights you’ve opened before work offline.</p><Button look="primary" onClick={() => location.reload()}>Try again</Button><TextButton href="#/scenarios">All scenarios</TextButton></div>
   if (s === undefined) return <div className="wait" aria-busy="true"><p>Opening the chart</p></div>
   if (s === null || !s.steps.length) return <div className="wait"><h1>No flight by that name</h1><p>It may have been renamed or deleted.</p><Button look="primary" href="#/scenarios">All scenarios</Button></div>
-  return <Player key={s.id} s={s} />
+  return <Player key={s.id} s={s} planned={!!own} />
 }
 
 
-function Player({ s }: { s: Scenario }) {
+function Player({ s, planned }: { s: Scenario; planned: boolean }) {
   const st = useStore()
   const { tail, make } = st.settings
   const cs = useMemo(() => callsignFor(s.aircraft, { tail, make }), [s, tail, make])
@@ -47,8 +48,10 @@ function Player({ s }: { s: Scenario }) {
 
   useEffect(() => { findAirport(s.place.airport).then((a) => a && setField({ lat: a.lat, lon: a.lon }), () => {}) }, [s])
 
+  // A flight you planned is flown in real time, start to finish
+  const own = useShip({ aircraft: s.aircraft, steps, route: s.route, startAt, real: planned && !partial })
   const f = useFlight({
-    aircraft: s.aircraft, cs, steps, startAt, recordAs: (t) => ({ scenarioId: s.id, stepId: t.id }),
+    aircraft: s.aircraft, cs, steps, startAt, onEnter: own.enter, recordAs: (t) => ({ scenarioId: s.id, stepId: t.id }),
     onStep: (i) => { if (!partial) st.setResume({ scenarioId: s.id, title: s.title, step: i, at: Date.now() }) },
     onDone: (c) => {
       setCalls(c)
@@ -91,10 +94,10 @@ function Player({ s }: { s: Scenario }) {
   )
   return (
     <Stage title={s.title} exit={{ label: 'Leave this flight', to: '/scenarios' }} tall={!!calls}
-      info={{ state: f.step.state, route: s.route, chart: s.place.chart, zoom: zoomToSee(s.place.zoom, f.step.state, field), icon: s.aircraft.icon, who: f.phase === 'sending' ? 'you' : talking ? 'them' : null, from: them, traffic: { scenario: s, step: f.step.id, speaking: talking?.id } }}>
+      info={{ state: own.seen.state, own: own.ship, route: s.route, chart: s.place.chart, zoom: own.real ? zoomAlong(s.place.zoom, own.seen.state, s.route) : zoomToSee(s.place.zoom, f.step.state, field), icon: s.aircraft.icon, who: f.phase === 'sending' ? 'you' : talking ? 'them' : null, from: them, traffic: { scenario: s, step: f.phase === 'moving' ? steps[Math.max(0, f.i - 1)].id : f.step.id, speaking: talking?.id } }}>
       {calls ? <Debrief scenario={s} steps={steps} calls={calls} nextUp={nextUp} fill={f.fill} missedOnly={partial} onAgain={() => again(all)}
         onMissed={() => again(onlyCalls(steps, new Set(steps.filter((x) => x.type === 'talk' && !calls.find((c) => c.stepId === x.id)?.pass).map((x) => x.id))))} />
-        : <Radio f={f} brief={brief} endLabel="Debrief" status={<Ticks n={steps.length} at={f.i} />} />}
+        : <Radio f={f} trip={own} brief={brief} endLabel="Debrief" status={<Ticks n={steps.length} at={f.i} />} />}
     </Stage>
   )
 }

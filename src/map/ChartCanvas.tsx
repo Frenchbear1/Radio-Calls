@@ -9,7 +9,7 @@ import { useShowTraffic } from './trafficPref'
 const HOME = { lat: 39.5, lon: -96.5 }
 
 export default function ChartCanvas({
-  state, route, chart, zoom, icon, follow = true, talker = null, airspace = false, markers, padding = NO_PADDING, traffic = null, theme, onMarker,
+  state, own = null, focus = null, plane: planeShown = true, route, chart, zoom, icon, follow = true, talker = null, airspace = false, markers, padding = NO_PADDING, traffic = null, theme, onMarker,
 }: ChartMapProps) {
   const box = useRef<HTMLDivElement>(null), rings = useRef<HTMLCanvasElement>(null), plane = useRef<HTMLDivElement>(null)
   const [engine, setEngine] = useState<ChartEngine | null>(null)
@@ -20,7 +20,7 @@ export default function ChartCanvas({
   const showTraffic = useShowTraffic()
   const planes = useRef(new Map<string, HTMLElement>())
   const els = useRef(new Map<string, HTMLElement>())
-  const first = useRef({ state, zoom, theme, padding }) // only to open on; the effects below keep it current
+  const first = useRef({ state, focus, zoom, theme, padding }) // only to open on; the effects below keep it current
 
   useEffect(() => {
     const now = first.current
@@ -28,8 +28,8 @@ export default function ChartCanvas({
     try {
       e = new ChartEngine({
         container: box.current!, overlay: rings.current!, plane: plane.current!,
-        theme: now.theme, zoom: now.state ? now.zoom : 3.4, center: now.state ?? HOME, padding: now.padding,
-        onAway: setAway, onMoving: () => {}, onTraffic: list => { setOthers(list); setOpen(null) },
+        theme: now.theme, zoom: now.state ? now.zoom : 3.4, center: now.focus ?? now.state ?? HOME, padding: now.padding,
+        onAway: setAway, onTraffic: list => { setOthers(list); setOpen(null) },
       })
     } catch (error) { setFailed(error); return }
     setEngine(e)
@@ -44,6 +44,9 @@ export default function ChartCanvas({
   useLayoutEffect(() => engine?.setPadding({ top, right, bottom, left }), [engine, top, right, bottom, left])
   useLayoutEffect(() => engine?.setZoom(zoom), [engine, zoom])
   useLayoutEffect(() => engine?.setFollow(follow), [engine, follow])
+  useLayoutEffect(() => engine?.setFocus(focus), [engine, focus])
+  useLayoutEffect(() => engine?.setPlaneShown(planeShown), [engine, planeShown])
+  useLayoutEffect(() => engine?.setOwn(own), [engine, own])
   useLayoutEffect(() => engine?.setState(state), [engine, state])
   const feed = showTraffic ? traffic : null
   // After the state: traffic flies in step with the learner's own aeroplane.

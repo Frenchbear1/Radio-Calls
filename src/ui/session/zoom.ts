@@ -16,3 +16,10 @@ export function zoomToSee(own: number, at: AircraftState, field?: LatLon): numbe
   const fit = Math.log2((360 * 60 * room) / (512 * nm * Math.cos((at.lat * Math.PI) / 180)))
   return Math.min(own, Math.max(7.5, Math.floor(fit * 4) / 4))
 }
+
+/** On a planned flight: the taxiways on the ground, the field and its pattern near either end, open country in between. */
+export function zoomAlong(own: number, at: AircraftState, route: LatLon[] = []): number {
+  if (['ramp', 'taxi', 'runway'].includes(at.phase)) return 14.2
+  const nm = Math.min(...[route[0], route[route.length - 1]].filter(Boolean).map((p) => distanceNm(at, p)))
+  return Math.max(own, nm < 1.5 ? 11.9 : nm < 4 ? 11.75 : nm < 9 ? 11 : own)
+}

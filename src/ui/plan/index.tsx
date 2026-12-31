@@ -80,7 +80,7 @@ export default function Plan() {
   const stops = useMemo(() => (plan ? buildStrip(plan) : []), [plan])
   const say = (t: string) => core.fillCallsign(t, plan!.scenario.aircraft)
   const view = useMemo((): View | null => {
-    if (!plan || editing) return { state: near ?? NAPLES, chart: 'sectional', zoom: 9 }
+    if (!plan || editing) return { state: near ?? NAPLES, plane: false, chart: 'sectional', zoom: 9 }
     if (parking) {
       const all = plan.ramps.departure, at = all.find((r) => r.id === plan.ramps.from) ?? all[0]
       const parked = plan.scenario.steps.find((x) => x.state?.phase === 'ramp')?.state
@@ -92,7 +92,8 @@ export default function Plan() {
     const side = innerWidth > innerHeight, wide = innerWidth >= 1000 && innerHeight >= 480
     const [w, h] = wide ? [innerWidth - 680, innerHeight] : side ? [innerWidth * 0.42, innerHeight] : [innerWidth, innerHeight * 0.27]
     const markers = plan.points.map((p, i): Marker => ({ id: `${p.ident}${i}`, lat: p.lat, lon: p.lon, label: p.ident, kind: p.kind === 'airport' ? 'airport' : p.kind === 'vor' || p.kind === 'ndb' ? 'navaid' : 'fix' }))
-    return { state: s ? own ?? along(plan, s.nm) : middle(plan), route: plan.line, markers, icon: plan.scenario.aircraft.icon, chart: plan.altitudeFt >= 18000 ? 'ifr-high' : plan.rules === 'IFR' ? 'ifr-low' : 'sectional',
+    // The whole route at first, with the aeroplane where it starts
+    return { state: s ? own ?? along(plan, s.nm) : plan.scenario.steps.find((x) => x.state)?.state ?? along(plan, 0), focus: s ? undefined : middle(plan), route: plan.line, markers, icon: plan.scenario.aircraft.icon, chart: plan.altitudeFt >= 18000 ? 'ifr-high' : plan.rules === 'IFR' ? 'ifr-low' : 'sectional',
       zoom: s ? 10 : fitZoom(plan.line, w, h) }
   }, [plan, stops, open, editing, near, parking])
 

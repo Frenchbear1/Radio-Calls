@@ -7,9 +7,9 @@ import { useTheme } from '../shell/theme'
 import { ChartMap } from './deps'
 import { Kneeboard } from './Kneeboard'
 import { level } from './mic'
-import { distanceNm } from '../../map/geo'
 import { chartFor } from '../home/ChartPage'
 import { usePrefs } from '../settings/prefs'
+import type { OwnShip } from '../../map/ownship'
 import type { TrafficFeed } from '../../map/props'
 import { setShowTraffic, useShowTraffic } from '../../map/trafficPref'
 import './session.css'
@@ -20,34 +20,17 @@ class ChartGuard extends Component<{ children: ReactNode }, { bad: boolean }> {
   render() { return this.state.bad ? <p className="chart-off">The chart didn’t load. The radio still works.</p> : this.props.children }
 }
 
-export interface ChartInfo { state: AircraftState; route?: LatLon[]; chart: Scenario['place']['chart']; zoom: number; icon: Scenario['aircraft']['icon']; who: 'you' | 'them' | null; from?: LatLon; traffic?: TrafficFeed }
-
-/** Without a drawn route the plane would cross three states between drills. Lift it and set it down instead. On the ground the chart finds its own way. */
-function useStepped(next: AircraftState, route?: LatLon[]): AircraftState | null {
-  const [shown, setShown] = useState<AircraftState | null>(next)
-  const last = useRef(next)
-  useEffect(() => {
-    const a = last.current; last.current = next
-    if (a === next) return
-    const hop = !route?.length && distanceNm(a, next) > 60
-    if (!hop) { setShown(next); return }
-    setShown(null)
-    const t = setTimeout(() => setShown(next), 180)
-    return () => clearTimeout(t)
-  }, [next, route])
-  return shown
-}
+export interface ChartInfo { state: AircraftState; /** The aeroplane as it's flown; without it, it sits at `state` */ own?: OwnShip; route?: LatLon[]; chart: Scenario['place']['chart']; zoom: number; icon: Scenario['aircraft']['icon']; who: 'you' | 'them' | null; from?: LatLon; traffic?: TrafficFeed }
 
 /** The chart reads the voice level itself each frame, so talking never re-renders the page. */
 export function Chart({ info, padding }: { info: ChartInfo; padding: { top: number; right: number; bottom: number; left: number } }) {
   const theme = useTheme()
-  const state = useStepped(info.state, info.route)
   const pref = usePrefs((s) => s.chart)
   const airspace = useStore((s) => s.settings.airspace)
   return (
     <ChartGuard>
       <Suspense fallback={null}>
-        <ChartMap state={state} route={info.route} chart={chartFor(info.chart, pref)} zoom={info.zoom} icon={info.icon} follow airspace={airspace} traffic={info.traffic} padding={padding} theme={theme}
+        <ChartMap state={info.state} own={info.own} route={info.route} chart={chartFor(info.chart, pref)} zoom={info.zoom} icon={info.icon} follow airspace={airspace} traffic={info.traffic} padding={padding} theme={theme}
           talker={info.who ? { who: info.who, at: info.from, level: () => level.value } : null} />
       </Suspense>
     </ChartGuard>

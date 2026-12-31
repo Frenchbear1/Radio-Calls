@@ -1,10 +1,9 @@
-/** How the aeroplane gets from one state to the next: a flyable path and a believable, compressed time. */
+/** The geometry of getting from one place to another: turns an aeroplane can fly, and following a drawn route. */
 import type { AircraftState, LatLon } from '../core/types'
-import { alongGreatCircle, bearing, distanceNm, localFrame, NM_M, norm360, turn } from './geo'
+import { localFrame, NM_M, norm360 } from './geo'
 import { variationAt } from './variation'
 
 export interface Pose extends LatLon { hdg: number /* true */; altFt: number }
-export interface FlightPath { points: Pose[]; at: number[]; length: number /* nm */; ms: number }
 
 const RAD = Math.PI / 180
 const GROUND = new Set<AircraftState['phase']>(['ramp', 'taxi', 'runway'])
@@ -83,60 +82,4 @@ export function routeBetween(a: LatLon, b: LatLon, route: LatLon[] | undefined, 
     })
   }
   return line.map(p => f.from(p[0], p[1]))
-}
-
-export function buildPath(from: Pose, to: AircraftState, route?: LatLon[], fromGround = false): FlightPath {
-  const end = poseOf(to), direct = distanceNm(from, end), ground = onGround(to) && fromGround
-  const kt = Math.max(ground ? 12 : 60, ground ? Math.min(to.ktas ?? 15, 30) : to.ktas ?? 110)
-  let pts: Pose[]
-  const followed = direct > 0.005 ? routeBetween(from, end, route, ground ? 0.05 : 1.5) : null
-  if (followed) {
-    pts = followed.map((p, i) => ({ ...p, altFt: 0, hdg: bearing(followed[Math.max(0, i - 1)], followed[Math.max(1, i)]) }))
-    pts[0].hdg = from.hdg
-    pts[pts.length - 1].hdg = end.hdg
-  } else if (direct > 60) {
-    pts = Array.from({ length: 97 }, (_, i) => {
-      const p = alongGreatCircle(from, end, i / 96)
-      return { ...p, altFt: 0, hdg: i < 96 ? bearing(p, end) : end.hdg }
-    })
-    pts[0].hdg = from.hdg
-  } else {
-    const f = localFrame(from), b = f.to(end), d = Math.hypot(...b)
-    // Standard-rate turn radius, eased down for short hops so the picture stays readable.
-    const r = Math.min(ground ? 25 : (kt / 188) * NM_M, Math.max(d * 0.28, 4))
-    const curve = d > 8 ? turningPath([0, 0], from.hdg, b, end.hdg, r) : null
-    const loops = curve && curve.length > d * 2.6 && to.phase !== 'hold' && to.phase !== 'pattern'
-    pts = curve && !loops
-      ? curve.pts.map(([x, y, h]) => ({ ...f.from(x, y), altFt: 0, hdg: norm360(h) }))
-      : Array.from({ length: 25 }, (_, i) => ({
-        ...f.from((b[0] * i) / 24, (b[1] * i) / 24), altFt: 0, hdg: norm360(from.hdg + (turn(from.hdg, end.hdg) * i) / 24),
-      }))
-  }
-  const at = [0]
-  for (let i = 1; i < pts.length; i++) at.push(at[i - 1] + distanceNm(pts[i - 1], pts[i]))
-  const length = at[at.length - 1]
-  if (length < 1e-6) at.forEach((_, i) => { at[i] = i / (at.length - 1) })
-  pts.forEach((p, i) => { p.altFt = from.altFt + (end.altFt - from.altFt) * (at[i] / (length || 1)) })
-  // A minute of real flying takes about four seconds, an hour about nine: longer legs feel longer, never slow.
-  const seconds = (length / kt) * 3600
-  const ms = length < 1e-6 ? (Math.abs(turn(from.hdg, end.hdg)) > 1 ? 600 : 0) : 1000 * Math.min(9, 1 + 0.95 * Math.log2(1 + seconds / 8))
-  return { points: pts, at, length: length || 1, ms }
-}
-
-/** Position a fraction of the way through (0..1), easing in and out. */
-export function sampleAt(path: FlightPath, t: number): { pose: Pose; index: number } {
-  const e = t < 0.2 ? (t * t) / 0.32 : t > 0.8 ? 1 - ((1 - t) * (1 - t)) / 0.32 : (t - 0.1) / 0.8
-  const s = Math.max(0, Math.min(1, e)) * path.at[path.at.length - 1]
-  let lo = 0, hi = path.at.length - 1
-  while (hi - lo > 1) { const m = (lo + hi) >> 1; if (path.at[m] <= s) lo = m; else hi = m }
-  const a = path.points[lo], b = path.points[hi], span = path.at[hi] - path.at[lo]
-  const f = span > 0 ? Math.min(1, (s - path.at[lo]) / span) : 1
-  const dLon = ((b.lon - a.lon + 540) % 360) - 180
-  return {
-    index: lo,
-    pose: {
-      lat: a.lat + (b.lat - a.lat) * f, lon: a.lon + dLon * f, altFt: a.altFt + (b.altFt - a.altFt) * f,
-      hdg: norm360(a.hdg + turn(a.hdg, b.hdg) * f),
-    },
-  }
 }

@@ -26,7 +26,7 @@ function lastPlaces({ scenario, step }: NonNullable<ChartMapProps['traffic']>) {
  * The chart without WebGL: still tiles, runways, route and aeroplane. Also what shows for the moment the
  * real map takes to load (`loading`), when it skips the tiles.
  */
-export default function StaticChart({ state, route, chart, zoom, icon, talker, markers, traffic, padding = NO_PADDING, theme, onMarker, loading }: ChartMapProps & { loading?: boolean }) {
+export default function StaticChart({ state, focus, plane: planeShown = true, route, chart, zoom, icon, talker, markers, traffic, padding = NO_PADDING, theme, onMarker, loading }: ChartMapProps & { loading?: boolean }) {
   const box = useRef<HTMLDivElement>(null), plane = useRef<HTMLDivElement>(null)
   const [size, setSize] = useState({ w: 0, h: 0 })
   const [airports, setAirports] = useState<Airport[]>([])
@@ -41,7 +41,7 @@ export default function StaticChart({ state, route, chart, zoom, icon, talker, m
     return () => { live = false; ro.disconnect() }
   }, [])
 
-  const here = state ?? { lat: 39.5, lon: -96.5 }
+  const here = focus ?? state ?? { lat: 39.5, lon: -96.5 }
   const world = 512 * 2 ** (state ? zoom : 3.4)
   const cx = padding.left + (size.w - padding.left - padding.right) / 2, cy = padding.top + (size.h - padding.top - padding.bottom) / 2
   const at = (p: LatLon) => ({ x: cx + turn(0, p.lon - here.lon) / 360 * world, y: cy + (mercY(p.lat) - mercY(here.lat)) * world })
@@ -61,9 +61,10 @@ export default function StaticChart({ state, route, chart, zoom, icon, talker, m
   const pose = state && poseOf(state)
   useEffect(() => {
     if (!plane.current || !pose || !size.w) return
-    plane.current.style.transform = `translate(${cx}px,${cy}px) rotate(${pose.hdg}deg)`
+    const q = at(pose)
+    plane.current.style.transform = `translate(${q.x}px,${q.y}px) rotate(${pose.hdg}deg)`
     plane.current.style.setProperty('--size', state && onGround(state) ? '0.78' : '1')
-    plane.current.style.visibility = 'visible'
+    plane.current.style.visibility = planeShown ? 'visible' : 'hidden'
   })
   const from = talker?.who === 'them' ? talker.at && at(talker.at) : { x: cx, y: cy }
 

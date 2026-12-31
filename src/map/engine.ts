@@ -4,12 +4,12 @@ import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url'
 import type { AircraftState, LatLon } from '../core/types'
 import { airportsNear, loadAirports, type Airport } from './data'
 import { airspaceContaining, loadAirspace, loadChartTile, loadSurface, tileUrl, type Airspace, type AirportSurface, type ChartKind } from './faa'
-import { alongGreatCircle, distanceNm, localFrame, ringArea, turn, type Ring } from './geo'
+import { alongGreatCircle, bearing, distanceNm, ringArea, turn, type Ring } from './geo'
 import { airportDiagram, collection, shape, type Collection, type Shape } from './ground'
-import { buildPath, onGround, poseOf, routeBetween, sampleAt, type FlightPath, type Pose } from './path'
+import type { OwnShip } from './ownship'
+import { onGround, poseOf, type Pose } from './path'
 import { NO_PADDING, type Padding, type Talker, type TrafficFeed } from './props'
 import { Ripple } from './ripple'
-import { taxiRoute } from './taxi'
 import { trafficFor, TrafficSim, type Shown } from '../traffic'
 import type { TrafficAircraft } from '../core/types'
 import { buildStyle, chartTiles, hatchImage, layers, PALETTE, RASTERS, visibleRasters, type Theme } from './style'
@@ -31,7 +31,6 @@ export interface EngineOptions {
   center: LatLon
   padding: Padding
   onAway: (away: boolean) => void
-  onMoving: (moving: boolean) => void
   onTraffic: (list: readonly TrafficAircraft[]) => void
 }
 
@@ -53,8 +52,12 @@ export class ChartEngine {
 
   private state: AircraftState | null = null
   private pose: Pose | null = null
-  private path: FlightPath | null = null
-  private pathStart = 0
+  private own: OwnShip | null = null
+  private unhear: (() => void) | null = null
+  private seenJump = -1
+  private focus: LatLon | null = null
+  private showPlane = true
+  private freshRoute = false
   private history: [number, number][] = []
   private lastTrail = 0
 
@@ -133,6 +136,7 @@ export class ChartEngine {
 
   destroy() {
     this.dead = true
+    this.unhear?.()
     cancelAnimationFrame(this.raf)
     clearTimeout(this.nap)
     clearTimeout(this.lookTimer)
@@ -145,74 +149,67 @@ export class ChartEngine {
 
   /* ---------- inputs ---------- */
 
+  /** Puts the aeroplane there. When it's being flown, `setOwn` says where it is and this only says what's going on. */
   setState(next: AircraftState | null) {
-    const prev = this.state
+    const prev = this.state, fresh = this.freshRoute
     this.state = next
-    if (!next) return
-    if (prev && prev.lat === next.lat && prev.lon === next.lon && prev.hdg === next.hdg && prev.altFt === next.altFt && prev.phase === next.phase) return
-    const target = poseOf(next), from = this.pose
+    this.freshRoute = false
+    if (!next || this.own) return
+    if (prev && this.pose && prev.lat === next.lat && prev.lon === next.lon && prev.hdg === next.hdg && prev.altFt === next.altFt && prev.phase === next.phase) return
+    const first = !this.pose
+    this.pose = poseOf(next)
     this.o.plane.style.setProperty('--size', onGround(next) ? '0.78' : '1')
-    const far = from ? distanceNm(from, target) : Infinity
-    const jump = !from || !prev || far > 2500 || (far > 5 && onGround(next)) || (prev.phase === 'ramp' && next.phase === 'ramp') // parked somewhere else, not driven there
-    if (jump || this.motion.matches) {
-      this.path = null
-      this.pose = target
-      this.history = jump ? [] : [...this.history, [from!.lon, from!.lat], [target.lon, target.lat]]
-      this.o.onMoving(false)
-      if (jump) { this.ripple.reset(); this.setAway(false) }
-      this.drawTrail(true)
-      if (!this.away && this.follow) this.snapCamera()
-      this.scan()
-    } else {
-      const rolling = onGround(prev) && onGround(next) && far > 0.004
-      const way = rolling ? this.groundWay(from, next) : this.route
-      if (!way) { this.setDown(target); return }
-      const path = buildPath(from, next, way, onGround(prev))
-      if (path.ms === 0) this.pose = target
-      else {
-        if (this.path) this.bankTrail()
-        this.path = path
-        this.pathStart = performance.now()
-        this.o.onMoving(true)
-      }
-    }
+    this.clearTrail()
+    this.ripple.reset()
+    this.setAway(false)
+    if ((first || fresh || this.motion.matches) && this.follow) this.snapCamera()
+    this.scan(); this.wake(); this.place()
+  }
+  /** The aeroplane as it's really flown. The chart reads it every frame. */
+  setOwn(own: OwnShip | null) {
+    if (own === this.own) return
+    this.unhear?.(); this.unhear = null
+    this.own = own
+    if (!own) return
+    this.unhear = own.onMove(() => this.wake())
+    this.seenJump = -1
+    this.takePose()
     this.wake()
-    this.place()
   }
-
-  /** On the ground: along the drawn route, along the runway, or along the taxiways if the FAA has surveyed them. Null when only grass would do. */
-  private groundWay(from: Pose, to: AircraftState): LatLon[] | null {
-    if (routeBetween(from, to, this.route, 0.05)) return this.route
-    const field = airportsNear(this.airports, to, 4)[0]?.airport
-    if (!field) return null
-    for (const r of field.runways) {
-      const f = localFrame(r.ends[0]), axis = f.to(r.ends[1]), len = Math.hypot(...axis)
-      const off = (p: LatLon) => { const q = f.to(p); return Math.abs(q[0] * axis[1] - q[1] * axis[0]) / len }
-      if (off(from) < 25 && off(to) < 25 && Math.abs(turn(from.hdg, poseOf(to).hdg)) < 20) return []
+  private takePose() {
+    const own = this.own!, p = own.pose
+    this.pose = p
+    this.o.plane.style.setProperty('--size', p.ground ? '0.78' : '1')
+    if (own.jumps !== this.seenJump) {
+      this.seenJump = own.jumps
+      this.clearTrail(); this.ripple.reset(); this.setAway(false)
+      if (this.follow) this.snapCamera()
+      this.scan()
+      return
     }
-    const surface = this.surfaces.get(field.local)
-    return surface ? taxiRoute(from, to, surface) : null
+    const last = this.history[this.history.length - 1], now = performance.now()
+    if (!last || (now - this.lastTrail > 80 && (last[0] !== p.lon || last[1] !== p.lat))) {
+      this.lastTrail = now
+      // One point per bend is plenty on a long straight
+      const n = this.history.length, a = this.history[n - 2]
+      const straight = a && last && Math.abs(turn(bearing({ lon: a[0], lat: a[1] }, { lon: last[0], lat: last[1] }), bearing({ lon: last[0], lat: last[1] }, p))) < 0.6 && distanceNm({ lon: a[0], lat: a[1] }, p) < 5
+      if (straight) this.history[n - 1] = [p.lon, p.lat]; else this.history.push([p.lon, p.lat])
+      if (this.history.length > 1500) this.history = this.history.slice(-1200)
+      this.drawTrail()
+    }
+    if (now - this.lastScan > 700) this.scan()
   }
-  /** No pavement to follow: fade out here and in again there, rather than slide across the grass. */
-  private setDown(target: Pose) {
-    const el = this.o.plane
-    this.path = null
-    this.history = []
-    this.drawTrail(true)
-    this.o.onMoving(false)
-    el.style.opacity = '0'
-    const next = this.state
-    this.later(() => {
-      if (this.state === next) {
-        this.pose = target
-        if (!this.away && this.follow) this.wake()
-        this.place(); this.scan()
-      }
-      el.style.opacity = '1'
-    }, 190)
+  private clearTrail() { this.history = []; this.drawTrail() }
+  /** Look here instead of at the aeroplane, to show a whole route */
+  setFocus(at: LatLon | null) {
+    if (at?.lat === this.focus?.lat && at?.lon === this.focus?.lon) return
+    this.focus = at
+    if (this.freshRoute || this.motion.matches) this.snapCamera(); else this.wake()
   }
+  setPlaneShown(on: boolean) { this.showPlane = on; this.place() }
 
   setRoute(route: LatLon[] = []) {
+    this.freshRoute = route !== this.route && route.length > 1
     this.route = route
     const line: [number, number][] = []
     route.forEach((p, i) => {
@@ -275,9 +272,9 @@ export class ChartEngine {
       this.called = null
       this.o.onTraffic(this.sim.list)
     }
-    const sim = this.sim!, path = this.path, now = performance.now()
+    const sim = this.sim!, own = this.own, now = performance.now()
     sim.still = this.motion.matches
-    if (!sim.enter(feed.step, now, path ? { ms: path.ms, at: f => sampleAt(path, f).pose } : undefined)) return
+    if (!sim.enter(feed.step, now, own?.quickMs ? { ms: own.quickMs, at: own.preview() } : undefined)) return
     this.lastTraffic = now
     this.fit()
     // Point a called aircraft out only once you've had your own look
@@ -337,14 +334,7 @@ export class ChartEngine {
     if (this.dead) return
     const dt = Math.min(64, Math.max(0, now - this.last))
     this.last = now
-    if (this.path) {
-      const t = Math.min(1, Math.max(0, now - this.pathStart) / this.path.ms)
-      const { pose, index } = sampleAt(this.path, t)
-      this.pose = pose
-      if (t >= 1) { this.bankTrail(); this.path = null; this.o.onMoving(false); this.drawTrail(true); this.scan() }
-      else if (now - this.lastTrail > 80) { this.lastTrail = now; this.drawTrail(false, index) }
-      if (now - this.lastScan > 400) this.scan()
-    }
+    if (this.own) this.takePose()
     const flying = this.sim?.update(now, now - this.lastTraffic) ?? false
     this.lastTraffic = now
     if (flying) this.voice()
@@ -352,13 +342,18 @@ export class ChartEngine {
     if (camera) this.applyCamera()
     if (camera) this.map.redraw() // paints now, so chart, aeroplane and rings land in the same frame
     else this.place()
-    if (this.path || camera || this.ripple.active || this.sim?.moving) this.raf = requestAnimationFrame(this.tick)
+    if (camera === 'on' || this.ripple.active || this.sim?.moving) { this.raf = requestAnimationFrame(this.tick); return }
+    // At real speed the aeroplane covers a pixel or so a second, so there's no need to paint sixty times
+    const own = this.own?.moving ? 330 / Math.max(0.1, this.own.rate * this.own.pose.kt * ((512 * 2 ** this.cam.zoom) / 360 / 60 / 3600)) : Infinity
+    const nap = Math.min(flying ? 50 : 1e9, own === Infinity ? 1e9 : Math.max(0, Math.min(250, own)))
+    if (nap < 17) this.raf = requestAnimationFrame(this.tick)
     // Drifting traffic covers a pixel or two a second: 20 frames a second is smooth and spares the battery
-    else if (flying) this.nap = window.setTimeout(() => { if (!this.raf && !this.dead) this.raf = requestAnimationFrame(this.tick) }, 50)
+    else if (nap < 1e9) this.nap = window.setTimeout(() => { if (!this.raf && !this.dead) this.raf = requestAnimationFrame(this.tick) }, nap)
   }
 
-  private stepCamera(dt: number): boolean {
-    const c = this.cam, p = this.pose!, k = settle(dt, this.path ? 160 : 190), kz = settle(dt, 260)
+  /** 'on' = still catching up, 'once' = moved along with a slow aeroplane, false = nothing to do */
+  private stepCamera(dt: number): 'on' | 'once' | false {
+    const c = this.cam, p = this.focus ?? this.pose!, k = settle(dt, 190), kz = settle(dt, 260)
     const dLon = turn(0, p.lon - c.lon), dLat = p.lat - c.lat, dz = this.wantZoom - c.zoom
     const px = (512 * 2 ** c.zoom) / 360
     const sides = ['top', 'right', 'bottom', 'left'] as const
@@ -366,18 +361,20 @@ export class ChartEngine {
     if (Math.hypot(dLon, dLat) * px < 0.05 && Math.abs(dz) < 0.0005 && dPad < 0.3) {
       if (!dLon && !dLat && !dz && !dPad) return false
       this.cam = { lat: p.lat, lon: p.lon, zoom: this.wantZoom, pad: { ...this.padding } }
-      return true
+      return 'once'
     }
+    if (this.own?.moving && Math.hypot(dLon, dLat) * px < 1.5 && Math.abs(dz) < 0.0005 && dPad < 0.3) { c.lat = p.lat; c.lon = p.lon; return 'once' }
     // A long way off: slide most of it at once rather than crossing the country.
     const catchUp = Math.hypot(dLon, dLat) * px > 4000 ? 1 : k
     c.lat += dLat * catchUp; c.lon += dLon * catchUp; c.zoom += dz * kz
     for (const s of sides) c.pad[s] += (this.padding[s] - c.pad[s]) * k
-    return true
+    return 'on'
   }
 
   private snapCamera() {
-    if (!this.pose) return
-    this.cam = { lat: this.pose.lat, lon: this.pose.lon, zoom: this.wantZoom, pad: { ...this.padding } }
+    const at = this.focus ?? this.pose
+    if (!at) return
+    this.cam = { lat: at.lat, lon: at.lon, zoom: this.wantZoom, pad: { ...this.padding } }
     this.applyCamera()
   }
 
@@ -397,7 +394,7 @@ export class ChartEngine {
       return this.map.project([c + turn(0, p.lon - c), p.lat])
     }
     const el = this.o.plane
-    if (this.pose) {
+    if (this.pose && this.showPlane) {
       const { x, y } = project(this.pose)
       el.style.transform = `translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,0) rotate(${this.pose.hdg.toFixed(2)}deg)`
       el.style.visibility = 'visible'
@@ -461,25 +458,14 @@ export class ChartEngine {
     this.setChart(this.chart)
     this.setRoute(this.route)
     this.drawAirports()
-    this.drawTrail(true)
+    this.drawTrail()
     this.drawAirspace()
     this.groundKey = ''
     this.scan()
   }
 
-  private bankTrail() {
-    if (!this.path) return
-    const { index } = sampleAt(this.path, Math.min(1, (performance.now() - this.pathStart) / this.path.ms))
-    this.history.push(...this.path.points.slice(0, index + 1).map((p): [number, number] => [p.lon, p.lat]))
-    if (this.pose) this.history.push([this.pose.lon, this.pose.lat])
-    if (this.history.length > 300) this.history = this.history.slice(-300)
-  }
-
-  private drawTrail(done: boolean, index = 0) {
-    const live = !done && this.path && this.pose
-      ? [...this.path.points.slice(0, index + 1), this.pose].map((p): [number, number] => [p.lon, p.lat]) : []
-    const pts = [...this.history, ...live].filter((p, i, a) => i === 0 || p[0] !== a[i - 1][0] || p[1] !== a[i - 1][1])
-    this.data('trail', collection(pts.length > 1 ? [shape('LineString', unwrap(pts))] : []))
+  private drawTrail() {
+    this.data('trail', collection(this.history.length > 1 ? [shape('LineString', unwrap(this.history))] : []))
   }
 
   private drawAirports() {

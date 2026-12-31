@@ -7,7 +7,7 @@ import { usePrefs } from '../settings/prefs'
 import './ChartPage.css'
 
 export interface Marker { id: string; lat: number; lon: number; label: string; kind: string }
-export interface View { state: AircraftState; route?: LatLon[]; chart: Scenario['place']['chart']; zoom: number; icon?: Scenario['aircraft']['icon']; markers?: Marker[] }
+export interface View { state: AircraftState; route?: LatLon[]; chart: Scenario['place']['chart']; zoom: number; icon?: Scenario['aircraft']['icon']; markers?: Marker[]; /** Centre here rather than on the aeroplane */ focus?: LatLon; /** False: no aeroplane, there's no flight yet */ plane?: boolean }
 
 class Guard extends Component<{ children: ReactNode }, { bad: boolean }> {
   state = { bad: false }
@@ -26,7 +26,7 @@ export function Chart({ view, padding = NONE, onMarker }: { view: View; padding?
   const pref = usePrefs((s) => s.chart)
   return (
     <Guard><Suspense fallback={null}>
-      <ChartMap state={view.state} route={view.route ?? []} chart={chartFor(view.chart, pref)} zoom={view.zoom} icon={view.icon ?? 'single'} follow talker={null}
+      <ChartMap state={view.state} focus={view.focus} plane={view.plane} route={view.route ?? []} chart={chartFor(view.chart, pref)} zoom={view.zoom} icon={view.icon ?? 'single'} follow talker={null}
         airspace={airspace} markers={view.markers ?? []} padding={padding} theme={theme} onMarker={onMarker} />
     </Suspense></Guard>
   )

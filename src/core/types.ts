@@ -149,6 +149,7 @@ export interface Scenario {
     callsign: string            // full, written: "Skyhawk 738VT" / "Citrus 482" / "Medevac 21K"
     short?: string              // after ATC abbreviates: "Skyhawk 8VT"
     type: string                // "Cessna 172S"
+    ktas?: number               // cruise true airspeed, when known
     icon: 'single' | 'twin' | 'jet' | 'heavy' | 'heli' | 'glider'
     customisable: boolean       // true = learner may substitute their own N-number
   }

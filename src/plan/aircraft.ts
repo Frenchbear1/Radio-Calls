@@ -44,7 +44,7 @@ export function makeCraft(callsign: string | undefined, typeText: string | undef
   const base = kind ?? TYPES.C172, speed = tas && tas >= 40 && tas <= 600 ? tas : base.tas
   const jet = base.icon === 'jet' || speed > 280
   return {
-    aircraft: { callsign: full, ...(short ? { short } : {}), type: kind?.type ?? (t || 'Cessna 172'), icon: base.icon, customisable: true },
+    aircraft: { callsign: full, ...(short ? { short } : {}), type: kind?.type ?? (t || 'Cessna 172'), icon: base.icon, customisable: true, ktas: speed },
     tas: speed, climbFpm: base.climbFpm, descentFpm: jet ? 1800 : speed > 200 ? 1200 : 500, known: !!kind,
   }
 }

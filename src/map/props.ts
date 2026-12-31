@@ -1,5 +1,6 @@
 import type { AircraftState, LatLon, Scenario } from '../core/types'
 import type { ChartKind } from './faa'
+import type { OwnShip } from './ownship'
 
 export interface Talker {
   who: 'you' | 'them'
@@ -30,6 +31,12 @@ export interface Padding { top: number; right: number; bottom: number; left: num
 
 export interface ChartMapProps {
   state: AircraftState | null
+  /** The aeroplane as it's flown. Without it the aeroplane sits at `state`. */
+  own?: OwnShip | null
+  /** Centre the chart here instead of on the aeroplane */
+  focus?: LatLon | null
+  /** False when there's no flight yet */
+  plane?: boolean
   route?: LatLon[]
   chart: ChartKind
   /** MapLibre zoom: 9 is about 40 nm across a phone, 14 frames an airport. */
