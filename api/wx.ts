@@ -3,7 +3,7 @@
  * Vercel function. aviationweather.gov sends no CORS headers, so the browser can't ask it directly.
  * Each station is the service's own METAR object, trimmed to the fields the planner reads.
  */
-const KEEP = ['icaoId', 'reportTime', 'rawOb', 'rawTaf', 'temp', 'dewp', 'wspd', 'visib', 'altim', 'clouds', 'fltCat', 'name'] as const
+const KEEP = ['icaoId', 'reportTime', 'rawOb', 'rawTaf', 'temp', 'dewp', 'wspd', 'visib', 'wxString', 'altim', 'clouds', 'fltCat', 'name'] as const
 
 const json = (status: number, body: unknown, cache: string) =>
   new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': cache, 'x-content-type-options': 'nosniff' } })

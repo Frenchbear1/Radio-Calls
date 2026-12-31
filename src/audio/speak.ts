@@ -1,7 +1,9 @@
 /** Finds the best recording of a line and transmits it. Never uses the browser's own speech voice. */
-import { assemble, type Tone } from './assemble.ts'
+import { assemble, type Piece, type Tone } from './assemble.ts'
 import { BANK_VOICES, boothKey, castKey, clipId, hash, isBlocked, parts, rateFor, spokenCallsign, spokenLine, type Line } from './ids.ts'
 import { booth } from './booth.ts'
+import { AUTO_VOICE, isAutomated, machineGaps, splitReport } from './auto.ts'
+import { shorterBroadcasts } from './broadcast.ts'
 import { join, level, stretch } from './dsp.ts'
 import { context, running, setSession, transmit, type Playing } from './radio.ts'
 
@@ -41,7 +43,7 @@ function pack(name: string, m: Manifest) {
   let p = packs.get(name)
   if (!p) {
     const tag = m.packs[name]
-    p = tag ? Promise.all([get(`bank/${name}-${tag}.bin`, 25000).then(r => r.arrayBuffer()), get(`bank/${name}-${tag}.json`).then(r => r.json() as Promise<Index>)])
+    p = tag ? Promise.all([get(`bank/${name}-${tag}.bin`, 60000).then(r => r.arrayBuffer()), get(`bank/${name}-${tag}.json`).then(r => r.json() as Promise<Index>)])
       .then(([bytes, index]) => ({ bytes, index }), () => { packs.delete(name); return undefined }) : Promise.resolve(undefined)
     packs.set(name, p)
   }
@@ -66,7 +68,7 @@ function decode(key: string, load: () => Promise<ArrayBuffer>): Promise<Float32A
 const clip = (id: string) => decode(id, () => get(`l/${id}.mp3`).then(r => r.arrayBuffer()))
 
 /** Say anything the word bank covers, in one voice. */
-async function fromBank(voice: string, names: string[], text: string, last: Tone, m: Manifest) {
+async function fromBank(voice: string, names: string[], text: string, last: Tone, m: Manifest, space = (ps: Piece[]) => ps) {
   const have: { name: string; p: Pack }[] = []
   for (const n of names) {
     const p = await pack(`${voice}-${n}`, m)
@@ -74,7 +76,7 @@ async function fromBank(voice: string, names: string[], text: string, last: Tone
     have.push({ name: `${voice}-${n}`, p })
     const a = assemble(text, w => { for (const h of have) { const s = Object.hasOwn(h.p.index, w) ? h.p.index[w] : undefined; if (s) return { mid: s[1] > 0, end: s[3] > 0 } } return undefined }, last)
     if (!a.ok) continue
-    return Promise.all(a.pieces.map(async q => {
+    return Promise.all(space(a.pieces).map(async q => {
       const h = have.find(x => Object.hasOwn(x.p.index, q.phrase))!, s = h.p.index[q.phrase], [at, len] = q.tone === 'mid' ? [s[0], s[1]] : [s[2], s[3]]
       return { data: await decode(`${h.name}|${at}`, async () => h.p.bytes.slice(at, at + len)), gap: q.gap }
     }))
@@ -103,6 +105,14 @@ async function find(l: Line): Promise<Float32Array | undefined> {
   const mine = await booth.get(l)
   if (mine) try { return level(join([{ data: await context().decodeAudioData(mine.slice(0)).then(b => new Float32Array(b.getChannelData(0))), gap: 0 }], rate)) } catch { /* unreadable here: use ours */ }
   const m = await manifest()
+  if (isAutomated(l)) {
+    const { name, report } = splitReport(l.say || l.text)
+    const [field, bits] = await Promise.all([
+      name ? decode(`auto/${hash(name)}`, () => get(`auto/${hash(name)}.mp3`).then(r => r.arrayBuffer())).catch(() => undefined) : undefined,
+      fromBank(AUTO_VOICE, ['wx'], spokenLine({ ...l, text: report, say: undefined }), 'end', m, machineGaps),
+    ])
+    if (bits) return join([...(field ? [{ data: field, gap: 260 }] : []), ...bits], rate)
+  }
   // 2. A person recorded it for everybody.
   const human = m.human[boothKey(l)]
   if (human) try { return await decode(human, () => get(`human/${human}.mp3`).then(r => r.arrayBuffer())) } catch { /* keep looking */ }
@@ -125,7 +135,10 @@ async function find(l: Line): Promise<Float32Array | undefined> {
     }
   }
   // 5. Built from the word bank.
-  const bits = await fromBank(bankVoice(l, voice, m), ['cs', 'core', 'names'], spokenLine(l), 'end', m)
+  const teller = bankVoice(l, voice, m), packsFor = ['cs', 'core', 'wx', 'names']
+  let bits = await fromBank(teller, packsFor, spokenLine(l), 'end', m)
+  // The weather is what matters in a broadcast. Leave out a field name nobody recorded, not the whole report.
+  if (!bits && l.role === 'atis') for (const text of shorterBroadcasts(l.text)) if ((bits = await fromBank(teller, packsFor, spokenLine({ ...l, text, say: undefined }), 'end', m))) break
   // Phrases said on their own come out unhurried. Close the gap to how fast this job really talks.
   return bits && stretch(join(bits, rate), rate, l.station === 'Reference' ? 1 : Math.min(1.16, Math.max(1, rateFor(l.role, l.station, '') - 0.1)))
 }
@@ -138,7 +151,7 @@ export function stopSpeaking(): void { turn++; now?.stop(); now = undefined }
  * Plays one transmission and resolves when it's over. voiced=false means there's no recording (or no way to
  * play it) and the caption has to do the work. If something else starts first it resolves early.
  */
-export async function speak(l: Line, opts: { onLevel?: (v: number) => void; rate?: number } = {}): Promise<{ voiced: boolean }> {
+export async function speak(l: Line, opts: { onLevel?: (v: number) => void; rate?: number; /** Sound is about to come out. The first line in a new voice may have to download first. */ onStart?: () => void } = {}): Promise<{ voiced: boolean }> {
   stopSpeaking()
   const mine = turn
   try {
@@ -149,7 +162,8 @@ export async function speak(l: Line, opts: { onLevel?: (v: number) => void; rate
     if (!data) return { voiced: false }
     if (mine !== turn) return { voiced: true }
     if (opts.rate && opts.rate !== 1) data = stretch(data, rate, Math.min(1.6, Math.max(0.5, opts.rate)))
-    now = transmit(data, rate, l.role, v => { if (mine === turn || v === 0) opts.onLevel?.(v) })
+    opts.onStart?.()
+    now = transmit(data, rate, isAutomated(l) ? 'auto' : l.role, v => { if (mine === turn || v === 0) opts.onLevel?.(v) })
     await now.done
     return { voiced: true }
   } catch { return { voiced: false } }

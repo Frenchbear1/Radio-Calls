@@ -211,7 +211,7 @@ export function takeCallsign(toks: Tok[], callsign: string): { hits: CallsignHit
     }
     const prevWord = toks[i - 1]?.w
     const slotWord = ['runway', 'heading', 'squawk', 'altimeter', 'level', 'speed', 'wind', 'mach'].includes(prevWord ?? '')
-    if (pre.kind === 'none' && !(letters === 2 && digits <= 4 && !slotWord && toks[j - 1].k === 'l' && toks[j - 2].k === 'l' && !['via', 'at'].includes(prevWord ?? ''))) continue
+    if (pre.kind === 'none' && !(letters === 2 && digits <= 4 && !slotWord && toks[i - 1]?.k !== 'l' /* taxiways B1, B, B5 */ && toks[j - 1].k === 'l' && toks[j - 2].k === 'l' && !['via', 'at'].includes(prevWord ?? ''))) continue
     if (pre.kind !== 'none' && !letters && digits < 2) continue
     if (EVERYDAY.has(prevWord ?? '') && !letters && pre.kind === 'other' && (digits < 3 || UNITS[toks[j]?.w ?? ''] || toks[j]?.k === 'u' || /00$/.test(toks[j - 1].s) || ['miles', 'the', 'mile', 'from', 'to'].includes(toks[i - 2]?.w ?? ''))) continue
     // "Cessna 182" is a model, not a callsign

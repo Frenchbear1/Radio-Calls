@@ -6,7 +6,9 @@ import { distanceNm } from '../../map/geo'
  * scenario's airport is in view, and closes in as you get near. Never closer than the scenario asks.
  */
 export function zoomToSee(own: number, at: AircraftState, field?: LatLon): number {
-  if (!field || ['ramp', 'taxi', 'runway'].includes(at.phase)) return own
+  // On the ground you need to see the ramp and the taxiways, whatever suits the rest of the flight
+  if (['ramp', 'taxi', 'runway'].includes(at.phase)) return own < 12 ? 14.2 : own
+  if (!field) return own
   const nm = distanceNm(at, field)
   if (nm < 0.5 || nm > 60) return own // over the field, or it isn't part of the picture
   // room beside the plane: the chart shares the screen with the radio

@@ -3,6 +3,9 @@ import type { Profile } from './geo'
 
 export type Rules = 'VFR' | 'IFR'
 
+import type { Ramp } from './ground'
+export type { Ramp }
+
 export interface PlanInput {
   /** What the pilot typed or pasted: "KAPF V157 LAL KLAL", "KTEB..KBDR VFR 3500", or an ICAO "(FPL-...)" message. */
   route: string
@@ -76,7 +79,7 @@ export interface Weather {
   station: string; raw: string; observed: string
   /** Degrees true; null when variable or calm */
   windDir: number | null; windKt: number; gustKt?: number
-  visSm?: string; ceilingFt?: number; clouds: string; tempC?: number; dewC?: number
+  visSm?: string; ceilingFt?: number; clouds: string; /** Rain, mist and the like, in words */ falling?: string; tempC?: number; dewC?: number
   altimeter?: string
   category?: 'VFR' | 'MVFR' | 'IFR' | 'LIFR'
   taf?: string
@@ -144,6 +147,10 @@ export interface FlightPlan {
   runways: { departure: string; arrival: string; departureOptions: RunwayChoice[]; arrivalOptions: RunwayChoice[] }
   /** IFR: published approaches at the destination, best match for the runway first */
   approaches: string[]
+  /** Ramps at each end, likeliest first. Empty where nobody has surveyed the pavement. */
+  ramps: { departure: Ramp[]; arrival: Ramp[]; from?: string; to?: string }
+  /** The same flight from or to a different ramp */
+  withRamps: (from?: string, to?: string) => FlightPlan
   approach?: string
   weather: { departure?: Weather; destination?: Weather }
   airspace: AirspaceHit[]

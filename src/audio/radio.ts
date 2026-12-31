@@ -65,7 +65,9 @@ export const setVolume = (v: number) => { volume = Math.min(1.5, Math.max(0, v))
 
 interface Tone { lo: number; hi: number; drive: number; hiss: number; clicks: boolean; wobble?: number }
 const BASE: Tone = { lo: 320, hi: 3300, drive: 1, hiss: 1, clicks: true }
-const TONES: Partial<Record<Role, Partial<Tone>>> = {
+const TONES: Partial<Record<Role | 'auto', Partial<Tone>>> = {
+  /** A transmitter that never stops, fed by a computer: thin, level, no push-to-talk clicks. */
+  auto: { lo: 480, hi: 2700, drive: 0.5, hiss: 0.9, clicks: false },
   atis: { drive: 0.7, hiss: 0.8 }, ground: { lo: 360, hiss: 0.7 }, tower: { hiss: 0.6, hi: 3500 }, clearance: { hiss: 0.7 },
   approach: { hiss: 0.9 }, departure: { hiss: 0.9 }, center: { hiss: 1.7, hi: 3000, wobble: 0.14 }, fss: { hiss: 1.9, hi: 2900, wobble: 0.18 },
   unicom: { hiss: 1.3, lo: 400 }, traffic: { drive: 1.5, hiss: 1.4, lo: 420, hi: 3100, wobble: 0.1 }, guard: { hiss: 1.7, drive: 1.3 },
@@ -96,7 +98,7 @@ function hiss(c: AudioContext) {
 export interface Playing { done: Promise<void>; stop(): void }
 
 /** Play finished samples as a transmission. Resolves when the squelch closes. */
-export function transmit(data: Float32Array, rate: number, role: Role, onLevel?: (v: number) => void): Playing {
+export function transmit(data: Float32Array, rate: number, role: Role | 'auto', onLevel?: (v: number) => void): Playing {
   const c = context(), t: Tone = { ...BASE, ...TONES[role] }, a = amount
   const buf = c.createBuffer(1, Math.max(1, data.length), rate)
   buf.getChannelData(0).set(data)

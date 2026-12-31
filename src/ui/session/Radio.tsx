@@ -39,7 +39,7 @@ function Caption({ f, s, last }: { f: Flight; s: HearStep; last: boolean }) {
   const [peek, setPeek] = useState(false)
   const all = f.fill(s.text)
   const speaking = f.talking?.id === s.id
-  const open = peek || mode === 'on' || (mode === 'after' && (f.phase === 'result' || f.phase === 'decided'))
+  const open = peek || mode === 'on' || f.silent === s.id || (mode === 'after' && (f.phase === 'result' || f.phase === 'decided'))
   const parts = all.split(/(\s+)/)
   return (
     <div className={`line line-them ${speaking ? 'is-live' : ''} ${last ? '' : 'line-old'}`}>
@@ -122,7 +122,7 @@ export function Radio({ f, brief, endLabel, status, answering }: { f: Flight; br
 
   const missed = phase === 'result' && !f.grade?.pass
   const keyLabel = phase === 'sending' ? 'Stop transmitting' : 'Transmit'
-  const under = phase === 'sending' ? 'Release when you’re done' : phase === 'grading' ? 'Checking' : phase === 'hearing' && f.talking ? 'Wait for them to finish' 
+  const under = phase === 'sending' ? 'Release when you’re done' : phase === 'grading' ? 'Checking' : phase === 'hearing' && f.fetching ? 'Getting this voice. It’s a one-time download' : phase === 'hearing' && f.talking && f.silent === f.talking.id ? 'No voice for this one, so read along' : phase === 'hearing' && f.talking ? 'Wait for them to finish' 
     : phase === 'result' ? 'Hold to try again' : phase === 'ready' ? 'Hold to talk' : 'Listen'
   const again = f.forYou && <IconButton icon="replay" label="Say again" onClick={() => void f.sayAgain(f.forYou!)} disabled={!!f.talking || phase === 'sending' || phase === 'grading'} />
 

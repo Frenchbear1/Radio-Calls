@@ -11,9 +11,10 @@ import { declination } from './magvar'
 import { mhz as fmt, feet, hdg3, round100, rwy, seeded } from './text'
 import { addMin, approachSay, approachWords, cap, el, must, nice, NO_ACTIVE, NO_ADVISE, SAY, suaWords, typeWords } from './callkit'
 import { REF } from './refs'
-import { magWind } from './wx'
+import { magWind, visWords } from './wx'
 import { pick, stationName, CENTER, type Facility } from './freqs'
 import type { Data, Iap } from './data'
+import type { Ramp, Taxi } from './ground'
 import type { Airport, AirspaceHit, FreqKind, Note, RoutePoint, Rules, Runway, Weather } from './types'
 
 export interface ScenarioInput {
@@ -28,6 +29,10 @@ export interface ScenarioInput {
   sid?: string
   atisFreq: (phase: 'departure' | 'arrival') => { mhz: string; kind: FreqKind } | undefined
   data: Data
+  /** Where it's parked and the way to the runway, where the pavement is surveyed */
+  start?: Ramp; out?: Taxi
+  /** Where it parks, and the same route read from the ramp out */
+  park?: Ramp; back?: Taxi
 }
 interface TalkOpts { hint: string; refs: Ref[]; tip?: string; alternates?: string[]; forbidden?: Forbidden[]; state?: AircraftState; freq?: string }
 
@@ -48,7 +53,14 @@ export function buildScenario(x: ScenarioInput): { scenario: Scenario; notes: No
     return { ...round(p), altFt: altFt ?? round100(altAt(prof, d)), hdg: mag(p, courseAt(track, d)), phase: phaseAt(d) }
   }
   const place = (p: LatLon, altFt: number, hdg: number, phase: AircraftState['phase']): AircraftState => ({ ...round(p), altFt: Math.round(altFt), hdg: Math.round(norm360(hdg)) || 360, phase })
-  const ramp = (a: Airport) => place(a, a.elevFt, 360, 'ramp')
+  const ramp = (a: Airport) => {
+    const r = a === dep ? x.start : x.park, t = a === dep ? x.out : x.back
+    if (r) return place(r, a.elevFt, mag(r, t?.outHdg ?? 360), 'ramp')
+    // Nobody has drawn this ramp. Beside the longest runway beats on top of it.
+    const w = a.runways.reduce((p, q) => (q.lengthFt > p.lengthFt ? q : p)), off = distNm(w, a), turnTo = turn(w.headingTrue, courseTrue(w, a))
+    if (Math.abs(off * Math.sin((turnTo * Math.PI) / 180)) > 0.08) return place(a, a.elevFt, w.headingMag, 'ramp')
+    return place(destination(destination(w, w.headingTrue, w.lengthFt / 6076 / 2), w.headingTrue + (turnTo < 0 ? -90 : 90), 0.12), a.elevFt, w.headingMag, 'ramp')
+  }
   /** nm out along the final course (negative = down the runway), and nm left of it */
   const rel = (r: Runway, out: number, left = 0): LatLon => { const p = destination(r, r.headingTrue + 180, out); return left ? destination(p, r.headingTrue - 90, left) : p }
   const from = (a: Airport, s: LatLon) => { const nm = Math.max(1, Math.round(distNm(a, s))), dir = compass(mag(a, courseTrue(a, s))); return { nm, dir, text: `${nm} ${nm === 1 ? 'mile' : 'miles'} ${dir}` } }
@@ -83,15 +95,21 @@ export function buildScenario(x: ScenarioInput): { scenario: Scenario; notes: No
   const infoDep = letters[Math.floor(rnd() * letters.length)], infoDest = letters[(letters.indexOf(infoDep) + 3 + Math.floor(rnd() * 9)) % letters.length]
 
   /* ---------- weather ---------- */
+  /** How an automated station reads it: one item at a time, and it can't see above 12,000 feet. */
+  const machine = (wind: string, vis: string | undefined, falling: string | undefined, clouds: string, t: string | undefined, d: string | undefined, alt: string | undefined) => {
+    const seen = clouds.split(/, (?=few|scattered|broken|overcast|ceiling|\d)/).filter(c => { const h = /\d[\d,]*/.exec(c); return h && Number(h[0].replace(/,/g, '')) <= 12000 }).join(', ')
+    return [cap(wind), vis && `Visibility ${vis}`, falling && cap(falling), `Sky condition ${seen || 'clear below 12,000'}`,
+      t !== undefined && `Temperature ${t} Celsius${d !== undefined ? `, dewpoint ${d} Celsius` : ''}`, alt && `Altimeter ${alt}`].filter(Boolean).join('. ')
+  }
   const wxText = (w: Weather | undefined, a: Airport, r: Runway) => {
     if (!w) {
       const wind = `wind ${hdg3(norm360(Math.round(r.headingMag / 10) * 10) || 360)} at 8`
-      return { time: '1753', wind, altimeter: '30.02' as string | undefined, body: `${wind}, visibility 10, sky clear, temperature 22, dewpoint 14, altimeter 30.02` }
+      return { time: '1753', wind, altimeter: '30.02' as string | undefined, body: `${wind}, visibility 10, sky clear, temperature 22, dewpoint 14, altimeter 30.02`, machine: machine(wind, '10', undefined, '', '22', '14', '30.02') }
     }
     const wind = w.windKt === 0 ? 'wind calm' : w.windDir === null ? `wind variable at ${w.windKt}` : `wind ${hdg3(magWind(w.windDir, declination(a.lat, a.lon)))} at ${w.windKt}${w.gustKt ? ` gust ${w.gustKt}` : ''}`
     const deg = (t: number) => (Math.round(t) < 0 ? `minus ${Math.abs(Math.round(t))}` : String(Math.abs(Math.round(t))))
-    return { time: /\b\d{2}(\d{4})Z\b/.exec(w.raw)?.[1] ?? '1753', wind, altimeter: w.altimeter,
-      body: [wind, w.visSm && `visibility ${w.visSm.replace('+', '')}`, w.clouds, w.tempC !== undefined && `temperature ${deg(w.tempC)}`, w.dewC !== undefined && `dewpoint ${deg(w.dewC)}`, w.altimeter && `altimeter ${w.altimeter}`].filter(Boolean).join(', ') }
+    return { time: /\b\d{2}(\d{4})Z\b/.exec(w.raw)?.[1] ?? '1753', wind, altimeter: w.altimeter, machine: machine(wind, w.visSm && visWords(w.visSm), w.falling, w.clouds, w.tempC === undefined ? undefined : deg(w.tempC), w.dewC === undefined ? undefined : deg(w.dewC), w.altimeter),
+      body: [wind, w.visSm && `visibility ${visWords(w.visSm)}`, w.falling, w.clouds, w.tempC !== undefined && `temperature ${deg(w.tempC)}`, w.dewC !== undefined && `dewpoint ${deg(w.dewC)}`, w.altimeter && `altimeter ${w.altimeter}`].filter(Boolean).join(', ') }
   }
   const wDep = wxText(x.wx.dep, dep, x.depRwy), wDest = wxText(x.wx.dest, dest, x.destRwy)
   const fieldName = (a: Airport) => (/\b(airport|field|airpark|base|airfield|jetport)\b/i.test(a.name) ? a.name : `${a.name.split('/')[0].trim()} Airport`)
@@ -107,7 +125,7 @@ export function buildScenario(x: ScenarioInput): { scenario: Scenario; notes: No
       hear('atis', `${a.spoken} ATIS`, `${fieldName(a)} information ${letter}, ${w.time} Zulu, ${w.body}. ${inUse}Landing and departing runway ${rwy(r.id)}. Advise on initial contact you have information ${letter}.`, src.mhz, { state, situation })
       return true
     }
-    hear('atis', `${a.spoken} ${src.kind}`, `${fieldName(a)} automated weather observation, ${w.time} Zulu, ${w.body}.`, src.mhz, { state, situation })
+    hear('atis', `${a.spoken} ${src.kind}`, `${fieldName(a)} automated weather observation, ${w.time} Zulu. ${w.machine}.`, src.mhz, { state, situation })
     return false
   }
 
@@ -150,6 +168,25 @@ export function buildScenario(x: ScenarioInput): { scenario: Scenario; notes: No
     return [el.say('Clearance limit', limitWords), el.say('Route', ['as filed', 'then as filed', 'filed route']), el.alt(first, `Maintain ${feet(first)}`), ...(later ? [el.alt(cruise, `Expect ${feet(cruise)}`, nice)] : [])]
   }
   function toweredDeparture() {
+    /** The real way there, one runway crossing at a time. */
+    function taxiOut(t: Taxi) {
+      const route = t.via.join(', '), R = rwy(x.depRwy.id), many = t.crossings.length, now = many === 1 && rnd() < 0.5
+      const first = many ? `, ${now ? 'cross' : 'hold short of'} runway ${t.crossings[0].runway}` : ''
+      const crossEls = (c: string, cross: boolean) => [cross ? el.cross() : el.short(), el.rwy(c, { why: 'Which runway matters as much as the instruction.' })]
+      const spot = (i: number) => (t.crossings[i] ? place(t.crossings[i].hold, dep.elevFt, mag(dep, t.crossings[i].hdgTrue), 'taxi') : place(t.hold, dep.elevFt, mag(dep, t.holdHdg), 'taxi'))
+      hear('ground', G, `${onGround ? '{cs}' : `{CS}, ${G}`}, runway ${R}, taxi via ${route}${first}.`, gnd,
+        { situation: `The route follows the FAA's airport map. Ground may send you another way on the day.${t.backTaxi > 150 ? ` No taxiway reaches the end of runway ${R}, so expect to back-taxi on it.` : ''}` })
+      talk(G, 'Read the taxi instruction back.', `Runway ${R}, taxi via ${route}${first}, {cs}`,
+        [el.rwy(R, { why: 'Ground has to hear the assigned runway from you.' }), ...t.via.map(v => el.twy(v)), ...(many ? crossEls(t.crossings[0].runway, now) : []), el.cs()],
+        { hint: `Runway, the taxiways in order, ${many ? (now ? 'the crossing, ' : 'the hold short, ') : ''}your call sign.`, refs: [REF.taxi, REF.jTaxi], freq: gnd, state: ramp(dep), tip: 'You need a separate clearance to cross each runway on the way. If you hear "hold short", it has to be in your readback.' })
+      if (now || !many) return
+      t.crossings.forEach((c, i) => {
+        const next = t.crossings[i + 1], more = next ? `, hold short of runway ${next.runway}` : ''
+        hear('ground', G, `{cs}, cross runway ${c.runway}${more}.`, gnd, { state: spot(i), situation: `You're holding short of runway ${c.runway}.` })
+        talk(G, 'Read back the crossing.', `Cross runway ${c.runway}${more}, {cs}`, [...crossEls(c.runway, true), ...(next ? crossEls(next.runway, false) : []), el.cs()],
+          { hint: `Cross, the runway${next ? ', the next hold short' : ''}, your call sign.`, refs: [REF.taxi, REF.jTaxi], freq: gnd, tip: 'Look both ways before you cross, clearance or not.' })
+      })
+    }
     const hasAtis = broadcast(dep, 'departure', infoDep, ramp(dep)), info = hasAtis ? `, information ${infoDep}` : '', infoEl = hasAtis ? [el.atis(infoDep)] : []
     const cd = f(dep, ['CD']), gnd = f(dep, ['GND']), twr = f(dep, ['TWR']), G = `${dep.spoken} Ground`, T = `${dep.spoken} Tower`
     const C = cd ? `${dep.spoken} Clearance` : G, cr: Role = cd ? 'clearance' : 'ground', cf = cd ?? gnd
@@ -182,17 +219,20 @@ export function buildScenario(x: ScenarioInput): { scenario: Scenario; notes: No
 
     /* ground */
     const where = ifr ? `IFR to ${to}` : contact || radarDep ? `VFR to ${to}` : `VFR to the ${goal}`
-    talk(G, `You're at the ramp, ready to taxi.${look(gnd)}`, onGround ? `${G}, {cs}, ready to taxi` : `${G}, {CS}, at the ramp, ${where}${info}, ready to taxi`,
-      onGround ? [el.fac(G), el.cs(), el.say('Ready to taxi', ['ready to taxi', 'request taxi', 'taxi'], must)]
-        : [el.fac(G), el.cs(), el.say('Where you are', ['at the ramp', 'on the ramp', 'ramp', 'parking', 'hangar', 'apron'], { why: 'Ground may not see you, and the taxi route starts from here.' }), el.say(ifr ? 'IFR or where to' : 'VFR and which way', [ifr ? 'ifr' : 'vfr', to.toLowerCase(), goal]), ...infoEl, el.say('Ready to taxi', ['ready to taxi', 'request taxi', 'like to taxi', 'taxi'], must)],
-      { hint: 'Who, where you are, what you want, and the ATIS letter.', refs: [REF.taxi], freq: gnd })
+    const at = x.start?.say ?? 'ramp', atEl = el.say('Where you are', ['at the ramp', 'on the ramp', 'ramp', 'parking', 'hangar', 'apron', 'terminal', 'fbo', at.toLowerCase(), ...(at.includes('general aviation') ? ['general aviation', 'ga ramp', 'ga parking'] : [])], { why: 'Ground may not see you, and the taxi route starts from here.' })
+    talk(G, `You're at the ${at}, ready to taxi.${look(gnd)}`, onGround ? `${G}, {cs}, at the ${at}, ready to taxi` : `${G}, {CS}, at the ${at}, ${where}${info}, ready to taxi`,
+      onGround ? [el.fac(G), el.cs(), atEl, el.say('Ready to taxi', ['ready to taxi', 'request taxi', 'taxi'], must)]
+        : [el.fac(G), el.cs(), atEl, el.say(ifr ? 'IFR or where to' : 'VFR and which way', [ifr ? 'ifr' : 'vfr', to.toLowerCase(), goal]), ...infoEl, el.say('Ready to taxi', ['ready to taxi', 'request taxi', 'like to taxi', 'taxi'], must)],
+      { hint: 'Who, where you are, what you want, and the ATIS letter.', refs: [REF.taxi], freq: gnd, state: ramp(dep) })
+    if (x.out?.via.length) taxiOut(x.out); else {
     hear('ground', G, `${onGround ? '{cs}' : `{CS}, ${G}`}, runway ${R0}, taxi via the parallel taxiway.`, gnd, { situation: "We don't have today's taxi route, so this one is simplified. At the airport, write down every taxiway and hold short." })
     talk(G, 'Read the taxi instruction back.', `Runway ${R0}, taxi via the parallel, {cs}`, [el.rwy(x.depRwy.id, { why: 'Ground has to hear the assigned runway from you.' }), el.say('Taxi route', ['parallel', 'via the parallel', 'taxi via'], nice), el.cs()],
       { hint: 'Runway first, then the route, then your call sign.', refs: [REF.taxi, REF.jTaxi], freq: gnd, state: place(dep, dep.elevFt, x.depRwy.headingMag + 180, 'taxi'), tip: 'You need a separate clearance to cross each runway on the way. If you hear "hold short", it has to be in your readback.' })
+    }
 
     /* tower */
     newStation()
-    const hold = place(rel(x.depRwy, 0, 0.05), dep.elevFt, x.depRwy.headingMag + 90, 'taxi')
+    const hold = x.out ? place(x.out.hold, dep.elevFt, mag(dep, x.out.holdHdg), 'taxi') : place(rel(x.depRwy, 0, 0.05), dep.elevFt, x.depRwy.headingMag + 90, 'taxi')
     talk(T, `Run-up complete, holding short of runway ${R0}.${look(twr)}`, `${T}, {CS}, holding short runway ${R0}, ready for departure${ifr ? ', IFR' : `, ${goal}bound`}`,
       [el.fac(T), el.cs(), el.rwy(x.depRwy.id), el.say('Ready', ['ready for departure', 'ready for takeoff', 'ready to go', 'ready'], must), ...(ifr ? [] : [el.say('Direction', [`${goal}bound`, goal, `to the ${goal}`], nice)])],
       { hint: "Name the runway and say you're ready.", refs: [REF.comms], state: hold, freq: twr })
@@ -531,9 +571,16 @@ export function buildScenario(x: ScenarioInput): { scenario: Scenario; notes: No
     hear('tower', T, `{cs}, turn off when able, contact ${G}${gf ? `, ${gf}` : ''}.`, tf, { state: place(rel(rw, -half), dest.elevFt, rw.headingMag, 'runway') })
     talk(T, `You're slowing down on runway ${R}.${look(gf)}`, gf ? `Ground, ${gf}, {cs}` : 'Contact ground, {cs}', [gf ? el.freq(gf, { weight: 'standard' }) : el.say('Contact ground', ['ground', 'contact ground', 'over to ground']), el.cs()], { hint: 'The frequency and your call sign.', refs: [REF.exit], freq: tf, tip: 'Stop past the hold line, with the whole airplane clear, before you change frequency.' })
     newStation()
-    talk(G, `You're clear of runway ${R} and want to go to the ramp.`, `${G}, {CS}, clear of runway ${R}, taxi to the ramp`, [el.fac(G), el.cs(), el.say('Clear of the runway', ['clear of', 'clear of runway', 'off runway', 'clear runway']), el.rwy(rw.id, { weight: 'standard' }), el.say('Where you want to go', ['ramp', 'to the ramp', 'parking', 'transient', 'taxi'], must)], { hint: 'Where you are and where you want to go.', refs: [REF.exit, REF.taxi], freq: gf, state: place(rel(rw, -half - 0.05, 0.06), dest.elevFt, rw.headingMag + 270, 'taxi') })
+    talk(G, `You're clear of runway ${R} and want to go to the ramp.`, `${G}, {CS}, clear of runway ${R}, taxi to the ramp`, [el.fac(G), el.cs(), el.say('Clear of the runway', ['clear of', 'clear of runway', 'off runway', 'clear runway']), el.rwy(rw.id, { weight: 'standard' }), el.say('Where you want to go', ['ramp', 'to the ramp', 'parking', 'transient', 'taxi'], must)], { hint: 'Where you are and where you want to go.', refs: [REF.exit, REF.taxi], freq: gf, state: x.back ? place(x.back.hold, dest.elevFt, mag(dest, x.back.holdHdg + 180), 'taxi') : place(rel(rw, -half - 0.05, 0.06), dest.elevFt, rw.headingMag + 270, 'taxi') })
+    const inn = x.back?.via.length ? [...x.back.via].reverse() : [], over = x.back ? [...x.back.crossings].reverse().map(c => c.runway) : []
+    if (inn.length && over.length < 2) {
+      const how = `taxi to the ramp via ${inn.join(', ')}${over[0] ? `, cross runway ${over[0]}` : ''}`
+      hear('ground', G, `{CS}, ${G}, ${how}.`, gf)
+      talk(G, 'Read it back.', `${cap(how)}, {CS}`, [el.say('Taxi to the ramp', ['taxi to the ramp', 'to the ramp', 'ramp', 'parking']), ...inn.map(v => el.twy(v)), ...(over[0] ? [el.cross(), el.rwy(over[0])] : []), el.cs()], { hint: `Where to, the taxiways in order, ${over[0] ? 'the crossing, ' : ''}your call sign.`, refs: [REF.taxi, REF.jTaxi], freq: gf, state: ramp(dest) })
+    } else {
     hear('ground', G, `{CS}, ${G}, taxi to the ramp.`, gf)
     talk(G, 'Read it back.', 'Taxi to the ramp, {CS}', [el.say('Taxi to the ramp', ['taxi to the ramp', 'to the ramp', 'ramp', 'parking']), el.cs()], { hint: 'The instruction and your call sign.', refs: [REF.taxi], freq: gf })
+    }
   }
   function clearOfRunway() {
     talk(TR, `You've turned off runway ${R} and the whole airplane is past the hold line.`, `${TR}, {CS}, clear of runway ${R}, ${to}`, [el.fac(TR), el.cs(), el.say('Clear of the runway', ['clear of', 'clear of runway', 'off runway', 'clear runway', 'clear'], must), el.rwy(rw.id)], { hint: 'Let the next pilot know the runway is free.', refs: [REF.ctaf], freq: ctaf, forbidden: [NO_ACTIVE], state: place(rel(rw, -(rw.lengthFt / 6076) * 0.7, 0.06), dest.elevFt, rw.headingMag + 270, 'taxi') })

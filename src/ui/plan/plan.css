@@ -38,6 +38,7 @@
 .pl-line[data-by='you'] { border-color: var(--you); }
 .pl-line small { display: block; font: 500 var(--t-note)/1.4 var(--title); color: var(--them); }
 .pl-line[data-by='you'] small { color: var(--you); }
+.pl-hear { display: flex; width: fit-content; margin: 2px 0 -6px; }
 .pl-quiet { display: grid; gap: 8px; font-size: var(--t-note); color: var(--ink-2); }
 .pl-foot { display: flex; gap: 10px; align-items: center; }
 .pl-foot .k-btn-primary { flex: 1; }
@@ -61,3 +62,6 @@
   .print-only .card td { border-color: #999; }
 }
 .pl-warm { border-bottom: 1px solid var(--line); }
+.pl-ramps { margin-top: 10px; }
+.pl-ramps + .pl-src { margin-top: 14px; font-size: var(--t-small); color: var(--ink-2); }
+.pl-ramps [aria-current] .k-row-trail { color: var(--you); }

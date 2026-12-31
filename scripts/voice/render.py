@@ -275,4 +275,5 @@ def main():
     print(f'done: {len(clips)} clips, {sum(clips.values()) / 60:.0f} min, {size / 1e6:.1f} MB', flush=True)
 
 
-main()
+if __name__ == "__main__":
+    main()

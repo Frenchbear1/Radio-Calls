@@ -7,12 +7,15 @@ const APRON = 1, TAXIWAY = 2, RUNWAY = 3
 const COST = [Infinity, 1.7, 1, 4]
 const REACH_M = 60, MARGIN_M = 600, MAX_CELLS = 700
 
-export function taxiRoute(from: LatLon, to: LatLon, surface: AirportSurface): LatLon[] | null {
+/** Most ways stay near the straight line. At a big airport some go right round the end of a runway, so look wider before giving up. */
+export const taxiRoute = (from: LatLon, to: LatLon, surface: AirportSurface): LatLon[] | null => search(from, to, surface, MARGIN_M) ?? search(from, to, surface, 2500)
+
+function search(from: LatLon, to: LatLon, surface: AirportSurface, margin: number): LatLon[] | null {
   if (!surface.taxiways.length) return null
   const f = localFrame(from), end = f.to(to)
   if (Math.hypot(...end) > 8000) return null
-  const x0 = Math.min(0, end[0]) - MARGIN_M, y0 = Math.min(0, end[1]) - MARGIN_M
-  const wide = Math.abs(end[0]) + 2 * MARGIN_M, high = Math.abs(end[1]) + 2 * MARGIN_M
+  const x0 = Math.min(0, end[0]) - margin, y0 = Math.min(0, end[1]) - margin
+  const wide = Math.abs(end[0]) + 2 * margin, high = Math.abs(end[1]) + 2 * margin
   const cell = Math.max(4, Math.max(wide, high) / MAX_CELLS), w = Math.ceil(wide / cell), h = Math.ceil(high / cell)
   const kind = new Uint8Array(w * h)
 
@@ -72,7 +75,8 @@ export function taxiRoute(from: LatLon, to: LatLon, surface: AirportSurface): La
     for (const [s, d] of steps) {
       const j = i + s
       if (!kind[j]) continue
-      const c = cost[i] + d * COST[kind[j]] * (1 + 2.5 * Math.max(0, 1 - (room[j] * cell) / 11))
+      // Rounded the way the array stores it. Otherwise a cost can look better than itself and the search never ends.
+      const c = Math.fround(cost[i] + d * COST[kind[j]] * (1 + 2.5 * Math.max(0, 1 - (room[j] * cell) / 11)))
       if (c < cost[j]) { cost[j] = c; came[j] = i; push([c + Math.hypot((j % w) - gx, ((j / w) | 0) - gy), j]) }
     }
   }

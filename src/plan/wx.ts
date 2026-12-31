@@ -2,6 +2,24 @@
 import { norm360, turn } from './geo'
 import type { Airport, RunwayChoice, Weather } from './types'
 
+const FALL: Record<string, string> = { RA: 'rain', SN: 'snow', DZ: 'drizzle', BR: 'mist', HZ: 'haze', FG: 'fog', FU: 'smoke', PL: 'ice pellets', GR: 'hail', UP: 'unknown precipitation' }
+/** "-TSRA BR" -> "thunderstorm, light rain, mist". Anything it can't say properly is left out. */
+export const fallingWords = (s: string) => [...new Set(s.split(/\s+/).flatMap(g => {
+  if (/^VC(TS|SH)$/.test(g)) return [g === 'VCTS' ? 'thunderstorm in the vicinity' : 'showers in the vicinity']
+  const m = /^([-+]?)(TS|SH|FZ|BL)?((?:RA|SN|DZ|BR|HZ|FG|FU|PL|GR|UP)*)$/.exec(g)
+  if (!m || !(m[2] || m[3])) return []
+  const what = m[3].match(/../g) ?? [], pre = m[2] === 'FZ' ? 'freezing ' : m[2] === 'BL' ? 'blowing ' : ''
+  return [...(m[2] === 'TS' ? ['thunderstorm'] : []), ...what.map((w, i) => `${i === 0 && /RA|SN|DZ|PL/.test(w) ? (m[1] === '-' ? 'light ' : m[1] === '+' ? 'heavy ' : '') : ''}${i === 0 ? pre : ''}${FALL[w]}${m[2] === 'SH' ? ' showers' : ''}`)]
+}))].join(', ')
+const PART: Record<string, string> = { '0.06': 'one sixteenth', '0.12': 'one eighth', '0.13': 'one eighth', '0.25': 'one quarter', '0.5': 'one half', '0.75': 'three quarters' }
+/** Visibility the way it's read aloud: 2.5 -> "2 and one half". */
+export function visWords(v: string): string {
+  const s = v.replace('+', ''), n = Number(s)
+  if (!Number.isFinite(n)) return s
+  const whole = Math.floor(n), part = PART[String(Math.round((n - whole) * 100) / 100)]
+  return !part ? String(n) : whole ? `${whole} and ${part}` : part
+}
+
 /** One METAR object as returned by /api/wx (the aviationweather.gov JSON shape). */
 export function parseMetar(m: Record<string, unknown> | undefined): Weather | undefined {
   if (!m || typeof m.rawOb !== 'string') return undefined
@@ -22,7 +40,7 @@ export function parseMetar(m: Record<string, unknown> | undefined): Weather | un
     station: String(m.icaoId ?? raw.split(' ')[0]), raw, observed: typeof m.reportTime === 'string' ? m.reportTime : '',
     windDir: !wind || wind[1] === 'VRB' || kt === 0 ? null : Number(wind[1]), windKt: kt, gustKt: wind?.[3] ? Number(wind[3]) : undefined,
     visSm: m.visib === undefined || m.visib === null ? undefined : String(m.visib), ceilingFt: ceil.length ? Math.min(...ceil) : undefined,
-    clouds: clouds || 'sky clear', tempC: n(m.temp), dewC: n(m.dewp),
+    clouds: clouds || 'sky clear', falling: typeof m.wxString === 'string' ? fallingWords(m.wxString) || undefined : undefined, tempC: n(m.temp), dewC: n(m.dewp),
     altimeter: alt ? `${alt[1]}.${alt[2]}` : n(m.altim) ? (n(m.altim)! / 33.8639).toFixed(2) : undefined,
     category: /^(VFR|MVFR|IFR|LIFR)$/.test(String(m.fltCat)) ? (m.fltCat as Weather['category']) : undefined,
     taf: typeof m.rawTaf === 'string' ? m.rawTaf : undefined,

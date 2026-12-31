@@ -48,6 +48,8 @@ export function useFlight({ aircraft, cs, steps, recordAs, startAt = 0, onStep, 
   const [i, setI] = useState(startAt)
   const [phase, setPhase] = useState<Phase>('brief')
   const [talking, setTalking] = useState<HearStep | null>(null)     // whose voice is on the air right now
+  const [fetching, setFetching] = useState(false)                    // the voice is still downloading
+  const [silent, setSilent] = useState('')                           // id of a line that has no voice, so its words must show
   const [words, setWords] = useState(0)                              // caption words shown so far
   const [live, setLive] = useState('')                               // what you've said so far
   const [grade, setGrade] = useState<GradeResult | null>(null)
@@ -74,7 +76,7 @@ export function useFlight({ aircraft, cs, steps, recordAs, startAt = 0, onStep, 
 
   const fill = useCallback((t: string) => core.fillCallsign(t, cs), [cs])
   const line = useCallback((s: HearStep): Line => ({ text: s.text, say: s.say, role: s.role, station: s.station, cs }), [cs])
-  const quiet = useCallback(() => { run.current++; audio.stopSpeaking(); level.set(0); setTalking(null) }, [])
+  const quiet = useCallback(() => { run.current++; audio.stopSpeaking(); level.set(0); setTalking(null); setFetching(false) }, [])
 
   /** One transmission: voice if there is one, otherwise the caption comes in at speaking pace. */
   const transmit = useCallback(async (s: HearStep, text = s.text) => {
@@ -83,22 +85,26 @@ export function useFlight({ aircraft, cs, steps, recordAs, startAt = 0, onStep, 
     const pace = 330 / (now.current.cfg.rate || 1)
     setTalking(s); setWords(1)
     let n = 1
-    const tick = setInterval(() => { if (run.current === mine && n < total) setWords(++n) }, pace)
-    const t0 = performance.now()
+    let tick: ReturnType<typeof setInterval> | undefined, began = false
+    // The caption waits for the voice, so the two run together.
+    const begin = () => { if (began) return; began = true; clearTimeout(slow); if (run.current !== mine) return; setFetching(false); tick = setInterval(() => { if (run.current === mine && n < total) setWords(++n) }, pace) }
+    const slow = setTimeout(() => { if (run.current === mine && !began) setFetching(true) }, 700)
     let voiced = false
     try {
       const r = await Promise.race([
-        audio.speak({ ...line(s), text, say: text === s.text ? s.say : undefined }, { rate: now.current.cfg.rate, onLevel: (l) => { if (run.current === mine) level.set(l) } }),
-        wait(45_000).then(() => ({ voiced: false })),
+        audio.speak({ ...line(s), text, say: text === s.text ? s.say : undefined }, { rate: now.current.cfg.rate, onStart: begin, onLevel: (l) => { if (run.current === mine) level.set(l) } }),
+        wait(60_000).then(() => (began ? new Promise<never>(() => {}) : { voiced: false })),
       ])
       voiced = r.voiced
     } catch { /* no voice: the caption carries it */ }
     if (!voiced && run.current === mine) {
+      begin(); setSilent(s.id)
+      const t0 = performance.now()
       const sim = setInterval(() => { if (run.current === mine) level.set(0.3 + 0.35 * Math.abs(Math.sin(performance.now() / 170))) }, 50)
       while (run.current === mine && performance.now() - t0 < total * pace) await wait(50)
       clearInterval(sim)
     }
-    clearInterval(tick)
+    clearTimeout(slow); clearInterval(tick)
     if (run.current !== mine) return false
     level.set(0); setWords(9999); setTalking(null)
     return true
@@ -128,6 +134,11 @@ export function useFlight({ aircraft, cs, steps, recordAs, startAt = 0, onStep, 
     // A closing transmission stays up until you move on.
     if (to + 1 < now.current.steps.length || now.current.cfg.handsFree) void enter(to + 1)
   }, [quiet, transmit, line])
+
+  // Have the first voices ready by the time you press Start.
+  useEffect(() => {
+    if (phase === 'brief') void audio.preload(steps.slice(startAt, startAt + 3).filter((x) => x.type === 'hear').map((x) => line(x)))
+  }, [phase, steps, startAt, line])
 
   const start = useCallback(() => { void audio.unlockAudio().catch(() => {}); void enter(now.current.i) }, [enter])
   const next = useCallback(() => enter(now.current.i + 1), [enter])
@@ -254,7 +265,7 @@ export function useFlight({ aircraft, cs, steps, recordAs, startAt = 0, onStep, 
 
   const m = micState()
   return {
-    i, step, phase, talking, words, live, grade, reissue, recording, choice, note, tries, support, showSupport, hint, showHint, open, cs, steps, fill, heardBefore, forYou,
+    i, step, phase, talking, fetching, silent, words, live, grade, reissue, recording, choice, note, tries, support, showSupport, hint, showHint, open, cs, steps, fill, heardBefore, forYou,
     typing: typed || cfg.typing || !m.ok, canTalk: m.fixable, setTyped: (on: boolean) => { if (!on) { setMicDown(''); audio.resetMic() } setTyped(on) }, micReason: micDown || (m.ok ? '' : m.reason ?? ''),
     start, next, restart, sayAgain, keyDown, keyUp, canDispute: phase === 'result' && !!lastMiss.current, misheard, sendTyped, retry, choose, quiet,
   }

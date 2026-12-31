@@ -35,7 +35,7 @@
         "type": "hear",
         "role": "atis",
         "station": "Delaware AWOS",
-        "text": "Delaware Municipal Airport automated weather observation, 1615 Zulu. Wind 270 at 8. Visibility 10. Sky condition clear. Temperature 14, dew point 4. Altimeter 30.08.",
+        "text": "Delaware Municipal Airport automated weather observation, 1615 Zulu. Wind 270 at 8. Visibility 10. Sky condition clear below 12,000. Temperature 14 Celsius, dewpoint 4 Celsius. Altimeter 30.08.",
         "state": {
           "lat": 40.08309,
           "lon": -83.35094,
@@ -7022,7 +7022,7 @@
         "type": "hear",
         "role": "atis",
         "station": "Half Moon Bay AWOS",
-        "text": "Half Moon Bay Airport automated weather observation, 0010 Zulu. Wind 290 at 9. Visibility 7. Few clouds at 900. Temperature 13, dew point 12. Altimeter 30.05.",
+        "text": "Half Moon Bay Airport automated weather observation, 0010 Zulu. Wind 290 at 9. Visibility 7. Sky condition few clouds at 900. Temperature 13 Celsius, dewpoint 12 Celsius. Altimeter 30.05.",
         "state": {
           "lat": 37.5128,
           "lon": -122.4983,

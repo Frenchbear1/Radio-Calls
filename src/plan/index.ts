@@ -4,7 +4,7 @@ import { Data, type Iap, type Loader, type Space } from './data'
 import { Live, defaultFetcher, type CenterSite, type Fetcher } from './live'
 import { parseRoute } from './parse'
 import { resolveRoute } from './resolve'
-import { courseTrue, distNm, makeTrack, norm360, pointAt, type Profile, type Track } from './geo'
+import { courseTrue, destination, distNm, makeTrack, norm360, pointAt, type Profile, type Track } from './geo'
 import { declination } from './magvar'
 import { makeCraft } from './aircraft'
 import { findAirspace, fixedSpaces, offlineTrsa } from './airspace'
@@ -12,6 +12,8 @@ import { facilities, frequencyList, pick } from './freqs'
 import { parseMetar, rankRunways } from './wx'
 import { buildScenario } from './scenario'
 import { REF } from './refs'
+import { ramps, taxiTo } from './ground'
+import { loadSurface, type AirportSurface } from '../map/faa'
 import { feet, mhz, rwy } from './text'
 import { PlanError, type Airport, type FlightPlan, type FreqRow, type Leg, type PlanInput, type Progress, type Rules, type Runway, type RunwayChoice, type SourceInfo, type Weather } from './types'
 
@@ -25,6 +27,8 @@ export interface PlanDeps {
   fetcher?: Fetcher | null
   weather?: (ids: string[]) => Promise<WxMap>
   now?: Date
+  /** Surveyed pavement by FAA id */
+  surface?: (faaId: string) => Promise<AirportSurface>
 }
 
 async function wxFromApi(ids: string[]): Promise<WxMap> {
@@ -91,10 +95,12 @@ export async function buildPlan(input: PlanInput, onProgress: Progress = () => {
   /* Weather, airspace, Center sites and ATIS load side by side. Any of them can fail on its own. */
   say('Checking weather and airspace', 1)
   const box = bounds(track.pts, 1), wantWx = input.weather !== false && (!offline || !!deps.weather), none = () => Promise.reject(new Error('offline'))
-  const [wxR, asR, ctR, atR, apR] = await Promise.allSettled([
+  const survey = deps.surface ?? (deps.fetcher === undefined && !offline ? loadSurface : undefined)
+  const pave = (id: string) => (survey ? Promise.race([survey(id), new Promise<never>((_, no) => setTimeout(no, 8000, new Error('slow')))]) : none())
+  const [wxR, asR, ctR, atR, apR, dgR, agR] = await Promise.allSettled([
     wantWx ? (deps.weather ?? wxFromApi)([...new Set([dep.ident, dest.ident])].filter(i => /^[A-Z][A-Z0-9]{3}$/.test(i))) : Promise.resolve<WxMap>({}),
     live ? live.airspace(track) : none(), live ? live.centers(box) : none(), live ? live.atis([dep.faaId, dest.faaId]) : none(),
-    ifr ? data.procedures() : Promise.resolve(null),
+    ifr ? data.procedures() : Promise.resolve(null), pave(dep.faaId), pave(dest.faaId),
   ])
   const ok = <T,>(r: PromiseSettledResult<T>) => (r.status === 'fulfilled' ? r.value : undefined)
   const wx = ok(wxR) ?? {}, weather = { departure: wx[dep.ident], destination: wx[dest.ident] }
@@ -153,7 +159,16 @@ export async function buildPlan(input: PlanInput, onProgress: Progress = () => {
     const row = frequencies.find(r => r.role === 'weather' && r.phase === phase), kind = (['ATIS', 'ASOS', 'AWOS'] as const).find(k => row?.station.endsWith(k))
     return row?.mhz && kind ? { mhz: row.mhz, kind } : undefined
   }
-  const built = buildScenario({ id, title, rules, ff, cruiseFt: alt, aircraft: craft.aircraft, dep, dest, depRwy, destRwy, points, line, track, prof, hits, segs, wx: { dep: weather.departure, dest: weather.destination }, approach, sid, atisFreq, data })
+  const dg = ok(dgR), ag = ok(agR), depRamps = dg ? ramps(dg) : [], arrRamps = ag ? ramps(ag) : []
+  const before = notes.length
+  const finish = (from?: string, to?: string): FlightPlan => {
+  notes.length = before
+  const start = depRamps.find(r => r.id === from) ?? depRamps[0], park = arrRamps.find(r => r.id === to) ?? arrRamps[0]
+  const out = start && dg && taxiTo(dg, start, depRwy, depRwy.id)
+  // Same spot as landing() in scenario.ts, then the way back to the ramp
+  const slow = destination(destRwy, destRwy.headingTrue, (destRwy.lengthFt / 6076) * 0.65)
+  const back = park && ag && taxiTo(ag, park, slow, destRwy.id)
+  const built = buildScenario({ start, park, out: out || undefined, back: back || undefined, id, title, rules, ff, cruiseFt: alt, aircraft: craft.aircraft, dep, dest, depRwy, destRwy, points, line, track, prof, hits, segs, wx: { dep: weather.departure, dest: weather.destination }, approach, sid, atisFreq, data })
   notes.push(...built.notes)
 
   const seen = weather.departure?.observed || weather.destination?.observed
@@ -162,16 +177,20 @@ export async function buildPlan(input: PlanInput, onProgress: Progress = () => {
     liveSpaces ? { name: 'Airspace: FAA Aeronautical Data', date: today(deps.now), live: true, url: 'https://adds-faa.opendata.arcgis.com/' } : { name: 'Airspace: FAA NASR', date: data.cycle, live: false, url: NASR },
     ...(seen ? [{ name: 'Weather: aviationweather.gov', date: seen, live: true, url: 'https://aviationweather.gov/' }] : []),
     ...(ifr && file ? [{ name: 'Approaches: FAA CIFP', date: file.cycle, live: false }] : []),
+    ...(depRamps.length || arrRamps.length ? [{ name: 'Ramps and taxiways: FAA airport mapping', date: today(deps.now), live: true, url: 'https://adds-faa.opendata.arcgis.com/' }] : []),
   ]
-  say('Done', 5)
   const order = { stop: 0, caution: 1, info: 2 }
   return {
     id, title, rules, altitudeFt: alt, tas: craft.tas, flightFollowing: ff, aircraft: craft.aircraft, points, legs, line,
     distanceNm: Math.round(track.total * 10) / 10, eteMin: Math.round((track.total / craft.tas) * 60), profile: prof, departure: dep, destination: dest,
     runways: { departure: depRwy.id, arrival: destRwy.id, departureOptions: depOpts, arrivalOptions: arrOpts },
-    approaches, approach: approach === 'visual' ? 'visual' : approach?.[0], weather, airspace: hits, nearby, frequencies, scenario: built.scenario,
+    approaches, approach: approach === 'visual' ? 'visual' : approach?.[0], weather, airspace: hits, nearby, frequencies, scenario: built.scenario, ramps: { departure: depRamps, arrival: arrRamps, from: start?.id, to: park?.id }, withRamps: finish,
     notes: notes.filter((n, i) => notes.findIndex(m => m.text === n.text) === i).sort((a, b) => order[a.level] - order[b.level]), sources,
   }
+  }
+  const plan = finish()
+  say('Done', 5)
+  return plan
 }
 
 const today = (d = new Date()) => d.toISOString().slice(0, 10)

@@ -153,7 +153,7 @@ export class ChartEngine {
     const target = poseOf(next), from = this.pose
     this.o.plane.style.setProperty('--size', onGround(next) ? '0.78' : '1')
     const far = from ? distanceNm(from, target) : Infinity
-    const jump = !from || !prev || far > 2500 || (far > 5 && onGround(next))
+    const jump = !from || !prev || far > 2500 || (far > 5 && onGround(next)) || (prev.phase === 'ramp' && next.phase === 'ramp') // parked somewhere else, not driven there
     if (jump || this.motion.matches) {
       this.path = null
       this.pose = target

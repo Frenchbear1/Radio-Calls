@@ -10,6 +10,7 @@ import { go } from '../shell/router'
 import { core } from '../session/deps'
 import { rememberRoute, usePrefs } from '../settings/prefs'
 import { ChartPage, type Marker, type View } from '../home/ChartPage'
+import { Hear } from './Hear'
 import { EXAMPLES_NOTE, SPACE, along, altitude, buildStrip, cap, cardText, fitZoom, middle, spaceName, spanTime, type Stop } from './strip'
 import '../library/library.css'
 import './plan.css'
@@ -44,6 +45,7 @@ export default function Plan() {
   const [near, setNear] = useState<AircraftState | null>(null)
   const [open, setOpen] = useState<string | null>(null)
   const [card, setCard] = useState(false)
+  const [parking, setParking] = useState(false)   // choosing a ramp
   const run = useRef(0)
   const top = useRef<HTMLDivElement>(null)
   useEffect(() => () => { run.current++ }, [])
@@ -79,6 +81,12 @@ export default function Plan() {
   const say = (t: string) => core.fillCallsign(t, plan!.scenario.aircraft)
   const view = useMemo((): View | null => {
     if (!plan || editing) return { state: near ?? NAPLES, chart: 'sectional', zoom: 9 }
+    if (parking) {
+      const all = plan.ramps.departure, at = all.find((r) => r.id === plan.ramps.from) ?? all[0]
+      const parked = plan.scenario.steps.find((x) => x.state?.phase === 'ramp')?.state
+      return { state: { lat: at.lat, lon: at.lon, altFt: plan.departure.elevFt, hdg: parked?.hdg ?? 360, phase: 'ramp' }, chart: 'sectional', zoom: 14.1, icon: plan.scenario.aircraft.icon,
+        markers: all.filter((r) => r !== at).map((r): Marker => ({ id: r.id, lat: r.lat, lon: r.lon, label: r.name, kind: 'ramp' })) }
+    }
     const s = stops.find((x) => x.id === open)
     const own = s?.kind === 'talk' ? s.steps.find((x) => x.state)?.state : undefined
     const side = innerWidth > innerHeight, wide = innerWidth >= 1000 && innerHeight >= 480
@@ -86,7 +94,7 @@ export default function Plan() {
     const markers = plan.points.map((p, i): Marker => ({ id: `${p.ident}${i}`, lat: p.lat, lon: p.lon, label: p.ident, kind: p.kind === 'airport' ? 'airport' : p.kind === 'vor' || p.kind === 'ndb' ? 'navaid' : 'fix' }))
     return { state: s ? own ?? along(plan, s.nm) : middle(plan), route: plan.line, markers, icon: plan.scenario.aircraft.icon, chart: plan.altitudeFt >= 18000 ? 'ifr-high' : plan.rules === 'IFR' ? 'ifr-low' : 'sectional',
       zoom: s ? 10 : fitZoom(plan.line, w, h) }
-  }, [plan, stops, open, editing, near])
+  }, [plan, stops, open, editing, near, parking])
 
   if (!plan || editing) return (
     <ChartPage view={view} share={['26%', '38%']}>
@@ -112,13 +120,32 @@ export default function Plan() {
     </ChartPage>
   )
 
+  const park = (from?: string, to?: string) => usePlan.setState({ plan: plan.withRamps(from ?? plan.ramps.from, to ?? plan.ramps.to) })
+  const fly = () => { saveFlight(plan.scenario); go(`/fly/${plan.scenario.id}`) }
+  if (parking) {
+    const way = plan.scenario.steps.find((x) => x.type === 'hear' && x.role === 'ground' && /taxi via/.test(x.text)), taxi = way?.type === 'hear' ? /taxi via (.+)\.$/.exec(way.text)?.[1] : ''
+    return (
+      <ChartPage tall view={view} share={['44%', '52%']} onMarker={(id) => park(id)}
+        over={<IconButton look="solid" icon="back" label="Back to the plan" onClick={() => setParking(false)} />}
+        footer={<div className="pl-foot"><Button look="primary" size="large" onClick={fly}>Start here</Button></div>}>
+        <div className="pl">
+          <h1 tabIndex={-1}>Where are you parked?</h1>
+          <p className="pl-sum">Pick a ramp at {plan.departure.name}, here or on the map. Ground will clear you to taxi from there.</p>
+          <ul className="k-rows pl-ramps">{plan.ramps.departure.map((r) => { const on = r.id === plan.ramps.from; return (
+            <li key={r.id}><Row onClick={() => park(r.id)} current={on} title={r.name} detail={on && taxi ? `To runway ${plan.runways.departure.replace(/^0/, '')} via ${taxi}` : `${cap(r.side)} side of the airport`} trailing={on ? <Icon name="check" /> : undefined} /></li>) })}</ul>
+          <p className="pl-src">Ramps and taxiways come from the FAA’s airport map. Closures and today’s taxi flow aren’t included.</p>
+        </div>
+      </ChartPage>
+    )
+  }
+
   const redo = (d: Partial<Draft>, a: Adjust = {}) => { const next = { ...draft, ...d }; setDraft(d); void work(next, { ...adjust, ...a }) }
   const windy = (r: RunwayChoice) => (r.headwindKt === undefined ? r.id : `${r.id}, ${r.headwindKt < 0 ? `tailwind ${Math.round(-r.headwindKt)}` : `headwind ${Math.round(r.headwindKt)}`}`)
   const ready = plan.frequencies.filter((f) => f.phase === 'any')
   return (
     <ChartPage tall view={view} share={['28%', '40%']}
       over={<IconButton look="solid" icon="pencil" label="Change the route" onClick={() => usePlan.setState({ editing: true })} />}
-      footer={<div className="pl-foot"><Button look="primary" size="large" disabled={!!busy} onClick={() => { saveFlight(plan.scenario); go(`/fly/${plan.scenario.id}`) }}>Fly this route</Button><Button size="large" onClick={() => setCard(true)}>Comm card</Button></div>}>
+      footer={<div className="pl-foot"><Button look="primary" size="large" disabled={!!busy} onClick={() => (plan.ramps.departure.length > 1 ? setParking(true) : fly())}>Fly this route</Button><Button size="large" onClick={() => setCard(true)}>Comm card</Button></div>}>
       <div className="pl" ref={top}>
         <h1 tabIndex={-1}>{plan.departure.ident} to {plan.destination.ident}</h1>
         <p className="pl-sum">{Math.round(plan.distanceNm)} nm, {spanTime(plan.eteMin)} at {plan.tas} knots without wind. {plan.points.length > 2 && `Via ${plan.points.slice(1, -1).map((p) => p.ident).join(', ')}.`}</p>
@@ -130,6 +157,10 @@ export default function Plan() {
             <Pick label={`Takeoff, ${plan.departure.ident}`} value={plan.runways.departure} options={plan.runways.departureOptions.map((r) => [r.id, windy(r)])} onPick={(v) => redo({}, { runways: { ...adjust.runways, departure: v } })} />
             <Pick label={`Landing, ${plan.destination.ident}`} value={plan.runways.arrival} options={plan.runways.arrivalOptions.map((r) => [r.id, windy(r)])} onPick={(v) => redo({}, { runways: { ...adjust.runways, arrival: v }, approach: undefined })} />
           </div>
+          {(plan.ramps.departure.length > 1 || plan.ramps.arrival.length > 1) && <div className="pl-pair">
+            {plan.ramps.departure.length > 1 && <Pick label={`Parked at ${plan.departure.ident}`} value={plan.ramps.from!} options={plan.ramps.departure.map((r) => [r.id, r.name])} onPick={(v) => park(v)} />}
+            {plan.ramps.arrival.length > 1 && <Pick label={`Going to park at ${plan.destination.ident}`} value={plan.ramps.to!} options={plan.ramps.arrival.map((r) => [r.id, r.name])} onPick={(v) => park(undefined, v)} />}
+          </div>}
           {plan.rules === 'IFR' && plan.approaches.length > 0 && <Pick label="Approach" value={plan.approach ?? 'visual'} options={[...plan.approaches.filter((a) => a !== 'visual').map((a): [string, string] => [a, a]), ['visual', 'Visual approach']]} onPick={(approach) => redo({}, { approach })} />}
         </div>
         {busy && <Busy {...busy} />}
@@ -137,7 +168,7 @@ export default function Plan() {
         <div className={busy ? 'pl-stale' : undefined}>
           <h2>The flight, in order</h2>
           <ul className="k-rows pl-warm"><li><Row onClick={() => { saveFlight(plan.scenario); go(`/learn/before/${plan.scenario.id}`) }} leading={<Icon name="clock" />} title="Five-minute warm-up" detail="Just the calls you’d least like to fumble on this route" trailing={<Icon name="forward" />} /></li></ul>
-          <div className="pl-strip">{stops.map((s) => <StopItem key={s.id} s={s} say={say} open={open === s.id} onOpen={(o) => setOpen((c) => (o ? s.id : c === s.id ? null : c))} />)}</div>
+          <div className="pl-strip">{stops.map((s) => <StopItem key={s.id} s={s} say={say} cs={plan.scenario.aircraft} open={open === s.id} onOpen={(o) => setOpen((c) => (o ? s.id : c === s.id ? null : c))} />)}</div>
           {ready.length > 0 && <><h2>Also have ready</h2><ul className="k-rows">{ready.map((r) => <li key={r.id}><Row title={r.station} detail={r.note} trailing={r.mhz && <span className="pl-mhz">{r.mhz}</span>} /></li>)}</ul></>}
           {plan.nearby.length > 0 && <><h2>Close by, not entered</h2><ul className="pl-quiet">{plan.nearby.map((n, i) => <li key={i}>{n.text}</li>)}</ul></>}
           <h2>Before you rely on it</h2>
@@ -176,7 +207,7 @@ function Altitude({ ft, onSet }: { ft: number; onSet: (v: string) => void }) {
   return <Field label="Altitude, feet" inputMode="numeric" value={v} onChange={(e) => setV(e.target.value)} onBlur={commit} onKeyDown={(e) => { if (e.key === 'Enter') e.currentTarget.blur() }} />
 }
 
-function StopItem({ s, say, open, onOpen }: { s: Stop; say: (t: string) => string; open: boolean; onOpen: (o: boolean) => void }) {
+function StopItem({ s, say, cs, open, onOpen }: { s: Stop; say: (t: string) => string; cs: { callsign: string; short?: string }; open: boolean; onOpen: (o: boolean) => void }) {
   const at = s.nm >= 1 ? `At ${Math.round(s.nm)} nm` : ''
   if (s.kind === 'airspace') {
     const h = s.hit
@@ -190,13 +221,13 @@ function StopItem({ s, say, open, onOpen }: { s: Stop; say: (t: string) => strin
     )
   }
   const r = s.row, calls = s.steps.filter((x) => x.type === 'talk').length
-  const lead = r.role === 'weather' ? 'Listen before you call' : calls ? `${calls} ${calls === 1 ? 'call' : 'calls'} to make` : r.role === 'ctaf' ? 'When the tower is closed' : r.role === 'approach' || r.role === 'center' ? 'You may be handed to this sector' : 'Have it ready'
+  const lead = r.role === 'weather' ? 'Hear the weather before you call' : calls ? `${calls} ${calls === 1 ? 'call' : 'calls'} to make` : r.role === 'ctaf' ? 'When the tower is closed' : r.role === 'approach' || r.role === 'center' ? 'You may be handed to this sector' : 'Have it ready'
   return (
     <details className="pl-stop" open={open} onToggle={(e) => onOpen(e.currentTarget.open)}>
       <summary><span className="pl-dot" /><span><b>{r.station}</b><small>{[at, lead].filter(Boolean).join('. ')}</small></span><span className="pl-mhz">{r.mhz ?? 'Look up'}{r.expected && r.mhz && <small>expected</small>}</span></summary>
       <div className="pl-in">
-        {s.steps.map((x) => x.type === 'hear' ? <p key={x.id} className="pl-line"><small>{x.station}</small>{say(x.text)}</p>
-          : x.type === 'talk' ? <p key={x.id} className="pl-line" data-by="you"><small>You</small>{say(x.ideal)}</p>
+        {s.steps.map((x) => x.type === 'hear' ? <p key={x.id} className="pl-line"><small>{x.station}</small>{say(x.text)}<Hear name={x.station} line={{ text: x.text, say: x.say, role: x.role, station: x.station, cs }} /></p>
+          : x.type === 'talk' ? <p key={x.id} className="pl-line" data-by="you"><small>You</small>{say(x.ideal)}<Hear name="your call" line={{ text: x.ideal, role: 'pilot', station: 'You', cs }} /></p>
           : <p key={x.id}>{x.question} {x.options.find((o) => o.correct)?.text}</p>)}
         {r.note && <p>{r.note}</p>}
         <p className="pl-src">Frequency: {r.source}, {r.date}</p>
